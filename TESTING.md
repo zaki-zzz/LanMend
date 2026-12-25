@@ -38,6 +38,14 @@ If a transfer is too fast, use a new destination for the second transfer. In Rec
 
 传输过快时，第二次换一个新目标，接收前勾选“仅试用”。等到暂停在 128 MiB 再关闭两端。重开后从历史记录继续，无需再勾选。反馈时请选择对应版本和方式。计划暂停和强行退出分开统计。
 
+## If the source changed while paused / 暂停期间源文件发生变化
+
+To finish the original, share the original bytes again. Check the version with the sender before resuming. A new version can fill the destination with a different file of the same size. To keep both, move the completed new version to a separate unused name in the same folder. Resume the original with the old destination name and a fresh invitation. Leave the partial cache in place.
+
+想继续传原件，先和发送方确认分享的是原来那一版。即使大小相同，换了内容也会从头传。若新版已经传完并占用了原路径，可以把新版改成同目录下另一个未使用的名字，保留缓存。让发送方重新分享原件，用新邀请恢复到原来的路径。
+
+[Windows beta 3 test and script / Windows 第三版实测与脚本](checks/CHANGED.md)
+
 ## If the app will not open / 无法启动
 
 [Short launch form · 启动反馈](https://github.com/zaki-zzz/LanMend/issues/new?template=launch3.yml). For beta 3 only. Choose the affected platform and symptom if you never attempted a transfer. Leave OS protections enabled. GitHub publishes your account. These reports count separately from transfers. A complete transfer report takes precedence if you submit both.

@@ -16,7 +16,7 @@
 
 ## 损坏会多传多少
 
-同样改动 32 字节，只影响一个缓存块时多收 4 MiB，分散在 32 个块时多收 128 MiB。双端升级与同版重开各跑 8 组，16 份成品均通过 SHA-256 校验。[数据与复现脚本](checks/SCATTER.md) · [早期升级测试](checks/UPGRADE.md) · [双容器测试](checks/BRIDGE.md)
+同样改动 32 字节，只影响一个缓存块时多收 4 MiB，分散在 32 个块时多收 128 MiB。双端升级与同版重开各跑 8 组，16 份成品均通过 SHA-256 校验。[数据与复现脚本](checks/SCATTER.md) · [早期升级测试](checks/UPGRADE.md) · [双容器测试](checks/BRIDGE.md) · [暂停期间换了文件怎么办？](checks/CHANGED.md)
 
 ## 传自己的文件
 

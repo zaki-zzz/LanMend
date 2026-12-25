@@ -30,7 +30,7 @@ Open the verified beta 3 app. Choose **Try locally → Run local test**. Keep 25
 
 [Upgrading from beta 1](checks/UPGRADE.md) · Nine Windows process interruptions tested with the sender, receiver or both upgraded. All nine recovered and verified the file.
 
-[Five automated runs on two isolated Linux containers](checks/BRIDGE.md) each reused 128 MiB of the sample. We still need volunteers on two physical computers, including reports of failed attempts.
+[Five automated runs on two isolated Linux containers](checks/BRIDGE.md) · [What if the source changes?](checks/CHANGED.md) each reused 128 MiB of the sample. We still need volunteers on two physical computers, including reports of failed attempts.
 
 The receiver can optionally pause the guide sample at exactly 128 MiB. Select this once on a fresh, second destination. Close both applications once the pause is confirmed, reopen and share the same file again. In History choose Refresh and Resume, then paste the new invitation. A successful clean rehearsal should report 134217728 reused bytes and 134217728 newly received bytes. Use a normal transfer for all other files. A planned pause does not test sudden power loss.
 
