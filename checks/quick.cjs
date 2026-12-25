@@ -1,4 +1,4 @@
-// Run with Node, playwright-core and a local browser. Set BROWSER_CHANNEL=msedge for Edge.
+// Run with Node, playwright-core and Playwright Chromium. Set BROWSER_CHANNEL=msedge for Edge.
 // 本地回归测试。仅使用临时样本，不提交反馈。
 const { chromium } = require("playwright-core");
 const assert = require("node:assert/strict");
@@ -8,7 +8,7 @@ const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 
 async function test() {
-  const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "chrome" });
+  const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || undefined });
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "lanmend-test-"));
   const sample = path.join(directory, "sample.bin");
   try {
@@ -17,6 +17,11 @@ async function test() {
     page.setDefaultTimeout(15000);
     page.on("pageerror", e => errors.push(e.message));
     page.on("request", r => { if (/^https?:/.test(r.url())) network.push(r.url()); });
+    const form = fs.readFileSync(path.resolve(__dirname, "../.github/ISSUE_TEMPLATE/quick5.yml"), "utf8");
+    const choices = [...form.matchAll(/options: (\[.*\])/g)].map(m => JSON.parse(m[1]));
+    const systems = ["Windows","macOS","Linux"];
+    assert.deepEqual(choices[0], systems.flatMap(s => systems.map(t => s+" → "+t)));
+    assert.equal(choices[1].length,9);
     const base = pathToFileURL(path.resolve(__dirname, "../trial/index.html")).href;
     const item = id => page.locator("#" + id);
     const fits = async () => assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -68,6 +73,7 @@ async function test() {
     await decision(/已核对且各/);
     await item("language").click();
     await decision(/Verified 128/);
+    assert(choices[1].some(x => x.startsWith("Verified 128 + 128 MiB /")));
     await fill(0,half*2);
     await decision(/Full retransfer/);
     await fill(half-1,half+1);

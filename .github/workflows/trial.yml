@@ -1,9 +1,9 @@
 name: Trial guide
 on:
   push:
-    paths: ['trial/**', 'lab/**', 'index.html', 'checks/lab.cjs', 'checks/web_sample.py', 'checks/trial.cjs', 'make_sample.py', '.github/workflows/trial.yml']
+    paths: ['trial/**', 'lab/**', 'index.html', 'checks/lab.cjs', 'checks/web_sample.py', 'checks/trial.cjs', 'checks/quick.cjs', '.github/ISSUE_TEMPLATE/quick5.yml', 'make_sample.py', '.github/workflows/trial.yml']
   pull_request:
-    paths: ['trial/**', 'lab/**', 'index.html', 'checks/lab.cjs', 'checks/web_sample.py', 'checks/trial.cjs', 'make_sample.py', '.github/workflows/trial.yml']
+    paths: ['trial/**', 'lab/**', 'index.html', 'checks/lab.cjs', 'checks/web_sample.py', 'checks/trial.cjs', 'checks/quick.cjs', '.github/ISSUE_TEMPLATE/quick5.yml', 'make_sample.py', '.github/workflows/trial.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,3 +26,4 @@ jobs:
       - run: python checks/web_sample.py
       - run: node checks/lab.cjs
       - run: node checks/trial.cjs
+      - run: node checks/quick.cjs

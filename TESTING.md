@@ -10,9 +10,9 @@ Use a new empty folder on the receiver. Turn on **Trial only**, wait for the aut
 
 接收端使用全新空目录，勾选「仅试用」。等到自动暂停，两端都退出应用。发送端重新分享同一份样本。接收端在「历史 → 刷新」里选原路径续传，换新邀请并取消暂停选项。显示已校验后，在浏览器核对本次收到的成品，填入两项字节数。即使文件一致，也可能全量重传。只由接收方[反馈一次](https://github.com/zaki-zzz/LanMend/issues/new?template=quick5.yml)，应用打不开也可反馈。
 
-The quick trial is a separate self-report. GitHub publishes your account and selections. The browser never sends the local check or counts to GitHub. Keep invitations private. To run the offline guide checks with Node, playwright-core and Chrome, use `node checks/quick.cjs`.
+The quick trial is a separate self-report. GitHub publishes your account and selections. The browser never sends the local check or counts to GitHub. Keep invitations private. To run the offline guide checks with Node, playwright-core and Playwright Chromium, use `node checks/quick.cjs`.
 
-快测单独统计，数据来自参与者自报。GitHub 会公开账号和选项。网页不会把本地校验结果或字节数发送到 GitHub。请保密邀请。已安装 Node、playwright-core 和 Chrome 时，运行 `node checks/quick.cjs` 可离线检查指南。
+快测单独统计，数据来自参与者自报。GitHub 会公开账号和选项。网页不会把本地校验结果或字节数发送到 GitHub。请保密邀请。已安装 Node、playwright-core 和 Playwright Chromium 时，运行 `node checks/quick.cjs` 可离线检查指南。
 
 ## One computer · 单机试跑
 
