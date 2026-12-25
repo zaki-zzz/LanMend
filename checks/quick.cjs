@@ -84,14 +84,21 @@ async function test() {
     await decision(/Verified 128/);
     assert(choices[1].some(x => x.startsWith("Verified 128 + 128 MiB /")));
     await fill(0,half*2);
+    assert(!(await item("restarted").isChecked()));
+    await decision(/No bytes reused.*folder/);
+    await item("restarted").check();
     await decision(/Full retransfer/);
     await fill(half-1,half+1);
+    assert(!(await item("restarted").isChecked()));
+    await item("restarted").check();
     await decision(/Other counts/);
     for (const invalid of ["", "-1", "1.0", "1e3", "134,217,728", "128000000", "134217729"]) {
       await fill(invalid,half);
       await decision(/Check both/);
     }
     await fill(half,half);
+    await decision(/Confirm the restart/);
+    await item("restarted").check();
     await decision(/Verified 128/);
     const fd = fs.openSync(sample,"r+");
     try { fs.writeSync(fd,Buffer.from([0]),0,1,268435455); } finally { fs.closeSync(fd); }

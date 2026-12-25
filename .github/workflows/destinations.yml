@@ -1,0 +1,43 @@
+name: Destination changes / 续传路径核对
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  published:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts --no-save --no-package-lock playwright-core@1.66.1
+      - if: runner.os == 'Linux'
+        run: npx --no-install playwright-core install --with-deps chromium
+      - if: runner.os != 'Linux'
+        run: npx --no-install playwright-core install chromium
+      - name: Browser sample, beta 5 transfer and local file checks / 从网页生成到发布包传输再回到网页核对
+        shell: bash
+        run: |
+          set -euo pipefail
+          node checks/destinations.cjs | tee paths.json
+          {
+            echo '### Destination receipts / 各接收路径的复用与传输量'
+            echo '~~~json'
+            python -m json.tool paths.json
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paths-${{ runner.os }}
+          path: paths.json
+          if-no-files-found: error

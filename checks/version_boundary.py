@@ -38,8 +38,8 @@ def digest(path):
         return h.hexdigest()
 
 
-def install(archive, root):
-    _, member, expected = PACKAGES[platform.system()]
+def install(archive, root, *, packages=PACKAGES):
+    _, member, expected = packages[platform.system()]
     require(digest(archive) == expected, "archive does not match the published beta")
     exe = root/Path(member).name
     opener = ZipFile if member.endswith(".exe") else tarfile.open

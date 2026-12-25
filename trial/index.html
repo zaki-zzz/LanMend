@@ -11,7 +11,7 @@
 <meta name="description" content="Close both apps halfway through a sample transfer and measure reuse after reopening. 传到一半关闭两端，再打开看看复用了多少。">
 <title>LanMend · Desktop trial</title>
 <link rel="stylesheet" href="trial.css?v=35">
-<script defer src="trial.js?v=beta5q2"></script>
+<script defer src="trial.js?v=beta5q3"></script>
 </head>
 <body>
 <header><a href="../">↖ LanMend</a><span>v0.1.0-beta.5</span><button id="language" lang="zh-CN">简体中文</button></header>
@@ -164,9 +164,9 @@
 </div>
 <p data-zh="只在 Relay 中粘贴邀请。勾选后开始接收。等到 128 MiB 自动暂停，通知对方，两端完全退出 Relay。保留目录和分块。">In Receive, paste the invitation only in Relay. Select the checkbox and start. At the automatic 128 MiB pause, tell the sender. Quit both apps completely and keep the partial data.</p>
 <h2 data-zh="03　回到同一条历史记录">03　Resume from the same entry</h2>
-<p data-zh="用原系统账号重新打开 Relay。进入「历史 → 刷新」，选刚才的原路径，点击续传。粘贴对方新发的邀请，取消「仅试用」。等到「已校验」。">Reopen Relay under the same OS account. Go to History → Refresh, select the original path and choose Resume. Paste the new invitation. Leave “Trial only” off. Wait for Verified.</p>
+<p data-zh="用原系统账号重新打开 Relay。进入「历史 → 刷新」，核对原文件夹和文件名，再点续传。换文件夹后即使同名也会重新传。粘贴对方新发的邀请，取消「仅试用」。等到「已校验」。">Reopen Relay under the same OS account. Go to History → Refresh, check both the original folder and filename, then choose Resume. The same name in a new folder starts from zero. Paste the new invitation. Leave “Trial only” off. Wait for Verified.</p>
 <h2 data-zh="04　核对这次收到的文件">04　Check this run’s output</h2>
-<p data-zh="请选择本轮成品。文件名只防误选。文件、名称和字节数在本地核对。">Choose this trial’s output. The name helps catch accidental mix-ups. Names, contents and counts stay local.</p>
+<p data-zh="请选择本轮成品。网页能核对文件名和内容，无法确认所在文件夹。文件、名称和字节数在本地核对。">Choose this trial’s output. This page can check the filename and bytes, but cannot see the folder. Names, contents and counts stay local.</p>
 <div id="compare"></div>
 <p data-zh="照抄本次续传完成时 Relay 显示的两个字节数。">Enter both byte counts exactly as shown by Relay after this resume.</p>
 <div id="amounts"></div>

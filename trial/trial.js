@@ -282,7 +282,10 @@ function startQuickTrial() {
   move("amounts", document.querySelector(".numbers"), get("ratio"));
   for (const id of ["saved-count","new-count"]) {
     get(id).removeAttribute("placeholder");
-    get(id).addEventListener("input", quickResult);
+    get(id).addEventListener("input", () => {
+      get("restarted").checked = false;
+      quickResult();
+    });
   }
   get("restarted").onchange = quickResult;
   get("run-name").onclick = e => e.target.select();
@@ -297,12 +300,15 @@ function quickResult() {
   const counts = ["saved-count", "new-count"].map(id => get(id).value.trim());
   if (!counts.every(s => /^\d{1,9}$/.test(s)) || Number(counts[0]) + Number(counts[1]) !== 256 * MiB)
     return show("Check both byte counts.", "请核对两项字节数。");
+  if (Number(counts[0]) === 0 && !get("restarted").checked)
+    return show("No bytes reused. Check the original folder and filename in History. If unsure, choose “Stopped or unsure”.",
+      "未复用任何字节。请在历史中核对原文件夹和文件名。无法确认时请选择「中途停止或不确定」。", true);
   if (!get("restarted").checked)
     return show("Confirm the restart and verification above if they happened.", "若实际完成了上述重开和校验步骤，请勾选确认。");
   if (Number(counts[0]) === 128 * MiB)
     return show("Report “Verified 128 + 128 MiB”.", "反馈请选择「已核对且各 128 MiB」。");
   if (Number(counts[0]) === 0)
-    return show("Report “Full retransfer”. The entire file came over again.", "反馈请选择「全量重传」。本次重新接收了整个文件。", true);
+    return show("Report “Full retransfer”. Check the original folder and filename in History.", "反馈请选择「全量重传」。请在历史中核对原文件夹和文件名。", true);
   show("Report “Other counts”.", "反馈请选择「其他数量」。", true);
 }
 if (quick) {
