@@ -81,3 +81,7 @@ progress{width:100%;accent-color:#146352;margin-top:.8rem}
 .attest{display:flex;align-items:start;gap:.7rem;margin-top:.9rem;cursor:pointer}
 .attest input{width:1.2rem;height:1.2rem;flex:none;accent-color:#10584a}
 #quick{overflow-wrap:anywhere}
+
+.run{display:flex;flex-wrap:wrap;gap:.8rem;align-items:end;margin-bottom:1rem}
+.run label{min-width:0;flex:1 1 16rem}
+.run input{display:block;box-sizing:border-box;width:100%;margin-top:.35rem;background:white;color:#143e36;padding:.6rem;border:1px solid #678479;border-radius:.4rem;font:600 1rem monospace}

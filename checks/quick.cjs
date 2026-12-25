@@ -10,7 +10,7 @@ const { pathToFileURL } = require("node:url");
 async function test() {
   const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || undefined });
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "lanmend-test-"));
-  const sample = path.join(directory, "sample.bin");
+  let sample = path.join(directory, "sample.bin");
   try {
     const page = await browser.newPage({viewport:{width:360,height:780},locale:"en"});
     const errors = [], network = [];
@@ -65,6 +65,15 @@ async function test() {
     await fill(half,half);
     assert(await item("restarted").isDisabled());
     await decision(/先核对/);
+    const output = await item("run-name").inputValue();
+    assert.match(output, /^run-[0-9a-f]{8}\.bin$/);
+    // A byte-perfect previous download must not qualify under its original name.
+    await check(sample);
+    assert.match(await item("sample-status").textContent(), /文件名不符/);
+    assert(await item("restarted").isDisabled());
+    const received = path.join(directory, output);
+    fs.renameSync(sample, received);
+    sample = received;
     await check(sample);
     assert.equal(await item("saved-count").inputValue(),"");
     await fill(half,half);
@@ -92,8 +101,17 @@ async function test() {
     assert(await item("restarted").isDisabled());
     assert.equal(await item("new-count").inputValue(),"");
     await decision(/Check the received/);
-    await check(__filename);
+    fs.truncateSync(sample, half*2-1);
+    await check(sample);
     assert.match(await item("sample-status").textContent(),/Size mismatch/);
+    assert.equal(await item("run-name").inputValue(), output);
+    await item("new-run").click();
+    assert.notEqual(await item("run-name").inputValue(), output);
+    assert(await item("restarted").isDisabled());
+    assert.equal(await item("sample-status").textContent(),"");
+    assert(!page.url().includes(output));
+    assert(!(await item("guide-url").inputValue()).includes(output));
+    assert(!(await page.locator("#quick-report a").getAttribute("href")).includes(output));
     await page.setViewportSize({width:1280,height:960});
     await page.goto(base+"?zh&quick#receiver");
     assert(await item("quick-receiver").isVisible());

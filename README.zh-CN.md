@@ -1,6 +1,6 @@
 # LanMend · 关掉两端，重开接着传
 
-[双机快测](https://zaki-zzz.github.io/LanMend/trial/?zh&quick) · 只传一个 256 MiB 样本。传到一半自动暂停时退出两端应用，重开后看看还要传多少。
+[双机快测](https://zaki-zzz.github.io/LanMend/trial/?zh&quick) · 只传一个 256 MiB 样本。传到一半自动暂停时退出两端应用，重开后看看还要传多少。接收端保留指南网页，用第 02 步给出的文件名保存。只有重新开始测试时才点「另开一轮」。
 
 **Windows + Linux** · SHA256SUMS.txt　**Mac arm64** · SHA256SUMS-macos.txt
 

@@ -10,8 +10,8 @@
 <meta property="og:type" content="website">
 <meta name="description" content="Close both apps halfway through a sample transfer and measure reuse after reopening. 传到一半关闭两端，再打开看看复用了多少。">
 <title>LanMend · Desktop trial</title>
-<link rel="stylesheet" href="trial.css?v=34">
-<script defer src="trial.js?v=beta5q1"></script>
+<link rel="stylesheet" href="trial.css?v=35">
+<script defer src="trial.js?v=beta5q2"></script>
 </head>
 <body>
 <header><a href="../">↖ LanMend</a><span>v0.1.0-beta.5</span><button id="language" lang="zh-CN">简体中文</button></header>
@@ -156,11 +156,17 @@
 </section>
 <section id="quick-receiver">
 <h2 data-zh="02　勾选「仅试用」">02　Select “Trial only”</h2>
-<p data-zh="在「接收」里选全新空目录下未占用的文件名，只在 Relay 中粘贴邀请。勾选后开始接收。等到 128 MiB 自动暂停，通知对方，两端完全退出 Relay。保留目录和分块。">In Receive, choose an unused filename in a new empty folder. Paste the invitation only in Relay. Select the checkbox and start. At the automatic 128 MiB pause, tell the sender. Quit both apps completely and keep the partial data.</p>
+<p data-zh="接收端请保留本页。为避免误选旧样本，请用下面的文件名保存到全新空目录。续传时保留原名。">Keep this receiver tab open. Use this filename in a new empty folder to avoid picking an old sample. Keep the same name when resuming.</p>
+<div class="run">
+<label><span data-zh="本轮接收文件名 · 点击全选">Output filename · Click to select</span>
+<input readonly id="run-name" autocomplete="off" spellcheck="false"></label>
+<button type="button" id="new-run" data-zh="另开一轮">New trial</button>
+</div>
+<p data-zh="只在 Relay 中粘贴邀请。勾选后开始接收。等到 128 MiB 自动暂停，通知对方，两端完全退出 Relay。保留目录和分块。">In Receive, paste the invitation only in Relay. Select the checkbox and start. At the automatic 128 MiB pause, tell the sender. Quit both apps completely and keep the partial data.</p>
 <h2 data-zh="03　回到同一条历史记录">03　Resume from the same entry</h2>
 <p data-zh="用原系统账号重新打开 Relay。进入「历史 → 刷新」，选刚才的原路径，点击续传。粘贴对方新发的邀请，取消「仅试用」。等到「已校验」。">Reopen Relay under the same OS account. Go to History → Refresh, select the original path and choose Resume. Paste the new invitation. Leave “Trial only” off. Wait for Verified.</p>
 <h2 data-zh="04　核对这次收到的文件">04　Check this run’s output</h2>
-<p data-zh="请选刚才保存到新目录的成品。旧样本的内容也可能完全相同。文件和数字只在本页核对。">Choose the finished file in the new folder. An older sample can have identical contents. Files and numbers stay in your browser.</p>
+<p data-zh="请选择本轮成品。文件名只防误选。文件、名称和字节数在本地核对。">Choose this trial’s output. The name helps catch accidental mix-ups. Names, contents and counts stay local.</p>
 <div id="compare"></div>
 <p data-zh="照抄本次续传完成时 Relay 显示的两个字节数。">Enter both byte counts exactly as shown by Relay after this resume.</p>
 <div id="amounts"></div>
@@ -169,7 +175,7 @@
 </section>
 <section id="quick-report">
 <h2 data-zh="试到哪一步了？">How far did you get?</h2>
-<p data-zh="打不开或中途卡住也可反馈。请接收方自愿提交一次，只选系统组合和结果。GitHub 公开账号及所选内容，勾选同意后才汇总。请勿附上邀请、路径或日志。">Blocked or stuck? That’s useful too. The receiver can report once, choosing the systems and outcome. GitHub shows your account and choices publicly. Aggregation requires consent. Omit invitations, paths and logs.</p>
+<p data-zh="打不开或中途卡住也可反馈。请接收方自愿提交一次，只选系统组合和结果。GitHub 公开账号及所选内容，勾选同意后才汇总。请勿附上邀请、文件名、路径或日志。">Blocked or stuck? That’s useful too. The receiver can report once, choosing the systems and outcome. GitHub shows your account and choices publicly. Aggregation requires consent. Omit invitations, filenames, paths and logs.</p>
 <a class="button" href="https://github.com/zaki-zzz/LanMend/issues/new?template=quick5.yml" data-zh="接收端反馈 · 两项选择 ↗">Receiver feedback · Two choices ↗</a>
 </section>
 <p data-zh="结束后停止分享，清空剪贴板，只清理测试目录。未完成的传输可能保留缓存，历史记录会保存本地路径。">Stop sharing, clear the clipboard and remove only the test folders. Incomplete transfers may leave cached data. History keeps local paths.</p>

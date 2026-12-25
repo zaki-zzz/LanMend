@@ -1,6 +1,6 @@
 # LanMend · Relay desktop preview
 
-[Quick trial on two computers](https://zaki-zzz.github.io/LanMend/trial/?en&quick) · Send one 256 MiB sample. Quit both apps at the automatic halfway pause and measure how much comes over after reopening.
+[Quick trial on two computers](https://zaki-zzz.github.io/LanMend/trial/?en&quick) · Send one 256 MiB sample. Quit both apps at the automatic halfway pause and measure how much comes over after reopening. Keep the receiver guide open and save under the name in step 02. Click **New trial** only when starting over.
 
 **Windows + Linux** · SHA256SUMS.txt　**Mac arm64** · SHA256SUMS-macos.txt
 

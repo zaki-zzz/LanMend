@@ -188,12 +188,14 @@ for (const [id,verify] of [["archive",verifyArchive],["sample",verifySample],["c
     if (!file) return;
     input.disabled = true;
     if (quick && id === "sample") {
-      input.removeAttribute("data-checked");
-      get("restarted").checked = false;
-      get("restarted").disabled = true;
-      get("saved-count").value = get("new-count").value = "";
-      describeReceipt();
-      quickResult();
+      clearQuickCheck();
+      if (file.name !== get("run-name").value) {
+        input.value = "";
+        input.disabled = false;
+        return status("sample-status", "Different filename. Choose this trial’s output shown in step 02.",
+          "文件名不符。请选第 02 步指定的本轮成品。", true);
+      }
+      get("new-run").disabled = true;
     }
     status(id+"-status","Checking locally…","正在本地核对…");
     try {
@@ -207,6 +209,7 @@ for (const [id,verify] of [["archive",verifyArchive],["sample",verifySample],["c
       status(id+"-status","Could not read this file. Please retry.","读取失败，请重试。",true);
     } finally {
       if (id === "sample") get("meter").hidden = true;
+      if (quick && id === "sample") get("new-run").disabled = false;
       input.value = "";
       input.disabled = false;
     }
@@ -243,6 +246,30 @@ function chooseRole() {
   updateGuide();
 }
 // Reuse the full guide's download, handoff and local file controls.
+function clearQuickCheck() {
+  get("sample").removeAttribute("data-checked");
+  get("restarted").checked = false;
+  get("restarted").disabled = true;
+  get("saved-count").value = get("new-count").value = "";
+  describeReceipt();
+  quickResult();
+}
+
+// Store only a generated basename, scoped to this tab. Keep beta 5's sample digest.
+function trialName(fresh) {
+  const key = "lanmend.quick5.name";
+  let name;
+  try { if (!fresh) name = sessionStorage.getItem(key); } catch { /* local files may lack storage */ }
+  if (!/^run-[0-9a-f]{8}\.bin$/.test(name || "")) {
+    const code = crypto.getRandomValues(new Uint32Array(1))[0].toString(16).padStart(8, "0");
+    name = "run-" + code + ".bin";
+    try { sessionStorage.setItem(key, name); } catch { /* keep the in-page value */ }
+  }
+  get("run-name").value = name;
+  clearQuickCheck();
+  status("sample-status", "", "");
+}
+
 function startQuickTrial() {
   get("full").hidden = true;
   const flow = get("quick");
@@ -257,9 +284,10 @@ function startQuickTrial() {
     get(id).removeAttribute("placeholder");
     get(id).addEventListener("input", quickResult);
   }
-  get("restarted").disabled = true;
   get("restarted").onchange = quickResult;
-  quickResult();
+  get("run-name").onclick = e => e.target.select();
+  get("new-run").onclick = () => trialName(true);
+  trialName(false);
 }
 
 function quickResult() {
