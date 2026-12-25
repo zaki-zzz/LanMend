@@ -24,6 +24,11 @@ The table below gives **MiB forwarded from sender to receiver** by a loopback by
 | Windows · Edge · local / 本机 | 256.395 | 256.382 | 128.199 | 132.196 |
 | Ubuntu · Chromium · CI | 256.385 | 256.384 | 128.196 | 132.198 |
 | Windows · Chromium · CI | 256.364 | 256.363 | 128.182 | 132.189 |
+| macOS arm64 · Chromium · CI | 256.385 | 256.384 | 128.196 | 132.211 |
+
+Across these four runs the original path took **128.182–128.199 MiB** downstream. Repair took **132.189–132.211 MiB**. [The earlier three-system test](https://github.com/zaki-zzz/LanMend/actions/runs/51860757723) ran the same two detours and return without the counter.
+
+四组实测中，原路径续传下行 **128.182–128.199 MiB**，单块修复下行 **132.189–132.211 MiB**。[上一轮三系统测试](https://github.com/zaki-zzz/LanMend/actions/runs/51860757723)直接连接两端，也测了换目录、改名和回到原路径。
 
 ## How to repeat it · 如何复测
 

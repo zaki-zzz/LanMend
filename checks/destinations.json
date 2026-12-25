@@ -198,6 +198,72 @@
           "original": "128+128-after-simulated-confirmation"
         }
       }
+    },
+    {
+      "source": "paths-macOS",
+      "zip": "sha256:05b5c576d4200cfc43a785b1c4d497dca1cc7ff40835bd27fcd47267ae42bbf9",
+      "observation": {
+        "archive": "da5988106dcd8cc4e3145c48d80d324d1d987c5129060e14b9e4b3096a52031c",
+        "checkpoint_blocks": 32,
+        "executable": "a331fe67f5ccd4d7ae169c0c9c64a3097ab363a67e1ed7ae62c7a35cf65ff74a",
+        "loopback_tcp_bytes": {
+          "control_pause": {
+            "down": 134424739,
+            "up": 21938
+          },
+          "folder": {
+            "down": 268839497,
+            "up": 38868
+          },
+          "name": {
+            "down": 268837863,
+            "up": 37254
+          },
+          "original": {
+            "down": 134422841,
+            "up": 20334
+          },
+          "pause": {
+            "down": 134426109,
+            "up": 23552
+          },
+          "repair": {
+            "down": 138633384,
+            "up": 30193
+          }
+        },
+        "machine": "arm64",
+        "paused": 134217728,
+        "platform": "Darwin",
+        "receipts": {
+          "folder": {
+            "received": 268435456,
+            "reused": 0
+          },
+          "name": {
+            "received": 268435456,
+            "reused": 0
+          },
+          "original": {
+            "received": 134217728,
+            "reused": 134217728
+          },
+          "repair": {
+            "received": 138412032,
+            "reused": 130023424
+          }
+        },
+        "sample": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+        "tag": "v0.1.0-beta.5",
+        "verified_destinations": 4,
+        "browser": "161.0.8219.4",
+        "ui": {
+          "repair": "other-after-simulated-confirmation",
+          "folder": "no-reuse",
+          "name": "filename-mismatch",
+          "original": "128+128-after-simulated-confirmation"
+        }
+      }
     }
   ]
 }
