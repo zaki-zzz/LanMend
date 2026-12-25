@@ -1,0 +1,34 @@
+name: Quick restart trial · 双机快测
+description: One 256 MiB sample on two computers · 两台电脑，一次传输
+title: "[Quick] v0.1.0-beta.5"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Beta 5 · Receiver only, once per pair. Keep the title. Your account and answers will be public. Leave out invitations, paths and logs.
+        第五版双机快测仅由接收方提交一次。保留标题，账号和选项会公开。请勿附上邀请、路径或日志。
+
+        [Guide](https://zaki-zzz.github.io/LanMend/trial/?en&quick#receiver) · [指南](https://zaki-zzz.github.io/LanMend/trial/?zh&quick#receiver)
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Consent / 同意
+      options:
+        - label: I agree to aggregate reporting of these public results / 同意汇总
+          required: true
+  - type: dropdown
+    id: route
+    attributes:
+      label: "Sender → receiver / 发送端 → 接收端"
+      description: "Select sender first, then receiver. 先看发送端，再看接收端。"
+      options: ["Windows → Windows", "Windows → macOS", "Windows → Linux", "macOS → Windows", "macOS → macOS", "macOS → Linux", "Linux → Windows", "Linux → macOS", "Linux → Linux"]
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: "Outcome / 结果"
+      description: "Use the last three options only after both apps restarted at the automatic pause and Relay and the browser verified this run. Follow the guide’s suggested result. 仅在自动暂停后重开两端应用、Relay 与网页都核对通过时，按指南提示选择最后三项之一。"
+      options: ["Could not start / 无法启动", "Could not connect / 无法连接", "Did not pause / 未自动暂停", "Could not resume / 无法续传", "File check failed / 文件核对失败", "Stopped or unsure / 中途停止或不确定", "Full retransfer / 全量重传", "Other counts / 其他数量", "Verified 128 + 128 MiB / 已核对且各 128 MiB"]
+    validations:
+      required: true

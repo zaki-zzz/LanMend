@@ -1,6 +1,18 @@
 # Test recovery · 断点续传测试
 
+[Quick trial on two computers](https://zaki-zzz.github.io/LanMend/trial/?en&quick) · Send one 256 MiB sample. Quit both apps at the automatic halfway pause and measure how much comes over after reopening.
+
+[双机快测](https://zaki-zzz.github.io/LanMend/trial/?zh&quick) · 只传一个 256 MiB 样本。传到一半自动暂停时退出两端应用，重开后看看还要传多少。
+
 **Windows + Linux** · SHA256SUMS.txt　**Mac arm64** · SHA256SUMS-macos.txt
+
+Use a new empty folder on the receiver. Turn on **Trial only**, wait for the automatic pause, quit both apps and share the unchanged sample again. In **History → Refresh**, resume the same destination with the new invitation and the pause turned off. After **Verified**, check this run’s output in the browser and enter the two byte counts. A matching file can still be a full retransfer. Only the receiver should [report the outcome](https://github.com/zaki-zzz/LanMend/issues/new?template=quick5.yml), even if the apps never opened.
+
+接收端使用全新空目录，勾选「仅试用」。等到自动暂停，两端都退出应用。发送端重新分享同一份样本。接收端在「历史 → 刷新」里选原路径续传，换新邀请并取消暂停选项。显示已校验后，在浏览器核对本次收到的成品，填入两项字节数。即使文件一致，也可能全量重传。只由接收方[反馈一次](https://github.com/zaki-zzz/LanMend/issues/new?template=quick5.yml)，应用打不开也可反馈。
+
+The quick trial is a separate self-report. GitHub publishes your account and selections. The browser never sends the local check or counts to GitHub. Keep invitations private. To run the offline guide checks with Node, playwright-core and Chrome, use `node checks/quick.cjs`.
+
+快测单独统计，数据来自参与者自报。GitHub 会公开账号和选项。网页不会把本地校验结果或字节数发送到 GitHub。请保密邀请。已安装 Node、playwright-core 和 Chrome 时，运行 `node checks/quick.cjs` 可离线检查指南。
 
 ## One computer · 单机试跑
 

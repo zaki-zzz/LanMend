@@ -1,5 +1,7 @@
 # LanMend · 关掉两端，重开接着传
 
+[双机快测](https://zaki-zzz.github.io/LanMend/trial/?zh&quick) · 只传一个 256 MiB 样本。传到一半自动暂停时退出两端应用，重开后看看还要传多少。
+
 **Windows + Linux** · SHA256SUMS.txt　**Mac arm64** · SHA256SUMS-macos.txt
 
 [English](README.md) · [下载第五版](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.5) · [交互试用](https://zaki-zzz.github.io/LanMend/trial/?zh) · [文字步骤](TESTING.md)
@@ -42,7 +44,9 @@
 
 发送端按 4 MiB 分块预计算摘要。接收方重查旧块，仅下载缺失和损坏的块，组装并校验整份文件。完成后通过硬链接发布，目标文件须不存在，所在文件系统须支持硬链接。
 
-Ubuntu 22.04 x64 需要桌面 OpenGL 库和 Wayland 客户端运行库（libwayland-client0）。\n\n## 编译与脚本
+Ubuntu 22.04 x64 需要桌面 OpenGL 库和 Wayland 客户端运行库（libwayland-client0）。
+
+## 编译与脚本
 
 使用 Go 1.27.5、C 编译器和工作流中的 Fyne 依赖。桌面版运行 `go build -o relay .`，命令行版运行 `go build -tags cli -o relay-cli .`。用 `go test ./...` 运行测试。macOS 的 [兼容构建](.github/workflows/mac-window.yml) 在独立模块中先试原像素格式，再试兼容格式。
 

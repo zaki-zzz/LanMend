@@ -65,3 +65,19 @@ progress{width:100%;accent-color:#146352;margin-top:.8rem}
 .handoff summary{padding:.75em 0;cursor:pointer;color:#0e584a;font-weight:650}
 .handoff p{margin:0 0 1em 1.3em}
 .handoff small{display:block;font-weight:500;letter-spacing:0;margin-top:1em}
+
+#quick .extras,#quick #get h2{display:none}
+#quick #get{padding:0;border:0;margin:0}
+#quick h1{max-width:15em;font-size:clamp(2rem,6vw,3.65rem);text-wrap:balance}
+#quick h2:not(:first-child){margin-top:1.4rem}
+#quick small,#blocked{display:block;letter-spacing:.02em}
+#quick-roles{padding:1rem}
+#guide-note,#blocked{margin:.6rem 0;font-size:.92rem}
+#full #guide-note{margin-top:1em}
+#build{padding:1rem;background:white;border:1px solid #d4e1d9;border-radius:15px}
+#build summary{cursor:pointer;font-weight:650;color:#10584a}
+.split{display:flex;justify-content:space-between;border-radius:10px;color:#fff;padding:.6em 1em;background:linear-gradient(90deg,#10584a 50%,#264458 50%);font:600 .92rem/1.55 system-ui}
+.split span{background:#fff;color:#143e36;padding:0 .8rem;border-radius:7px;position:absolute;left:50%;transform:translateX(-50%)}
+.attest{display:flex;align-items:start;gap:.7rem;margin-top:.9rem;cursor:pointer}
+.attest input{width:1.2rem;height:1.2rem;flex:none;accent-color:#10584a}
+#quick{overflow-wrap:anywhere}

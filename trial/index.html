@@ -10,15 +10,16 @@
 <meta property="og:type" content="website">
 <meta name="description" content="Close both apps halfway through a sample transfer and measure reuse after reopening. 传到一半关闭两端，再打开看看复用了多少。">
 <title>LanMend · Desktop trial</title>
-<link rel="stylesheet" href="trial.css?v=33">
-<script defer src="trial.js?v=beta4r1"></script>
+<link rel="stylesheet" href="trial.css?v=34">
+<script defer src="trial.js?v=beta5q1"></script>
 </head>
 <body>
 <header><a href="../">↖ LanMend</a><span>v0.1.0-beta.5</span><button id="language" lang="zh-CN">简体中文</button></header>
-<main>
+<main id="full">
 <small data-zh="桌面版　/　断点续传实验">DESKTOP &nbsp; / &nbsp; RECOVERY TEST</small>
 <h1 data-zh="传到一半，重开接着传。">Stop halfway. Pick up where you left off.</h1>
 <p data-zh="先在一台电脑上看清复用了多少，再用两台电脑试一次真正的重连。">See how much survives an interruption on one computer, then try a restart across your LAN.</p>
+<p><a id="quick-link" class="button" href="?en&amp;quick" data-zh="双机快测 · 只传一次 →">Quick trial · One transfer on two computers →</a></p>
 <nav class="routes">
 <a href="#get" data-zh="一台电脑 · 64 MiB 自动试跑">One computer · 64 MiB automatic test</a>
 <a href="#lan" data-zh="两台电脑 · 256 MiB 重启测试">Two computers · 256 MiB restart</a>
@@ -32,10 +33,12 @@
 <a data-file="LanMend-macos-arm64.tar.gz">macOS <span>Apple silicon · TAR.GZ ↓</span></a>
 <a data-file="LanMend-linux-amd64.tar.gz">Linux <span>x64 · glibc 2.35 ↓</span></a>
 </nav>
-<p data-zh="Ubuntu 22.04 需桌面 OpenGL 和 libwayland-client0。">Ubuntu 22.04 needs desktop OpenGL and libwayland-client0.</p>\n<p data-zh="解压前，选择刚下载的压缩包，核对其 SHA-256。此步骤核对下载内容，不验证发行者身份。">Before extracting, select the downloaded archive to compare its SHA-256 with the release. This checks the download, not the publisher's identity.</p>
+<p data-zh="Ubuntu 22.04 需桌面 OpenGL 和 libwayland-client0。">Ubuntu 22.04 needs desktop OpenGL and libwayland-client0.</p>
+<p data-zh="解压前，选择刚下载的压缩包，核对其 SHA-256。此步骤核对下载内容，不验证发行者身份。">Before extracting, select the downloaded archive to compare its SHA-256 with the release. This checks the download, not the publisher's identity.</p>
 <label class="picker"><input type="file" id="archive" accept=".zip,.gz"><span data-zh="核对安装包">Check archive</span></label> <a class="text" data-file="SHA256SUMS.txt">Windows + Linux · SHA256SUMS.txt ↗</a> <a class="text" data-file="SHA256SUMS-macos.txt">Mac · SHA256SUMS-macos.txt ↗</a>
 <output id="archive-status" for="archive" role="status"></output>
 <p data-zh="核对相符后，解压至新的私人文件夹，打开 Relay（Windows 为 Relay.exe）。界面右上角可切换中文。">After a match, extract to a new private folder. Launch Relay (Relay.exe on Windows). Use the language switch in the app if needed.</p>
+<div class="extras">
 <div class="local" id="local">
 <h2 data-zh="单机试跑">Try locally</h2>
 <p data-zh="留出 256 MiB 临时空间。在应用中点「单机试跑 → 开始单机试跑」。程序会传输 64 MiB 样本，过半后自动中断，再连接并校验。无需选择文件。">Leave 256 MiB free in temporary storage. In Relay choose Try locally → Run local test. Relay generates a 64 MiB sample, interrupts the transfer near halfway, reconnects and verifies the file.</p>
@@ -50,6 +53,7 @@
 </div>
 <p data-zh="下方视频演示第一版的手动退出流程。新版也可在指定位置自动暂停。">The videos show manual exit in beta 1. Beta 5 also offers a planned pause.</p>
 <div class="videos"><a data-file="LanMend-en-zh.mp4">48 s · English ↓</a><a data-file="LanMend-zh-en.mp4">48 秒 · 中文教程 ↓</a></div>
+</div>
 </section>
 <p><a href="#updated" data-zh="第五版 · 尝试改一个字节 →">Beta 5 · Try a one-byte change →</a></p>
 <div id="lan">
@@ -135,6 +139,41 @@
 <a class="button" href="https://github.com/zaki-zzz/LanMend/issues/new?template=trial5.yml" data-zh="第五版 GitHub 反馈表 ↗">Beta 5 feedback ↗</a>
 <a class="text" href="https://github.com/zaki-zzz/LanMend/issues/new?template=trial.yml" data-zh="第一版反馈 ↗">Beta 1 feedback ↗</a>
 </section>
+</main>
+<main hidden id="quick">
+<small data-zh="双机试用　/　一次传输">TWO COMPUTERS　/　ONE TRANSFER</small>
+<h1 data-zh="关掉两端，还能接着传吗？">Quit both apps. How much survives?</h1>
+<p data-zh="两台电脑连入同一个可信局域网，接收端预留 1 GiB。只用本页生成的临时样本。">Use two computers on the same trusted LAN and leave 1 GiB free on the receiver. Use only the disposable sample below.</p>
+<div class="split" aria-hidden="true"><b>0</b><span>128 MiB</span><b>256 MiB</b></div>
+<section id="quick-roles"><a id="blocked" href="#quick-report" data-zh="卡住了？反馈进度 ↓">Stuck? Report progress ↓</a></section>
+<details id="build" open><summary data-zh="01　两端下载、核对并打开 Relay">01　Download, check and open Relay on both computers</summary></details>
+<section id="quick-sender">
+<h2 data-zh="02　分享一次样本">02　Share the sample</h2>
+<p data-zh="生成一次，保留下载的文件。打开「发送」，选择这个样本和本机的局域网 IPv4 地址，避开 127.0.0.1。开始分享，私下把邀请发给对方。">Save the sample once. In Send, select it and your private LAN IPv4 address. Avoid 127.0.0.1. Start sharing and send the invitation privately.</p>
+<div id="generate"></div>
+<h2 data-zh="03　等对方确认暂停，再退出">03　Wait for the receiver’s signal</h2>
+<p data-zh="对方确认在 128 MiB 自动暂停后，两端都完全退出 Relay。再打开，分享同一个未改动的文件，私下发出新邀请。保持分享，直到对方看到「已校验」。">Once the receiver confirms the automatic pause at 128 MiB, quit both apps completely. Reopen Relay, share the same unchanged file and send a fresh invitation privately. Keep sharing until the receiver sees Verified.</p>
+</section>
+<section id="quick-receiver">
+<h2 data-zh="02　勾选「仅试用」">02　Select “Trial only”</h2>
+<p data-zh="在「接收」里选全新空目录下未占用的文件名，只在 Relay 中粘贴邀请。勾选后开始接收。等到 128 MiB 自动暂停，通知对方，两端完全退出 Relay。保留目录和分块。">In Receive, choose an unused filename in a new empty folder. Paste the invitation only in Relay. Select the checkbox and start. At the automatic 128 MiB pause, tell the sender. Quit both apps completely and keep the partial data.</p>
+<h2 data-zh="03　回到同一条历史记录">03　Resume from the same entry</h2>
+<p data-zh="用原系统账号重新打开 Relay。进入「历史 → 刷新」，选刚才的原路径，点击续传。粘贴对方新发的邀请，取消「仅试用」。等到「已校验」。">Reopen Relay under the same OS account. Go to History → Refresh, select the original path and choose Resume. Paste the new invitation. Leave “Trial only” off. Wait for Verified.</p>
+<h2 data-zh="04　核对这次收到的文件">04　Check this run’s output</h2>
+<p data-zh="请选刚才保存到新目录的成品。旧样本的内容也可能完全相同。文件和数字只在本页核对。">Choose the finished file in the new folder. An older sample can have identical contents. Files and numbers stay in your browser.</p>
+<div id="compare"></div>
+<p data-zh="照抄本次续传完成时 Relay 显示的两个字节数。">Enter both byte counts exactly as shown by Relay after this resume.</p>
+<div id="amounts"></div>
+<label class="attest"><input type="checkbox" id="restarted" autocomplete="off"><span data-zh="我确认在 128 MiB 自动暂停后重开了两端应用，从历史续传，Relay 显示已校验，且选的是本次接收的成品。">I reopened both apps after the automatic 128 MiB pause, resumed from History, saw Verified and selected this run’s received file.</span></label>
+<output id="decision" role="status"></output>
+</section>
+<section id="quick-report">
+<h2 data-zh="试到哪一步了？">How far did you get?</h2>
+<p data-zh="打不开或中途卡住也可反馈。请接收方自愿提交一次，只选系统组合和结果。GitHub 公开账号及所选内容，勾选同意后才汇总。请勿附上邀请、路径或日志。">Blocked or stuck? That’s useful too. The receiver can report once, choosing the systems and outcome. GitHub shows your account and choices publicly. Aggregation requires consent. Omit invitations, paths and logs.</p>
+<a class="button" href="https://github.com/zaki-zzz/LanMend/issues/new?template=quick5.yml" data-zh="接收端反馈 · 两项选择 ↗">Receiver feedback · Two choices ↗</a>
+</section>
+<p data-zh="结束后停止分享，清空剪贴板，只清理测试目录。未完成的传输可能保留缓存，历史记录会保存本地路径。">Stop sharing, clear the clipboard and remove only the test folders. Incomplete transfers may leave cached data. History keeps local paths.</p>
+<a id="full-link" href="?en" data-zh="完整指南 · 单机、双机对照和源文件改动 →">Full guide · Local test, control transfer and source edits →</a>
 </main>
 <footer><a href="https://github.com/zaki-zzz/LanMend/blob/main/TESTING.md" data-zh="文字说明和 Python 备选方案">Text guide and Python fallback</a><a href="https://github.com/zaki-zzz/LanMend">GitHub ↗</a></footer>
 <noscript><p>JavaScript is off. See the text guide for the Python sample generator. 请使用上方文字说明。</p></noscript>

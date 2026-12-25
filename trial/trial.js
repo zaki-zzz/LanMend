@@ -23,6 +23,7 @@ for (const a of document.querySelectorAll("[data-file]")) {
   a.href = (a.dataset.file.endsWith(".mp4") ? oldRelease : release) + a.dataset.file;
 }
 
+const quick = new URLSearchParams(location.search).has("quick");
 let chinese = new URLSearchParams(location.search).has("zh") || (!location.search && navigator.language.startsWith("zh"));
 const text = (en, zh) => chinese ? zh : en;
 const translated = [...document.querySelectorAll("[data-zh]")];
@@ -78,7 +79,7 @@ function updateGuide() {
   copyGuide.textContent = receiving ? text("Copy sender guide link","复制发送端指南链接") :
     text("Copy receiver guide link","复制接收端指南链接");
   guideURL.value = "https://zaki-zzz.github.io/LanMend/trial/?" + text("en","zh") +
-    (receiving ? "#sender" : "#receiver");
+    (quick ? "&quick" : "") + (receiving ? "#sender" : "#receiver");
   guideURL.hidden = true;
   get("guide-status").textContent = "";
 }
@@ -102,6 +103,8 @@ copyGuide.onclick = async () => {
 
 const clocks = [timer("first"), timer("second")];
 function language() {
+  get("quick-link").href = text("?en&quick","?zh&quick");
+  get("full-link").href = text("?en","?zh");
   get("web-repair").href = text("../?en#lab","../?zh#lab");
   document.documentElement.lang = text("en","zh-CN");
   document.title = text("LanMend · Desktop trial","LanMend · 桌面试用");
@@ -176,6 +179,7 @@ async function verifySample(file, edited = false) {
   }
   if (edited) return status(result,"Edited sample matches byte for byte.","改动版逐字节核对一致。");
   status(result,"All 256 MiB match the generated sample.","256 MiB 逐字节核对一致。");
+  return true;
 }
 for (const [id,verify] of [["archive",verifyArchive],["sample",verifySample],["changed",file => verifySample(file,true)]]) {
   const input = get(id);
@@ -183,9 +187,22 @@ for (const [id,verify] of [["archive",verifyArchive],["sample",verifySample],["c
     const file = input.files[0];
     if (!file) return;
     input.disabled = true;
+    if (quick && id === "sample") {
+      input.removeAttribute("data-checked");
+      get("restarted").checked = false;
+      get("restarted").disabled = true;
+      get("saved-count").value = get("new-count").value = "";
+      describeReceipt();
+      quickResult();
+    }
     status(id+"-status","Checking locally…","正在本地核对…");
     try {
-      await verify(file);
+      const matched = await verify(file);
+      if (quick && id === "sample" && matched) {
+        input.setAttribute("data-checked", "");
+        get("restarted").disabled = false;
+        quickResult();
+      }
     } catch {
       status(id+"-status","Could not read this file. Please retry.","读取失败，请重试。",true);
     } finally {
@@ -221,8 +238,50 @@ function chooseRole() {
     if (chosen) get(role).setAttribute("aria-current", "location");
     else get(role).removeAttribute("aria-current");
     get(role+"-steps").hidden = !chosen;
+    if (quick) get("quick-" + role).hidden = !chosen;
   }
   updateGuide();
+}
+// Reuse the full guide's download, handoff and local file controls.
+function startQuickTrial() {
+  get("full").hidden = true;
+  const flow = get("quick");
+  flow.hidden = false;
+  const move = (target, ...nodes) => get(target).append(...nodes);
+  move("quick-roles", document.querySelector(".roles"), get("guide-note"), copyGuide, get("guide-status"), guideURL, get("blocked"));
+  move("build", get("get"));
+  move("generate", get("make"), get("made"));
+  move("compare", get("sample").closest("label"), get("meter"), get("sample-status"));
+  move("amounts", document.querySelector(".numbers"), get("ratio"));
+  for (const id of ["saved-count","new-count"]) {
+    get(id).removeAttribute("placeholder");
+    get(id).addEventListener("input", quickResult);
+  }
+  get("restarted").disabled = true;
+  get("restarted").onchange = quickResult;
+  quickResult();
+}
+
+function quickResult() {
+  const show = (en, zh, error = false) => status("decision", en, zh, error);
+  if (!get("sample").hasAttribute("data-checked"))
+    return show("Check the received file first.", "请先核对本次收到的文件。");
+  const counts = ["saved-count", "new-count"].map(id => get(id).value.trim());
+  if (!counts.every(s => /^\d{1,9}$/.test(s)) || Number(counts[0]) + Number(counts[1]) !== 256 * MiB)
+    return show("Check both byte counts.", "请核对两项字节数。");
+  if (!get("restarted").checked)
+    return show("Confirm the restart and verification above if they happened.", "若实际完成了上述重开和校验步骤，请勾选确认。");
+  if (Number(counts[0]) === 128 * MiB)
+    return show("Report “Verified 128 + 128 MiB”.", "反馈请选择「已核对且各 128 MiB」。");
+  if (Number(counts[0]) === 0)
+    return show("Report “Full retransfer”. The entire file came over again.", "反馈请选择「全量重传」。本次重新接收了整个文件。", true);
+  show("Report “Other counts”.", "反馈请选择「其他数量」。", true);
+}
+if (quick) {
+  startQuickTrial();
+  // A shared role link should still show the LAN and space requirements.
+  if (location.hash === "#receiver" || location.hash === "#sender")
+    window.addEventListener("load", () => requestAnimationFrame(() => window.scrollTo(0, 0)), {once:true});
 }
 window.addEventListener("hashchange", chooseRole);
 chooseRole();
