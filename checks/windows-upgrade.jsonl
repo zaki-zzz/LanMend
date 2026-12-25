@@ -1,0 +1,9 @@
+{"sender": 2, "receiver": 2, "threshold_mib": 32, "reused": 37748736, "received": 230686720, "sha256": "4eeeefa9b7aaed4b73d42682c623a108faef7a98c317e8960fae66bd5f003d61"}
+{"sender": 2, "receiver": 2, "threshold_mib": 128, "reused": 138412032, "received": 130023424, "sha256": "4eeeefa9b7aaed4b73d42682c623a108faef7a98c317e8960fae66bd5f003d61"}
+{"sender": 2, "receiver": 2, "threshold_mib": 192, "reused": 205520896, "received": 62914560, "sha256": "4eeeefa9b7aaed4b73d42682c623a108faef7a98c317e8960fae66bd5f003d61"}
+{"sender": 1, "receiver": 2, "threshold_mib": 32, "reused": 41943040, "received": 226492416, "sha256": "4eeeefa9b7aaed4b73d42682c623a108faef7a98c317e8960fae66bd5f003d61"}
+{"sender": 1, "receiver": 2, "threshold_mib": 128, "reused": 146800640, "received": 121634816, "sha256": "4eeeefa9b7aaed4b73d42682c623a108faef7a98c317e8960fae66bd5f003d61"}
+{"sender": 1, "receiver": 2, "threshold_mib": 192, "reused": 205520896, "received": 62914560, "sha256": "4eeeefa9b7aaed4b73d42682c623a108faef7a98c317e8960fae66bd5f003d61"}
+{"sender": 2, "receiver": 1, "threshold_mib": 32, "reused": 33554432, "received": 234881024, "sha256": "4eeeefa9b7aaed4b73d42682c623a108faef7a98c317e8960fae66bd5f003d61"}
+{"sender": 2, "receiver": 1, "threshold_mib": 128, "reused": 142606336, "received": 125829120, "sha256": "4eeeefa9b7aaed4b73d42682c623a108faef7a98c317e8960fae66bd5f003d61"}
+{"sender": 2, "receiver": 1, "threshold_mib": 192, "reused": 209715200, "received": 58720256, "sha256": "4eeeefa9b7aaed4b73d42682c623a108faef7a98c317e8960fae66bd5f003d61"}

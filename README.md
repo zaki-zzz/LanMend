@@ -10,6 +10,8 @@ Beta 2 targets Ubuntu 22.04 x64 with desktop OpenGL libraries. For beta 1 on Ubu
 
 ## Guided restart test
 
+[Upgrading from beta 1](checks/UPGRADE.md) · Nine Windows process interruptions tested with the sender, receiver or both upgraded. All nine recovered and verified the file.
+
 [Five automated runs on two isolated Linux containers](checks/BRIDGE.md) each reused 128 MiB of the sample. We still need volunteers on two physical computers, including reports of failed attempts.
 
 The receiver can optionally pause the guide sample at exactly 128 MiB. Select this once on a fresh, second destination. Close both applications once the pause is confirmed, reopen and share the same file again. In History choose Refresh and Resume, then paste the new invitation. A successful clean rehearsal should report 134217728 reused bytes and 134217728 newly received bytes. Use a normal transfer for all other files. A planned pause does not test sudden power loss.
@@ -24,7 +26,7 @@ To recover after both apps close, share the same source again. Use the new invit
 
 ## CLI
 
-Use Go 1.27.5, a C compiler and the platform Fyne prerequisites in the workflow. Build with `go build -o relay .` or `go build -tags cli -o relay-cli .`. Run `go test ./...`.
+Use Go 1.27.5, a C compiler and the platform Fyne prerequisites in the workflow. Build with `go build -o relay .` or `go build -tags cli -o relay-cli .`. Run `go test ./...`. For the macOS release use the [compatible build steps](.github/workflows/mac-window.yml) from a clean checkout. The build applies a [GLFW fallback](checks/mac_format.py) in a separate module when preparing the binary. The original pixel format is always tried first.
 
 - `relay send INPUT [LOCAL_IP]` prints an invitation on stdout. Use 127.0.0.1 for a same-machine check.
 - `relay receive OUTPUT` or `relay resume OUTPUT` reads one invitation line on stdin. Byte progress is on stderr. The final JSON receipt separates verified cached content from newly downloaded payload.
