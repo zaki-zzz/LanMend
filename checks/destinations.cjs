@@ -61,10 +61,15 @@ async function test() {
     assert.match(await item("decision").textContent(), /已核对且各/);
     await item("language").click();
     assert.match(await item("decision").textContent(), /Verified 128/);
+    await select("control", basename);
+    await enter(result.receipts.repair);
+    assert.match(await item("decision").textContent(), /Confirm the restart/);
+    await item("restarted").check();
+    assert.match(await item("decision").textContent(), /Other counts/);
     assert(!(await item("guide-url").inputValue()).includes(basename));
     assert.deepEqual(problems, []);
     console.log(JSON.stringify({...result, browser:browser.version(),
-      ui:{folder:"no-reuse",name:"filename-mismatch",original:"128+128-after-simulated-confirmation"}}));
+      ui:{repair:"other-after-simulated-confirmation",folder:"no-reuse",name:"filename-mismatch",original:"128+128-after-simulated-confirmation"}}));
   } finally {
     await browser.close();
     const actual = fs.realpathSync(root);

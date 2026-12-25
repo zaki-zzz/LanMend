@@ -8,8 +8,9 @@ import subprocess
 import sys
 import urllib.request
 
-from scatter import send
-from version_boundary import EXPECTED, HALF, digest, install, require
+from loopback_meter import measure
+from scatter import send, BLOCK
+from version_boundary import flip, EXPECTED, HALF, digest, install, require
 
 TAG = "v0.1.0-beta.5"
 PACKAGES = {
@@ -49,12 +50,18 @@ def run(root, basename, local=None):
         return {Path(row["path"]): (row["state"], row["bytes"], row["total"]) for row in records}
 
     invitations = set()
+    streams = {}
 
-    def call(op, dest):
-        return send(exe, root, op, destination=dest, invitations=invitations)
+    def call(label, op, dest, payload):
+        counts = streams[label] = {}
+        result = send(exe, root, op, destination=dest, invitations=invitations,
+                      counter=lambda code: measure(code, counts))
+        require(payload < counts["down"] < payload + (1 << 20), f"{label} TCP payload")
+        require(0 < counts["up"] < 1 << 20, f"{label} reverse traffic")
+        return result
 
     require(not history(), "unexpected history")
-    paused = call("trial-pause", original.relative_to(root))
+    paused = call("pause", "trial-pause", original.relative_to(root), HALF)
     require(paused == dict(bytes=HALF, state="paused"), "automatic pause")
     require(not original.exists(), "completed file appeared early")
     pending = ("paused", HALF, HALF*2)
@@ -67,7 +74,7 @@ def run(root, basename, local=None):
     expected = {original: pending}
     for label, dest, reuse in [("folder", moved, 0), ("name", renamed, 0),
                                ("original", original, HALF)]:
-        result = call("resume", dest)
+        result = call(label, "resume", dest, HALF*2-reuse)
         require(result["Sum"] == digest(dest) == EXPECTED, "output bytes")
         require((result["Reused"], result["Received"]) == (reuse, HALF*2-reuse), label)
         expected[dest] = done
@@ -77,10 +84,26 @@ def run(root, basename, local=None):
             require(all(digest(p) == h for p, h in before.items()), "checkpoint drift")
         receipts[label] = dict(reused=result["Reused"], received=result["Received"])
     require(all(digest(p) == EXPECTED for p in expected), "output changed on later resume")
-    require(len(invitations) == 4, "each attempt needs a fresh invitation")
+    require(not any(x.samefile(y) for x in expected for y in expected if x != y),
+            "completed files must be independent")
+
+    # Leave all three finished copies in place. Damage one block in a new checkpoint.
+    damaged = root/"control"/basename
+    damaged.parent.mkdir()
+    require(call("control_pause", "trial-pause", damaged, HALF) == paused, "second pause")
+    chunks = list(damaged.parent.glob(".relay-*/[0-9]*"))
+    require(len(chunks) == 32, "control checkpoint")
+    flip(next(p for p in chunks if p.name == "7"), 4096)
+    repair = call("repair", "resume", damaged, HALF+BLOCK)
+    require((repair["Reused"], repair["Received"]) == (HALF-BLOCK, HALF+BLOCK), "repair")
+    require(repair["Sum"] == digest(damaged) == EXPECTED, "repair content")
+    require(history() == {**expected, damaged: done}, "control history")
+    receipts["repair"] = dict(reused=repair["Reused"], received=repair["Received"])
+    require(len(invitations) == 6, "each attempt needs a fresh invitation")
     return dict(tag=TAG, platform=system, machine=platform.machine(), archive=checksum,
                 executable=digest(exe), sample=EXPECTED, checkpoint_blocks=len(cached),
-                paused=paused["bytes"], verified_destinations=len(expected), receipts=receipts)
+                paused=paused["bytes"], verified_destinations=len(expected)+1, receipts=receipts,
+                loopback_tcp_bytes=streams)
 
 
 if __name__ == "__main__":

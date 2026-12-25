@@ -1,4 +1,5 @@
 """Change 32 or four bytes in a disposable checkpoint, then verify restart receipts."""
+from contextlib import nullcontext
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from concurrent.futures import ThreadPoolExecutor
@@ -13,7 +14,7 @@ from rehearsal import EXPECTED, HALF
 BLOCK = 4 << 20
 
 
-def send(exe, root, op, *, receiver=None, destination=None, invitations=None):
+def send(exe, root, op, *, receiver=None, destination=None, invitations=None, counter=None):
     env = dict(os.environ, HOME=str(root), APPDATA=str(root), XDG_CONFIG_HOME=str(root))
     src, dst = root/'sample-256MiB.bin', destination if destination is not None else root/'copy'
     with sp.Popen([exe,'send',src,'127.0.0.1'], cwd=root, env=env,
@@ -24,8 +25,9 @@ def send(exe, root, op, *, receiver=None, destination=None, invitations=None):
                 raise RuntimeError('sender did not produce an invitation')
             if invitations is not None:
                 invitations.add(hashlib.sha256(code.strip()).digest())
-            result = sp.run([receiver or exe,op,dst], cwd=root, env=env, input=code,
-                            timeout=120, capture_output=True)
+            with (counter(code) if counter else nullcontext(code)) as invitation:
+                result = sp.run([receiver or exe,op,dst], cwd=root, env=env, input=invitation,
+                                timeout=120, capture_output=True)
             if result.returncode:
                 raise RuntimeError(op+' failed')
             return json.loads(result.stdout)
