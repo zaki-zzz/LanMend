@@ -28,7 +28,7 @@ jobs:
       - name: Install runtime libraries
         run: |
           apt-get update -qq
-          apt-get install -y --no-install-recommends git ca-certificates curl python3 libgl1 libxrandr2 libxxf86vm1 libxi6 libxcursor1 libxinerama1
+          apt-get install -y --no-install-recommends git ca-certificates curl python3 libwayland-client0 libgl1 libxrandr2 libxxf86vm1 libxi6 libxcursor1 libxinerama1
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
