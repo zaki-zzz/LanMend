@@ -1,5 +1,5 @@
 """Beta 3 black-box check. Use only the pinned archive and disposable samples."""
-from hashlib import file_digest
+from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
@@ -32,7 +32,10 @@ def require(ok, why):
 
 def digest(path):
     with path.open("rb") as stream:
-        return file_digest(stream, "sha256").hexdigest()
+        h = sha256()
+        for chunk in iter(lambda: stream.read(1 << 20), b""):
+            h.update(chunk)
+        return h.hexdigest()
 
 
 def install(archive, root):
@@ -56,7 +59,7 @@ def flip(path, offset):
         stream.write(bytes([value ^ 1]))
 
 
-def run(exe, scenario, root):
+def run(exe, scenario, root, candidate=None, *, opt_in=False):
     sample = Path(__file__).resolve().parents[1]/"make_sample.py"
     subprocess.run([sys.executable, sample], cwd=root, check=True, timeout=60,
                    stdout=subprocess.DEVNULL)
@@ -81,9 +84,9 @@ def run(exe, scenario, root):
         equal_chunks = sum(p.read_bytes() == handle.read(4 << 20)
                            for p in sorted(chunks, key=lambda x: int(x.name)))
     require(equal_chunks == (31 if offset == 0 else 32), "unexpected source overlap")
-    receipt = send(exe, root, "resume")
+    receipt = send(exe, root, "resume-updated" if opt_in else "resume", receiver=candidate)
     require(receipt["Sum"] == digest(dst) == current, "changed output mismatch")
-    reused = HALF if offset is None else 0
+    reused = equal_chunks*(4 << 20) if opt_in else (HALF if offset is None else 0)
     require((receipt["Reused"], receipt["Received"]) == (reused, HALF*2-reused), "reuse drift")
     result = dict(case=scenario, offset=offset, mtime_change_ns=st.st_mtime_ns-original.st_mtime_ns,
                   matching_saved_blocks=equal_chunks, reused=receipt["Reused"],
@@ -107,15 +110,22 @@ def main():
     _, _, sha = PACKAGES[platform.system()]
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("archive", type=Path)
+    cli.add_argument("--receiver", type=Path, help="candidate receiving binary after beta 3 pause")
+    cli.add_argument("--updated", action="store_true", help="use resume-updated on the candidate")
     args = cli.parse_args()
+    if args.updated and not args.receiver:
+        cli.error("--updated requires --receiver")
+    candidate = args.receiver.resolve(strict=True) if args.receiver else None
     result = dict(tag=RELEASE, platform=platform.system(), arch=platform.machine(),
                   archive_sha256=sha, rows=[])
+    if candidate is not None:
+        result.update(receiver_sha256=digest(candidate), opt_in=args.updated)
     with TemporaryDirectory(dir=Path.cwd()) as tmp:
         root = Path(tmp)
         exe = install(args.archive, root)
         for scenario in ("time", "first", "last"):
             with TemporaryDirectory(dir=root) as work:
-                result["rows"].append(run(exe, scenario, Path(work)))
+                result["rows"].append(run(exe, scenario, Path(work), candidate, opt_in=args.updated))
     print(json.dumps(result, separators=(",", ":")))
 
 

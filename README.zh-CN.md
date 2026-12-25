@@ -2,6 +2,8 @@
 
 [English](README.md) · [下载第三版](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.3) · [交互试用](https://zaki-zzz.github.io/LanMend/trial/?zh) · [文字步骤](TESTING.md)
 
+**暂停后源文件改了** · 从源码构建的接收端可勾选“复用旧版本中内容相同的分块”，也可执行 `relay resume-updated 输出路径`。仅对可信发送方启用，对方可能通过未请求的分块推测你已有的内容。使用原来的保存路径，目标文件名要空着。发送端可以继续用第三版。[原理与实测](checks/VERSIONS.md)
+
 双机接力 · [发送端步骤](https://zaki-zzz.github.io/LanMend/trial/?zh#sender) · [接收端步骤](https://zaki-zzz.github.io/LanMend/trial/?zh#receiver)
 
 用可信局域网在两台电脑间传文件或文件夹快照，无需注册。中断后，重新分享同一源文件，用新邀请恢复到原路径。收据分别列出复用了多少、又收了多少。应用和可执行文件沿用开发名 Relay。

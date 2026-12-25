@@ -15,7 +15,7 @@ jobs:
       - name: Install build and display dependencies
         run: |
           apt-get update -qq
-          apt-get install -y --no-install-recommends git ca-certificates build-essential pkg-config python3 xvfb xauth libgl1-mesa-dev libgl1-mesa-dri xorg-dev libwayland-dev libxkbcommon-dev wayland-protocols libegl1-mesa-dev
+          apt-get install -y --no-install-recommends git ca-certificates curl build-essential pkg-config python3 xvfb xauth libgl1-mesa-dev libgl1-mesa-dri xorg-dev libwayland-dev libxkbcommon-dev wayland-protocols libegl1-mesa-dev
       - uses: actions/checkout@v6
         with:
           ref: ${{ env.RELEASE_SOURCE }}
@@ -32,6 +32,7 @@ jobs:
           go test -trimpath -run "TestLayout|TestSample" .
           test "$(git -c safe.directory="$PWD" rev-parse HEAD)" = "$RELEASE_SOURCE"
           git config --global --add safe.directory "$PWD"
+          go test -tags cli ./...
           go build -trimpath -o desktop/relay .
           ldd desktop/relay
           objdump -T desktop/relay | grep -oE 'GLIBC_[0-9.]*' | sort -Vu | tail
@@ -44,6 +45,20 @@ jobs:
           python3 restart.py desktop/relay 100:both 100:changed 100:paired 100:flip
           cd desktop
           sha256sum relay > relay.sha256
+      - name: Compare beta 3 to this receiver with and without cross-version reuse
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fLsS --retry 3 "https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.3/LanMend-linux-amd64.tar.gz" -o published-beta3
+          python3 -B checks/version_boundary.py published-beta3 --receiver desktop/relay | tee default.json
+          python3 -B checks/version_boundary.py published-beta3 --receiver desktop/relay --updated | tee updated.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate-linux
+          path: |
+            default.json
+            updated.json
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: linux-compat-amd64

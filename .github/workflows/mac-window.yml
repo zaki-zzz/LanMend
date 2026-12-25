@@ -21,6 +21,7 @@ jobs:
           go list -modfile=.mac-build/compat.mod -m github.com/go-gl/glfw/v3.4/glfw
       - name: Check layouts and build the desktop
         run: |
+          go test -tags cli ./...
           go test -trimpath -modfile=.mac-build/compat.mod -run "TestLayout|TestSample" .
           go build -modfile=.mac-build/compat.mod -trimpath -o desktop/relay .
           go version -m desktop/relay | grep 'vcs\.'
@@ -34,6 +35,20 @@ jobs:
           ./desktop/relay benchmark --json
           python3 checks/rehearsal.py desktop/relay
           python3 restart.py desktop/relay 100:both 100:changed 100:paired 100:flip
+      - name: Compare beta 3 to this receiver with and without cross-version reuse
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fLsS --retry 3 "https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.3/LanMend-macos-arm64.tar.gz" -o published-beta3
+          python3 -B checks/version_boundary.py published-beta3 --receiver desktop/relay | tee default.json
+          python3 -B checks/version_boundary.py published-beta3 --receiver desktop/relay --updated | tee updated.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate-macos
+          path: |
+            default.json
+            updated.json
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: mac-arm64-compat

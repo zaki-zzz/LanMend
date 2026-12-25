@@ -218,7 +218,23 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 		}()
 	}
 	trial := widget.NewCheck(t("Trial only: pause the guide sample at 128 MiB", "仅试用：样本接收到 128 MiB 时暂停"), nil)
-	var extra fyne.CanvasObject = container.NewVBox(discover, trial)
+	previous := widget.NewCheck(t("Reuse matching blocks from older versions", "复用旧版本中内容相同的分块"), nil)
+	warning := note(t("Trusted senders only. Skipped blocks can reveal which parts you already have.", "仅限可信发送方。对方可通过跳过的分块推测你已有的内容。"))
+	warning.Hide()
+	previous.OnChanged = func(v bool) {
+		if v {
+			trial.SetChecked(false)
+			warning.Show()
+		} else {
+			warning.Hide()
+		}
+	}
+	trial.OnChanged = func(v bool) {
+		if v {
+			previous.SetChecked(false)
+		}
+	}
+	var extra fyne.CanvasObject = container.NewVBox(discover, trial, previous, warning)
 	if sender {
 		action = t("Start sharing", "开始分享")
 		label = t("Source", "发送内容")
@@ -300,7 +316,9 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 		}
 		ctx, cancel := context.WithCancel(u.life)
 		stop = cancel
-		rehearsal := !sender && trial.Checked
+		opts := receiveOptions{trial: !sender && trial.Checked, previous: !sender && previous.Checked}
+		previous.SetChecked(false)
+		previous.Disable()
 		trial.SetChecked(false)
 		trial.Disable()
 		start.Disable()
@@ -334,7 +352,7 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 					})
 				})
 			} else {
-				r, e = transferMode(ctx, c, p, func(d, total int64) {
+				r, e = transferWith(ctx, c, p, func(d, total int64) {
 					fyne.Do(func() {
 						if u.life.Err() != nil {
 							return
@@ -345,7 +363,7 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 							status.SetText(t("Verifying the entire file…", "正在校验完整文件…"))
 						}
 					})
-				}, rehearsal)
+				}, opts)
 			}
 			stopped := ctx.Err() != nil
 			fyne.Do(func() {
@@ -357,6 +375,7 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 					u.lang.Enable()
 				}
 				trial.Enable()
+				previous.Enable()
 				start.Enable()
 				pause.Disable()
 				pick.Enable()

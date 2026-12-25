@@ -17,6 +17,8 @@ jobs:
     timeout-minutes: 16
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
@@ -39,10 +41,45 @@ jobs:
           ./desktop/relay.exe benchmark --json
           python checks/rehearsal.py desktop/relay.exe
           python restart.py desktop/relay.exe 100:both 100:changed 100:paired 100:flip
+      - name: Compare beta 3 to this receiver with and without cross-version reuse
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fLsS --retry 3 "https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.3/LanMend-windows-amd64.zip" -o published-beta3
+          python -B checks/version_boundary.py published-beta3 --receiver desktop/relay.exe | tee default.json
+          python -B checks/version_boundary.py published-beta3 --receiver desktop/relay.exe --updated | tee updated.json
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Windows'
+        with:
+          name: candidate-windows
+          path: |
+            default.json
+            updated.json
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: desktop-${{ matrix.os }}
           path: desktop/
       - name: Check the native window on hosted desktops
-        if: runner.os != 'Linux'
+        if: runner.os == 'macOS'
         run: python checks/window.py desktop/relay.exe
+      - name: Install the MSYS2 UCRT64 Mesa package in the hosted runner
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          & C:\msys64\usr\bin\bash.exe -lc 'pacman -Sy --needed --noconfirm mingw-w64-ucrt-x86_64-mesa'
+          if ($LASTEXITCODE) { throw 'Mesa installation failed' }
+      - name: Capture with software rendering in a disposable directory
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path testframe | Out-Null
+          Copy-Item -LiteralPath desktop/relay.exe -Destination testframe/Relay.exe
+          $bin = 'C:\msys64\ucrt64\bin'
+          Copy-Item -LiteralPath "$bin\opengl32.dll","$bin\libgallium_wgl.dll" -Destination testframe
+          $env:GALLIUM_DRIVER = 'llvmpipe'
+          $env:LIBGL_ALWAYS_SOFTWARE = '1'
+          $python = (Get-Command python.exe).Source
+          $env:Path = "$bin;$env:Path"
+          & $python checks/window.py testframe/Relay.exe

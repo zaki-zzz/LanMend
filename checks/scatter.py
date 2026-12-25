@@ -13,7 +13,7 @@ from rehearsal import EXPECTED, HALF
 BLOCK = 4 << 20
 
 
-def send(exe, root, op):
+def send(exe, root, op, *, receiver=None):
     env = dict(os.environ, HOME=str(root), APPDATA=str(root), XDG_CONFIG_HOME=str(root))
     src, dst = root/'sample-256MiB.bin', root/'copy'
     with sp.Popen([exe,'send',src,'127.0.0.1'], cwd=root, env=env,
@@ -22,7 +22,7 @@ def send(exe, root, op):
             code = pool.submit(sender.stdout.readline).result(timeout=45)
             if code.count(b'#') != 2:
                 raise RuntimeError('sender did not produce an invitation')
-            result = sp.run([exe,op,dst], cwd=root, env=env, input=code,
+            result = sp.run([receiver or exe,op,dst], cwd=root, env=env, input=code,
                             timeout=120, capture_output=True)
             if result.returncode:
                 raise RuntimeError(op+' failed')

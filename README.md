@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md) · [English guide](TESTING.md)
 
+**When the source changes during a pause** · In source builds, select **Reuse matching blocks from older versions** for this transfer or use `relay resume-updated OUTPUT`. Use it only with a trusted sender who may infer which blocks you have. The destination must be unused and match the earlier path. Beta 3 can send to this receiver. [How it works and what we measured](checks/VERSIONS.md)
+
 **Close both apps. Reopen them. See exactly how much of the file survived.**
 
 [**Try a 1 MiB repair in your browser →**](https://zaki-zzz.github.io/LanMend/?en#lab) Damage four cached bytes, reload and compare the extra payload with [the Windows and Linux desktop tests](checks/FOUR.md). No app or personal file needed.

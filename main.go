@@ -95,6 +95,9 @@ func transfer(ctx context.Context, code, path string, progress func(int64, int64
 	return transferMode(ctx, code, path, progress, false)
 }
 func transferMode(ctx context.Context, code, path string, progress func(int64, int64), trial bool) (Receipt, error) {
+	return transferWith(ctx, code, path, progress, receiveOptions{trial: trial})
+}
+func transferWith(ctx context.Context, code, path string, progress func(int64, int64), opts receiveOptions) (Receipt, error) {
 	path, e := filepath.Abs(path)
 	if e != nil {
 		return Receipt{}, e
@@ -116,12 +119,12 @@ func transferMode(ctx context.Context, code, path string, progress func(int64, i
 	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()
 	var state string
-	r, e := receiveMode(ctx, code, path, func(d, t int64) {
+	r, e := receiveWith(ctx, code, path, func(d, t int64) {
 		if err := db.QueryRow("UPDATE jobs SET done=?,total=? WHERE path=? RETURNING state", d, t, path).Scan(&state); err != nil || state != "receiving" {
 			cancel()
 		}
 		progress(d, t)
-	}, trial)
+	}, opts)
 	if e == nil {
 		state = "verified"
 	} else if state != "cancelled" {
@@ -164,7 +167,7 @@ func cli(args []string) error {
 		return rows.Err()
 	}
 	if len(args) < 2 {
-		return errors.New("usage: relay send FILE [IP] | send-folder DIR [IP] | receive/resume/trial-pause DEST < invitation | pause/cancel DEST | list | verify FILE | discover | doctor/benchmark --json [WORKDIR]")
+		return errors.New("usage: relay send FILE [IP] | send-folder DIR [IP] | receive/resume/resume-updated/trial-pause DEST < invitation | pause/cancel DEST | list | verify FILE | discover | doctor/benchmark --json [WORKDIR]")
 	}
 	switch args[0] {
 	case "send", "send-folder":
@@ -181,10 +184,10 @@ func cli(args []string) error {
 			return nil
 		}
 		return e
-	case "receive", "resume", "trial-pause":
+	case "receive", "resume", "trial-pause", "resume-updated":
 		code, _ := bufio.NewReader(os.Stdin).ReadString('\n')
 		trial := args[0] == "trial-pause"
-		r, e := transferMode(ctx, code, args[1], func(d, t int64) { fmt.Fprintln(os.Stderr, d, t) }, trial)
+		r, e := transferWith(ctx, code, args[1], func(d, t int64) { fmt.Fprintln(os.Stderr, d, t) }, receiveOptions{trial: trial, previous: args[0] == "resume-updated"})
 		if trial && e == errTrialPaused {
 			return json.NewEncoder(os.Stdout).Encode(map[string]any{"state": "paused", "bytes": r.Reused + r.Received})
 		}

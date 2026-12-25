@@ -145,6 +145,11 @@ func receive(ctx context.Context, code, path string, progress func(int64, int64)
 // Only the opt-in rehearsal limits the worker queue. A normal resume checks
 // every block, including those saved during the rehearsal.
 func receiveMode(ctx context.Context, code, path string, progress func(int64, int64), trial bool) (Receipt, error) {
+	return receiveWith(ctx, code, path, progress, receiveOptions{trial: trial})
+}
+
+func receiveWith(ctx context.Context, code, path string, progress func(int64, int64), opts receiveOptions) (Receipt, error) {
+	trial := opts.trial
 	var out Receipt
 	a := strings.Split(strings.TrimSpace(code), "#")
 	if len(a) != 3 || len(a[1]) != 64 || len(a[2]) < 20 {
@@ -251,6 +256,14 @@ func receiveMode(ctx context.Context, code, path string, progress func(int64, in
 		return out, errors.New("unsafe staging directory")
 	}
 
+	var previous previousVersions
+	if opts.previous && !trial {
+		previous, e = findPrevious(ctx, db, path, m.Sum)
+		if e != nil {
+			return out, e
+		}
+		defer previous.close()
+	}
 	out.Sum = m.Sum
 	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()
@@ -267,7 +280,7 @@ func receiveMode(ctx context.Context, code, path string, progress func(int64, in
 				}
 				n := min(int64(block), m.Size-int64(i)*block)
 				target := filepath.Join(dir, strconv.Itoa(i))
-				reused, err := fetch(target, n, m.Blocks[i], func() ([]byte, error) { return get("/block/"+strconv.Itoa(i), n) })
+				reused, err := fetchVersion(ctx, previous, target, n, m.Blocks[i], func() ([]byte, error) { return get("/block/"+strconv.Itoa(i), n) })
 				mu.Lock()
 				if err != nil {
 					if failure == nil {
@@ -337,6 +350,10 @@ func receiveMode(ctx context.Context, code, path string, progress func(int64, in
 	return out, nil
 }
 func fetch(target string, n int64, sum string, load func() ([]byte, error)) (bool, error) {
+	return fetchVersion(context.Background(), nil, target, n, sum, load)
+}
+
+func fetchVersion(ctx context.Context, previous previousVersions, target string, n int64, sum string, load func() ([]byte, error)) (bool, error) {
 	if f, e := regular(target); e == nil {
 		b, err := io.ReadAll(io.LimitReader(f, n+1))
 		f.Close()
@@ -349,6 +366,14 @@ func fetch(target string, n int64, sum string, load func() ([]byte, error)) (boo
 	} else if !os.IsNotExist(e) {
 		return false, e
 	}
+	for _, dir := range previous {
+		if err := ctx.Err(); err != nil {
+			return false, err
+		}
+		if b := oldBlock(dir, filepath.Base(target), n, sum); b != nil {
+			return true, saveBlock(target, b)
+		}
+	}
 	b, e := load()
 	if e != nil {
 		return false, e
@@ -356,12 +381,15 @@ func fetch(target string, n int64, sum string, load func() ([]byte, error)) (boo
 	if int64(len(b)) != n || digest(b) != sum {
 		return false, errors.New("block mismatch")
 	}
+	return false, saveBlock(target, b)
+}
+func saveBlock(target string, b []byte) error {
 	f, e := os.OpenFile(target, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
 	if e != nil {
-		return false, e
+		return e
 	}
 	defer f.Close()
-	return false, persist(f, b)
+	return persist(f, b)
 }
 
 type durableWriter interface {
