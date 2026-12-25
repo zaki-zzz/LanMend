@@ -1,6 +1,6 @@
 # LanMend · 关掉两端，重开接着传
 
-**Beta 5 · Windows x64 + Linux x64** · [Mac arm64 still uses beta 4 / Mac 仍为第四版](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.4). The assembly fix requires a beta 5 receiver. 接收端需要第五版才能使用组装恢复修复。
+**Windows + Linux** · SHA256SUMS.txt　**Mac arm64** · SHA256SUMS-macos.txt
 
 [English](README.md) · [下载第五版](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.5) · [交互试用](https://zaki-zzz.github.io/LanMend/trial/?zh) · [文字步骤](TESTING.md)
 

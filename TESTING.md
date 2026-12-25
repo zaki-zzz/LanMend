@@ -1,6 +1,6 @@
 # Test recovery · 断点续传测试
 
-**Beta 5 · Windows x64 + Linux x64** · [Mac arm64 still uses beta 4 / Mac 仍为第四版](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.4). The assembly fix requires a beta 5 receiver. 接收端需要第五版才能使用组装恢复修复。
+**Windows + Linux** · SHA256SUMS.txt　**Mac arm64** · SHA256SUMS-macos.txt
 
 ## One computer · 单机试跑
 
@@ -16,7 +16,7 @@ Open the verified beta 5 app. Choose **Try locally → Run local test**. Keep 25
 
 This is a volunteer test of an experimental transfer tool. Budget 10–15 minutes. Use two computers you control on a trusted private network. No administrator rights or changes to your security settings are needed. Stop at any time. The beta is unsigned and the macOS build is not notarized. Skip the test if your OS blocks the app. Do not bypass OS protections. A missing native window is a useful result.
 
-1. Download the package for your platform, compare its SHA-256 with the release checksum and extract it in a new private directory. The app window is called Relay. Beta 5 includes the Ubuntu 22.04 x64 build in SHA256SUMS.txt. Open Relay.exe on Windows, Relay.app on macOS (beta 4) or relay on Linux. Select English or 简体中文. Do not run it as root. For beta 1 use the [original form](https://github.com/zaki-zzz/LanMend/issues/new?template=trial.yml).
+1. Download the package for your platform, compare its SHA-256 with the release checksum and extract it in a new private directory. The app window is called Relay. Beta 5 includes the Ubuntu 22.04 x64 build in SHA256SUMS.txt. Open Relay.exe on Windows, Relay.app on macOS or relay on Linux. Select English or 简体中文. Do not run it as root. For beta 1 use the [original form](https://github.com/zaki-zzz/LanMend/issues/new?template=trial.yml).
 2. On the sender, [save the sample in your browser](https://zaki-zzz.github.io/LanMend/trial/#send) or run the included make_sample.py with Python 3 in an empty folder. Both produce the same 256 MiB file. Keep at least 1 GiB free on the receiver. Share only this sample. Never test with personal files, cloud sync folders or a public network.
 3. On the sending computer select **Send**, the sample and the sender’s private IPv4 on this network. Start sharing. Send the invitation only to your other device over a trusted private channel. Anyone with this invitation and access to the sender can retrieve the file while sharing is active.
 4. On the other computer select **Receive**, choose a fresh directory and an unused destination filename. Paste the invitation. Start a timer and receive. For a first attempt, let it finish. Note whether the app verifies the result. After stopping the timer you can [check the received bytes locally](https://zaki-zzz.github.io/LanMend/trial/#receive). A sender can stop sharing at any time.

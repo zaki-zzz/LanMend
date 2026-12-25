@@ -36,5 +36,24 @@
       "Reused": 134217728,
       "Received": 0
     }
+  },
+  {
+    "system": "Darwin",
+    "binary_sha256": "a331fe67f5ccd4d7ae169c0c9c64a3097ab363a67e1ed7ae62c7a35cf65ff74a",
+    "baseline": false,
+    "partial_bytes": [
+      9109504,
+      11010048
+    ],
+    "assembly_bytes_after_kill": [
+      9109504,
+      11010048
+    ],
+    "leftover_bytes": 0,
+    "receipt": {
+      "Sum": "ec5223559dc61ecef215c97e5b6c1a0fad4cab8530aed3de1608c6cd47892ef9",
+      "Reused": 134217728,
+      "Received": 0
+    }
   }
 ]

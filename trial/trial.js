@@ -8,6 +8,11 @@ const archives = [
     "Windows x64"
   ],
   [
+    23454441,
+    "da5988106dcd8cc4e3145c48d80d324d1d987c5129060e14b9e4b3096a52031c",
+    "macOS arm64"
+  ],
+  [
     23555317,
     "5e97f0049f8b1362e72307d0328c5898e76310f0245290c9b4540da088641a51",
     "Linux x64 (glibc 2.35)"

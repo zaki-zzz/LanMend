@@ -76,10 +76,9 @@ async function check() {
       assert.equal(await page.locator('#'+id).count(),1);
     }
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
-    assert.equal(await page.locator('[data-file]').count(),5);
-    assert.equal(await page.locator('#previous-mac').getAttribute('href'),'https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.4');
+    assert.equal(await page.locator('[data-file]').count(),7);
     const linux = 'LanMend-linux-amd64.tar.gz';
-    for (const file of [linux, 'SHA256SUMS.txt','LanMend-windows-amd64.zip']) {
+    for (const file of [linux, 'SHA256SUMS.txt','SHA256SUMS-macos.txt','LanMend-macos-arm64.tar.gz','LanMend-windows-amd64.zip']) {
       const url = await page.locator('[data-file="' + file + '"]').getAttribute('href');
       assert.equal(url, 'https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.5/' + file);
     }
@@ -149,7 +148,7 @@ async function check() {
     await verify('changed',reference,true);
     await verify('sample',reference,false);
     if (process.env.ARCHIVE_DIR) {
-      for (const file of [linux,'LanMend-windows-amd64.zip']) {
+      for (const file of [linux,'LanMend-windows-amd64.zip','LanMend-macos-arm64.tar.gz']) {
         await verify('archive',path.resolve(process.env.ARCHIVE_DIR,file),true);
       }
     }

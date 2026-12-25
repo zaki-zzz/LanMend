@@ -18,7 +18,7 @@ The blocks and the complete working copy need 256 MiB together. Either interrupt
 
 ## Two interruptions / 连续两次中断
 
-On Windows with ample free space, both versions published the correct file. Beta 4 left 49,610,752 bytes behind. The new build left zero. Kill timing varies. Compare the total of the two partials with the remaining bytes in each run. [Windows measurements](assembly-win.jsonl) · [Hosted results](assembly-hosted.json) · [Windows CI](https://github.com/zaki-zzz/LanMend/actions/runs/51841061849) · [Linux CI](https://github.com/zaki-zzz/LanMend/actions/runs/51841061944)
+On Windows with ample free space, both versions published the correct file. Beta 4 left 49,610,752 bytes behind. The new build left zero. Kill timing varies. Compare the total of the two partials with the remaining bytes in each run. [Windows measurements](assembly-win.jsonl) · [Hosted results](assembly-hosted.json) · [Windows CI](https://github.com/zaki-zzz/LanMend/actions/runs/51841061849) · [Linux CI](https://github.com/zaki-zzz/LanMend/actions/runs/51841061944) · [macOS CI](https://github.com/zaki-zzz/LanMend/actions/runs/51841061922/attempts/2)
 
 Windows 空间充足时，两版都能完成。第四版残留 49,610,752 字节，新版为零。结束进程的时刻会波动，复现时请对照当次两份残件的大小和最终残留量。
 

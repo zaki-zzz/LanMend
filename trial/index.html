@@ -29,12 +29,11 @@
 <p data-zh="安装包未签名，macOS 版未经公证。若系统拦截，请停止，保持防护开启。">Unsigned test builds. The Mac package is not notarized. If your OS blocks launch, stop and keep its protections on.</p>
 <nav class="downloads">
 <a data-file="LanMend-windows-amd64.zip">Windows <span>x64 · ZIP ↓</span></a>
-<a id="previous-mac" href="https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.4" data-zh="Mac 第四版 · 不含本次修复 ↗">Mac beta 4 · without this fix ↗</a>
+<a data-file="LanMend-macos-arm64.tar.gz">macOS <span>Apple silicon · TAR.GZ ↓</span></a>
 <a data-file="LanMend-linux-amd64.tar.gz">Linux <span>x64 · glibc 2.35 ↓</span></a>
 </nav>
-<p data-zh="下方校验器和反馈表用于第五版 Windows 与 Linux。Mac 请用第四版发布页的校验文件与表单。">The checker and feedback forms below cover beta 5 on Windows and Linux. For Mac use the checksums and forms on the beta 4 release page.</p>
 <p data-zh="Ubuntu 22.04 需桌面 OpenGL 和 libwayland-client0。">Ubuntu 22.04 needs desktop OpenGL and libwayland-client0.</p>\n<p data-zh="解压前，选择刚下载的压缩包，核对其 SHA-256。此步骤核对下载内容，不验证发行者身份。">Before extracting, select the downloaded archive to compare its SHA-256 with the release. This checks the download, not the publisher's identity.</p>
-<label class="picker"><input type="file" id="archive" accept=".zip,.gz"><span data-zh="核对安装包">Check archive</span></label> <a class="text" data-file="SHA256SUMS.txt">SHA256SUMS.txt ↗</a>
+<label class="picker"><input type="file" id="archive" accept=".zip,.gz"><span data-zh="核对安装包">Check archive</span></label> <a class="text" data-file="SHA256SUMS.txt">Windows + Linux · SHA256SUMS.txt ↗</a> <a class="text" data-file="SHA256SUMS-macos.txt">Mac · SHA256SUMS-macos.txt ↗</a>
 <output id="archive-status" for="archive" role="status"></output>
 <p data-zh="核对相符后，解压至新的私人文件夹，打开 Relay（Windows 为 Relay.exe）。界面右上角可切换中文。">After a match, extract to a new private folder. Launch Relay (Relay.exe on Windows). Use the language switch in the app if needed.</p>
 <div class="local" id="local">
