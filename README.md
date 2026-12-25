@@ -4,6 +4,8 @@
 
 **When the source changes during a pause** · In beta 4, select **Reuse matching blocks from older versions** for this transfer or use `relay resume-updated OUTPUT`. Use it only with a trusted sender who may infer which blocks you have. The destination must be unused and match the earlier path. Beta 3 can send to this receiver. [How it works and what we measured](checks/VERSIONS.md)
 
+[Ubuntu → Windows](checks/INTEROP.md) After we killed the sender mid-transfer, the receiver reused 136 MiB and fetched 120 MiB. The reverse connection failed in this WSL 2 setup.
+
 [How much would rsync send?](checks/BASIS.md) With a retained prefix and a last-byte edit, rsync needed 775,552 literal bytes on the repetitive demo and 134,223,232 on a seeded file. LanMend received 134,217,728 bytes on each.
 
 **Close both apps. Reopen them. See exactly how much of the file survived.**

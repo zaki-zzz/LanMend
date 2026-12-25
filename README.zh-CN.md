@@ -4,6 +4,8 @@
 
 **暂停后源文件改了** · 第四版接收端可勾选“复用旧版本中内容相同的分块”，也可执行 `relay resume-updated 输出路径`。仅对可信发送方启用，对方可能通过未请求的分块推测你已有的内容。使用原来的保存路径，目标文件名要空着。发送端可以继续用第三版。[原理与实测](checks/VERSIONS.md)
 
+[Ubuntu 发、Windows 收](checks/INTEROP.md) 传输中强制结束发送进程，重连后复用 136 MiB，补传 120 MiB。这个 WSL 2 环境中的反向连接未成功。
+
 [和 rsync 比，谁传得更少？](checks/BASIS.md) 保留前半段后改末字节，rsync 在重复演示文件上只传 775,552 字节，低重复文件上传 134,223,232 字节。LanMend 两次都传 134,217,728 字节。
 
 双机接力 · [发送端步骤](https://zaki-zzz.github.io/LanMend/trial/?zh#sender) · [接收端步骤](https://zaki-zzz.github.io/LanMend/trial/?zh#receiver)
