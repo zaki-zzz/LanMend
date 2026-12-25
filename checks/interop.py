@@ -53,6 +53,35 @@ def guest(*args):
     return sp.check_output(WSL+list(args), timeout=60).decode().strip()
 
 
+def stop(proc, guest_side):
+    if guest_side:
+        if not proc.stdin.closed:
+            proc.stdin.write(b"x\n")
+            proc.stdin.close()
+    else:
+        proc.kill()
+    proc.wait(timeout=15)
+
+
+def interrupt(proc, guest_side, receiver, invite, target, env):
+    with sp.Popen([*receiver, "receive", target], stdin=sp.PIPE, env=env,
+                  stdout=sp.DEVNULL, stderr=sp.PIPE) as client:
+        try:
+            client.stdin.write(invite)
+            client.stdin.close()
+            for line in client.stderr:
+                fields = line.split()
+                if len(fields) == 2 and fields[0].isdigit() and int(fields[0]) >= HALF:
+                    stop(proc, guest_side)
+                    require(client.wait(timeout=65) != 0, "transfer finished before stop")
+                    require(not target.exists(), "incomplete output published")
+                    return int(fields[0])
+            raise ValueError("no checkpoint reached")
+        finally:
+            if client.poll() is None:
+                client.kill()
+
+
 def one(sender, receiver, src, target, address, method, env):
     # A Linux wrapper holds the sender until its stdin closes, so stopping
     # wsl.exe is never mistaken for stopping the guest-side application.
@@ -73,16 +102,29 @@ def one(sender, receiver, src, target, address, method, env):
                     proc.kill()
                     raise
             require(invite.count(b"#") == 2, "sender did not start")
+            if method == "interrupt":
+                return interrupt(proc, sender[0] == "wsl.exe", receiver, invite, target, env)
+            if receiver[0] == "wsl.exe" and method == "trial-pause":
+                # Test the advertised socket before sending the invitation.
+                port = int(invite.split(b"#")[0].split(b":")[-1])
+                probe = ("import socket,sys; s=socket.socket(); s.settimeout(6); "
+                         "print(s.connect_ex((sys.argv[1],int(sys.argv[2]))))")
+                status = guest("python3", "-c", probe, address, str(port))
+                print("Guest TCP connect_ex:", status, flush=True)
+                if status in ("11", "110", "111", "113"):
+                    return {"unreachable": int(status)}
+                require(status == "0", "guest TCP preflight failed")
             result = sp.run([*receiver, method, target], input=invite, env=env,
                             capture_output=True, timeout=145)
-            require(result.returncode == 0, "receiver failed during "+method)
+            if result.returncode:
+                categories = [k for k in ("timeout", "refused", "permission denied", "invalid invitation",
+                              "local IP required", "choose an unused destination", "database", "trial")
+                              if k.encode() in result.stderr.lower()]
+                raise ValueError(("receiver", method, result.returncode, categories))
             return json.loads(result.stdout)
         finally:
-            if sender[0] == "wsl.exe":
-                proc.stdin.close()
-            else:
-                proc.kill()
-            proc.wait(timeout=15)
+            if proc.poll() is None:
+                stop(proc, sender[0] == "wsl.exe")
 
 
 def trial(folder, windows, origin, ip):
@@ -107,7 +149,10 @@ def trial(folder, windows, origin, ip):
         require(got == expected, "receiver hash mismatch")
 
     install()
-    require(transfer("trial-pause") == {"state":"paused", "bytes":HALF}, "pause")
+    pause = transfer("trial-pause")
+    if "unreachable" in pause:
+        return pause
+    require(pause == {"state":"paused", "bytes":HALF}, "pause")
     if guest_receive:
         guest("test", "!", "-e", dst)
     else:
@@ -132,7 +177,16 @@ def trial(folder, windows, origin, ip):
                 target.rename(saved)
         rows.append(receipt)
     check(saved, EDITED)
-    return rows
+    result = dict(edit=rows[0], restore=rows[1])
+    if not guest_receive:
+        interrupted = folder/"interrupted"
+        observed = one(sender, receiver, src, interrupted, ip, "interrupt", env)
+        restored = one(sender, receiver, src, interrupted, ip, "resume", env)
+        require(restored["Sum"] == EXPECTED and observed <= restored["Reused"] < 2*HALF
+                and restored["Reused"]+restored["Received"] == 2*HALF, "invalid recovery")
+        check(interrupted, EXPECTED)
+        result.update(stopRequestedAfter=observed, recovery=restored)
+    return result
 
 
 def main():
@@ -168,6 +222,9 @@ def main():
             results["transfers"][origin] = rows
             Path("interop.json").write_bytes((json.dumps(results, indent=2)+"\n").encode())
             print(rows, flush=True)
+            if "unreachable" in rows:
+                print("::warning::Guest cannot open a TCP socket to the Windows sender. Reverse test skipped.")
+        require("recovery" in results["transfers"]["Ubuntu"], "no guest transfer")
 
 
 if __name__ == "__main__":
