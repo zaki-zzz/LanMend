@@ -17,6 +17,14 @@ For byte edits we preserved the source name, length and modification timestamp. 
 
 改字节的两组保持文件名、长度和修改时间相同。每次均独立核对新版本成品，随后移开成品、恢复原始源文件，再用旧接收端继续。六次恢复原件均复用 128 MiB、新收 128 MiB，两份成品校验通过。数字只计算文件内容。测试在同一台电脑上重开进程，不含传输期间修改文件。
 
+## Desktop builds · 桌面程序复测
+
+[Receipts / 逐次记录](versions-hosted.json) · [Beta 3 / 对照](https://github.com/zaki-zzz/LanMend/actions/runs/51814250316) · [Windows](https://github.com/zaki-zzz/LanMend/actions/runs/51815166173) · [Linux](https://github.com/zaki-zzz/LanMend/actions/runs/51815163273)
+
+On Windows and Ubuntu, each of the nine cells above reproduced the same payload and file SHA-256 using the published beta 3 archive for that OS and the desktop receiver built from [ed3b1a3](https://github.com/zaki-zzz/LanMend/commit/ed3b1a393b503cba63160fd1ee09b325916e2f26). All six returns per platform reused 128 MiB and verified the original and changed copies. We repeated the opt-in column on a local Windows host with the downloaded Windows binary. Its receipt matched the hosted run. Each transfer ran on loopback. No external testers are counted.
+
+Windows 与 Ubuntu 各复测表中九格，基线使用对应系统的第三版发布包，升级后的接收端为 ed3b1a3 的桌面构建。每格接收字节数和成品 SHA-256 都与表中实验相同。各平台六次切回原件均复用 128 MiB，原件和改动版校验通过。将云端 Windows 程序下载到本机重跑开启复用的一列，记录与云端一致。所有测试均在单机回环上完成。
+
 ## How to try it · 使用方法
 
 For one trusted transfer, select **Reuse matching blocks from older versions** or run **relay resume-updated OUTPUT** with the new invitation on standard input. The switch resets after starting. A sender may infer which blocks were skipped. Keep it off when that matters. The default receive and resume commands still restrict reuse to the same file digest.
