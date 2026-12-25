@@ -157,3 +157,19 @@ for (const [id,verify] of [["archive",verifyArchive],["sample",verifySample]]) {
     }
   };
 }
+
+function describeReceipt() {
+  const values = ["saved-count", "new-count"].map(id => get(id).value.trim());
+  if (values.includes("")) return status("ratio", "", "");
+  const [saved, fresh] = values.map(Number);
+  const total = 256 * MiB;
+  if (values.some(s => !/^\d{1,9}$/.test(s)) || saved + fresh !== total)
+    return status("ratio", "Enter whole bytes adding up to 268435456.", "请填写两个整数字节数，合计应为 268435456。", true);
+  if (!saved) return status("ratio", "100% received · Full transfer, zero reuse.", "新收 100% · 全量重传，复用为零。");
+  if (!fresh) return status("ratio", "0% received · All bytes reused.", "新收 0% · 全部复用。");
+  const rate = fresh * 100 / total;
+  const formatted = rate < 0.01 ? "<0.01" : rate > 99.99 ? ">99.99" : Number(rate.toFixed(2)).toString();
+  status("ratio", formatted + "% newly received · " + saved + " bytes reused.",
+    "新收 " + formatted + "% · 复用 " + saved + " 字节。");
+}
+for (const id of ["saved-count", "new-count"]) get(id).addEventListener("input", describeReceipt);

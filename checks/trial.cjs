@@ -48,6 +48,17 @@ async function check() {
         assert.match(await page.locator('#local').innerText(),lang==='en'?/Run local test/:/开始单机试跑/);
       }
     }
+    const ratio = page.locator('#ratio');
+    for (const [a,b,re] of [['0','268435456',/zero reuse/],['1','268435455',/>99.99%/],['268435456','0',/All bytes reused/],['0','-1',/whole bytes/],['1e2','268435356',/whole bytes/],['1','2',/whole bytes/],['134217728','134217728',/^50%/]]) {
+      await page.locator('#saved-count').fill(a);
+      await page.locator('#new-count').fill(b);
+      assert.match(await ratio.innerText(),re);
+    }
+    await page.locator('#language').click();
+    assert.match(await ratio.innerText(),/新收 50%/);
+    await page.locator('#language').click();
+    await page.locator('#new-count').fill('');
+    assert.equal(await ratio.textContent(),'');
     const action = page.locator('#first button').first();
     await action.click();
     await action.click();

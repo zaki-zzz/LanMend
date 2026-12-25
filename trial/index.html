@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>LanMend · Desktop trial</title>
-<link rel="stylesheet" href="trial.css?v=3">
-<script defer src="trial.js?v=beta3"></script>
+<link rel="stylesheet" href="trial.css?v=31">
+<script defer src="trial.js?v=beta3r1"></script>
 </head>
 <body>
 <header><a href="../">↖ LanMend</a><span>v0.1.0-beta.3</span><button id="language" lang="zh-CN">简体中文</button></header>
@@ -74,6 +74,16 @@
 <li data-zh="从点击继续到已校验计时。记录复用字节数是否大于零。自动暂停后正常应显示复用和新接收各 134217728 字节。再使用上方核对按钮，选择第二次收到的文件。">Time from resume to verification. Check whether reused bytes exceed zero. After a planned pause expect 134217728 bytes each for reuse and receipt. Use the sample check above again on the second file.</li>
 </ol>
 <div class="clock" id="second"></div>
+<div class="receipt">
+<h3 data-zh="这次续传又收了多少？">How much came over the network after restart?</h3>
+<p data-zh="校验通过后，填入第二次收据中的两个字节数。只在本页计算。">Once verified, enter both byte counts from the resumed 256 MiB transfer. They stay on this page.</p>
+<div class="numbers">
+<label><span data-zh="复用字节数">Reused bytes</span><input id="saved-count" inputmode="numeric" autocomplete="off" placeholder="134217728"></label>
+<label><span data-zh="新接收字节数">Newly received bytes</span><input id="new-count" inputmode="numeric" autocomplete="off" placeholder="134217728"></label>
+</div>
+<output id="ratio" for="saved-count new-count" role="status"></output>
+<small data-zh="正常自动暂停后，预期新收 50%。如果新收 100%，说明文件完整但从头传了一遍。">Expect 50% newly received after the guided pause. At 100%, a verified file was transferred in full.</small>
+</div>
 <p data-zh="停止分享，清空剪贴板，仅清理自己的测试目录。未完成的文件可能留下缓存，应用历史会保留本地路径。">Stop sharing, clear your clipboard and remove only your test folders. Incomplete transfers can leave cached data. App history keeps local paths.</p>
 </section>
 <section id="report">
