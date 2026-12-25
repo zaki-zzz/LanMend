@@ -1,4 +1,4 @@
-name: Beta 2 private bridge
+name: Beta 3 private bridge
 on: workflow_dispatch
 permissions:
   contents: read
@@ -14,7 +14,7 @@ jobs:
       - uses: actions/download-artifact@v5
         with:
           github-token: ${{ github.token }}
-          run-id: 51777119497
+          run-id: 51790987008
           name: linux-compat-amd64
           path: peer
       - name: Prepare a test image from the checked Linux build
