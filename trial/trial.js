@@ -1,24 +1,19 @@
 "use strict";
 const get = id => document.getElementById(id);
-const release = "https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.4/";
+const release = "https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.5/";
 const archives = [
   [
-    23528876,
-    "01b88b559ba1780e2d0f9e62e7094ee5255a4a86f570d3cc28071795b0c3789a",
+    23563906,
+    "0c007ba6b8f6aef19332d696adcd937a0a96077d73ea263812d98132ed01426a",
     "Windows x64"
   ],
   [
-    23468640,
-    "b993b56a845c027c5f2766b8708dd3ff360cf9e1864e6fff1f4421d23ef7dc8e",
-    "macOS arm64"
-  ],
-  [
-    23523926,
-    "a01edb6fcb0a3224d26dce7d5465a9aee7ed9c4da093edce42761cf350bdedaa",
+    23555317,
+    "5e97f0049f8b1362e72307d0328c5898e76310f0245290c9b4540da088641a51",
     "Linux x64 (glibc 2.35)"
   ]
 ];
-const oldRelease = release.replace("beta.4", "beta.1");
+const oldRelease = release.replace("beta.5", "beta.1");
 for (const a of document.querySelectorAll("[data-file]")) {
   a.href = (a.dataset.file.endsWith(".mp4") ? oldRelease : release) + a.dataset.file;
 }

@@ -14,7 +14,7 @@
 <script defer src="trial.js?v=beta4r1"></script>
 </head>
 <body>
-<header><a href="../">↖ LanMend</a><span>v0.1.0-beta.4</span><button id="language" lang="zh-CN">简体中文</button></header>
+<header><a href="../">↖ LanMend</a><span>v0.1.0-beta.5</span><button id="language" lang="zh-CN">简体中文</button></header>
 <main>
 <small data-zh="桌面版　/　断点续传实验">DESKTOP &nbsp; / &nbsp; RECOVERY TEST</small>
 <h1 data-zh="传到一半，重开接着传。">Stop halfway. Pick up where you left off.</h1>
@@ -29,10 +29,11 @@
 <p data-zh="安装包未签名，macOS 版未经公证。若系统拦截，请停止，保持防护开启。">Unsigned test builds. The Mac package is not notarized. If your OS blocks launch, stop and keep its protections on.</p>
 <nav class="downloads">
 <a data-file="LanMend-windows-amd64.zip">Windows <span>x64 · ZIP ↓</span></a>
-<a data-file="LanMend-macos-arm64.tar.gz">macOS <span>Apple silicon · TAR.GZ ↓</span></a>
+<a id="previous-mac" href="https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.4" data-zh="Mac 第四版 · 不含本次修复 ↗">Mac beta 4 · without this fix ↗</a>
 <a data-file="LanMend-linux-amd64.tar.gz">Linux <span>x64 · glibc 2.35 ↓</span></a>
 </nav>
-<p data-zh="解压前，选择刚下载的压缩包，核对其 SHA-256。此步骤核对下载内容，不验证发行者身份。">Before extracting, select the downloaded archive to compare its SHA-256 with the release. This checks the download, not the publisher's identity.</p>
+<p data-zh="下方校验器和反馈表用于第五版 Windows 与 Linux。Mac 请用第四版发布页的校验文件与表单。">The checker and feedback forms below cover beta 5 on Windows and Linux. For Mac use the checksums and forms on the beta 4 release page.</p>
+<p data-zh="Ubuntu 22.04 需桌面 OpenGL 和 libwayland-client0。">Ubuntu 22.04 needs desktop OpenGL and libwayland-client0.</p>\n<p data-zh="解压前，选择刚下载的压缩包，核对其 SHA-256。此步骤核对下载内容，不验证发行者身份。">Before extracting, select the downloaded archive to compare its SHA-256 with the release. This checks the download, not the publisher's identity.</p>
 <label class="picker"><input type="file" id="archive" accept=".zip,.gz"><span data-zh="核对安装包">Check archive</span></label> <a class="text" data-file="SHA256SUMS.txt">SHA256SUMS.txt ↗</a>
 <output id="archive-status" for="archive" role="status"></output>
 <p data-zh="核对相符后，解压至新的私人文件夹，打开 Relay（Windows 为 Relay.exe）。界面右上角可切换中文。">After a match, extract to a new private folder. Launch Relay (Relay.exe on Windows). Use the language switch in the app if needed.</p>
@@ -41,17 +42,17 @@
 <p data-zh="留出 256 MiB 临时空间。在应用中点「单机试跑 → 开始单机试跑」。程序会传输 64 MiB 样本，过半后自动中断，再连接并校验。无需选择文件。">Leave 256 MiB free in temporary storage. In Relay choose Try locally → Run local test. Relay generates a 64 MiB sample, interrupts the transfer near halfway, reconnects and verifies the file.</p>
 <strong data-zh="看结果：复用量 + 新接收量 = 64 MiB，且显示已校验。">Look for Verified and two positive counts adding up to 64 MiB.</strong>
 <p data-zh="结果留在本机。自愿反馈会公开显示 GitHub 账号。">Results stay local. Optional feedback shows your GitHub account publicly.</p>
-<a class="button" href="https://github.com/zaki-zzz/LanMend/issues/new?template=local4.yml" data-zh="反馈单机结果 ↗">Report local result ↗</a>
+<a class="button" href="https://github.com/zaki-zzz/LanMend/issues/new?template=local5.yml" data-zh="反馈单机结果 ↗">Report local result ↗</a>
 <a class="text" href="#lan" data-zh="试试两台电脑 ↓">Try two computers ↓</a></div>
 <div class="launch">
 <strong data-zh="应用打不开？">App won't open?</strong>
 <p data-zh="请保持系统防护开启。若没能尝试传输，只需选择平台和启动问题。提交完全自愿，GitHub 会公开显示账号。">Keep system protections on. If you could not try a transfer, you can report the platform and problem. Participation is optional and GitHub shows your account publicly.</p>
-<a href="https://github.com/zaki-zzz/LanMend/issues/new?template=launch4.yml" data-zh="反馈启动问题 · 仅两项选择 ↗">Report a launch problem · Two choices ↗</a>
+<a href="https://github.com/zaki-zzz/LanMend/issues/new?template=launch5.yml" data-zh="反馈启动问题 · 仅两项选择 ↗">Report a launch problem · Two choices ↗</a>
 </div>
-<p data-zh="下方视频演示第一版的手动退出流程。新版也可在指定位置自动暂停。">The videos show manual exit in beta 1. Beta 4 also offers a planned pause.</p>
+<p data-zh="下方视频演示第一版的手动退出流程。新版也可在指定位置自动暂停。">The videos show manual exit in beta 1. Beta 5 also offers a planned pause.</p>
 <div class="videos"><a data-file="LanMend-en-zh.mp4">48 s · English ↓</a><a data-file="LanMend-zh-en.mp4">48 秒 · 中文教程 ↓</a></div>
 </section>
-<p><a href="#updated" data-zh="第四版 · 尝试改一个字节 →">Beta 4 · Try a one-byte change →</a></p>
+<p><a href="#updated" data-zh="第五版 · 尝试改一个字节 →">Beta 5 · Try a one-byte change →</a></p>
 <div id="lan">
 <h2 data-zh="双机重启 · 约 10–15 分钟">Two computers · 10–15 minutes</h2>
 <p data-zh="两端分别选好角色，只传下方的 256 MiB 样本。">Choose one role on each computer. Transfer only the 256 MiB sample below.</p>
@@ -114,7 +115,7 @@
 </section>
 <section id="updated">
 <h2 data-zh="可选实验 · 暂停后改一个字节">Optional trial · Change one byte during a pause</h2>
-<p data-zh="单独做一轮，双方使用第四版。接收端预留 2 GiB。只与可信发送方测试，对方可能推测哪些块已存在。">Run a separate round with beta 4 on both computers and 2 GiB free on the receiver. Use a trusted sender who may infer which blocks are already present.</p>
+<p data-zh="单独做一轮，双方使用第五版。接收端预留 2 GiB。只与可信发送方测试，对方可能推测哪些块已存在。">Run a separate round with beta 5 on both computers and 2 GiB free on the receiver. Use a trusted sender who may infer which blocks are already present.</p>
 <ol>
 <li data-zh="发送上面的原样本，接收端选新路径 C，勾选「仅试用」。暂停在 128 MiB 后关闭两端。">Share the original sample above. Receive at a fresh path C with Trial only selected. Close both apps at the 128 MiB pause.</li>
 <li data-zh="发送端用下面的按钮另存只改首字节的版本。重开应用，分享改动版，私发新邀请。">Save a separate copy with just the first byte changed using the button below. Reopen Relay, share the edited copy and send the new invitation privately.</li>
@@ -127,12 +128,12 @@
 <output id="changed-status" role="status"></output>
 <p data-zh="本轮单独记录。不要填入原样本的双机反馈。">Keep this round separate from the unchanged-file trial below.</p>
 <small data-zh="GitHub 会公开显示账号。只填选项，勿附文件名、日志或邀请。">GitHub shows your account publicly. Choose options only. Omit filenames, logs and invitations.</small>
-<a class="button" href="https://github.com/zaki-zzz/LanMend/issues/new?template=edit4.yml" data-zh="自愿公开反馈 · 改动版 ↗">Optional public edit report ↗</a>
+<a class="button" href="https://github.com/zaki-zzz/LanMend/issues/new?template=edit5.yml" data-zh="自愿公开反馈 · 改动版 ↗">Optional public edit report ↗</a>
 </section>
 <section id="report">
 <h2 data-zh="自愿公开反馈">Optional public feedback</h2>
 <p data-zh="网页核对只在本机进行，不上传文件或计时。刷新页面会清空记录。GitHub 会公开显示账号。仅在同意汇总结果时手动提交一份反馈，请勿提供邀请、地址、文件名、日志或截图。">Checks stay in your browser. Files and times are never uploaded. Reloading clears the timers. GitHub displays your account publicly. If you consent to aggregate reporting, submit one result manually. Omit invitations, addresses, filenames, logs and screenshots.</p>
-<a class="button" href="https://github.com/zaki-zzz/LanMend/issues/new?template=trial4.yml" data-zh="第四版 GitHub 反馈表 ↗">Beta 4 feedback ↗</a>
+<a class="button" href="https://github.com/zaki-zzz/LanMend/issues/new?template=trial5.yml" data-zh="第五版 GitHub 反馈表 ↗">Beta 5 feedback ↗</a>
 <a class="text" href="https://github.com/zaki-zzz/LanMend/issues/new?template=trial.yml" data-zh="第一版反馈 ↗">Beta 1 feedback ↗</a>
 </section>
 </main>

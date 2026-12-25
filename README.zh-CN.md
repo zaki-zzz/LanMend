@@ -1,8 +1,12 @@
 # LanMend · 关掉两端，重开接着传
 
-[English](README.md) · [下载第四版](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.4) · [交互试用](https://zaki-zzz.github.io/LanMend/trial/?zh) · [文字步骤](TESTING.md)
+**Beta 5 · Windows x64 + Linux x64** · [Mac arm64 still uses beta 4 / Mac 仍为第四版](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.4). The assembly fix requires a beta 5 receiver. 接收端需要第五版才能使用组装恢复修复。
 
-**暂停后源文件改了** · 第四版接收端可勾选“复用旧版本中内容相同的分块”，也可执行 `relay resume-updated 输出路径`。仅对可信发送方启用，对方可能通过未请求的分块推测你已有的内容。使用原来的保存路径，目标文件名要空着。发送端可以继续用第三版。[原理与实测](checks/VERSIONS.md)
+[English](README.md) · [下载第五版](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.5) · [交互试用](https://zaki-zzz.github.io/LanMend/trial/?zh) · [文字步骤](TESTING.md)
+
+**组装到一半意外退出？** 第五版重新接收同一个文件时，会核对并清理自己登记的组装残件。原分块继续使用。请保持保存路径不变，预留两份文件的空间。[两次强制退出实测](checks/ASSEMBLY.md)
+
+**暂停后源文件改了** · 第五版接收端可勾选“复用旧版本中内容相同的分块”，也可执行 `relay resume-updated 输出路径`。仅对可信发送方启用，对方可能通过未请求的分块推测你已有的内容。使用原来的保存路径，目标文件名要空着。发送端可以继续用第三版。[原理与实测](checks/VERSIONS.md)
 
 [Ubuntu 与 Windows 双向实测](checks/INTEROP.md) 传输时强制结束发送进程，两个方向重连后都复用 136 MiB，补传 120 MiB。Windows 发送时，云端测试机需要临时允许 WSL 2 虚拟机连接。
 
@@ -18,9 +22,9 @@
 
 ## 先看一次恢复
 
-- **一台电脑**　打开 Relay，在右上角切到中文，进入“单机试跑”，点击“开始单机试跑”。预留 256 MiB 临时空间。应用生成 64 MiB 样本，传到约一半时中断，再用新邀请恢复并校验。复用量与新收量相加应为 64 MiB。完成或取消后自动清理，强制退出可能留下临时文件。[单机反馈](https://github.com/zaki-zzz/LanMend/issues/new?template=local4.yml)
-- **两台电脑**　在向导里生成 256 MiB 样本。先完整传一次。第二次换一个空目标路径，在接收端勾选试用暂停。传到 128 MiB 后重开双方应用，用新邀请继续第二次传输。缓存完好时预期各有 128 MiB 复用和新收。[双机反馈](https://github.com/zaki-zzz/LanMend/issues/new?template=trial4.yml)
-- **打不开应用**　预览包未签名，macOS 包未经公证。系统拦截请保留防护。[启动反馈](https://github.com/zaki-zzz/LanMend/issues/new?template=launch4.yml)
+- **一台电脑**　打开 Relay，在右上角切到中文，进入“单机试跑”，点击“开始单机试跑”。预留 256 MiB 临时空间。应用生成 64 MiB 样本，传到约一半时中断，再用新邀请恢复并校验。复用量与新收量相加应为 64 MiB。完成或取消后自动清理，强制退出可能留下临时文件。[单机反馈](https://github.com/zaki-zzz/LanMend/issues/new?template=local5.yml)
+- **两台电脑**　在向导里生成 256 MiB 样本。先完整传一次。第二次换一个空目标路径，在接收端勾选试用暂停。传到 128 MiB 后重开双方应用，用新邀请继续第二次传输。缓存完好时预期各有 128 MiB 复用和新收。[双机反馈](https://github.com/zaki-zzz/LanMend/issues/new?template=trial5.yml)
+- **打不开应用**　预览包未签名，macOS 包未经公证。系统拦截请保留防护。[启动反馈](https://github.com/zaki-zzz/LanMend/issues/new?template=launch5.yml)
 
 试跑不会自动上报。GitHub 反馈会公开账号和选项，请勿附带邀请、路径或日志。
 
@@ -38,7 +42,7 @@
 
 发送端按 4 MiB 分块预计算摘要。接收方重查旧块，仅下载缺失和损坏的块，组装并校验整份文件。完成后通过硬链接发布，目标文件须不存在，所在文件系统须支持硬链接。
 
-## 编译与脚本
+Ubuntu 22.04 x64 需要桌面 OpenGL 库和 Wayland 客户端运行库（libwayland-client0）。\n\n## 编译与脚本
 
 使用 Go 1.27.5、C 编译器和工作流中的 Fyne 依赖。桌面版运行 `go build -o relay .`，命令行版运行 `go build -tags cli -o relay-cli .`。用 `go test ./...` 运行测试。macOS 的 [兼容构建](.github/workflows/mac-window.yml) 在独立模块中先试原像素格式，再试兼容格式。
 

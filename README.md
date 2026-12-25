@@ -1,8 +1,12 @@
 # LanMend · Relay desktop preview
 
+**Beta 5 · Windows x64 + Linux x64** · [Mac arm64 still uses beta 4 / Mac 仍为第四版](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.4). The assembly fix requires a beta 5 receiver. 接收端需要第五版才能使用组装恢复修复。
+
 [简体中文](README.zh-CN.md) · [English guide](TESTING.md)
 
-**When the source changes during a pause** · In beta 4, select **Reuse matching blocks from older versions** for this transfer or use `relay resume-updated OUTPUT`. Use it only with a trusted sender who may infer which blocks you have. The destination must be unused and match the earlier path. Beta 3 can send to this receiver. [How it works and what we measured](checks/VERSIONS.md)
+**Quit halfway through final assembly?** Beta 5 checks and removes its interrupted working copy on retry. Keep the original destination and allow space for two copies. [See the two-crash test](checks/ASSEMBLY.md)
+
+**When the source changes during a pause** · In beta 5, select **Reuse matching blocks from older versions** for this transfer or use `relay resume-updated OUTPUT`. Use it only with a trusted sender who may infer which blocks you have. The destination must be unused and match the earlier path. Beta 3 can send to this receiver. [How it works and what we measured](checks/VERSIONS.md)
 
 [Ubuntu ↔ Windows](checks/INTEROP.md) After a forced sender exit, both receivers reused 136 MiB and fetched 120 MiB. Sending from Windows required a temporary inbound rule for the WSL 2 guest on the test runner.
 
@@ -24,17 +28,17 @@ Choose your role, then copy the guide link for the other computer. Send the Rela
 
 The interactive guide can generate and check a disposable 256 MiB file in your browser, without Python. It also compares the release archive checksum and times both attempts locally. Feedback is voluntary and public. Never put invitations or logs in the form.
 
-**Can't open the app?** Keep OS protections on. If you never reached a transfer, [report a launch problem · 无法启动](https://github.com/zaki-zzz/LanMend/issues/new?template=launch4.yml). Two choices and consent. Your GitHub account will be visible.
+**Can't open the app?** Keep OS protections on. If you never reached a transfer, [report a launch problem · 无法启动](https://github.com/zaki-zzz/LanMend/issues/new?template=launch5.yml). Two choices and consent. Your GitHub account will be visible.
 
-Beta 4 targets Ubuntu 22.04 x64 with desktop OpenGL libraries. For beta 1 on Ubuntu 22.04, use only the glibc235 archive and its separate checksum.
+Beta 5 targets Ubuntu 22.04 x64 with desktop OpenGL and the Wayland client runtime (libwayland-client0). For beta 1 on Ubuntu 22.04, use only the glibc235 archive and its separate checksum.
 
 ## One computer · 单机试跑
 
-Open the verified beta 4 app. Choose **Try locally → Run local test**. Keep 256 MiB free in temporary storage. Relay creates a 64 MiB sample and interrupts its own loopback transfer near halfway. It starts a new session, checks saved blocks and verifies the finished file. The two byte counts should add up to 64 MiB. No personal file, LAN peer or invitation is required. The app removes its temporary folder on completion or cancellation. Force-quitting can leave temporary files. No results are sent automatically.
+Open the verified beta 5 app. Choose **Try locally → Run local test**. Keep 256 MiB free in temporary storage. Relay creates a 64 MiB sample and interrupts its own loopback transfer near halfway. It starts a new session, checks saved blocks and verifies the finished file. The two byte counts should add up to 64 MiB. No personal file, LAN peer or invitation is required. The app removes its temporary folder on completion or cancellation. Force-quitting can leave temporary files. No results are sent automatically.
 
-打开已核对的第四版应用，选择 **单机试跑 → 开始单机试跑**，预留 256 MiB 临时空间。程序用 64 MiB 临时样本在本机传输，过半后模拟中断，重新连接、检查分块并校验。复用量与新接收量之和应为 64 MiB。无需私人文件或第二台设备。完成或取消后清理临时文件，强制退出可能留下文件。不会自动上传结果。
+打开已核对的第五版应用，选择 **单机试跑 → 开始单机试跑**，预留 256 MiB 临时空间。程序用 64 MiB 临时样本在本机传输，过半后模拟中断，重新连接、检查分块并校验。复用量与新接收量之和应为 64 MiB。无需私人文件或第二台设备。完成或取消后清理临时文件，强制退出可能留下文件。不会自动上传结果。
 
-[Optional local report · 自愿反馈单机结果](https://github.com/zaki-zzz/LanMend/issues/new?template=local4.yml). GitHub displays your account publicly. This test covers one machine only. Keep LAN trials separate. GitHub 会公开显示账号，单机结果与双机试用分开统计。
+[Optional local report · 自愿反馈单机结果](https://github.com/zaki-zzz/LanMend/issues/new?template=local5.yml). GitHub displays your account publicly. This test covers one machine only. Keep LAN trials separate. GitHub 会公开显示账号，单机结果与双机试用分开统计。
 
 ## Guided restart test
 

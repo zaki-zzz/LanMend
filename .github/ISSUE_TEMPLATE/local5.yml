@@ -1,0 +1,31 @@
+name: Beta 5 local test · 第五版单机试跑
+description: One computer only. 单机结果独立统计。账号和反馈将公开。
+title: "[Local] v0.1.0-beta.5"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For the **Try locally** tab only. Keep the default title. GitHub displays your account in public. Do not include logs, invitations or screenshots. If you also used two computers, submit a separate [transfer report](https://github.com/zaki-zzz/LanMend/issues/new?template=trial5.yml).
+
+        仅限“单机试跑”。请保留原标题，GitHub 会公开显示账号。请勿提供日志、邀请或截图。另做了双机测试请使用上面的双机表单。
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Consent / 同意
+      options:
+        - label: I agree to aggregate reporting of these public results / 同意汇总
+          required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: System / 平台
+      options: ["Windows","macOS","Linux"]
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Local result / 单机结果
+      options: ["Verified with reuse / 已校验并复用","Incomplete / 未完成","Stopped myself / 主动停止"]
+    validations:
+      required: true
