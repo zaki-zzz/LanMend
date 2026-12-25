@@ -311,12 +311,14 @@ func receiveWith(ctx context.Context, code, path string, progress func(int64, in
 	if trial {
 		return out, errTrialPaused
 	}
-	tmp, e := os.CreateTemp(dir, "assemble-")
+	tmp, e := startAssembly(db, dir, nonce)
 	if e != nil {
 		return out, e
 	}
-	defer os.Remove(tmp.Name())
-	defer tmp.Close()
+	defer func() {
+		finishAssembly(db, tmp, nonce)
+		os.Remove(dir) // only when empty
+	}()
 	h := sha256.New()
 	for i := range m.Blocks {
 		if ctx.Err() != nil {
@@ -341,14 +343,15 @@ func receiveWith(ctx context.Context, code, path string, progress func(int64, in
 	if e = tmp.Close(); e != nil {
 		return out, e
 	}
+	if !tmp.unchanged() {
+		return out, errors.New("assembly file changed")
+	}
 	if e = os.Link(tmp.Name(), path); e != nil {
 		return out, e
 	}
 	for i := range m.Blocks {
 		os.Remove(filepath.Join(dir, strconv.Itoa(i)))
 	}
-	os.Remove(tmp.Name())
-	os.Remove(dir)
 	return out, nil
 }
 func fetch(target string, n int64, sum string, load func() ([]byte, error)) (bool, error) {

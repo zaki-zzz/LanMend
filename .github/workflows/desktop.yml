@@ -40,6 +40,7 @@ jobs:
           ./desktop/relay.exe doctor --json
           ./desktop/relay.exe benchmark --json
           python checks/rehearsal.py desktop/relay.exe
+          python checks/assembly.py desktop/relay.exe
           python restart.py desktop/relay.exe 100:both 100:changed 100:paired 100:flip
       - name: Compare beta 3 to this receiver with and without cross-version reuse
         if: runner.os == 'Windows'

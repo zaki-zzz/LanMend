@@ -42,6 +42,7 @@ jobs:
           ./desktop/relay doctor --json
           ./desktop/relay benchmark --json
           python3 checks/rehearsal.py desktop/relay
+          python3 checks/assembly.py desktop/relay
           python3 restart.py desktop/relay 100:both 100:changed 100:paired 100:flip
           cd desktop
           sha256sum relay > relay.sha256
