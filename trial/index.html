@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>LanMend · Desktop trial</title>
 <link rel="stylesheet" href="trial.css">
-<script defer src="trial.js"></script>
+<script defer src="trial.js?v=glibc235"></script>
 </head>
 <body>
 <header><a href="../">↖ LanMend</a><span>v0.1.0-beta.1</span><button id="language" lang="zh-CN">简体中文</button></header>
@@ -23,10 +23,10 @@
 <nav class="downloads">
 <a data-file="LanMend-windows-amd64.zip">Windows <span>x64 · ZIP ↓</span></a>
 <a data-file="LanMend-macos-arm64.tar.gz">macOS <span>Apple silicon · TAR.GZ ↓</span></a>
-<a data-file="LanMend-linux-amd64.tar.gz">Linux <span>x64 · TAR.GZ ↓</span></a>
+<a data-file="LanMend-linux-amd64-glibc235.tar.gz">Linux <span>x64 · glibc 2.35 ↓</span></a>
 </nav>
 <p data-zh="解压前，选择刚下载的压缩包，核对其 SHA-256。此步骤核对下载内容，不验证发行者身份。">Before extracting, select the downloaded archive to compare its SHA-256 with the release. This checks the download, not the publisher's identity.</p>
-<label class="picker"><input type="file" id="archive" accept=".zip,.gz"><span data-zh="核对安装包">Check archive</span></label> <a class="text" data-file="SHA256SUMS.txt">SHA256SUMS.txt ↗</a>
+<label class="picker"><input type="file" id="archive" accept=".zip,.gz"><span data-zh="核对安装包">Check archive</span></label> <a class="text" data-file="SHA256SUMS.txt">Windows / macOS · SHA256SUMS.txt ↗</a> <a class="text" data-file="LanMend-linux-amd64-glibc235.tar.gz.sha256">Linux · SHA-256 ↗</a>
 <output id="archive-status" for="archive" role="status"></output>
 <p data-zh="核对相符后，解压至新的私人文件夹，打开 Relay（Windows 为 Relay.exe）。界面右上角可切换中文。">After a match, extract to a new private folder. Launch Relay (Relay.exe on Windows). Use the language switch in the app if needed.</p>
 <div class="videos"><a data-file="LanMend-en-zh.mp4">48 s · English ↓</a><a data-file="LanMend-zh-en.mp4">48 秒 · 中文教程 ↓</a></div>

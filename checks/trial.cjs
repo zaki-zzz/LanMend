@@ -27,7 +27,12 @@ async function check() {
     assert(requests.every(s=>s.startsWith('file:')));
     const before = requests.length;
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
-    assert.equal(await page.locator('[data-file]').count(),6);
+    assert.equal(await page.locator('[data-file]').count(),7);
+    const linux = 'LanMend-linux-amd64-glibc235.tar.gz';
+    for (const file of [linux, linux + '.sha256']) {
+      const url = await page.locator('[data-file="' + file + '"]').getAttribute('href');
+      assert.equal(url, 'https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.1/' + file);
+    }
     for (const width of [1080,375]) {
       await page.setViewportSize({width,height:810});
       for (const lang of ['zh-CN','en']) {

@@ -6,6 +6,8 @@ Send one file or a folder snapshot to a trusted peer on a private IPv4 network. 
 
 The interactive guide can generate and check a disposable 256 MiB file in your browser, without Python. It also compares the release archive checksum and times both attempts locally. Feedback is voluntary and public. Never put invitations or logs in the form.
 
+On Ubuntu 22.04 x64, choose [the glibc 2.35 package](https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.1/LanMend-linux-amd64-glibc235.tar.gz) and its [separate checksum](https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.1/LanMend-linux-amd64-glibc235.tar.gz.sha256). The original beta Linux archive needs GLIBC_2.38. Both builds use the same source and need desktop OpenGL libraries. [Automated checks](https://github.com/zaki-zzz/LanMend/actions/runs/51773055533) cover virtual displays and local transfers.
+
 ## Desktop
 
 Open Relay.exe on Windows. Toggle English or 简体中文 from the header when idle. On Send select a file and the LAN IP for the receiving computer to reach. Start sharing, copy the invitation and deliver it privately. The invitation is a bearer credential valid while the sender runs, at most one hour. On Receive select a folder, edit the complete target file path, paste the invitation and choose Receive / resume. Never paste invitations into issue reports. Stop sharing when finished.

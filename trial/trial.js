@@ -4,7 +4,8 @@ const release = "https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-be
 const archives = [
   [23452825, "cf87fe715492a9574b0cf971ac81a7df9722bb9a543300ff28f14370290063c0", "Windows x64"],
   [23399639, "b251a3993ca4feed72f674637f4d3073c478b7841e5b123528e7f7dd7253ba00", "macOS arm64"],
-  [23304652, "e1fcce6e46fca4ec2aeb6aacb7a7421afe320763b3188fea79042a2924ba8132", "Linux x64"]
+  [23304652, "e1fcce6e46fca4ec2aeb6aacb7a7421afe320763b3188fea79042a2924ba8132", "Linux x64 (original, GLIBC_2.38)"],
+  [23311876, "15556fa4ad7e6dc78c664d07a11fe417a917a33e42dcd4c72ce097b44ba898a7", "Linux x64 (glibc 2.35)"]
 ];
 for (const a of document.querySelectorAll("[data-file]")) a.href = release + a.dataset.file;
 
