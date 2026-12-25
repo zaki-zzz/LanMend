@@ -2,6 +2,8 @@
 
 [双机快测](https://zaki-zzz.github.io/LanMend/trial/?zh&quick) · 只传一个 256 MiB 样本。传到一半自动暂停时退出两端应用，重开后看看还要传多少。接收端保留指南网页，用第 02 步给出的文件名保存。只有重新开始测试时才点「另开一轮」。
 
+**文件名没错，复用却是零？** 打开历史，再核对一下文件夹。[查看四种路径情形的独立流量实测](checks/DESTINATIONS.md)
+
 **Windows + Linux** · SHA256SUMS.txt　**Mac arm64** · SHA256SUMS-macos.txt
 
 [English](README.md) · [下载第五版](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.5) · [交互试用](https://zaki-zzz.github.io/LanMend/trial/?zh) · [文字步骤](TESTING.md)

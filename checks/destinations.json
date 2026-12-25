@@ -1,0 +1,203 @@
+{
+  "run": "https://github.com/zaki-zzz/LanMend/actions/runs/51861022378",
+  "commit": "d3e9626892fa9febc0f64eaf6f596bb2ae5572ce",
+  "measurements": [
+    {
+      "source": "local-edge",
+      "observation": {
+        "archive": "0c007ba6b8f6aef19332d696adcd937a0a96077d73ea263812d98132ed01426a",
+        "checkpoint_blocks": 32,
+        "executable": "abbb6ad1ef39d1f4e462f1c610dc866aaa137a6c3de16ba9bae1e90f39649da6",
+        "loopback_tcp_bytes": {
+          "control_pause": {
+            "down": 134428271,
+            "up": 25133
+          },
+          "folder": {
+            "down": 268849697,
+            "up": 48487
+          },
+          "name": {
+            "down": 268835833,
+            "up": 35575
+          },
+          "original": {
+            "down": 134426505,
+            "up": 23529
+          },
+          "pause": {
+            "down": 134424739,
+            "up": 21905
+          },
+          "repair": {
+            "down": 138617754,
+            "up": 15633
+          }
+        },
+        "machine": "AMD64",
+        "paused": 134217728,
+        "platform": "Windows",
+        "receipts": {
+          "folder": {
+            "received": 268435456,
+            "reused": 0
+          },
+          "name": {
+            "received": 268435456,
+            "reused": 0
+          },
+          "original": {
+            "received": 134217728,
+            "reused": 134217728
+          },
+          "repair": {
+            "received": 138412032,
+            "reused": 130023424
+          }
+        },
+        "sample": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+        "tag": "v0.1.0-beta.5",
+        "verified_destinations": 4,
+        "browser": "159.0.4402.78",
+        "ui": {
+          "repair": "other-after-simulated-confirmation",
+          "folder": "no-reuse",
+          "name": "filename-mismatch",
+          "original": "128+128-after-simulated-confirmation"
+        }
+      }
+    },
+    {
+      "source": "paths-Linux",
+      "zip": "sha256:53f16d889001a39f2c76eda2d37da74a91d62fd26739c1d85e8aad4880e0f3f4",
+      "observation": {
+        "archive": "5e97f0049f8b1362e72307d0328c5898e76310f0245290c9b4540da088641a51",
+        "checkpoint_blocks": 32,
+        "executable": "71e5cf964fa00c0c1fa4fb241c9cb314bbd374b52ebf79f0f1e6c0cb9ebe12a3",
+        "loopback_tcp_bytes": {
+          "control_pause": {
+            "down": 134426505,
+            "up": 23552
+          },
+          "folder": {
+            "down": 268839629,
+            "up": 38868
+          },
+          "name": {
+            "down": 268837863,
+            "up": 37254
+          },
+          "original": {
+            "down": 134422973,
+            "up": 20334
+          },
+          "pause": {
+            "down": 134419441,
+            "up": 17096
+          },
+          "repair": {
+            "down": 138619520,
+            "up": 17281
+          }
+        },
+        "machine": "x86_64",
+        "paused": 134217728,
+        "platform": "Linux",
+        "receipts": {
+          "folder": {
+            "received": 268435456,
+            "reused": 0
+          },
+          "name": {
+            "received": 268435456,
+            "reused": 0
+          },
+          "original": {
+            "received": 134217728,
+            "reused": 134217728
+          },
+          "repair": {
+            "received": 138412032,
+            "reused": 130023424
+          }
+        },
+        "sample": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+        "tag": "v0.1.0-beta.5",
+        "verified_destinations": 4,
+        "browser": "161.0.8219.4",
+        "ui": {
+          "repair": "other-after-simulated-confirmation",
+          "folder": "no-reuse",
+          "name": "filename-mismatch",
+          "original": "128+128-after-simulated-confirmation"
+        }
+      }
+    },
+    {
+      "source": "paths-Windows",
+      "zip": "sha256:c3d40216177a9e6ad2caa8797f26b86bbfd2fab7033d6baed697b6670cd69375",
+      "observation": {
+        "archive": "0c007ba6b8f6aef19332d696adcd937a0a96077d73ea263812d98132ed01426a",
+        "checkpoint_blocks": 32,
+        "executable": "abbb6ad1ef39d1f4e462f1c610dc866aaa137a6c3de16ba9bae1e90f39649da6",
+        "loopback_tcp_bytes": {
+          "control_pause": {
+            "down": 134414143,
+            "up": 12254
+          },
+          "folder": {
+            "down": 268816671,
+            "up": 17886
+          },
+          "name": {
+            "down": 268816539,
+            "up": 17886
+          },
+          "original": {
+            "down": 134408845,
+            "up": 7422
+          },
+          "pause": {
+            "down": 134414011,
+            "up": 12254
+          },
+          "repair": {
+            "down": 138610558,
+            "up": 9211
+          }
+        },
+        "machine": "AMD64",
+        "paused": 134217728,
+        "platform": "Windows",
+        "receipts": {
+          "folder": {
+            "received": 268435456,
+            "reused": 0
+          },
+          "name": {
+            "received": 268435456,
+            "reused": 0
+          },
+          "original": {
+            "received": 134217728,
+            "reused": 134217728
+          },
+          "repair": {
+            "received": 138412032,
+            "reused": 130023424
+          }
+        },
+        "sample": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+        "tag": "v0.1.0-beta.5",
+        "verified_destinations": 4,
+        "browser": "161.0.8219.4",
+        "ui": {
+          "repair": "other-after-simulated-confirmation",
+          "folder": "no-reuse",
+          "name": "filename-mismatch",
+          "original": "128+128-after-simulated-confirmation"
+        }
+      }
+    }
+  ]
+}
