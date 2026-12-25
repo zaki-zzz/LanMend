@@ -1,5 +1,7 @@
 """Windows host and disposable Ubuntu WSL2 guest. No invitation or paths in output."""
+from contextlib import contextmanager, nullcontext
 import hashlib
+import uuid
 import io
 import ipaddress
 import json
@@ -63,6 +65,55 @@ def stop(proc, guest_side):
     proc.wait(timeout=15)
 
 
+@contextmanager
+def guest_access(program, host, invite, probes):
+    """Limit an inbound test to this process image, guest and socket on hosted CI."""
+    require(os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted" and
+            os.environ.get("GITHUB_ACTIONS") == "true" and
+            os.environ.get("LANMEND_PAIR_CI") == "1", "hosted CI only")
+    addr, port = invite.split(b"#", 1)[0].decode().rsplit(":", 1)
+    peer = json.loads(guest("ip", "-j", "route", "get", host))[0]["prefsrc"]
+    require(addr == host and 1024 <= int(port) <= 65535 and host != peer, "bad endpoint")
+    for ip in (host, peer):
+        a = ipaddress.IPv4Address(ip)
+        require(a.is_private and not a.is_loopback and not a.is_unspecified, "expected private VM")
+    probe = ("import socket,sys; s=socket.socket(); s.settimeout(5); "
+             "print(s.connect_ex((sys.argv[1],int(sys.argv[2]))))")
+
+    def measure(label):
+        sample[label] = int(guest("python3", "-c", probe, host, port))
+        print("Guest TCP", label, sample[label], flush=True)
+        return sample[label]
+
+    sample = {}
+    probes.append(sample)
+    if measure("default") == 0:
+        yield
+        return
+
+    env = dict(os.environ, PAIR_EXE=str(program.resolve()), PAIR_IP=host, PAIR_PORT=port,
+               PAIR_GUEST=peer, PAIR_RULE="LanMend-Test-"+uuid.uuid4().hex)
+
+    def policy(script):
+        sp.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
+                "$ErrorActionPreference='Stop'; " + script], env=env, check=True, timeout=50)
+
+    try:
+        policy("New-NetFirewallRule -Name $env:PAIR_RULE -DisplayName $env:PAIR_RULE "
+               "-Direction Inbound -Action Allow -Program $env:PAIR_EXE -Protocol TCP "
+               "-LocalAddress $env:PAIR_IP -LocalPort $env:PAIR_PORT "
+               "-RemoteAddress $env:PAIR_GUEST | Out-Null")
+        require(measure("scoped") == 0, "guest TCP still unreachable")
+        yield
+    finally:
+        policy("Remove-NetFirewallRule -Name $env:PAIR_RULE; "
+               "if (Get-NetFirewallRule -Name $env:PAIR_RULE -ErrorAction SilentlyContinue) "
+               "{ throw 'temporary rule still present' }")
+        sample["removed"] = True
+        if len(probes) == 1:
+            measure("afterRemoval")
+
+
 def interrupt(proc, guest_side, receiver, invite, target, env):
     with sp.Popen([*receiver, "receive", target], stdin=sp.PIPE, env=env,
                   stdout=sp.DEVNULL, stderr=sp.PIPE) as client:
@@ -74,7 +125,10 @@ def interrupt(proc, guest_side, receiver, invite, target, env):
                 if len(fields) == 2 and fields[0].isdigit() and int(fields[0]) >= HALF:
                     stop(proc, guest_side)
                     require(client.wait(timeout=65) != 0, "transfer finished before stop")
-                    require(not target.exists(), "incomplete output published")
+                    if receiver[0] == "wsl.exe":
+                        guest("test", "!", "-e", target)
+                    else:
+                        require(not target.exists(), "incomplete output published")
                     return int(fields[0])
             raise ValueError("no checkpoint reached")
         finally:
@@ -82,7 +136,7 @@ def interrupt(proc, guest_side, receiver, invite, target, env):
                 client.kill()
 
 
-def one(sender, receiver, src, target, address, method, env):
+def one(sender, receiver, src, target, address, method, env, probes):
     # A Linux wrapper holds the sender until its stdin closes, so stopping
     # wsl.exe is never mistaken for stopping the guest-side application.
     if sender[0] == "wsl.exe":
@@ -102,26 +156,19 @@ def one(sender, receiver, src, target, address, method, env):
                     proc.kill()
                     raise
             require(invite.count(b"#") == 2, "sender did not start")
-            if method == "interrupt":
-                return interrupt(proc, sender[0] == "wsl.exe", receiver, invite, target, env)
-            if receiver[0] == "wsl.exe" and method == "trial-pause":
-                # Test the advertised socket before sending the invitation.
-                port = int(invite.split(b"#")[0].split(b":")[-1])
-                probe = ("import socket,sys; s=socket.socket(); s.settimeout(6); "
-                         "print(s.connect_ex((sys.argv[1],int(sys.argv[2]))))")
-                status = guest("python3", "-c", probe, address, str(port))
-                print("Guest TCP connect_ex:", status, flush=True)
-                if status in ("11", "110", "111", "113"):
-                    return {"unreachable": int(status)}
-                require(status == "0", "guest TCP preflight failed")
-            result = sp.run([*receiver, method, target], input=invite, env=env,
-                            capture_output=True, timeout=145)
-            if result.returncode:
-                categories = [k for k in ("timeout", "refused", "permission denied", "invalid invitation",
-                              "local IP required", "choose an unused destination", "database", "trial")
-                              if k.encode() in result.stderr.lower()]
-                raise ValueError(("receiver", method, result.returncode, categories))
-            return json.loads(result.stdout)
+            access = (guest_access(sender[0], address, invite, probes)
+                      if receiver[0] == "wsl.exe" else nullcontext())
+            with access:
+                if method == "interrupt":
+                    return interrupt(proc, sender[0] == "wsl.exe", receiver, invite, target, env)
+                result = sp.run([*receiver, method, target], input=invite, env=env,
+                                capture_output=True, timeout=145)
+                if result.returncode:
+                    categories = [k for k in ("timeout", "refused", "permission denied", "invalid invitation",
+                                  "local IP required", "choose an unused destination", "database", "trial")
+                                  if k.encode() in result.stderr.lower()]
+                    raise ValueError(("receiver", method, result.returncode, categories))
+                return json.loads(result.stdout)
         finally:
             if proc.poll() is None:
                 stop(proc, sender[0] == "wsl.exe")
@@ -136,13 +183,15 @@ def trial(folder, windows, origin, ip):
     sender, src = (linux, GUEST+"/sample") if guest_send else ([windows], source)
     receiver, dst = (linux, GUEST+"/copy") if guest_receive else ([windows], target)
     env = dict(os.environ, APPDATA=str(folder), HOME=str(folder))
+    probes = []
+
     def install():
         if guest_send:
             guest("cp", guest("wslpath", "-a", str(source)), src)
             require(guest("sha256sum", src).split()[0] == digest(source), "source copy")
 
     def transfer(mode):
-        return one(sender, receiver, src, dst, ip, mode, env)
+        return one(sender, receiver, src, dst, ip, mode, env, probes)
 
     def check(path, expected):
         got = guest("sha256sum", path).split()[0] if guest_receive else digest(path)
@@ -150,8 +199,6 @@ def trial(folder, windows, origin, ip):
 
     install()
     pause = transfer("trial-pause")
-    if "unreachable" in pause:
-        return pause
     require(pause == {"state":"paused", "bytes":HALF}, "pause")
     if guest_receive:
         guest("test", "!", "-e", dst)
@@ -178,14 +225,15 @@ def trial(folder, windows, origin, ip):
         rows.append(receipt)
     check(saved, EDITED)
     result = dict(edit=rows[0], restore=rows[1])
-    if not guest_receive:
-        interrupted = folder/"interrupted"
-        observed = one(sender, receiver, src, interrupted, ip, "interrupt", env)
-        restored = one(sender, receiver, src, interrupted, ip, "resume", env)
-        require(restored["Sum"] == EXPECTED and observed <= restored["Reused"] < 2*HALF
-                and restored["Reused"]+restored["Received"] == 2*HALF, "invalid recovery")
-        check(interrupted, EXPECTED)
-        result.update(stopRequestedAfter=observed, recovery=restored)
+    interrupted = GUEST+"/interrupted" if guest_receive else folder/"interrupted"
+    observed = one(sender, receiver, src, interrupted, ip, "interrupt", env, probes)
+    restored = one(sender, receiver, src, interrupted, ip, "resume", env, probes)
+    require(restored["Sum"] == EXPECTED and observed <= restored["Reused"] < 2*HALF
+            and restored["Reused"]+restored["Received"] == 2*HALF, "invalid recovery")
+    check(interrupted, EXPECTED)
+    result.update(stopRequestedAfter=observed, recovery=restored)
+    if guest_receive:
+        result["tcp"] = probes
     return result
 
 
@@ -222,9 +270,8 @@ def main():
             results["transfers"][origin] = rows
             Path("interop.json").write_bytes((json.dumps(results, indent=2)+"\n").encode())
             print(rows, flush=True)
-            if "unreachable" in rows:
-                print("::warning::Guest cannot open a TCP socket to the Windows sender. Reverse test skipped.")
-        require("recovery" in results["transfers"]["Ubuntu"], "no guest transfer")
+        require(all("recovery" in results["transfers"][key] for key in ("Ubuntu", "Windows")),
+                "both directions required")
 
 
 if __name__ == "__main__":

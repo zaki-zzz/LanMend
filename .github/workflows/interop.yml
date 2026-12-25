@@ -29,7 +29,9 @@ jobs:
           wsl.exe -d $env:WSLLAB -u root --exec uname -sr
           wsl.exe -d $env:WSLLAB -u root --exec apt-get -qq update
           wsl.exe -d $env:WSLLAB -u root --exec env DEBIAN_FRONTEND=noninteractive apt-get -y -qq --no-install-recommends install python3 iproute2 libgl1 libgl1-mesa-dri libxrandr2 libxxf86vm1 libxi6 libxcursor1 libxinerama1
-      - name: Verify guest send, abrupt stop and recovery, probe reverse reachability
+      - name: Verify both directions with a temporary per-socket guest rule if needed
+        env:
+          LANMEND_PAIR_CI: '1'
         run: python -B -u checks/interop.py
       - uses: actions/upload-artifact@v4
         if: always()
