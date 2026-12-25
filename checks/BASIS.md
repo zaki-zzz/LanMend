@@ -1,6 +1,8 @@
 # What does a saved half buy you?
 # 保存了一半，接下来还要传多少？
 
+[How does zsync use a half-file? · zsync 的半文件复用实测](ZSYNC.md)
+
 [rsync data / 数据](rsync-basis.json) · [LanMend seeded data / 低重复数据](seeded-win.json) · [LanMend demo runs / 演示数据](versions-hosted.json) · [Ubuntu run](https://github.com/zaki-zzz/LanMend/actions/runs/51817051349) · [rsync manual](https://download.samba.org/pub/rsync/rsync.1)
 
 **rsync can reuse the prefix and keep it for later.** For the last-byte edit in our highly repetitive demo, rsync sent under 1 MiB of literal data. LanMend received 128 MiB. Our demo works for checking a pause at a known point. Its repeated pattern makes it a poor proxy for other files.
