@@ -1,0 +1,8 @@
+{"layout": "clean", "changed": 0, "blocks": 0, "reused": 134217728, "received": 134217728, "sha256": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"}
+{"layout": "single", "changed": 32, "blocks": 1, "reused": 130023424, "received": 138412032, "sha256": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"}
+{"layout": "boundary", "changed": 32, "blocks": 2, "reused": 125829120, "received": 142606336, "sha256": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"}
+{"layout": "separate", "changed": 32, "blocks": 2, "reused": 125829120, "received": 142606336, "sha256": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"}
+{"layout": "separate", "changed": 32, "blocks": 4, "reused": 117440512, "received": 150994944, "sha256": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"}
+{"layout": "separate", "changed": 32, "blocks": 8, "reused": 100663296, "received": 167772160, "sha256": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"}
+{"layout": "separate", "changed": 32, "blocks": 16, "reused": 67108864, "received": 201326592, "sha256": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"}
+{"layout": "separate", "changed": 32, "blocks": 32, "reused": 0, "received": 268435456, "sha256": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"}
