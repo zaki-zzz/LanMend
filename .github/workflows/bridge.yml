@@ -1,0 +1,36 @@
+name: Beta 2 private bridge
+on: workflow_dispatch
+permissions:
+  contents: read
+  actions: read
+jobs:
+  bridge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v5
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51777119497
+          name: linux-compat-amd64
+          path: peer
+      - name: Prepare a test image from the checked Linux build
+        run: |
+          cp make_sample.py peer/
+          cd peer
+          sha256sum -c relay.sha256
+          chmod +x relay
+          docker build -t trial-executable -f - . <<'EOF'
+          FROM ubuntu:22.04
+          RUN apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3 libgl1 libxrandr2 libxxf86vm1 libxi6 libxcursor1 libxinerama1 libx11-6 libxext6 libxrender1 libxfixes3 libxkbcommon0 libwayland-client0 libwayland-cursor0 libwayland-egl1 libegl1
+          COPY relay /usr/local/bin/
+          COPY make_sample.py /opt/
+          USER 10001:10001
+          WORKDIR /tmp
+          RUN HOME=/tmp relay doctor --json
+          EOF
+      - name: Check launch, transfer, stored progress and resume on a private bridge
+        run: python3 checks/bridge.py
