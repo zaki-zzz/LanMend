@@ -1,0 +1,21 @@
+name: Compare rsync partial and retained bases
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check two inputs and two basis policies
+        run: |
+          set -euo pipefail
+          python3 -B checks/rsync_basis.py | tee rsync-basis.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rsync-basis
+          path: rsync-basis.json
+          if-no-files-found: error
