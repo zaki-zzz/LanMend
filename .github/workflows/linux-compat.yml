@@ -30,7 +30,8 @@ jobs:
           test "$(getconf GNU_LIBC_VERSION)" = "glibc 2.35"
           go test -tags cli ./...
           go test -run TestLayout .
-          go build -trimpath -o desktop/relay .
+          test "$(git -c safe.directory="$PWD" rev-parse HEAD)" = "$RELEASE_SOURCE"
+          go build -buildvcs=false -trimpath -o desktop/relay .
           ldd desktop/relay
           objdump -T desktop/relay | grep -oE 'GLIBC_[0-9.]*' | sort -Vu | tail
       - name: Verify the window and restarted transfers in the baseline environment
