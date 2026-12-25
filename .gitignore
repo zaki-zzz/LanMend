@@ -4,3 +4,4 @@ AGENTS.md
 tmp*/
 *.exe
 __pycache__/
+.mac-build/
