@@ -1,15 +1,32 @@
 name: macOS compatible window
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      image:
+        description: Standard runner image
+        type: choice
+        options: [macos-latest, macos-15]
+        default: macos-latest
+      source:
+        description: Desktop source commit (empty uses the selected ref)
+        type: string
+        required: false
 permissions:
   contents: read
 jobs:
   native:
-    runs-on: macos-latest
+    runs-on: ${{ inputs.image }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+          ref: ${{ inputs.source || github.sha }}
+      - name: Record the actual build source and platform
+        run: |
+          git rev-parse HEAD
+          sw_vers
+          test "$(uname -m)" = arm64
       - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
@@ -40,8 +57,14 @@ jobs:
         run: |
           set -euo pipefail
           curl -fLsS --retry 3 "https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.3/LanMend-macos-arm64.tar.gz" -o published-beta3
+          python3 -B checks/version_boundary.py published-beta3 | tee result.json
           python3 -B checks/version_boundary.py published-beta3 --receiver desktop/relay | tee default.json
           python3 -B checks/version_boundary.py published-beta3 --receiver desktop/relay --updated | tee updated.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: receipt-macos
+          path: result.json
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: candidate-macos
