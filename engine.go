@@ -29,6 +29,8 @@ import (
 const block = 4 << 20
 const workers = 4
 
+var errSenderCertificate = errors.New("wrong sender certificate")
+
 type Manifest struct {
 	Size   int64
 	Sum    string
@@ -164,7 +166,7 @@ func receiveWith(ctx context.Context, code, path string, progress func(int64, in
 	// Each invitation pins the exact ephemeral certificate in place of a public CA.
 	tr := &http.Transport{TLSClientConfig: &tls.Config{MinVersion: tls.VersionTLS13, InsecureSkipVerify: true, VerifyConnection: func(cs tls.ConnectionState) error {
 		if len(cs.PeerCertificates) != 1 || digest(cs.PeerCertificates[0].Raw) != a[1] {
-			return errors.New("wrong sender certificate")
+			return errSenderCertificate
 		}
 		return nil
 	}}}

@@ -58,6 +58,16 @@ To finish the original, share the original bytes again. Check the version with t
 
 仅限第四版无法启动且未尝试传输的情况。请保留系统防护。自愿选择平台和现象，GitHub 会公开显示账号。启动失败单独统计。若后来补交了传输反馈，优先采用完整反馈。
 
+## Both windows open but no data arrives / 两端都能启动却收不到数据
+
+Keep the sender sharing. Check that both devices are on the same trusted private network and the sender selected its address on that network. Guest networks may isolate devices. If you restarted sharing, pass a fresh invitation privately and reuse the original save path. If the sender identity does not match, stop and confirm it privately. Leave firewall settings alone. If the transfer still fails, the failed attempt is useful feedback. Report only the stage reached in the form.
+
+请保持发送端分享开启。确认两台设备在同一可信私网，发送端选的是这个网络上的地址。访客网络可能隔离设备。如果重新开启了分享，请私下传递新邀请，继续用原保存路径。如果发送方身份不匹配，请停止并私下核实。无需修改防火墙。仍然失败也有参考价值，在表单里选出停在哪一步即可。
+
+Beta 4 groups several failures together. The development build distinguishes a connection timeout from a request timeout. Neither message identifies a specific cause. [Controlled Windows and Ubuntu run](checks/INTEROP.md)
+
+第四版的部分连接提示相同。开发版会区分建立连接超时和请求超时。单凭超时不能判断原因。[Windows 和 Ubuntu 对照实验](checks/INTEROP.md)
+
 ## Public feedback / 公开反馈
 
 Posting is voluntary. GitHub displays your account publicly. Only submit the requested choices if you consent to aggregate reporting of these outcomes. Please submit one response per participant. Never include invitations, names, IPs, device identifiers, file details, hashes, logs or screenshots. You can edit or delete a post. Already published totals and third-party copies may remain.

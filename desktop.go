@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"net"
 	"net/http"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
@@ -142,18 +143,29 @@ func (u *ui) records() fyne.CanvasObject {
 func (u *ui) problem(err error) string {
 	t := u.tr
 	var connection *net.OpError
+	var request *url.Error
+	hasConnection := errors.As(err, &connection)
+	hasRequest := errors.As(err, &request)
 	switch {
 	case errors.Is(err, errTrialSource):
 		return t("Trial pause needs the guide sample. For other files leave it off.", "试用暂停仅支持向导中的样本。其他文件请取消勾选。")
+	case errors.Is(err, errSenderCertificate):
+		return t("Sender certificate does not match. Stop and confirm a fresh invitation privately with the sender.", "发送方证书不匹配。请停止传输，私下与发送方核对新邀请。")
+	case hasConnection && connection.Op == "listen":
+		return t("Cannot start sharing on this address. Select this computer’s current LAN address.", "无法在此地址开启分享。请选择本机当前的局域网地址。")
+	case hasConnection && connection.Op == "dial" && connection.Timeout():
+		return t("Connection timed out. Check sharing and the sender’s LAN address. Guest Wi-Fi may isolate devices. Keep your firewall on.", "连接超时。检查分享状态和发送方局域网地址。访客网络可能隔离设备，请保持防火墙开启。")
+	case (hasRequest && request.Timeout()) || errors.Is(err, context.DeadlineExceeded):
+		return t("Request timed out. Check sharing, then retry with the same save path. Use a new invitation if sharing restarted.", "请求超时。确认分享仍开启，保留原保存路径重试。重新分享后请使用新邀请。")
+	case hasConnection || hasRequest:
+		return t("Connection failed. Check the sender’s LAN address and keep sharing. If sharing restarted, use a new invitation.", "连接失败。请检查发送方局域网地址，保持分享开启。重启分享后请用新邀请。")
 	case errors.Is(err, os.ErrPermission):
 		return t("Access denied. Select a folder you control.", "没有访问权限，请选择自己可读写的目录。")
-	case errors.As(err, &connection) || errors.Is(err, context.DeadlineExceeded):
-		return t("Connection failed. Check both LAN addresses and keep sharing. If sharing restarted, use a new invitation.", "连接失败。检查双方局域网地址，保持分享开启。重启分享后请用新邀请。")
 	}
 	switch err.Error() {
 	case "choose an unused destination":
 		return t("File already exists. Choose a different name. Existing files are never replaced.", "目标文件已存在，请换一个文件名。不会覆盖原文件。")
-	case "invalid invitation", "local IP required", "wrong sender certificate", "404 Not Found":
+	case "invalid invitation", "local IP required", "404 Not Found":
 		return t("Check the sender privately and paste a fresh, complete invitation.", "请私下核对发送方，重新粘贴完整的新邀请。")
 	case "409 Conflict":
 		return t("The shared file changed. Ask the sender to share it again.", "源文件已变更，请重新分享。")
