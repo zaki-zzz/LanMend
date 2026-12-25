@@ -20,6 +20,8 @@ Send one file or a folder snapshot to a trusted peer on a private IPv4 network. 
 
 Two computers · [Sender steps](https://zaki-zzz.github.io/LanMend/trial/?en#sender) · [Receiver steps](https://zaki-zzz.github.io/LanMend/trial/?en#receiver)
 
+Choose your role, then copy the guide link for the other computer. Send the Relay invitation privately in a separate message.
+
 The interactive guide can generate and check a disposable 256 MiB file in your browser, without Python. It also compares the release archive checksum and times both attempts locally. Feedback is voluntary and public. Never put invitations or logs in the form.
 
 **Can't open the app?** Keep OS protections on. If you never reached a transfer, [report a launch problem · 无法启动](https://github.com/zaki-zzz/LanMend/issues/new?template=launch4.yml). Two choices and consent. Your GitHub account will be visible.

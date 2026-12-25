@@ -10,6 +10,8 @@
 
 双机接力 · [发送端步骤](https://zaki-zzz.github.io/LanMend/trial/?zh#sender) · [接收端步骤](https://zaki-zzz.github.io/LanMend/trial/?zh#receiver)
 
+选好自己的角色，就能复制另一台电脑的操作指南。Relay 邀请请另外私发。
+
 用可信局域网在两台电脑间传文件或文件夹快照，无需注册。中断后，重新分享同一源文件，用新邀请恢复到原路径。收据分别列出复用了多少、又收了多少。应用和可执行文件沿用开发名 Relay。
 
 [**免安装体验 1 MiB 样本修复 →**](https://zaki-zzz.github.io/LanMend/?zh#lab) 在缓存中改动四个字节，刷新后查看需要补收多少。对照 [Windows 和 Linux 桌面实测](checks/FOUR.md)。无需自己的文件。

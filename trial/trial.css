@@ -58,6 +58,9 @@ progress{width:100%;accent-color:#146352;margin-top:.8rem}
 .roles{display:flex;gap:6px;padding:4px;background:#edf3ee;border-radius:12px;margin-bottom:.6em}
 .roles a{flex:1;text-align:center;text-decoration:none;padding:.6em;border-radius:9px;font-weight:650;scroll-margin-top:1.2em}
 .roles [aria-current]{color:white;background:#10584a}
+.setup{font-size:.92rem;color:#376058;padding:.25rem .45rem}
+#copy-guide{margin-top:.65rem}
+#guide-url{width:100%;min-width:0;padding:.7em;border:1px solid #678479;border-radius:6px;color:#143e36;font:1rem monospace}
 .handoff details{border-bottom:1px solid #e1ece7}
 .handoff summary{padding:.75em 0;cursor:pointer;color:#0e584a;font-weight:650}
 .handoff p{margin:0 0 1em 1.3em}

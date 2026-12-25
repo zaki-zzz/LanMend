@@ -19,6 +19,49 @@ async function check() {
   const sample = path.join(root,'browser.bin');
   const reference = path.join(root,'sample-256MiB.bin');
   try {
+    const guide = await browser.newPage({viewport:{width:320,height:720}});
+    const writes = [];
+    const base = 'https://zaki-zzz.github.io/LanMend/trial/?';
+    const guideRequests = [];
+    guide.on('request', r=>guideRequests.push(r.url()));
+    await guide.exposeFunction('recordWrite',url=>writes.push(url));
+    await guide.addInitScript(()=>{
+      Object.defineProperty(navigator,'clipboard',{value:{writeText:window.recordWrite}});
+    });
+    const local = pathToFileURL(path.resolve('trial/index.html')).href;
+    await guide.goto(local+'?zh&invite=do-not-export#receiver');
+    const initial = guideRequests.length;
+    const copy = guide.locator('#copy-guide'), message = guide.locator('#guide-status');
+    const manual = guide.locator('#guide-url');
+    assert(await guide.locator('#receiver-steps').isVisible());
+    assert.match(await copy.innerText(),/发送端/);
+    await copy.click();
+    await guide.getByText('已复制公开指南链接。').waitFor();
+    assert.deepEqual(writes,[base+'zh#sender']);
+    await guide.locator('#language').click();
+    assert.equal(await message.innerText(),'');
+    await guide.locator('#sender').click();
+    await guide.getByRole('button',{name:'Copy receiver guide link'}).click();
+    await guide.getByText('Public guide link copied.').waitFor();
+    assert.deepEqual(writes,[base+'zh#sender',base+'en#receiver']);
+    await guide.evaluate(()=>{navigator.clipboard.writeText=()=>Promise.reject(new Error('denied'));});
+    await copy.click();
+    assert.match(await message.innerText(),/manually/);
+    assert(await manual.evaluate(el=>el.readOnly && el===document.activeElement &&
+      el.selectionStart===0 && el.selectionEnd===el.value.length));
+    assert.equal(await manual.inputValue(),base+'en#receiver');
+    assert(await guide.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await guide.locator('#language').click();
+    assert(await manual.isHidden());
+    await guide.evaluate(()=>{navigator.clipboard.writeText=()=>new Promise(r=>{window.finishCopy=r;});});
+    await copy.click();
+    await guide.locator('#receiver').click();
+    await guide.getByRole('button',{name:'复制发送端指南链接'}).waitFor();
+    await guide.evaluate(()=>window.finishCopy());
+    assert.equal(await message.innerText(),'');
+    assert.equal(guideRequests.length,initial);
+    await guide.close();
+
     const page = await browser.newPage({acceptDownloads:true,locale:'en-US'});
     const errors = [], requests = [];
     page.on('pageerror', e=>errors.push(e.message));

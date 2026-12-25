@@ -23,7 +23,7 @@ for (const a of document.querySelectorAll("[data-file]")) {
   a.href = (a.dataset.file.endsWith(".mp4") ? oldRelease : release) + a.dataset.file;
 }
 
-let chinese = location.search === "?zh" || (!location.search && navigator.language.startsWith("zh"));
+let chinese = new URLSearchParams(location.search).has("zh") || (!location.search && navigator.language.startsWith("zh"));
 const text = (en, zh) => chinese ? zh : en;
 const translated = [...document.querySelectorAll("[data-zh]")];
 for (const el of translated) el.dataset.en = el.textContent;
@@ -69,6 +69,37 @@ function timer(id) {
   reset.onclick = () => { started = seconds = null; clearInterval(handle); render(); };
   return render;
 }
+// Build the guide from two fixed choices. Never forward the current URL or read the clipboard.
+const copyGuide = get("copy-guide"), guideURL = get("guide-url");
+let guideVersion = 0;
+function updateGuide() {
+  ++guideVersion;
+  const receiving = get("receiver").hasAttribute("aria-current");
+  copyGuide.textContent = receiving ? text("Copy sender guide link","复制发送端指南链接") :
+    text("Copy receiver guide link","复制接收端指南链接");
+  guideURL.value = "https://zaki-zzz.github.io/LanMend/trial/?" + text("en","zh") +
+    (receiving ? "#sender" : "#receiver");
+  guideURL.hidden = true;
+  get("guide-status").textContent = "";
+}
+copyGuide.onclick = async () => {
+  const version = ++guideVersion;
+  guideURL.hidden = true;
+  const result = get("guide-status");
+  result.textContent = "";
+  try {
+    await navigator.clipboard.writeText(guideURL.value);
+    if (version === guideVersion)
+      result.textContent = text("Public guide link copied.","已复制公开指南链接。");
+  } catch {
+    if (version !== guideVersion) return;
+    result.textContent = text("Copy the selected guide link manually.","请手动复制下方已选中的指南链接。");
+    guideURL.hidden = false;
+    guideURL.focus();
+    guideURL.select();
+  }
+};
+
 const clocks = [timer("first"), timer("second")];
 function language() {
   get("web-repair").href = text("../?en#lab","../?zh#lab");
@@ -79,6 +110,7 @@ function language() {
   for (const el of translated) el.textContent = text(el.dataset.en, el.dataset.zh);
   for (const [id, pair] of messages) get(id).textContent = text(...pair);
   for (const clock of clocks) clock();
+  updateGuide();
 }
 get("language").onclick = () => { chinese = !chinese; language(); };
 language();
@@ -190,6 +222,7 @@ function chooseRole() {
     else get(role).removeAttribute("aria-current");
     get(role+"-steps").hidden = !chosen;
   }
+  updateGuide();
 }
 window.addEventListener("hashchange", chooseRole);
 chooseRole();
