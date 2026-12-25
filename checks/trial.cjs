@@ -27,11 +27,11 @@ async function check() {
     assert(requests.every(s=>s.startsWith('file:')));
     const before = requests.length;
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
-    assert.equal(await page.locator('[data-file]').count(),7);
-    const linux = 'LanMend-linux-amd64-glibc235.tar.gz';
-    for (const file of [linux, linux + '.sha256']) {
+    assert.equal(await page.locator('[data-file]').count(),6);
+    const linux = 'LanMend-linux-amd64.tar.gz';
+    for (const file of [linux, 'SHA256SUMS.txt','LanMend-macos-arm64.tar.gz','LanMend-windows-amd64.zip']) {
       const url = await page.locator('[data-file="' + file + '"]').getAttribute('href');
-      assert.equal(url, 'https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.1/' + file);
+      assert.equal(url, 'https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.2/' + file);
     }
     for (const width of [1080,375]) {
       await page.setViewportSize({width,height:810});

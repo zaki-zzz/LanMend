@@ -1,13 +1,27 @@
 "use strict";
 const get = id => document.getElementById(id);
-const release = "https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.1/";
+const release = "https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.2/";
 const archives = [
-  [23452825, "cf87fe715492a9574b0cf971ac81a7df9722bb9a543300ff28f14370290063c0", "Windows x64"],
-  [23399639, "b251a3993ca4feed72f674637f4d3073c478b7841e5b123528e7f7dd7253ba00", "macOS arm64"],
-  [23304652, "e1fcce6e46fca4ec2aeb6aacb7a7421afe320763b3188fea79042a2924ba8132", "Linux x64 (original, GLIBC_2.38)"],
-  [23311876, "15556fa4ad7e6dc78c664d07a11fe417a917a33e42dcd4c72ce097b44ba898a7", "Linux x64 (glibc 2.35)"]
+  [
+    23474695,
+    "c610c818e025c3b91cc87fdad1cd19d89b6436f0953eb9927bfb7529a8997e49",
+    "Windows x64"
+  ],
+  [
+    23414546,
+    "be33858c932af70e051c9b0c9e6a3e1eb3f62f326179796ce40256354657d2b2",
+    "macOS arm64"
+  ],
+  [
+    23482655,
+    "df3e15f86fdc9f6c15611b46665ccac8d100bfb0493fb2f76a8604b7e94042ce",
+    "Linux x64 (glibc 2.35)"
+  ]
 ];
-for (const a of document.querySelectorAll("[data-file]")) a.href = release + a.dataset.file;
+const oldRelease = release.replace("beta.2", "beta.1");
+for (const a of document.querySelectorAll("[data-file]")) {
+  a.href = (a.dataset.file.endsWith(".mp4") ? oldRelease : release) + a.dataset.file;
+}
 
 let chinese = location.search === "?zh" || (!location.search && navigator.language.startsWith("zh"));
 const text = (en, zh) => chinese ? zh : en;
@@ -96,13 +110,14 @@ get("make").onclick = () => {
 };
 
 async function verifyArchive(file) {
-  const match = archives.find(([size]) => size === file.size);
+  const candidates = archives.filter(([size]) => size === file.size);
   const fail = () => status("archive-status","No matching archive. Do not run it.","与发行包不符，请勿运行。",true);
-  if (!match) return fail();
+  if (!candidates.length) return fail();
   if (!window.crypto?.subtle) return status("archive-status","Use HTTPS or compare SHA-256 manually.","请使用 HTTPS 页面或手动核对 SHA-256。",true);
   const hash = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
   const hex = [...new Uint8Array(hash)].map(v => v.toString(16).padStart(2,"0")).join("");
-  if (hex !== match[1]) return fail();
+  const match = candidates.find(entry => hex === entry[1]);
+  if (!match) return fail();
   status("archive-status",match[2] + " · SHA-256 matches the beta archive.",match[2] + " · SHA-256 与发行包一致。");
 }
 
