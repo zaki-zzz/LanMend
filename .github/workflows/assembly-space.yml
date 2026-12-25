@@ -1,0 +1,56 @@
+name: Assembly under a 258 MiB limit
+on:
+  workflow_dispatch:
+    inputs:
+      linux_build:
+        description: Successful Ubuntu compatibility run from this repository
+        required: true
+        type: string
+      sha256:
+        description: Expected SHA-256 of the Linux executable
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    container:
+      image: ubuntu:22.04
+      options: --tmpfs /quota:rw,size=258m,mode=1777
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      EXPECTED: ${{ inputs.sha256 }}
+    steps:
+      - name: Install runtime libraries
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends git ca-certificates curl python3 libgl1 libxrandr2 libxxf86vm1 libxi6 libxcursor1 libxinerama1
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v5
+        with:
+          name: linux-compat-amd64
+          path: candidate
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.linux_build }}
+      - name: Check both binaries and exercise the bounded volume
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED" =~ ^[a-f0-9]{64}$ ]]
+          echo "$EXPECTED  candidate/relay" | sha256sum -c -
+          chmod +x candidate/relay
+          curl -fLsS --retry 3 https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.4/LanMend-linux-amd64.tar.gz -o baseline.tar.gz
+          echo "a01edb6fcb0a3224d26dce7d5465a9aee7ed9c4da093edce42761cf350bdedaa  baseline.tar.gz" | sha256sum -c -
+          tar xzf baseline.tar.gz relay
+          python3 -B checks/assembly_space.py ./relay candidate/relay | tee space.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: assembly-receipts
+          path: space.json
+          if-no-files-found: error
