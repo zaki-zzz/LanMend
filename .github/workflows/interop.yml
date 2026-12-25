@@ -1,0 +1,39 @@
+name: Windows and Ubuntu released binaries
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  pair:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    env:
+      WSLLAB: LanMend-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Prepare a disposable Ubuntu 22.04 WSL 2 guest
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $image = Join-Path $env:RUNNER_TEMP 'jammy.tar.gz'
+          $disk = Join-Path $env:RUNNER_TEMP $env:WSLLAB
+          curl.exe -fsSL --retry 3 https://cloud-images.ubuntu.com/wsl/jammy/current/ubuntu-jammy-wsl-amd64-ubuntu22.04lts.rootfs.tar.gz -o $image
+          if ((Get-FileHash $image -Algorithm SHA256).Hash -ne '1483cc5c1dce13064f774834cbffdff226559fd522a67a381a8ea77d63fb4109') { throw 'Unexpected image' }
+          wsl.exe --version
+          wsl.exe --import $env:WSLLAB $disk $image --version 2
+          wsl.exe -d $env:WSLLAB -u root --exec uname -sr
+          wsl.exe -d $env:WSLLAB -u root --exec apt-get -qq update
+          wsl.exe -d $env:WSLLAB -u root --exec env DEBIAN_FRONTEND=noninteractive apt-get -y -qq --no-install-recommends install python3 iproute2 libgl1 libgl1-mesa-dri libxrandr2 libxxf86vm1 libxi6 libxcursor1 libxinerama1
+      - name: Verify both download archives and exercise the two directions
+        run: python -B -u checks/interop.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: guest-receipts
+          path: interop.json
+          if-no-files-found: warn
