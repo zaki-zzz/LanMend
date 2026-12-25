@@ -1,10 +1,10 @@
 # Two computers, one interruption
 
-[Interactive guide](https://zaki-zzz.github.io/LanMend/trial/) · [中文试用页](https://zaki-zzz.github.io/LanMend/trial/?zh) · [Download v0.1.0-beta.1](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.1) · [中文说明](#双机中断测试) · [Optional feedback](https://github.com/zaki-zzz/LanMend/issues/new?template=trial.yml)
+[Interactive guide](https://zaki-zzz.github.io/LanMend/trial/) · [中文试用页](https://zaki-zzz.github.io/LanMend/trial/?zh) · [Downloads](https://github.com/zaki-zzz/LanMend/releases) · [中文说明](#双机中断测试) · [Optional feedback](https://github.com/zaki-zzz/LanMend/issues/new?template=trial2.yml)
 
 This is a volunteer test of an experimental transfer tool. Budget 10–15 minutes. Use two computers you control on a trusted private network. No administrator rights or changes to your security settings are needed. Stop at any time. The beta is unsigned and the macOS build is not notarized. Skip the test if your OS blocks the app. Do not bypass OS protections. A missing native window is a useful result.
 
-1. Download the package for your platform, compare its SHA-256 with the release checksum and extract it in a new private directory. The app window is called Relay. For Ubuntu 22.04 x64, select the glibc235 archive and its separate .sha256 file. Open Relay.exe on Windows, Relay.app on macOS or relay on Linux. Select English or 简体中文. Do not run it as root.
+1. Download the package for your platform, compare its SHA-256 with the release checksum and extract it in a new private directory. The app window is called Relay. Beta 2 includes the Ubuntu 22.04 x64 build in SHA256SUMS.txt. Open Relay.exe on Windows, Relay.app on macOS or relay on Linux. Select English or 简体中文. Do not run it as root. For beta 1 use the [original form](https://github.com/zaki-zzz/LanMend/issues/new?template=trial.yml).
 2. On the sender, [save the sample in your browser](https://zaki-zzz.github.io/LanMend/trial/#send) or run the included make_sample.py with Python 3 in an empty folder. Both produce the same 256 MiB file. Keep at least 1 GiB free on the receiver. Share only this sample. Never test with personal files, cloud sync folders or a public network.
 3. On the sending computer select **Send**, the sample and the sender’s private IPv4 on this network. Start sharing. Send the invitation only to your other device over a trusted private channel. Anyone with this invitation and access to the sender can retrieve the file while sharing is active.
 4. On the other computer select **Receive**, choose a fresh directory and an unused destination filename. Paste the invitation. Start a timer and receive. For a first attempt, let it finish. Note whether the app verifies the result. After stopping the timer you can [check the received bytes locally](https://zaki-zzz.github.io/LanMend/trial/#receive). A sender can stop sharing at any time.
@@ -21,6 +21,12 @@ On one computer, run the executable with the arguments **doctor --json** and **b
 2. 发送端选文件与本机局域网 IPv4，开始分享。仅通过可信私密渠道把邀请发给另一台设备。接收端指定新的保存路径，粘贴邀请，计时直到看到已校验。停止计时后可用[本地核对](https://zaki-zzz.github.io/LanMend/trial/?zh#receive)逐字节验证接收文件。
 3. 第二次换一个新目标，进度约一半时关闭两端应用。重新打开后用同一源文件生成新邀请。在接收端历史中选回第二次的原目标，粘贴新邀请。记录是否校验成功、复用字节是否大于零。太快则跳过。无需重启电脑或断开网络。
 4. 停止分享，清空剪贴板，清理自己的测试目录。中断可能留下隐藏缓存，历史会保留本机保存路径。单机诊断不计双机成功。
+
+## Optional controlled pause in beta 2 / 第二版可选暂停
+
+If a transfer is too fast, use a new destination for the second transfer. In Receive select “Trial only” before starting. Wait for the 128 MiB pause, quit both applications and follow the restart steps above. The option clears after one use. Use the ordinary receive action when resuming. This is an intentional pause, not a crash. Choose the matching version and method when reporting.
+
+传输过快时，第二次换一个新目标，接收前勾选“仅试用”。等到暂停在 128 MiB 再关闭两端。重开后从历史记录继续，无需再勾选。反馈时请选择对应版本和方式。计划暂停和强行退出分开统计。
 
 ## Public feedback / 公开反馈
 

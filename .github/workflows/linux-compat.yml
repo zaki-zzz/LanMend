@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 18
     env:
       DEBIAN_FRONTEND: noninteractive
-      RELEASE_SOURCE: af1262c23dc2e7f3d9124768f7960ef7cde6cd6d
+      RELEASE_SOURCE: ${{ github.sha }}
     steps:
       - name: Install build and display dependencies
         run: |
@@ -24,21 +24,23 @@ jobs:
         with:
           go-version-file: go.mod
           cache: false
-      - name: Build the original beta source with glibc 2.35
+      - name: Build the selected source with glibc 2.35
         run: |
           getconf GNU_LIBC_VERSION
           test "$(getconf GNU_LIBC_VERSION)" = "glibc 2.35"
           go test -tags cli ./...
-          go test -run TestLayout .
+          go test -trimpath -run TestLayout .
           test "$(git -c safe.directory="$PWD" rev-parse HEAD)" = "$RELEASE_SOURCE"
-          go build -buildvcs=false -trimpath -o desktop/relay .
+          git config --global --add safe.directory "$PWD"
+          go build -trimpath -o desktop/relay .
           ldd desktop/relay
           objdump -T desktop/relay | grep -oE 'GLIBC_[0-9.]*' | sort -Vu | tail
       - name: Verify the window and restarted transfers in the baseline environment
         run: |
-          RELAY_SMOKE=1 xvfb-run -a ./desktop/relay
+          xvfb-run -a python3 checks/window.py desktop/relay
           ./desktop/relay doctor --json
           ./desktop/relay benchmark --json
+          python3 checks/rehearsal.py desktop/relay
           python3 restart.py desktop/relay 100:both 100:changed 100:paired 100:flip
           cd desktop
           sha256sum relay > relay.sha256

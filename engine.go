@@ -139,6 +139,12 @@ func offer(ctx context.Context, path, address string, ready func(string)) error 
 	return s.Serve(ln)
 }
 func receive(ctx context.Context, code, path string, progress func(int64, int64)) (Receipt, error) {
+	return receiveMode(ctx, code, path, progress, false)
+}
+
+// Only the opt-in rehearsal limits the worker queue. A normal resume checks
+// every block, including those saved during the rehearsal.
+func receiveMode(ctx context.Context, code, path string, progress func(int64, int64), trial bool) (Receipt, error) {
 	var out Receipt
 	a := strings.Split(strings.TrimSpace(code), "#")
 	if len(a) != 3 || len(a[1]) != 64 || len(a[2]) < 20 {
@@ -203,6 +209,13 @@ func receive(ctx context.Context, code, path string, progress func(int64, int64)
 	if _, e = hex.DecodeString(m.Sum); e != nil {
 		return out, e
 	}
+	limit := len(m.Blocks)
+	if trial {
+		if m.Size != 256<<20 || m.Sum != trialDigest {
+			return out, errTrialSource
+		}
+		limit = len(m.Blocks) / 2
+	}
 	if _, e = os.Lstat(path); !os.IsNotExist(e) {
 		return out, errors.New("choose an unused destination")
 	}
@@ -249,7 +262,7 @@ func receive(ctx context.Context, code, path string, progress func(int64, int64)
 		wg.Go(func() {
 			for ctx.Err() == nil {
 				i := int(next.Add(1) - 1)
-				if i >= len(m.Blocks) {
+				if i >= limit {
 					return
 				}
 				n := min(int64(block), m.Size-int64(i)*block)
@@ -279,6 +292,9 @@ func receive(ctx context.Context, code, path string, progress func(int64, int64)
 	}
 	if ctx.Err() != nil {
 		return out, ctx.Err()
+	}
+	if trial {
+		return out, errTrialPaused
 	}
 	tmp, e := os.CreateTemp(dir, "assemble-")
 	if e != nil {

@@ -15,14 +15,23 @@ import (
 	"strings"
 )
 
-func listenIP() string {
+const trialDigest = "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"
+
+var errTrialSource = errors.New("trial pause requires the 256 MiB guide sample")
+var errTrialPaused = errors.New("trial paused at 128 MiB")
+
+func localAddresses() []string {
+	var options []string
 	ips, _ := net.InterfaceAddrs()
 	for _, i := range ips {
 		if n, ok := i.(*net.IPNet); ok && n.IP.To4() != nil && n.IP.IsPrivate() {
-			return n.IP.String()
+			options = append(options, n.IP.String())
 		}
 	}
-	return "127.0.0.1"
+	return append(options, "127.0.0.1")
+}
+func listenIP() string {
+	return localAddresses()[0]
 }
 func share(ctx context.Context, path, ip string, ready func(string)) error {
 	ctx, cancel := context.WithCancel(ctx)
@@ -83,6 +92,9 @@ func ledgerAt(dir string) (*sql.DB, error) {
 	return db, nil
 }
 func transfer(ctx context.Context, code, path string, progress func(int64, int64)) (Receipt, error) {
+	return transferMode(ctx, code, path, progress, false)
+}
+func transferMode(ctx context.Context, code, path string, progress func(int64, int64), trial bool) (Receipt, error) {
 	path, e := filepath.Abs(path)
 	if e != nil {
 		return Receipt{}, e
@@ -104,19 +116,22 @@ func transfer(ctx context.Context, code, path string, progress func(int64, int64
 	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()
 	var state string
-	r, e := receive(ctx, code, path, func(d, t int64) {
+	r, e := receiveMode(ctx, code, path, func(d, t int64) {
 		if err := db.QueryRow("UPDATE jobs SET done=?,total=? WHERE path=? RETURNING state", d, t, path).Scan(&state); err != nil || state != "receiving" {
 			cancel()
 		}
 		progress(d, t)
-	})
+	}, trial)
 	if e == nil {
 		state = "verified"
 	} else if state != "cancelled" {
 		state = "paused"
 	}
 	_, err := db.Exec("UPDATE jobs SET state=? WHERE path=?", state, path)
-	return r, errors.Join(e, err)
+	if err != nil {
+		return r, errors.Join(e, err)
+	}
+	return r, e
 }
 func cli(args []string) error {
 	ctx, cancel := context.WithCancel(context.Background())
@@ -149,7 +164,7 @@ func cli(args []string) error {
 		return rows.Err()
 	}
 	if len(args) < 2 {
-		return errors.New("usage: relay send FILE [IP] | send-folder DIR [IP] | receive/resume DEST < invitation | pause/cancel DEST | list | verify FILE | discover | doctor/benchmark --json [WORKDIR]")
+		return errors.New("usage: relay send FILE [IP] | send-folder DIR [IP] | receive/resume/trial-pause DEST < invitation | pause/cancel DEST | list | verify FILE | discover | doctor/benchmark --json [WORKDIR]")
 	}
 	switch args[0] {
 	case "send", "send-folder":
@@ -166,9 +181,13 @@ func cli(args []string) error {
 			return nil
 		}
 		return e
-	case "receive", "resume":
+	case "receive", "resume", "trial-pause":
 		code, _ := bufio.NewReader(os.Stdin).ReadString('\n')
-		r, e := transfer(ctx, code, args[1], func(d, t int64) { fmt.Fprintln(os.Stderr, d, t) })
+		trial := args[0] == "trial-pause"
+		r, e := transferMode(ctx, code, args[1], func(d, t int64) { fmt.Fprintln(os.Stderr, d, t) }, trial)
+		if trial && e == errTrialPaused {
+			return json.NewEncoder(os.Stdout).Encode(map[string]any{"state": "paused", "bytes": r.Reused + r.Received})
+		}
 		json.NewEncoder(os.Stdout).Encode(r)
 		return e
 	case "verify":

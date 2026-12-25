@@ -4,7 +4,7 @@ on:
     inputs:
       platforms:
         type: string
-        default: '["macos-latest","ubuntu-latest","windows-latest"]'
+        default: '["macos-latest","windows-latest"]'
 permissions:
   contents: read
 jobs:
@@ -28,7 +28,7 @@ jobs:
       - run: go build -trimpath -o desktop/relay.exe .
       - if: runner.os == 'Linux'
         run: RELAY_SMOKE=1 xvfb-run -a ./desktop/relay.exe
-      # Hosted Windows and macOS runners use the software UI test above.
+
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -37,8 +37,12 @@ jobs:
         run: |
           ./desktop/relay.exe doctor --json
           ./desktop/relay.exe benchmark --json
+          python checks/rehearsal.py desktop/relay.exe
           python restart.py desktop/relay.exe 100:both 100:changed 100:paired 100:flip
       - uses: actions/upload-artifact@v4
         with:
           name: desktop-${{ matrix.os }}
           path: desktop/
+      - name: Check the native window on hosted desktops
+        if: runner.os != 'Linux'
+        run: python checks/window.py desktop/relay.exe

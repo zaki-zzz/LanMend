@@ -6,6 +6,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"net"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -24,7 +25,15 @@ func desktop() {
 	a := app.NewWithID("lab.starlab.relay")
 	w, _ := buildWindow(a)
 	if os.Getenv("RELAY_SMOKE") == "1" {
-		go func() { time.Sleep(1500 * time.Millisecond); fyne.Do(w.Close) }()
+		go func() {
+			time.Sleep(1500 * time.Millisecond)
+			fyne.Do(func() {
+				if frame := w.Canvas().Capture(); frame != nil && !frame.Bounds().Empty() {
+					fmt.Println("RELAY_WINDOW_CAPTURE_OK")
+				}
+				w.Close()
+			})
+		}()
 	}
 	w.ShowAndRun()
 }
@@ -129,9 +138,31 @@ func (u *ui) records() fyne.CanvasObject {
 		note(t("Last 50 destinations. To resume, select a path and paste a fresh invitation.", "最近 50 个目标路径。继续接收时选定路径，再粘贴新邀请。")), reload), nil, nil, nil, container.NewVScroll(list)))
 }
 
+func (u *ui) problem(err error) string {
+	t := u.tr
+	var connection *net.OpError
+	switch {
+	case errors.Is(err, errTrialSource):
+		return t("Trial pause needs the guide sample. For other files leave it off.", "试用暂停仅支持向导中的样本。其他文件请取消勾选。")
+	case errors.Is(err, os.ErrPermission):
+		return t("Access denied. Select a folder you control.", "没有访问权限，请选择自己可读写的目录。")
+	case errors.As(err, &connection) || errors.Is(err, context.DeadlineExceeded):
+		return t("Connection failed. Check both LAN addresses and keep sharing. If sharing restarted, use a new invitation.", "连接失败。检查双方局域网地址，保持分享开启。重启分享后请用新邀请。")
+	}
+	switch err.Error() {
+	case "choose an unused destination":
+		return t("File already exists. Choose a different name. Existing files are never replaced.", "目标文件已存在，请换一个文件名。不会覆盖原文件。")
+	case "invalid invitation", "local IP required", "wrong sender certificate", "404 Not Found":
+		return t("Check the sender privately and paste a fresh, complete invitation.", "请私下核对发送方，重新粘贴完整的新邀请。")
+	case "409 Conflict":
+		return t("The shared file changed. Ask the sender to share it again.", "源文件已变更，请重新分享。")
+	}
+	return t("Error • ", "错误 • ") + err.Error()
+}
+
 func (u *ui) panel(sender bool) fyne.CanvasObject {
 	t := u.tr
-	path, token, ip := widget.NewEntry(), widget.NewPasswordEntry(), widget.NewEntry()
+	path, token, ip := widget.NewEntry(), widget.NewPasswordEntry(), widget.NewSelectEntry(localAddresses())
 	ip.SetText(u.state.ip)
 	ip.OnChanged = func(s string) { u.state.ip = s }
 	status := note(t("Ready", "就绪"))
@@ -185,7 +216,8 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 			})
 		}()
 	}
-	var extra fyne.CanvasObject = discover
+	trial := widget.NewCheck(t("Trial only: pause the guide sample at 128 MiB", "仅试用：样本接收到 128 MiB 时暂停"), nil)
+	var extra fyne.CanvasObject = container.NewVBox(discover, trial)
 	if sender {
 		action = t("Start sharing", "开始分享")
 		label = t("Source", "发送内容")
@@ -220,7 +252,7 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 		}
 		switchSource(mode.Checked)
 		mode.OnChanged = func(v bool) { path.SetText(""); switchSource(v) }
-		extra = container.NewBorder(nil, nil, widget.NewLabel(t("Local IPv4", "本机 IPv4")), nil, ip)
+		extra = container.NewBorder(nil, nil, widget.NewLabel(t("Local IPv4 (127.0.0.1 = this PC)", "本机 IPv4（127.0.0.1 仅限单机）")), nil, ip)
 		token.SetPlaceHolder(t("Invitation appears when ready", "准备就绪后生成邀请"))
 		token.Disable()
 		paste.SetText(t("Copy", "复制"))
@@ -267,6 +299,9 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 		}
 		ctx, cancel := context.WithCancel(u.life)
 		stop = cancel
+		rehearsal := !sender && trial.Checked
+		trial.SetChecked(false)
+		trial.Disable()
 		start.Disable()
 		pause.Enable()
 		pick.Disable()
@@ -298,7 +333,7 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 					})
 				})
 			} else {
-				r, e = transfer(ctx, c, p, func(d, total int64) {
+				r, e = transferMode(ctx, c, p, func(d, total int64) {
 					fyne.Do(func() {
 						if u.life.Err() != nil {
 							return
@@ -309,7 +344,7 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 							status.SetText(t("Verifying the entire file…", "正在校验完整文件…"))
 						}
 					})
-				})
+				}, rehearsal)
 			}
 			stopped := ctx.Err() != nil
 			fyne.Do(func() {
@@ -320,6 +355,7 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 				if u.active == 0 {
 					u.lang.Enable()
 				}
+				trial.Enable()
 				start.Enable()
 				pause.Disable()
 				pick.Enable()
@@ -334,10 +370,13 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 					paste.Enable()
 				}
 				switch {
-				case stopped || errors.Is(e, http.ErrServerClosed):
+				case e == errTrialPaused:
+					token.SetText("")
+					status.SetText(t("Trial paused at 128 MiB. Reopen both apps. Choose History → Refresh → Resume and paste a new invitation.", "已暂停在 128 MiB。重开两端应用，选择历史 → 刷新 → 继续，粘贴新邀请。"))
+				case stopped && e != nil || errors.Is(e, http.ErrServerClosed):
 					status.SetText(t("Stopped", "已停止"))
 				case e != nil:
-					status.SetText(t("Error • ", "错误 • ") + e.Error())
+					status.SetText(u.problem(e))
 				default:
 					bar.SetValue(1)
 					token.SetText("")

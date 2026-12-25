@@ -6,7 +6,13 @@ Send one file or a folder snapshot to a trusted peer on a private IPv4 network. 
 
 The interactive guide can generate and check a disposable 256 MiB file in your browser, without Python. It also compares the release archive checksum and times both attempts locally. Feedback is voluntary and public. Never put invitations or logs in the form.
 
-On Ubuntu 22.04 x64, choose [the glibc 2.35 package](https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.1/LanMend-linux-amd64-glibc235.tar.gz) and its [separate checksum](https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.1/LanMend-linux-amd64-glibc235.tar.gz.sha256). The original beta Linux archive needs GLIBC_2.38. Both builds use the same source and need desktop OpenGL libraries. [Automated checks](https://github.com/zaki-zzz/LanMend/actions/runs/51773055533) cover virtual displays and local transfers.
+Beta 2 targets Ubuntu 22.04 x64 with desktop OpenGL libraries. For beta 1 on Ubuntu 22.04, use only the glibc235 archive and its separate checksum.
+
+## Guided restart test
+
+The receiver can optionally pause the guide sample at exactly 128 MiB. Select this once on a fresh, second destination. Close both applications once the pause is confirmed, reopen and share the same file again. In History choose Refresh and Resume, then paste the new invitation. A successful clean rehearsal should report 134217728 reused bytes and 134217728 newly received bytes. Use a normal transfer for all other files. A planned pause does not test sudden power loss.
+
+CLI users can pipe a private invitation to `relay trial-pause DEST`, then use `relay resume DEST` with a fresh invitation. The first command emits a paused receipt and leaves the final name unused.
 
 ## Desktop
 
