@@ -42,4 +42,14 @@ Syncthing 已有按哈希复用分块的机制，块大小随文件大小变化�
 
 [Five isolated Linux container runs / 五轮 Linux 双容器记录](bridge3.json) · [CI](https://github.com/zaki-zzz/LanMend/actions/runs/51792011995) · [Local Windows window and four 64 MiB runs / Windows 本机窗口与四轮试跑](window3.json) · [Hosted Windows window check failed / 云端 Windows 窗口检查失败](https://github.com/zaki-zzz/LanMend/actions/runs/51790994610)
 
+[Windows with Mesa](https://github.com/zaki-zzz/LanMend/actions/runs/51794439610) rendered a nonempty native frame using the published beta 3 binary. The hosted default driver timed out twice. Mesa was used only in the test runner. The release archive is unchanged.
+
+同一份发布包在 [Windows 云端软件渲染测试](https://github.com/zaki-zzz/LanMend/actions/runs/51794439610)中成功打开并捕获非空窗口。云端默认环境两次超时。Mesa 仅用于测试，安装包保持原样。
+
+## Upgrading just one end · 单端升级
+
+An independent Devin run on Ubuntu 22.04.5 used the published Linux builds and paused both beta 2 peers at 128 MiB. In two fresh trials it upgraded just the sender or just the receiver. Both reused 128 MiB. Repeating each direction with one changed byte per saved block left zero reusable bytes. The four final files matched the source digest. These were single-host tests reported by the external agent.
+
+Devin 在 Ubuntu 22.04.5 以发布包单独复测。两端用第二版暂停在 128 MiB 后，只升级发送端或只升级接收端，两次均复用 128 MiB。再分别对每个缓存块改动一个字节，两次均复用零字节。四个成品都通过独立摘要校验。以上为外部智能体报告的单机实验。
+
 AI-assisted test design and implementation. 测试设计和实现使用了 AI 辅助。
