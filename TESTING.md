@@ -28,6 +28,12 @@ If a transfer is too fast, use a new destination for the second transfer. In Rec
 
 传输过快时，第二次换一个新目标，接收前勾选“仅试用”。等到暂停在 128 MiB 再关闭两端。重开后从历史记录继续，无需再勾选。反馈时请选择对应版本和方式。计划暂停和强行退出分开统计。
 
+## If the app will not open / 无法启动
+
+[Short launch form · 启动反馈](https://github.com/zaki-zzz/LanMend/issues/new?template=launch2.yml). For beta 2 only. Choose the affected platform and symptom if you never attempted a transfer. Leave OS protections enabled. GitHub publishes your account. These reports count separately from transfers. A complete transfer report takes precedence if you submit both.
+
+仅限第二版无法启动且未尝试传输的情况。请保留系统防护。自愿选择平台和现象，GitHub 会公开显示账号。启动失败单独统计。若后来补交了传输反馈，优先采用完整反馈。
+
 ## Public feedback / 公开反馈
 
 Posting is voluntary. GitHub displays your account publicly. Only submit the requested choices if you consent to aggregate reporting of these outcomes. Please submit one response per participant. Never include invitations, names, IPs, device identifiers, file details, hashes, logs or screenshots. You can edit or delete a post. Already published totals and third-party copies may remain.

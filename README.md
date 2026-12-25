@@ -6,6 +6,8 @@ Send one file or a folder snapshot to a trusted peer on a private IPv4 network. 
 
 The interactive guide can generate and check a disposable 256 MiB file in your browser, without Python. It also compares the release archive checksum and times both attempts locally. Feedback is voluntary and public. Never put invitations or logs in the form.
 
+**Can't open the app?** Keep OS protections on. If you never reached a transfer, [report a launch problem · 无法启动](https://github.com/zaki-zzz/LanMend/issues/new?template=launch2.yml). Two choices and consent. Your GitHub account will be visible.
+
 Beta 2 targets Ubuntu 22.04 x64 with desktop OpenGL libraries. For beta 1 on Ubuntu 22.04, use only the glibc235 archive and its separate checksum.
 
 ## Guided restart test
