@@ -1,6 +1,10 @@
 {
   "commit": "ed3b1a393b503cba63160fd1ee09b325916e2f26",
-  "baseline": 51814250316,
+  "baseline": {
+    "windows": 51814250316,
+    "linux": 51814250316,
+    "macos": 51818402057
+  },
   "platforms": {
     "windows": {
       "run": 51815166173,
@@ -262,6 +266,138 @@
             }
           ],
           "receiver_sha256": "b1b66efc73792f23029d17b051b3f642462dbd1165f98fd5f1e926bc107054f0",
+          "opt_in": true
+        }
+      ]
+    },
+    "macos": {
+      "run": 51818402057,
+      "receipts": [
+        {
+          "tag": "v0.1.0-beta.3",
+          "platform": "Darwin",
+          "arch": "arm64",
+          "archive_sha256": "69feb4411e4ba258d3a323c6a554a4bf6ab0539a2cffe2e958b190af95400225",
+          "rows": [
+            {
+              "case": "time",
+              "offset": null,
+              "mtime_change_ns": 10000000000,
+              "matching_saved_blocks": 32,
+              "reused": 134217728,
+              "received": 134217728,
+              "sha256": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"
+            },
+            {
+              "case": "first",
+              "offset": 0,
+              "mtime_change_ns": 0,
+              "matching_saved_blocks": 31,
+              "reused": 0,
+              "received": 268435456,
+              "sha256": "1f077e1fc588072bcae35229b94eab739f517c5229c985d631fc4124f24d65ee",
+              "restored_reused": 134217728,
+              "restored_received": 134217728,
+              "restored_sha256": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"
+            },
+            {
+              "case": "last",
+              "offset": 268435455,
+              "mtime_change_ns": 0,
+              "matching_saved_blocks": 32,
+              "reused": 0,
+              "received": 268435456,
+              "sha256": "40d5d0359d10267fc663628e1201ab5c84bf2ce626d1673731e157ee1c7cee06",
+              "restored_reused": 134217728,
+              "restored_received": 134217728,
+              "restored_sha256": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.0-beta.3",
+          "platform": "Darwin",
+          "arch": "arm64",
+          "archive_sha256": "69feb4411e4ba258d3a323c6a554a4bf6ab0539a2cffe2e958b190af95400225",
+          "rows": [
+            {
+              "case": "time",
+              "offset": null,
+              "mtime_change_ns": 10000000000,
+              "matching_saved_blocks": 32,
+              "reused": 134217728,
+              "received": 134217728,
+              "sha256": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"
+            },
+            {
+              "case": "first",
+              "offset": 0,
+              "mtime_change_ns": 0,
+              "matching_saved_blocks": 31,
+              "reused": 0,
+              "received": 268435456,
+              "sha256": "1f077e1fc588072bcae35229b94eab739f517c5229c985d631fc4124f24d65ee",
+              "restored_reused": 134217728,
+              "restored_received": 134217728,
+              "restored_sha256": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"
+            },
+            {
+              "case": "last",
+              "offset": 268435455,
+              "mtime_change_ns": 0,
+              "matching_saved_blocks": 32,
+              "reused": 0,
+              "received": 268435456,
+              "sha256": "40d5d0359d10267fc663628e1201ab5c84bf2ce626d1673731e157ee1c7cee06",
+              "restored_reused": 134217728,
+              "restored_received": 134217728,
+              "restored_sha256": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"
+            }
+          ],
+          "receiver_sha256": "f26da8fa6d858566e4caa23559f645123670d6de765007516e3ce36ab1d5316b",
+          "opt_in": false
+        },
+        {
+          "tag": "v0.1.0-beta.3",
+          "platform": "Darwin",
+          "arch": "arm64",
+          "archive_sha256": "69feb4411e4ba258d3a323c6a554a4bf6ab0539a2cffe2e958b190af95400225",
+          "rows": [
+            {
+              "case": "time",
+              "offset": null,
+              "mtime_change_ns": 10000000000,
+              "matching_saved_blocks": 32,
+              "reused": 134217728,
+              "received": 134217728,
+              "sha256": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"
+            },
+            {
+              "case": "first",
+              "offset": 0,
+              "mtime_change_ns": 0,
+              "matching_saved_blocks": 31,
+              "reused": 130023424,
+              "received": 138412032,
+              "sha256": "1f077e1fc588072bcae35229b94eab739f517c5229c985d631fc4124f24d65ee",
+              "restored_reused": 134217728,
+              "restored_received": 134217728,
+              "restored_sha256": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"
+            },
+            {
+              "case": "last",
+              "offset": 268435455,
+              "mtime_change_ns": 0,
+              "matching_saved_blocks": 32,
+              "reused": 134217728,
+              "received": 134217728,
+              "sha256": "40d5d0359d10267fc663628e1201ab5c84bf2ce626d1673731e157ee1c7cee06",
+              "restored_reused": 134217728,
+              "restored_received": 134217728,
+              "restored_sha256": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"
+            }
+          ],
+          "receiver_sha256": "f26da8fa6d858566e4caa23559f645123670d6de765007516e3ce36ab1d5316b",
           "opt_in": true
         }
       ]

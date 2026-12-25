@@ -1,0 +1,31 @@
+name: Beta 4 would not open · 第四版无法启动
+description: Two choices for a failed launch. 仅在未尝试传输时使用。账号和反馈将公开。
+title: "[Launch] v0.1.0-beta.4"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this only if you could not start the app and did not attempt a transfer. Leave OS protections on. Keep the title unchanged. GitHub shows your account publicly. No logs, paths, invitations or screenshots. Report once. If you later try a transfer, use the [full form](https://github.com/zaki-zzz/LanMend/issues/new?template=trial4.yml) instead.
+
+        仅适用于应用无法启动、尚未尝试传输的情况。请保留系统防护和原标题。GitHub 会公开显示账号。请勿添加日志、路径、邀请或截图。每人一次，若之后尝试了传输请改用[完整表单](https://github.com/zaki-zzz/LanMend/issues/new?template=trial4.yml)。
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Consent / 同意
+      options:
+        - label: I agree to aggregate reporting of these public results / 同意汇总
+          required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: System / 平台
+      options: ["Windows","macOS","Linux"]
+    validations:
+      required: true
+  - type: dropdown
+    id: barrier
+    attributes:
+      label: Launch problem / 启动问题
+      options: ["OS blocked app / 系统拦截","No window / 无窗口","Other / 其他"]
+    validations:
+      required: true

@@ -1,24 +1,24 @@
 "use strict";
 const get = id => document.getElementById(id);
-const release = "https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.3/";
+const release = "https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.4/";
 const archives = [
   [
-    23492442,
-    "a5b807c4901d0fe09cc575362b7017400ca22302657e0d8eb27d91309a5ab0a3",
+    23528876,
+    "01b88b559ba1780e2d0f9e62e7094ee5255a4a86f570d3cc28071795b0c3789a",
     "Windows x64"
   ],
   [
-    23476272,
-    "69feb4411e4ba258d3a323c6a554a4bf6ab0539a2cffe2e958b190af95400225",
+    23468640,
+    "b993b56a845c027c5f2766b8708dd3ff360cf9e1864e6fff1f4421d23ef7dc8e",
     "macOS arm64"
   ],
   [
-    23492778,
-    "ac864b6c159ab0d5647ffb590a8a8ed06cf6118cfb226b06ae1442c2bebe6081",
+    23523926,
+    "a01edb6fcb0a3224d26dce7d5465a9aee7ed9c4da093edce42761cf350bdedaa",
     "Linux x64 (glibc 2.35)"
   ]
 ];
-const oldRelease = release.replace("beta.3", "beta.1");
+const oldRelease = release.replace("beta.4", "beta.1");
 for (const a of document.querySelectorAll("[data-file]")) {
   a.href = (a.dataset.file.endsWith(".mp4") ? oldRelease : release) + a.dataset.file;
 }
@@ -87,26 +87,29 @@ const MiB = 1024 * 1024;
 // Same 256 records as make_sample.py. Reuse the immutable payload for all records.
 const payload = new Uint8Array(MiB - 256);
 for (let i = 0; i < payload.length; ++i) payload[i] = i & 255;
-get("make").onclick = () => {
+get("make").onclick = () => makeSample(false);
+get("edit").onclick = () => makeSample(true);
+function makeSample(edited) {
   try {
     const body = new Blob([payload]), chunks = [];
     for (let i = 0; i < 256; ++i) {
       const header = new Uint8Array(256);
-      header[0] = i;
+      header[0] = edited && i === 0 ? 1 : i;
       chunks.push(header, body);
     }
     const file = new Blob(chunks, {type:"application/octet-stream"});
     const anchor = document.createElement("a");
     const href = URL.createObjectURL(file);
     anchor.href = href;
-    anchor.download = "sample-256MiB.bin";
+    anchor.download = edited ? "edited-256MiB.bin" : "sample-256MiB.bin";
     document.body.append(anchor);
     anchor.click();
     anchor.remove();
     setTimeout(() => URL.revokeObjectURL(href), 60000);
+    if (edited) return status("edited","Check downloads for edited-256MiB.bin.","请在下载记录中确认 edited-256MiB.bin。");
     status("made","Check the browser’s downloads for sample-256MiB.bin (256 MiB).","请在浏览器下载记录中确认 sample-256MiB.bin（256 MiB）。");
   } catch {
-    status("made","Sample creation failed. Use the Python fallback in the text guide.","生成失败，请使用文字说明中的 Python 备选方案。",true);
+    status(edited ? "edited" : "made","Sample creation failed. Use the Python fallback in the text guide.","生成失败，请使用文字说明中的 Python 备选方案。",true);
   }
 };
 
@@ -122,25 +125,27 @@ async function verifyArchive(file) {
   status("archive-status",match[2] + " · SHA-256 matches the beta archive.",match[2] + " · SHA-256 与发行包一致。");
 }
 
-async function verifySample(file) {
+async function verifySample(file, edited = false) {
+  const result = edited ? "changed-status" : "sample-status";
   const meter = get("meter");
-  if (file.size !== 256 * MiB) return status("sample-status","Size mismatch. Expected exactly 256 MiB.","大小不符，应为 256 MiB。",true);
-  meter.value = 0;
-  meter.hidden = false;
+  if (file.size !== 256 * MiB) return status(result,"Size mismatch. Expected exactly 256 MiB.","大小不符，应为 256 MiB。",true);
+  if (!edited) meter.value = 0;
+  if (!edited) meter.hidden = false;
   const expected = new Uint8Array(MiB);
   expected.set(payload,256);
   for (let i = 0; i < 256; i++) {
     const bytes = new Uint8Array(await file.slice(i*MiB,(i+1)*MiB).arrayBuffer());
     if (bytes.length !== MiB) throw new Error("read failed");
-    expected[0] = i;
+    expected[0] = edited && i === 0 ? 1 : i;
     for (let j = 0; j < MiB; ++j) {
-      if (bytes[j] !== expected[j]) return status("sample-status","Contents differ in MiB " + (i+1) + " of 256.","第 " + (i+1) + " MiB 内容不一致。",true);
+      if (bytes[j] !== expected[j]) return status(result,"Contents differ in MiB " + (i+1) + " of 256.","第 " + (i+1) + " MiB 内容不一致。",true);
     }
-    meter.value = i+1;
+    if (!edited) meter.value = i+1;
   }
-  status("sample-status","All 256 MiB match the generated sample.","256 MiB 逐字节核对一致。");
+  if (edited) return status(result,"Edited sample matches byte for byte.","改动版逐字节核对一致。");
+  status(result,"All 256 MiB match the generated sample.","256 MiB 逐字节核对一致。");
 }
-for (const [id,verify] of [["archive",verifyArchive],["sample",verifySample]]) {
+for (const [id,verify] of [["archive",verifyArchive],["sample",verifySample],["changed",file => verifySample(file,true)]]) {
   const input = get(id);
   input.onchange = async () => {
     const file = input.files[0];

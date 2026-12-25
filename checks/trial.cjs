@@ -26,10 +26,10 @@ async function check() {
     await page.goto(pathToFileURL(path.resolve('trial/index.html')).href);
     assert(requests.every(s=>s.startsWith('file:')));
     const before = requests.length;
-    for (const form of ['local3','launch3','trial3']) {
+    for (const form of ['local4','launch4','trial4','edit4']) {
       assert.equal(await page.locator('a[href*="template='+form+'.yml"]').count(),1);
     }
-    for (const id of ['local','lan','send','receive','resume']) {
+    for (const id of ['local','lan','send','receive','resume','updated']) {
       assert.equal(await page.locator('#'+id).count(),1);
     }
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
@@ -37,7 +37,7 @@ async function check() {
     const linux = 'LanMend-linux-amd64.tar.gz';
     for (const file of [linux, 'SHA256SUMS.txt','LanMend-macos-arm64.tar.gz','LanMend-windows-amd64.zip']) {
       const url = await page.locator('[data-file="' + file + '"]').getAttribute('href');
-      assert.equal(url, 'https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.3/' + file);
+      assert.equal(url, 'https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.4/' + file);
     }
     for (const width of [1080,375]) {
       await page.setViewportSize({width,height:810});
@@ -96,6 +96,19 @@ async function check() {
       assert.equal((await result.getAttribute('data-error'))===null,ok);
     }
     await verify('sample',sample,true);
+    await verify('changed',sample,false);
+    const edited = page.waitForEvent('download');
+    await page.locator('#edit').click();
+    await (await edited).saveAs(reference);
+    const receipts = JSON.parse(fs.readFileSync('checks/versions-win.json'));
+    assert.equal(await hash(reference),receipts[2].rows[1].sha256);
+    await verify('changed',reference,true);
+    await verify('sample',reference,false);
+    if (process.env.ARCHIVE_DIR) {
+      for (const file of [linux,'LanMend-windows-amd64.zip','LanMend-macos-arm64.tar.gz']) {
+        await verify('archive',path.resolve(process.env.ARCHIVE_DIR,file),true);
+      }
+    }
     await verify('sample',path.resolve('README.md'),false);
     const fd = fs.openSync(sample,'r+');
     try { fs.writeSync(fd,Buffer.from([0]),0,1,fs.statSync(sample).size-1); }

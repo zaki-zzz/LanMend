@@ -1,0 +1,35 @@
+name: Beta 4 changed file · 第四版改动样本
+description: v0.1.0-beta.4 · Public results only. No invites, logs or names. 仅限公开选项。
+title: "[Edit] v0.1.0-beta.4"
+body:
+  - type: markdown
+    attributes:
+      value: "Only for the one-byte edit trial. Keep the default title. GitHub publishes your account. No invitations or personal information. 限改首字节的独立试用。请保留原标题，账号将公开。"
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Consent / 同意
+      options:
+        - label: I agree to aggregate reporting of these public results / 同意汇总
+          required: true
+  - type: dropdown
+    id: change0
+    attributes:
+      label: Setup / 环境
+      options: ["Two computers / 两台电脑", "One computer / 一台电脑"]
+    validations:
+      required: true
+  - type: dropdown
+    id: change1
+    attributes:
+      label: Edited file / 改动版
+      options: ["Verified with 124 MiB reuse / 已核对且复用 124 MiB", "Verified with other counts / 已核对但数量不同", "Could not find the option / 没找到选项", "Did not finish / 未完成"]
+    validations:
+      required: true
+  - type: dropdown
+    id: change2
+    attributes:
+      label: Original again / 切回原件
+      options: ["Verified with 128 MiB reuse / 已核对且复用 128 MiB", "Verified with other counts / 已核对但数量不同", "Did not finish / 未完成", "Not tried / 未尝试"]
+    validations:
+      required: true

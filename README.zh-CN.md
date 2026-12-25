@@ -1,8 +1,8 @@
 # LanMend · 关掉两端，重开接着传
 
-[English](README.md) · [下载第三版](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.3) · [交互试用](https://zaki-zzz.github.io/LanMend/trial/?zh) · [文字步骤](TESTING.md)
+[English](README.md) · [下载第四版](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.4) · [交互试用](https://zaki-zzz.github.io/LanMend/trial/?zh) · [文字步骤](TESTING.md)
 
-**暂停后源文件改了** · 从源码构建的接收端可勾选“复用旧版本中内容相同的分块”，也可执行 `relay resume-updated 输出路径`。仅对可信发送方启用，对方可能通过未请求的分块推测你已有的内容。使用原来的保存路径，目标文件名要空着。发送端可以继续用第三版。[原理与实测](checks/VERSIONS.md)
+**暂停后源文件改了** · 第四版接收端可勾选“复用旧版本中内容相同的分块”，也可执行 `relay resume-updated 输出路径`。仅对可信发送方启用，对方可能通过未请求的分块推测你已有的内容。使用原来的保存路径，目标文件名要空着。发送端可以继续用第三版。[原理与实测](checks/VERSIONS.md)
 
 [和 rsync 比，谁传得更少？](checks/BASIS.md) 保留前半段后改末字节，rsync 在重复演示文件上只传 775,552 字节，低重复文件上传 134,223,232 字节。LanMend 两次都传 134,217,728 字节。
 
@@ -14,9 +14,9 @@
 
 ## 先看一次恢复
 
-- **一台电脑**　打开 Relay，在右上角切到中文，进入“单机试跑”，点击“开始单机试跑”。预留 256 MiB 临时空间。应用生成 64 MiB 样本，传到约一半时中断，再用新邀请恢复并校验。复用量与新收量相加应为 64 MiB。完成或取消后自动清理，强制退出可能留下临时文件。[单机反馈](https://github.com/zaki-zzz/LanMend/issues/new?template=local3.yml)
-- **两台电脑**　在向导里生成 256 MiB 样本。先完整传一次。第二次换一个空目标路径，在接收端勾选试用暂停。传到 128 MiB 后重开双方应用，用新邀请继续第二次传输。缓存完好时预期各有 128 MiB 复用和新收。[双机反馈](https://github.com/zaki-zzz/LanMend/issues/new?template=trial3.yml)
-- **打不开应用**　预览包未签名，macOS 包未经公证。系统拦截请保留防护。[启动反馈](https://github.com/zaki-zzz/LanMend/issues/new?template=launch3.yml)
+- **一台电脑**　打开 Relay，在右上角切到中文，进入“单机试跑”，点击“开始单机试跑”。预留 256 MiB 临时空间。应用生成 64 MiB 样本，传到约一半时中断，再用新邀请恢复并校验。复用量与新收量相加应为 64 MiB。完成或取消后自动清理，强制退出可能留下临时文件。[单机反馈](https://github.com/zaki-zzz/LanMend/issues/new?template=local4.yml)
+- **两台电脑**　在向导里生成 256 MiB 样本。先完整传一次。第二次换一个空目标路径，在接收端勾选试用暂停。传到 128 MiB 后重开双方应用，用新邀请继续第二次传输。缓存完好时预期各有 128 MiB 复用和新收。[双机反馈](https://github.com/zaki-zzz/LanMend/issues/new?template=trial4.yml)
+- **打不开应用**　预览包未签名，macOS 包未经公证。系统拦截请保留防护。[启动反馈](https://github.com/zaki-zzz/LanMend/issues/new?template=launch4.yml)
 
 试跑不会自动上报。GitHub 反馈会公开账号和选项，请勿附带邀请、路径或日志。
 
