@@ -6,9 +6,17 @@ Send one file or a folder snapshot to a trusted peer on a private IPv4 network. 
 
 The interactive guide can generate and check a disposable 256 MiB file in your browser, without Python. It also compares the release archive checksum and times both attempts locally. Feedback is voluntary and public. Never put invitations or logs in the form.
 
-**Can't open the app?** Keep OS protections on. If you never reached a transfer, [report a launch problem · 无法启动](https://github.com/zaki-zzz/LanMend/issues/new?template=launch2.yml). Two choices and consent. Your GitHub account will be visible.
+**Can't open the app?** Keep OS protections on. If you never reached a transfer, [report a launch problem · 无法启动](https://github.com/zaki-zzz/LanMend/issues/new?template=launch3.yml). Two choices and consent. Your GitHub account will be visible.
 
-Beta 2 targets Ubuntu 22.04 x64 with desktop OpenGL libraries. For beta 1 on Ubuntu 22.04, use only the glibc235 archive and its separate checksum.
+Beta 3 targets Ubuntu 22.04 x64 with desktop OpenGL libraries. For beta 1 on Ubuntu 22.04, use only the glibc235 archive and its separate checksum.
+
+## One computer · 单机试跑
+
+Open the verified beta 3 app. Choose **Try locally → Run local test**. Keep 256 MiB free in temporary storage. Relay creates a 64 MiB sample and interrupts its own loopback transfer near halfway. It starts a new session, checks saved blocks and verifies the finished file. The two byte counts should add up to 64 MiB. No personal file, LAN peer or invitation is required. The app removes its temporary folder on completion or cancellation. Force-quitting can leave temporary files. No results are sent automatically.
+
+打开已核对的第三版应用，选择 **单机试跑 → 开始单机试跑**，预留 256 MiB 临时空间。程序用 64 MiB 临时样本在本机传输，过半后模拟中断，重新连接、检查分块并校验。复用量与新接收量之和应为 64 MiB。无需私人文件或第二台设备。完成或取消后清理临时文件，强制退出可能留下文件。不会自动上传结果。
+
+[Optional local report · 自愿反馈单机结果](https://github.com/zaki-zzz/LanMend/issues/new?template=local3.yml). GitHub displays your account publicly. This test covers one machine only. Keep LAN trials separate. GitHub 会公开显示账号，单机结果与双机试用分开统计。
 
 ## Guided restart test
 

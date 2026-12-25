@@ -61,12 +61,36 @@ type sampleReport struct {
 // This command runs only on loopback using a generated, disposable file.
 // No path, IP, filename, hash, machine identity or invitation is included.
 func benchmark(parent context.Context, dir string) (sampleReport, error) {
-	result := sampleReport{Schema: 1, OS: runtime.GOOS, Arch: runtime.GOARCH, Transport: "loopback", Size: 64 << 20}
+	return runSample(parent, dir, func(samplePhase) {})
+}
+
+type samplePhase int
+
+const (
+	sampleWriting samplePhase = iota
+	sampleSending
+	sampleResuming
+	sampleVerifying
+)
+
+var errSampleCleanup = errors.New("could not remove temporary sample")
+
+func runSample(parent context.Context, dir string, phase func(samplePhase)) (result sampleReport, err error) {
+	result = sampleReport{Schema: 1, OS: runtime.GOOS, Arch: runtime.GOARCH, Transport: "loopback", Size: 64 << 20}
+	if err := parent.Err(); err != nil {
+		return result, err
+	}
+	phase(sampleWriting)
 	root, e := os.MkdirTemp(dir, "relay-bench-")
 	if e != nil {
 		return result, e
 	}
-	defer os.RemoveAll(root)
+	defer func() {
+		if e := os.RemoveAll(root); e != nil {
+			result.Verified = false
+			err = errSampleCleanup
+		}
+	}()
 	ctx, cancel := context.WithTimeout(parent, 2*time.Minute)
 	defer cancel()
 	src := filepath.Join(root, "source")
@@ -78,6 +102,10 @@ func benchmark(parent context.Context, dir string) (sampleReport, error) {
 	}
 	buf := make([]byte, block)
 	for i := 0; i < int(result.Size)/block; i++ {
+		if e := ctx.Err(); e != nil {
+			f.Close()
+			return result, e
+		}
 		buf[0] = byte(i + 1)
 		if _, e = f.Write(buf); e != nil {
 			f.Close()
@@ -87,6 +115,7 @@ func benchmark(parent context.Context, dir string) (sampleReport, error) {
 	if e = f.Close(); e != nil {
 		return result, e
 	}
+	interrupted := false
 	run := func(interrupt bool) (Receipt, error) {
 		trial, stop := context.WithCancel(ctx)
 		defer stop()
@@ -99,10 +128,12 @@ func benchmark(parent context.Context, dir string) (sampleReport, error) {
 		case err := <-finished:
 			return Receipt{}, err
 		case <-trial.Done():
+			<-finished
 			return Receipt{}, trial.Err()
 		}
 		r, err := receive(trial, code, dst, func(d, n int64) {
 			if interrupt && d >= n/2 {
+				interrupted = true
 				stop()
 			}
 		})
@@ -110,12 +141,18 @@ func benchmark(parent context.Context, dir string) (sampleReport, error) {
 		<-finished
 		return r, err
 	}
-	if _, e = run(true); e == nil {
+	phase(sampleSending)
+	_, e = run(true)
+	if ctx.Err() != nil {
+		return result, ctx.Err()
+	}
+	if !interrupted || e == nil {
 		return result, errors.New("interruption failed")
 	}
 	if _, e = os.Lstat(dst); !os.IsNotExist(e) {
 		return result, errors.New("partial incorrectly published")
 	}
+	phase(sampleResuming)
 	start := time.Now()
 	r, e := run(false)
 	if e != nil {
@@ -123,12 +160,13 @@ func benchmark(parent context.Context, dir string) (sampleReport, error) {
 	}
 	result.RecoveryMS = time.Since(start).Milliseconds()
 	result.Reused, result.Received = r.Reused, r.Received
+	phase(sampleVerifying)
 	out, e := regular(dst)
 	if e != nil {
 		return result, e
 	}
 	defer out.Close()
-	m, e := scan(out)
+	m, e := scanContext(ctx, out)
 	if e != nil {
 		return result, e
 	}

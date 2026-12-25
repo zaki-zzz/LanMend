@@ -92,6 +92,7 @@ func (u *ui) render(index int) {
 		container.NewTabItemWithIcon(u.tr("Send", "发送"), theme.UploadIcon(), u.panel(true)),
 		container.NewTabItemWithIcon(u.tr("Receive", "接收"), theme.DownloadIcon(), u.panel(false)),
 		container.NewTabItemWithIcon(u.tr("History", "历史"), theme.HistoryIcon(), u.records()),
+		container.NewTabItemWithIcon(u.tr("Try locally", "单机试跑"), theme.MediaPlayIcon(), u.rehearsal()),
 	)
 	u.tabs.SelectIndex(index)
 	header := container.NewBorder(nil, nil, nil, u.lang, widget.NewRichTextFromMarkdown("## Relay"))

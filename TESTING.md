@@ -1,14 +1,24 @@
-# Two computers, one interruption
+# Test recovery · 断点续传测试
 
-[Interactive guide](https://zaki-zzz.github.io/LanMend/trial/) · [中文试用页](https://zaki-zzz.github.io/LanMend/trial/?zh) · [Downloads](https://github.com/zaki-zzz/LanMend/releases) · [中文说明](#双机中断测试) · [Optional feedback](https://github.com/zaki-zzz/LanMend/issues/new?template=trial2.yml)
+## One computer · 单机试跑
+
+Open the verified beta 3 app. Choose **Try locally → Run local test**. Keep 256 MiB free in temporary storage. Relay creates a 64 MiB sample and interrupts its own loopback transfer near halfway. It starts a new session, checks saved blocks and verifies the finished file. The two byte counts should add up to 64 MiB. No personal file, LAN peer or invitation is required. The app removes its temporary folder on completion or cancellation. Force-quitting can leave temporary files. No results are sent automatically.
+
+打开已核对的第三版应用，选择 **单机试跑 → 开始单机试跑**，预留 256 MiB 临时空间。程序用 64 MiB 临时样本在本机传输，过半后模拟中断，重新连接、检查分块并校验。复用量与新接收量之和应为 64 MiB。无需私人文件或第二台设备。完成或取消后清理临时文件，强制退出可能留下文件。不会自动上传结果。
+
+[Optional local report · 自愿反馈单机结果](https://github.com/zaki-zzz/LanMend/issues/new?template=local3.yml). GitHub displays your account publicly. This test covers one machine only. Keep LAN trials separate. GitHub 会公开显示账号，单机结果与双机试用分开统计。
+
+## Two computers, one interruption
+
+[Interactive guide](https://zaki-zzz.github.io/LanMend/trial/) · [中文试用页](https://zaki-zzz.github.io/LanMend/trial/?zh) · [Downloads](https://github.com/zaki-zzz/LanMend/releases) · [中文说明](#双机中断测试) · [Optional feedback](https://github.com/zaki-zzz/LanMend/issues/new?template=trial3.yml)
 
 This is a volunteer test of an experimental transfer tool. Budget 10–15 minutes. Use two computers you control on a trusted private network. No administrator rights or changes to your security settings are needed. Stop at any time. The beta is unsigned and the macOS build is not notarized. Skip the test if your OS blocks the app. Do not bypass OS protections. A missing native window is a useful result.
 
-1. Download the package for your platform, compare its SHA-256 with the release checksum and extract it in a new private directory. The app window is called Relay. Beta 2 includes the Ubuntu 22.04 x64 build in SHA256SUMS.txt. Open Relay.exe on Windows, Relay.app on macOS or relay on Linux. Select English or 简体中文. Do not run it as root. For beta 1 use the [original form](https://github.com/zaki-zzz/LanMend/issues/new?template=trial.yml).
+1. Download the package for your platform, compare its SHA-256 with the release checksum and extract it in a new private directory. The app window is called Relay. Beta 3 includes the Ubuntu 22.04 x64 build in SHA256SUMS.txt. Open Relay.exe on Windows, Relay.app on macOS or relay on Linux. Select English or 简体中文. Do not run it as root. For beta 1 use the [original form](https://github.com/zaki-zzz/LanMend/issues/new?template=trial.yml).
 2. On the sender, [save the sample in your browser](https://zaki-zzz.github.io/LanMend/trial/#send) or run the included make_sample.py with Python 3 in an empty folder. Both produce the same 256 MiB file. Keep at least 1 GiB free on the receiver. Share only this sample. Never test with personal files, cloud sync folders or a public network.
 3. On the sending computer select **Send**, the sample and the sender’s private IPv4 on this network. Start sharing. Send the invitation only to your other device over a trusted private channel. Anyone with this invitation and access to the sender can retrieve the file while sharing is active.
 4. On the other computer select **Receive**, choose a fresh directory and an unused destination filename. Paste the invitation. Start a timer and receive. For a first attempt, let it finish. Note whether the app verifies the result. After stopping the timer you can [check the received bytes locally](https://zaki-zzz.github.io/LanMend/trial/#receive). A sender can stop sharing at any time.
-5. Optional recovery trial. Use another unused destination. Close both apps around halfway through the transfer. If it finishes too fast, skip this step. Reopen both, share the unchanged sample again, and paste the **new** invitation with the **same second destination** from History. Look for a verified result and reused bytes greater than zero. Record approximate time after restart.
+5. Optional recovery trial. Use another unused destination. Close both apps around halfway through the transfer. If it finishes too fast, follow the controlled pause instructions below on another unused destination. Reopen both, share the unchanged sample again, and paste the **new** invitation with the **same second destination** from History. Look for a verified result and reused bytes greater than zero. Record approximate time after restart.
 6. Stop sharing and clear the invitation from your clipboard. Remove only your test directories when done. If interrupted, hidden partial data may remain inside them. The local history keeps destination paths. No automatic telemetry. No file is automatically opened or unzipped.
 
 On one computer, run the executable with the arguments **doctor --json** and **benchmark --json** from a terminal instead. The benchmark makes its own disposable 64 MiB sample and checks a real loopback resume. A local result cannot confirm a two-computer transfer.
@@ -22,7 +32,7 @@ On one computer, run the executable with the arguments **doctor --json** and **b
 3. 第二次换一个新目标，进度约一半时关闭两端应用。重新打开后用同一源文件生成新邀请。在接收端历史中选回第二次的原目标，粘贴新邀请。记录是否校验成功、复用字节是否大于零。太快则跳过。无需重启电脑或断开网络。
 4. 停止分享，清空剪贴板，清理自己的测试目录。中断可能留下隐藏缓存，历史会保留本机保存路径。单机诊断不计双机成功。
 
-## Optional controlled pause in beta 2 / 第二版可选暂停
+## Optional controlled pause in beta 3 / 第三版可选暂停
 
 If a transfer is too fast, use a new destination for the second transfer. In Receive select “Trial only” before starting. Wait for the 128 MiB pause, quit both applications and follow the restart steps above. The option clears after one use. Use the ordinary receive action when resuming. This is an intentional pause, not a crash. Choose the matching version and method when reporting.
 
@@ -30,9 +40,9 @@ If a transfer is too fast, use a new destination for the second transfer. In Rec
 
 ## If the app will not open / 无法启动
 
-[Short launch form · 启动反馈](https://github.com/zaki-zzz/LanMend/issues/new?template=launch2.yml). For beta 2 only. Choose the affected platform and symptom if you never attempted a transfer. Leave OS protections enabled. GitHub publishes your account. These reports count separately from transfers. A complete transfer report takes precedence if you submit both.
+[Short launch form · 启动反馈](https://github.com/zaki-zzz/LanMend/issues/new?template=launch3.yml). For beta 3 only. Choose the affected platform and symptom if you never attempted a transfer. Leave OS protections enabled. GitHub publishes your account. These reports count separately from transfers. A complete transfer report takes precedence if you submit both.
 
-仅限第二版无法启动且未尝试传输的情况。请保留系统防护。自愿选择平台和现象，GitHub 会公开显示账号。启动失败单独统计。若后来补交了传输反馈，优先采用完整反馈。
+仅限第三版无法启动且未尝试传输的情况。请保留系统防护。自愿选择平台和现象，GitHub 会公开显示账号。启动失败单独统计。若后来补交了传输反馈，优先采用完整反馈。
 
 ## Public feedback / 公开反馈
 

@@ -21,7 +21,7 @@ jobs:
           go list -modfile=.mac-build/compat.mod -m github.com/go-gl/glfw/v3.4/glfw
       - name: Check layouts and build the desktop
         run: |
-          go test -trimpath -modfile=.mac-build/compat.mod -run TestLayout .
+          go test -trimpath -modfile=.mac-build/compat.mod -run "TestLayout|TestSample" .
           go build -modfile=.mac-build/compat.mod -trimpath -o desktop/relay .
           go version -m desktop/relay | grep 'vcs\.'
       - name: Verify native frame capture twice

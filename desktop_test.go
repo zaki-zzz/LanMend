@@ -19,12 +19,12 @@ func checkLayout(t *testing.T, zh bool) {
 	w, tabs := buildWindow(a)
 	defer w.Close()
 	w.Show()
-	if len(tabs.Items) != 3 {
+	if len(tabs.Items) != 4 {
 		t.Fatal("missing transfer view")
 	}
-	labels := []string{"Send", "Receive", "History"}
+	labels := []string{"Send", "Receive", "History", "Try locally"}
 	if zh {
-		labels = []string{"发送", "接收", "历史"}
+		labels = []string{"发送", "接收", "历史", "单机试跑"}
 	}
 	for i, label := range labels {
 		tabs.SelectIndex(i)

@@ -23,8 +23,8 @@ jobs:
       - if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y libgl1-mesa-dev xorg-dev xvfb libwayland-dev libxkbcommon-dev wayland-protocols libegl1-mesa-dev
       - run: go test -tags cli ./...
-      - name: Render all three tabs in English and Chinese
-        run: go test -run TestLayout .
+      - name: Render all four tabs in English and Chinese
+        run: go test -run "TestLayout|TestSample" .
       - run: go build -trimpath -o desktop/relay.exe .
       - if: runner.os == 'Linux'
         run: RELAY_SMOKE=1 xvfb-run -a ./desktop/relay.exe

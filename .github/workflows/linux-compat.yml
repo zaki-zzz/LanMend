@@ -29,7 +29,7 @@ jobs:
           getconf GNU_LIBC_VERSION
           test "$(getconf GNU_LIBC_VERSION)" = "glibc 2.35"
           go test -tags cli ./...
-          go test -trimpath -run TestLayout .
+          go test -trimpath -run "TestLayout|TestSample" .
           test "$(git -c safe.directory="$PWD" rev-parse HEAD)" = "$RELEASE_SOURCE"
           git config --global --add safe.directory "$PWD"
           go build -trimpath -o desktop/relay .
