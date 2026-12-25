@@ -1,0 +1,39 @@
+name: Windows release window with Mesa
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  frame:
+    runs-on: windows-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify the published Windows beta 3 binary
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $url = 'https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.3/LanMend-windows-amd64.zip'
+          Invoke-WebRequest -Uri $url -OutFile package.zip
+          if ((Get-FileHash package.zip).Hash -ne 'a5b807c4901d0fe09cc575362b7017400ca22302657e0d8eb27d91309a5ab0a3') { throw 'archive mismatch' }
+          Expand-Archive package.zip -DestinationPath unpacked
+          $files = @(Get-ChildItem unpacked -File -Recurse -Filter Relay.exe)
+          if ($files.Count -ne 1 -or (Get-FileHash $files[0].FullName).Hash -ne 'b09c3a1dab645f06b44d69b9ba11dfe891c3e31692aa467756406bec8995d482') { throw 'binary mismatch' }
+          New-Item -ItemType Directory -Path testframe | Out-Null
+          Copy-Item -LiteralPath $files[0].FullName -Destination testframe
+      - name: Install the MSYS2 UCRT64 Mesa package in the hosted runner
+        shell: pwsh
+        run: |
+          & C:\msys64\usr\bin\bash.exe -lc 'pacman -Sy --needed --noconfirm mingw-w64-ucrt-x86_64-mesa'
+          if ($LASTEXITCODE) { throw 'Mesa installation failed' }
+      - name: Capture with software rendering in a disposable directory
+        shell: pwsh
+        run: |
+          $bin = 'C:\msys64\ucrt64\bin'
+          Copy-Item -LiteralPath "$bin\opengl32.dll","$bin\libgallium_wgl.dll" -Destination testframe
+          $env:GALLIUM_DRIVER = 'llvmpipe'
+          $env:LIBGL_ALWAYS_SOFTWARE = '1'
+          $python = (Get-Command python.exe).Source
+          $env:Path = "$bin;$env:Path"
+          & $python checks/window.py testframe/Relay.exe
