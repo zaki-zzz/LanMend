@@ -1,0 +1,6 @@
+.codegraph/
+.cursor/
+AGENTS.md
+tmp*/
+*.exe
+__pycache__/

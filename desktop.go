@@ -1,0 +1,350 @@
+//go:build !cli
+
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"net/http"
+	"os"
+	"path/filepath"
+	"strings"
+	"time"
+
+	"fyne.io/fyne/v2"
+	"fyne.io/fyne/v2/app"
+	"fyne.io/fyne/v2/container"
+	"fyne.io/fyne/v2/dialog"
+	"fyne.io/fyne/v2/theme"
+	"fyne.io/fyne/v2/widget"
+)
+
+func desktop() {
+	a := app.NewWithID("lab.starlab.relay")
+	w, _ := buildWindow(a)
+	if os.Getenv("RELAY_SMOKE") == "1" {
+		go func() { time.Sleep(1500 * time.Millisecond); fyne.Do(w.Close) }()
+	}
+	w.ShowAndRun()
+}
+
+type windowState struct {
+	send, ip, out, invite string
+	folder, archive       bool
+}
+type ui struct {
+	state     windowState
+	app       fyne.App
+	w         fyne.Window
+	life      context.Context
+	tabs      *container.AppTabs
+	lang      *widget.Button
+	zh        bool
+	active    int
+	out, code *widget.Entry
+}
+
+func (u *ui) tr(en, zh string) string {
+	if u.zh {
+		return zh
+	}
+	return en
+}
+func note(s string) *widget.Label {
+	l := widget.NewLabel(s)
+	l.Wrapping = fyne.TextWrapWord
+	return l
+}
+
+func buildWindow(a fyne.App) (fyne.Window, *container.AppTabs) {
+	ctx, closeApp := context.WithCancel(context.Background())
+	w := a.NewWindow("Relay")
+	w.Resize(fyne.NewSize(760, 540))
+	u := &ui{app: a, w: w, life: ctx, zh: a.Preferences().Bool("zh")}
+	u.state.ip = listenIP()
+	w.SetOnClosed(closeApp)
+	u.lang = widget.NewButton("", func() {
+		if u.active != 0 {
+			return
+		}
+		tab := u.tabs.SelectedIndex()
+		u.zh = !u.zh
+		a.Preferences().SetBool("zh", u.zh)
+		u.render(tab)
+	})
+	u.render(0)
+	return w, u.tabs
+}
+
+func (u *ui) render(index int) {
+	u.lang.SetText(u.tr("简体中文", "English"))
+	u.tabs = container.NewAppTabs(
+		container.NewTabItemWithIcon(u.tr("Send", "发送"), theme.UploadIcon(), u.panel(true)),
+		container.NewTabItemWithIcon(u.tr("Receive", "接收"), theme.DownloadIcon(), u.panel(false)),
+		container.NewTabItemWithIcon(u.tr("History", "历史"), theme.HistoryIcon(), u.records()),
+	)
+	u.tabs.SelectIndex(index)
+	header := container.NewBorder(nil, nil, nil, u.lang, widget.NewRichTextFromMarkdown("## Relay"))
+	caption := note(u.tr("Private network   /   TLS 1.3   /   SHA-256   /   Four workers", "私有网络   /   TLS 1.3   /   SHA-256   /   四路并发"))
+	u.w.SetContent(container.NewPadded(container.NewBorder(container.NewVBox(header, caption), nil, nil, nil, u.tabs)))
+}
+
+func (u *ui) records() fyne.CanvasObject {
+	t := u.tr
+	list := container.NewVBox(note(t("Refresh to display local receive records. Paths stay on this computer.", "刷新后显示本机接收记录，文件路径只保留在这台电脑。")))
+	reload := widget.NewButtonWithIcon(t("Refresh", "刷新"), theme.ViewRefreshIcon(), func() {
+		items, e := history()
+		list.RemoveAll()
+		if e != nil {
+			list.Add(note(e.Error()))
+			return
+		}
+		if len(items) == 0 {
+			list.Add(note(t("No records yet.", "暂无记录。")))
+		}
+		for _, record := range items {
+			state := record.State
+			if u.zh {
+				state = map[string]string{"paused": "已暂停", "interrupted": "上次已中断", "receiving": "接收中", "verified": "已校验", "cancelled": "已取消"}[state]
+			}
+			detail := fmt.Sprintf("%s  ·  %.1f / %.1f MiB", state, float64(record.Done)/(1<<20), float64(record.Total)/(1<<20))
+			action := widget.NewButton(t("Resume", "继续"), func() {
+				if u.out.Disabled() {
+					return
+				}
+				u.out.SetText(record.Path)
+				u.code.SetText("")
+				u.tabs.SelectIndex(1)
+				u.w.Canvas().Focus(u.code)
+			})
+			if record.State == "verified" || record.State == "receiving" {
+				action.Disable()
+			}
+			list.Add(container.NewBorder(nil, nil, nil, action, container.NewVBox(note(record.Path), note(detail))))
+			list.Add(widget.NewSeparator())
+		}
+	})
+	return container.NewPadded(container.NewBorder(container.NewVBox(
+		note(t("Last 50 destinations. To resume, select a path and paste a fresh invitation.", "最近 50 个目标路径。继续接收时选定路径，再粘贴新邀请。")), reload), nil, nil, nil, container.NewVScroll(list)))
+}
+
+func (u *ui) panel(sender bool) fyne.CanvasObject {
+	t := u.tr
+	path, token, ip := widget.NewEntry(), widget.NewPasswordEntry(), widget.NewEntry()
+	ip.SetText(u.state.ip)
+	ip.OnChanged = func(s string) { u.state.ip = s }
+	status := note(t("Ready", "就绪"))
+	bar := widget.NewProgressBar()
+	action := t("Receive / resume", "接收或继续")
+	label := t("Save to", "保存到")
+	hint := t("Save to an unused path. Use the same path to resume. Folder transfers arrive as ZIP files.", "请指定未使用的文件名，继续时保持路径不变。文件夹将保存为 ZIP。")
+	path.SetPlaceHolder(t("New file path including name", "完整文件路径及新文件名"))
+	token.SetPlaceHolder(t("Paste the sender's private invitation", "粘贴发送方的私密邀请"))
+	pick := widget.NewButtonWithIcon(t("Folder", "目录"), theme.FolderOpenIcon(), nil)
+	paste := widget.NewButton(t("Paste", "粘贴"), func() { token.SetText(u.w.Clipboard().Content()) })
+	mode := widget.NewCheck(t("Receive as ZIP", "保存为 ZIP"), nil)
+	pickDir := func() {
+		dialog.ShowFolderOpen(func(uri fyne.ListableURI, err error) {
+			if err != nil {
+				status.SetText(err.Error())
+				return
+			}
+			if uri == nil {
+				return
+			}
+			p := uri.Path()
+			if !sender {
+				name := "received.bin"
+				if mode.Checked {
+					name = "received.zip"
+				}
+				p = filepath.Join(p, name)
+			}
+			path.SetText(p)
+		}, u.w)
+	}
+	pick.OnTapped = pickDir
+	discover := widget.NewButtonWithIcon(t("Find local senders", "搜索附近发送方"), theme.SearchIcon(), nil)
+	discover.OnTapped = func() {
+		discover.Disable()
+		go func() {
+			entries, e := nearby(u.life)
+			fyne.Do(func() {
+				if u.life.Err() != nil {
+					return
+				}
+				discover.Enable()
+				msg := t("No announcements found. You can still paste an invitation.", "未检测到广播，仍可直接粘贴邀请。")
+				if e != nil {
+					msg = e.Error()
+				} else if len(entries) > 0 {
+					msg = strings.Join(entries, "\n") + t("\n\nConfirm the sender privately. An invitation is still required.", "\n\n请私下核对发送方，并获取邀请。")
+				}
+				dialog.ShowInformation(t("Local addresses", "局域网地址"), msg, u.w)
+			})
+		}()
+	}
+	var extra fyne.CanvasObject = discover
+	if sender {
+		action = t("Start sharing", "开始分享")
+		label = t("Source", "发送内容")
+		hint = t("Only share test files with trusted people. Anyone with the invitation can read this file for up to one hour.", "仅向可信对象发送测试文件。持有邀请的人在一小时内都可读取文件。")
+		path.SetText(u.state.send)
+		path.OnChanged = func(s string) { u.state.send = s }
+		mode.SetText(t("Share a folder as a temporary ZIP", "将文件夹打成临时 ZIP 发送"))
+		mode.Checked = u.state.folder
+		chooseFile := func() {
+			dialog.ShowFileOpen(func(r fyne.URIReadCloser, err error) {
+				if err != nil {
+					status.SetText(err.Error())
+					return
+				}
+				if r != nil {
+					defer r.Close()
+					path.SetText(r.URI().Path())
+				}
+			}, u.w)
+		}
+		switchSource := func(folder bool) {
+			u.state.folder = folder
+			if folder {
+				pick.SetText(t("Folder", "目录"))
+				pick.OnTapped = pickDir
+				path.SetPlaceHolder(t("Select a folder", "请选择目录"))
+			} else {
+				pick.SetText(t("File", "文件"))
+				pick.OnTapped = chooseFile
+				path.SetPlaceHolder(t("Select a regular file", "请选择普通文件"))
+			}
+		}
+		switchSource(mode.Checked)
+		mode.OnChanged = func(v bool) { path.SetText(""); switchSource(v) }
+		extra = container.NewBorder(nil, nil, widget.NewLabel(t("Local IPv4", "本机 IPv4")), nil, ip)
+		token.SetPlaceHolder(t("Invitation appears when ready", "准备就绪后生成邀请"))
+		token.Disable()
+		paste.SetText(t("Copy", "复制"))
+		paste.Disable()
+		paste.OnTapped = func() { u.w.Clipboard().SetContent(token.Text) }
+	} else {
+		u.out, u.code = path, token
+		path.SetText(u.state.out)
+		token.SetText(u.state.invite)
+		path.OnChanged = func(s string) { u.state.out = s }
+		token.OnChanged = func(s string) { u.state.invite = s }
+		mode.Checked = u.state.archive
+		mode.OnChanged = func(v bool) {
+			u.state.archive = v
+			if v && filepath.Base(path.Text) == "received.bin" {
+				path.SetText(filepath.Join(filepath.Dir(path.Text), "received.zip"))
+			}
+			if !v && filepath.Base(path.Text) == "received.zip" {
+				path.SetText(filepath.Join(filepath.Dir(path.Text), "received.bin"))
+			}
+		}
+	}
+	var stop context.CancelFunc
+	pause := widget.NewButton(t("Stop", "停止"), func() {
+		if stop != nil {
+			stop()
+		}
+	})
+	if !sender {
+		pause.SetText(t("Pause", "暂停"))
+	}
+	pause.Disable()
+	start := widget.NewButton(action, nil)
+	start.Importance = widget.HighImportance
+	start.OnTapped = func() {
+		p, c, addr, folder := path.Text, token.Text, ip.Text, mode.Checked
+		if p == "" || (!sender && c == "") {
+			status.SetText(t("Check the path and invitation.", "请检查路径与邀请。"))
+			return
+		}
+		if !sender && folder && !strings.HasSuffix(strings.ToLower(p), ".zip") {
+			status.SetText(t("Choose a .zip filename.", "请使用 .zip 文件名。"))
+			return
+		}
+		ctx, cancel := context.WithCancel(u.life)
+		stop = cancel
+		start.Disable()
+		pause.Enable()
+		pick.Disable()
+		mode.Disable()
+		path.Disable()
+		ip.Disable()
+		token.Disable()
+		paste.Disable()
+		u.active++
+		u.lang.Disable()
+		bar.SetValue(0)
+		status.SetText(t("Preparing…", "正在准备…"))
+		go func() {
+			defer cancel()
+			var e error
+			var r Receipt
+			if sender {
+				send := share
+				if folder {
+					send = shareFolder
+				}
+				e = send(ctx, p, addr, func(code string) {
+					fyne.Do(func() {
+						if ctx.Err() == nil {
+							token.SetText(code)
+							paste.Enable()
+							status.SetText(t("Sharing. Keep this window open.", "分享中，请保持窗口开启。"))
+						}
+					})
+				})
+			} else {
+				r, e = transfer(ctx, c, p, func(d, total int64) {
+					fyne.Do(func() {
+						if u.life.Err() != nil {
+							return
+						}
+						bar.SetValue(float64(d) / float64(total))
+						status.SetText(fmt.Sprintf("%.1f / %.1f MiB", float64(d)/(1<<20), float64(total)/(1<<20)))
+						if d == total {
+							status.SetText(t("Verifying the entire file…", "正在校验完整文件…"))
+						}
+					})
+				})
+			}
+			stopped := ctx.Err() != nil
+			fyne.Do(func() {
+				if u.life.Err() != nil {
+					return
+				}
+				u.active--
+				if u.active == 0 {
+					u.lang.Enable()
+				}
+				start.Enable()
+				pause.Disable()
+				pick.Enable()
+				mode.Enable()
+				path.Enable()
+				ip.Enable()
+				if sender {
+					token.SetText("")
+					paste.Disable()
+				} else {
+					token.Enable()
+					paste.Enable()
+				}
+				switch {
+				case stopped || errors.Is(e, http.ErrServerClosed):
+					status.SetText(t("Stopped", "已停止"))
+				case e != nil:
+					status.SetText(t("Error • ", "错误 • ") + e.Error())
+				default:
+					bar.SetValue(1)
+					token.SetText("")
+					status.SetText(fmt.Sprintf(t("Verified • reused %d bytes • received %d bytes", "已校验 • 复用 %d 字节 • 新接收 %d 字节"), r.Reused, r.Received))
+				}
+			})
+		}()
+	}
+	return container.NewPadded(container.NewVScroll(container.NewVBox(note(hint), mode, widget.NewLabel(label), container.NewBorder(nil, nil, nil, pick, path), extra, container.NewBorder(nil, nil, nil, paste, token), widget.NewSeparator(), container.NewGridWithColumns(2, start, pause), bar, status)))
+}

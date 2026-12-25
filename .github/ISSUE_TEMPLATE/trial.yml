@@ -1,0 +1,70 @@
+name: Desktop trial · 双机测试
+description: v0.1.0-beta.1 · Public results only. No invites, logs or names. 仅限公开选项。
+title: "[Trial] v0.1.0-beta.1"
+body:
+  - type: markdown
+    attributes:
+      value: "Keep the default title. GitHub publishes your account. No invitations or personal information. 请保留原标题，账号将公开。"
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Consent / 同意
+      options:
+        - label: I agree to aggregate reporting of these public results / 同意汇总
+          required: true
+  - type: dropdown
+    id: response0
+    attributes:
+      label: "Setup / 环境"
+      options: ["Two computers / 双机","Loopback / 单机","Could not start / 未能启动"]
+    validations:
+      required: true
+  - type: dropdown
+    id: response1
+    attributes:
+      label: "Sender / 发送"
+      options: ["Windows","macOS","Linux"]
+    validations:
+      required: true
+  - type: dropdown
+    id: response2
+    attributes:
+      label: "Receiver / 接收"
+      options: ["Windows","macOS","Linux","None / 无"]
+    validations:
+      required: true
+  - type: dropdown
+    id: response3
+    attributes:
+      label: "First transfer / 首传"
+      options: ["Verified / 校验通过","Failed / 失败","Skipped / 未尝试"]
+    validations:
+      required: true
+  - type: dropdown
+    id: response4
+    attributes:
+      label: "First duration / 首传耗时"
+      options: ["Under 30 s","30–120 s","Over 120 s","Unknown / 无记录"]
+    validations:
+      required: true
+  - type: dropdown
+    id: response5
+    attributes:
+      label: "Resume / 续传"
+      options: ["Verified with reuse / 校验通过且有复用","Verified without reuse / 全量重传通过","Failed / 失败","Skipped / 未尝试"]
+    validations:
+      required: true
+  - type: dropdown
+    id: response6
+    attributes:
+      label: "Resume duration / 续传耗时"
+      options: ["Under 30 s","30–120 s","Over 120 s","Unknown / 无记录"]
+    validations:
+      required: true
+  - type: dropdown
+    id: response7
+    attributes:
+      label: "Main difficulty / 最大困难"
+      options: ["None / 无","OS blocked app / 系统拦截","No window / 无窗口","LAN connection / 连接","Invitation / 邀请","Destination / 路径","Storage / 空间","Other / 其他"]
+    validations:
+      required: true

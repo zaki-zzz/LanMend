@@ -1,0 +1,33 @@
+# LanMend · Relay desktop preview
+
+Send one file or a folder snapshot to a trusted peer on a private IPv4 network. The receiving computer chooses the destination name. No account service. This is experimental software. Use copies of non-sensitive files and a local folder you control.
+
+[Join the voluntary trial · 参与双机测试](TESTING.md) · [Downloads](https://github.com/zaki-zzz/LanMend/releases)
+
+## Desktop
+
+Open Relay.exe on Windows. Toggle English or 简体中文 from the header when idle. On Send select a file and the LAN IP for the receiving computer to reach. Start sharing, copy the invitation and deliver it privately. The invitation is a bearer credential valid while the sender runs, at most one hour. On Receive select a folder, edit the complete target file path, paste the invitation and choose Receive / resume. Never paste invitations into issue reports. Stop sharing when finished.
+
+To recover after both apps close, share the same source again. Use the new invitation with the exact original destination path and OS account. A changed file starts a fresh cache. The recipient cannot browse the sender. History lists up to 50 recent destinations and can select a previous path for a new invitation. Find local senders displays mDNS addresses only. Existing files are never intentionally replaced. The sender must keep the file stable and a new receiver cache needs space for two copies plus filesystem and database overhead. Older unrelated partial files and interrupted archives can consume extra space. Hard link support is required for final publication. Do not use shared writable staging locations. Only regular files and ZIP snapshots up to 256 GiB are supported. A sender packing a folder also needs temporary disk space for the archive.
+
+## CLI
+
+Use Go 1.27.5, a C compiler and the platform Fyne prerequisites in the workflow. Build with `go build -o relay .` or `go build -tags cli -o relay-cli .`. Run `go test ./...`.
+
+- `relay send INPUT [LOCAL_IP]` prints an invitation on stdout. Use 127.0.0.1 for a same-machine check.
+- `relay receive OUTPUT` or `relay resume OUTPUT` reads one invitation line on stdin. Byte progress is on stderr. The final JSON receipt separates verified cached content from newly downloaded payload.
+- `relay list` prints local SQLite records as JSON lines. Records reflect the last checkpoint. A process kill may leave a receiving label. Resume rehashes cached chunks regardless of this label.
+- `relay pause OUTPUT` and `relay cancel OUTPUT` request interruption at a transfer checkpoint. Both keep partial files. Neither revokes the sender's invitation.
+- `relay verify FILE` computes the whole-file SHA-256 for comparison. `relay discover` listens briefly for mDNS advertisements. Discovery is informational and never conveys a secret.
+
+- `relay send-folder DIR [LOCAL_IP]` creates an uncompressed ZIP snapshot in the sender temporary directory and shares it as one file. In the GUI, select Share a folder and ask the recipient to save as ZIP. No automatic extraction. Symbolic links and special files are rejected. A normal stop removes the sender archive. Forced termination may leave one in temporary storage.
+- `relay doctor --json [WORKDIR]` performs disposable write/sync, hard link and SQLite checks in WORKDIR or the system temp directory.
+- `relay benchmark --json [WORKDIR]` runs a generated 64 MiB loopback test with cancellation, a new invitation and a verified resume. This is a dry run on one device. The two diagnostic JSON reports omit filenames, paths, IPs, invitations or file hashes. Errors on stderr can include addresses. Do not upload logs. Standard receive output contains a content digest and should stay private.
+
+## Recovery model
+
+The sender prehashes a stable file in 4 MiB blocks. A private invitation pins the temporary TLS certificate and carries an access secret. On a retry the receiver rechecks cached blocks, fetches missing or invalid blocks, assembles the result and compares its SHA-256 with the original manifest. Publication uses a no-replace hard link. An interrupted assembly can leave extra temporary files. Only test in a private directory on a trusted computer. Never overwrite or open an untrusted file.
+
+Run `python restart.py ./relay 100:paired 100:flip` to interrupt two local transfers and compare a fixed 52 MiB prefix with a damaged copy. The script terminates its own children. Process termination on one computer is distinct from a reboot or a test on two devices.
+
+This independent preview uses the working name Relay in the UI and executable. It has no affiliation with other projects named Relay. Development and test preparation were AI-assisted. See [the volunteer guide](TESTING.md).

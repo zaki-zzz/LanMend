@@ -1,0 +1,44 @@
+name: Desktop
+on:
+  workflow_dispatch:
+    inputs:
+      platforms:
+        type: string
+        default: '["macos-latest","ubuntu-latest","windows-latest"]'
+permissions:
+  contents: read
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.platforms) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libgl1-mesa-dev xorg-dev xvfb libwayland-dev libxkbcommon-dev wayland-protocols libegl1-mesa-dev
+      - run: go test -tags cli ./...
+      - name: Render all three tabs in English and Chinese
+        run: go test -run TestLayout .
+      - run: go build -trimpath -o desktop/relay.exe .
+      - if: runner.os == 'Linux'
+        run: RELAY_SMOKE=1 xvfb-run -a ./desktop/relay.exe
+      # Hosted Windows and macOS runners use the software UI test above.
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Verify restart on loopback
+        shell: bash
+        run: |
+          ./desktop/relay.exe doctor --json
+          ./desktop/relay.exe benchmark --json
+          python restart.py desktop/relay.exe 100:both 100:changed 100:paired 100:flip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.os }}
+          path: desktop/
