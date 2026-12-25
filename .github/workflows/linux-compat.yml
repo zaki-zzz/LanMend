@@ -1,0 +1,66 @@
+name: Ubuntu 22.04 compatibility
+on: workflow_dispatch
+permissions:
+  contents: read
+
+jobs:
+  jammy:
+    runs-on: ubuntu-latest
+    container: ubuntu:22.04
+    timeout-minutes: 18
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      RELEASE_SOURCE: af1262c23dc2e7f3d9124768f7960ef7cde6cd6d
+    steps:
+      - name: Install build and display dependencies
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends git ca-certificates build-essential pkg-config python3 xvfb xauth libgl1-mesa-dev libgl1-mesa-dri xorg-dev libwayland-dev libxkbcommon-dev wayland-protocols libegl1-mesa-dev
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.RELEASE_SOURCE }}
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Build the original beta source with glibc 2.35
+        run: |
+          getconf GNU_LIBC_VERSION
+          test "$(getconf GNU_LIBC_VERSION)" = "glibc 2.35"
+          go test -tags cli ./...
+          go test -run TestLayout .
+          go build -trimpath -o desktop/relay .
+          ldd desktop/relay
+          objdump -T desktop/relay | grep -oE 'GLIBC_[0-9.]*' | sort -Vu | tail
+      - name: Verify the window and restarted transfers in the baseline environment
+        run: |
+          RELAY_SMOKE=1 xvfb-run -a ./desktop/relay
+          ./desktop/relay doctor --json
+          ./desktop/relay benchmark --json
+          python3 restart.py desktop/relay 100:both 100:changed 100:paired 100:flip
+          cd desktop
+          sha256sum relay > relay.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-compat-amd64
+          path: desktop/
+          if-no-files-found: error
+
+  current:
+    needs: jammy
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: linux-compat-amd64
+      - name: Exercise the same binary on the current runner
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1 libgl1-mesa-dri libxrandr2 libxxf86vm1 libxi6 libxcursor1 libxinerama1
+          sha256sum -c relay.sha256
+          chmod +x relay
+          getconf GNU_LIBC_VERSION
+          ./relay benchmark --json
+          RELAY_SMOKE=1 xvfb-run -a ./relay
