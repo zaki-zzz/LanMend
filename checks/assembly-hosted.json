@@ -1,0 +1,40 @@
+[
+  {
+    "system": "Linux",
+    "binary_sha256": "71e5cf964fa00c0c1fa4fb241c9cb314bbd374b52ebf79f0f1e6c0cb9ebe12a3",
+    "baseline": false,
+    "partial_bytes": [
+      9109504,
+      9207808
+    ],
+    "assembly_bytes_after_kill": [
+      9109504,
+      9207808
+    ],
+    "leftover_bytes": 0,
+    "receipt": {
+      "Sum": "ec5223559dc61ecef215c97e5b6c1a0fad4cab8530aed3de1608c6cd47892ef9",
+      "Reused": 134217728,
+      "Received": 0
+    }
+  },
+  {
+    "system": "Windows",
+    "binary_sha256": "abbb6ad1ef39d1f4e462f1c610dc866aaa137a6c3de16ba9bae1e90f39649da6",
+    "baseline": false,
+    "partial_bytes": [
+      24117248,
+      26214400
+    ],
+    "assembly_bytes_after_kill": [
+      24117248,
+      26214400
+    ],
+    "leftover_bytes": 0,
+    "receipt": {
+      "Sum": "ec5223559dc61ecef215c97e5b6c1a0fad4cab8530aed3de1608c6cd47892ef9",
+      "Reused": 134217728,
+      "Received": 0
+    }
+  }
+]
