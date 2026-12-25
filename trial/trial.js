@@ -173,3 +173,17 @@ function describeReceipt() {
     "新收 " + formatted + "% · 复用 " + saved + " 字节。");
 }
 for (const id of ["saved-count", "new-count"]) get(id).addEventListener("input", describeReceipt);
+
+function chooseRole() {
+  const active = location.hash === "#receiver" ? "receiver" :
+    location.hash === "#sender" ? "sender" : null;
+  if (!active && document.querySelector(".roles [aria-current]")) return;
+  for (const role of ["sender", "receiver"]) {
+    const chosen = role === (active || "sender");
+    if (chosen) get(role).setAttribute("aria-current", "location");
+    else get(role).removeAttribute("aria-current");
+    get(role+"-steps").hidden = !chosen;
+  }
+}
+window.addEventListener("hashchange", chooseRole);
+chooseRole();

@@ -48,6 +48,22 @@ async function check() {
         assert.match(await page.locator('#local').innerText(),lang==='en'?/Run local test/:/开始单机试跑/);
       }
     }
+
+    for (const role of ['receiver','sender']) {
+      await page.locator('#'+role).click();
+      const panel = page.locator('#'+role+'-steps');
+      await panel.waitFor({state:'visible'});
+      assert.equal(await page.locator('.roles [aria-current]').getAttribute('id'),role);
+      assert.equal(await panel.locator('details').count(),3);
+      await panel.locator('summary').nth(1).click();
+      await panel.locator('summary').nth(2).click();
+      assert.match(await panel.innerText(),/128 MiB/);
+      if (role==='receiver') assert.match(await panel.innerText(),/Refresh → B → Resume/);
+      await page.locator('#language').click();
+      assert.match(await panel.innerText(),role==='receiver'?/刷新 → B → 继续/:/私发新邀请/);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await page.locator('#language').click();
+    }
     const ratio = page.locator('#ratio');
     for (const [a,b,re] of [['0','268435456',/zero reuse/],['1','268435455',/>99.99%/],['268435456','0',/All bytes reused/],['0','-1',/whole bytes/],['1e2','268435356',/whole bytes/],['1','2',/whole bytes/],['134217728','134217728',/^50%/]]) {
       await page.locator('#saved-count').fill(a);

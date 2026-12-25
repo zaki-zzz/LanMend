@@ -10,6 +10,8 @@ Send one file or a folder snapshot to a trusted peer on a private IPv4 network. 
 
 [Try a transfer](https://zaki-zzz.github.io/LanMend/trial/) · [中文试用](https://zaki-zzz.github.io/LanMend/trial/?zh) · [Text guide](TESTING.md) · [Downloads](https://github.com/zaki-zzz/LanMend/releases)
 
+Two computers · [Sender steps](https://zaki-zzz.github.io/LanMend/trial/?en#sender) · [Receiver steps](https://zaki-zzz.github.io/LanMend/trial/?en#receiver)
+
 The interactive guide can generate and check a disposable 256 MiB file in your browser, without Python. It also compares the release archive checksum and times both attempts locally. Feedback is voluntary and public. Never put invitations or logs in the form.
 
 **Can't open the app?** Keep OS protections on. If you never reached a transfer, [report a launch problem · 无法启动](https://github.com/zaki-zzz/LanMend/issues/new?template=launch3.yml). Two choices and consent. Your GitHub account will be visible.

@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>LanMend · Desktop trial</title>
-<link rel="stylesheet" href="trial.css?v=31">
-<script defer src="trial.js?v=beta3r1"></script>
+<link rel="stylesheet" href="trial.css?v=32">
+<script defer src="trial.js?v=beta3r2"></script>
 </head>
 <body>
 <header><a href="../">↖ LanMend</a><span>v0.1.0-beta.3</span><button id="language" lang="zh-CN">简体中文</button></header>
@@ -49,6 +49,22 @@
 <div id="lan">
 <h2 data-zh="双机重启 · 约 10–15 分钟">Two computers · 10–15 minutes</h2>
 <p data-zh="在同一可信私网的两台电脑上分别下载并打开应用。接收端预留 1 GiB，只使用下方样本。">Download and open Relay on both computers on a trusted private network. Keep 1 GiB free on the receiver. Use the sample below.</p>
+<div class="handoff"><div class="roles">
+<a id="sender" href="#sender" data-zh="我来发送">Send</a>
+<a id="receiver" href="#receiver" data-zh="我来接收">Receive</a>
+</div>
+<div id="sender-steps">
+<details open><summary data-zh="01　首次分享">01　Share once</summary><p data-zh="在下方生成样本，用 Relay 分享。通过私密渠道发送邀请。">Create the sample below. Share it in Relay. Send the invitation privately to the other computer.</p></details>
+<details><summary data-zh="02　等待暂停">02　Wait for the pause</summary><p data-zh="第二次仍分享同一个文件。等接收端确认已暂停在 128 MiB，再关闭两端应用。">Share the same file for the second transfer. Wait until the receiver confirms the pause at 128 MiB. Close both apps.</p></details>
+<details><summary data-zh="03　重新分享">03　Share again</summary><p data-zh="重开 Relay，选原样本，私发新邀请。等接收端显示已校验再结束分享。">Reopen Relay. Select the unchanged sample and send a fresh invitation privately. Keep sharing until the receiver sees Verified.</p></details>
+</div>
+<div id="receiver-steps">
+<details open><summary data-zh="01　先完整接收到 A">01　Finish at A</summary><p data-zh="把邀请粘贴到 Relay，选择未用过的路径 A。为整次传输计时，在下方核对，保留 A。">Paste the invitation in Relay. Choose an unused path A. Time the full transfer and check the file below. Keep A.</p></details>
+<details><summary data-zh="02　换到 B 暂停">02　Pause at B</summary><p data-zh="第二次选新路径 B，勾选「仅试用」。暂停在 128 MiB 后通知发送端，关闭两端应用，保留未完成的文件。">Use a new path B. Select “Trial only”. At the 128 MiB pause, tell the sender and close both apps. Leave the partial file in place.</p></details>
+<details><summary data-zh="03　回到 B 续传">03　Resume at B</summary><p data-zh="用原系统账号重开 Relay，选「历史 → 刷新 → B → 继续」。粘贴新邀请，关闭暂停选项，为剩余传输计时，在下方核对 B。">Reopen Relay with the same OS account. Choose History → Refresh → B → Resume. Paste the new invitation, leave the pause off and time the rest. Check B below.</p></details>
+</div>
+<small data-zh="可以分享角色链接。邀请只粘贴到 Relay 应用。">Share a role link. Paste invitations only in the Relay app.</small>
+</div>
 <div class="tabs"><a href="#get" data-zh="01 下载">01 Download</a><a href="#send" data-zh="02 发送">02 Send</a><a href="#receive" data-zh="03 核对">03 Check</a><a href="#resume" data-zh="04 续传">04 Resume</a></div>
 </div>
 <section id="send">

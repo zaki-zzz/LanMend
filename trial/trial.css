@@ -53,3 +53,12 @@ progress{width:100%;accent-color:#146352;margin-top:.8rem}
 .receipt h3{margin:0}
 .numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem;margin-bottom:1rem}
 .numbers input{display:block;box-sizing:border-box;width:100%;margin-top:.35rem;background:white;color:#143e36;padding:.6rem;border:1px solid #678479;border-radius:6px;font:1rem monospace}
+
+.handoff{background:#fff;border-radius:16px;border:1px solid #d4e1d9;padding:clamp(1rem,3vw,1.6rem)}
+.roles{display:flex;gap:6px;padding:4px;background:#edf3ee;border-radius:12px;margin-bottom:.6em}
+.roles a{flex:1;text-align:center;text-decoration:none;padding:.6em;border-radius:9px;font-weight:650;scroll-margin-top:1.2em}
+.roles [aria-current]{color:white;background:#10584a}
+.handoff details{border-bottom:1px solid #e1ece7}
+.handoff summary{padding:.75em 0;cursor:pointer;color:#0e584a;font-weight:650}
+.handoff p{margin:0 0 1em 1.3em}
+.handoff small{display:block;font-weight:500;letter-spacing:0;margin-top:1em}
