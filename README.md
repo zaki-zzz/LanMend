@@ -1,8 +1,14 @@
 # LanMend · Relay desktop preview
 
+[简体中文](README.zh-CN.md) · [English guide](TESTING.md)
+
+**Close both apps. Reopen them. See exactly how much of the file survived.**
+
+[In 16 Windows tests](checks/SCATTER.md), changing 32 cached bytes cost an extra 4 MiB inside one block or 128 MiB across 32 blocks. Every restored file matched its source.
+
 Send one file or a folder snapshot to a trusted peer on a private IPv4 network. The receiving computer chooses the destination name. No account service. This is experimental software. Use copies of non-sensitive files and a local folder you control.
 
-[Try a transfer](https://zaki-zzz.github.io/LanMend/trial/) · [中文双机测试](https://zaki-zzz.github.io/LanMend/trial/?zh) · [Text guide](TESTING.md) · [Downloads](https://github.com/zaki-zzz/LanMend/releases)
+[Try a transfer](https://zaki-zzz.github.io/LanMend/trial/) · [中文试用](https://zaki-zzz.github.io/LanMend/trial/?zh) · [Text guide](TESTING.md) · [Downloads](https://github.com/zaki-zzz/LanMend/releases)
 
 The interactive guide can generate and check a disposable 256 MiB file in your browser, without Python. It also compares the release archive checksum and times both attempts locally. Feedback is voluntary and public. Never put invitations or logs in the form.
 

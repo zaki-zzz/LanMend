@@ -1,0 +1,43 @@
+# LanMend · 关掉两端，重开接着传
+
+[English](README.md) · [下载第三版](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.3) · [交互试用](https://zaki-zzz.github.io/LanMend/trial/?zh) · [文字步骤](TESTING.md)
+
+用可信局域网在两台电脑间传文件或文件夹快照，无需注册。中断后，重新分享同一源文件，用新邀请恢复到原路径。收据分别列出复用了多少、又收了多少。应用和可执行文件沿用开发名 Relay。
+
+## 先看一次恢复
+
+- **一台电脑**　打开 Relay，在右上角切到中文，进入“单机试跑”，点击“开始单机试跑”。预留 256 MiB 临时空间。应用生成 64 MiB 样本，传到约一半时中断，再用新邀请恢复并校验。复用量与新收量相加应为 64 MiB。完成或取消后自动清理，强制退出可能留下临时文件。[单机反馈](https://github.com/zaki-zzz/LanMend/issues/new?template=local3.yml)
+- **两台电脑**　在向导里生成 256 MiB 样本。先完整传一次。第二次换一个空目标路径，在接收端勾选试用暂停。传到 128 MiB 后重开双方应用，用新邀请继续第二次传输。缓存完好时预期各有 128 MiB 复用和新收。[双机反馈](https://github.com/zaki-zzz/LanMend/issues/new?template=trial3.yml)
+- **打不开应用**　预览包未签名，macOS 包未经公证。系统拦截请保留防护。[启动反馈](https://github.com/zaki-zzz/LanMend/issues/new?template=launch3.yml)
+
+试跑不会自动上报。GitHub 反馈会公开账号和选项，请勿附带邀请、路径或日志。
+
+## 损坏会多传多少
+
+同样改动 32 字节，只影响一个缓存块时多收 4 MiB，分散在 32 个块时多收 128 MiB。双端升级与同版重开各跑 8 组，16 份成品均通过 SHA-256 校验。[数据与复现脚本](checks/SCATTER.md) · [早期升级测试](checks/UPGRADE.md) · [双容器测试](checks/BRIDGE.md)
+
+## 传自己的文件
+
+预览阶段使用非敏感副本、双方可信的 IPv4 私网和自己独占的目录。发送端选择文件和接收方能访问的本机 IP，开始分享后私下发送邀请。邀请携带访问凭据并固定临时 TLS 证书，发送端运行期间最长有效一小时。完成后停止分享。局域网发现只显示地址。
+
+接收方选目录、确认完整目标文件名、粘贴邀请后接收。恢复时在同一个系统账号下，从历史记录刷新并选回原目标路径，再粘贴新邀请。历史最多列出 50 个目标。发送端保持文件不变，内容变化会建立新缓存。
+
+支持最大 256 GiB 的普通文件或无压缩 ZIP 快照。接收端至少预留两份文件空间及文件系统和数据库开销。发送文件夹还需临时存放压缩包，拒绝符号链接及特殊文件。接收方保存为 ZIP，按需自行解压。
+
+发送端按 4 MiB 分块预计算摘要。接收方重查旧块，仅下载缺失和损坏的块，组装并校验整份文件。完成后通过硬链接发布，目标文件须不存在，所在文件系统须支持硬链接。
+
+## 编译与脚本
+
+使用 Go 1.27.5、C 编译器和工作流中的 Fyne 依赖。桌面版运行 `go build -o relay .`，命令行版运行 `go build -tags cli -o relay-cli .`。用 `go test ./...` 运行测试。macOS 的 [兼容构建](.github/workflows/mac-window.yml) 在独立模块中先试原像素格式，再试兼容格式。
+
+| 命令 | 用途 |
+|---|---|
+| `relay send INPUT [LOCAL_IP]` / `relay send-folder DIR [LOCAL_IP]` | 分享文件或目录快照，标准输出为私密邀请 |
+| `relay receive OUTPUT` / `relay resume OUTPUT` | 从标准输入读取一行邀请，返回 JSON 收据 |
+| `relay trial-pause OUTPUT` | 让向导样本在 128 MiB 处暂停 |
+| `relay list` / `relay discover` | 列出本地进度或发现局域网地址 |
+| `relay pause OUTPUT` / `relay cancel OUTPUT` | 请求在检查点停止，保留分块，邀请仍有效 |
+| `relay verify FILE` | 计算整份文件的 SHA-256 |
+| `relay doctor --json [WORKDIR]` / `relay benchmark --json [WORKDIR]` | 检查写盘、硬链接和数据库，或单机跑一次恢复 |
+
+开发与测试使用 AI 辅助。

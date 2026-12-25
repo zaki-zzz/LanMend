@@ -42,3 +42,9 @@ progress{width:100%;accent-color:#146352;margin-top:.8rem}
 .clock small:empty{display:none}
 .videos{border-top:1px solid #d8e4dd;padding-top:1em;font-size:.92rem}
 @media(max-width:480px){body{font-size:16px}.clock{gap:.5rem}.clock span{flex-basis:100%}.text{margin-left:0}header{margin-bottom:2rem}}
+
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:.7em;margin:1.2em 0}
+.routes a{font-size:.94em;font-weight:650;text-decoration:none;background:#d8e7dc;padding:.9em 1em;border-radius:11px}
+.routes a:hover{background:#c6dfce}
+.local{margin:1.6em 0;padding:1.2em;background:#ebf6ee;border-radius:13px}
+#lan{margin-top:2.6em}

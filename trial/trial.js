@@ -1,24 +1,24 @@
 "use strict";
 const get = id => document.getElementById(id);
-const release = "https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.2/";
+const release = "https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.3/";
 const archives = [
   [
-    23474695,
-    "c610c818e025c3b91cc87fdad1cd19d89b6436f0953eb9927bfb7529a8997e49",
+    23492442,
+    "a5b807c4901d0fe09cc575362b7017400ca22302657e0d8eb27d91309a5ab0a3",
     "Windows x64"
   ],
   [
-    23414546,
-    "be33858c932af70e051c9b0c9e6a3e1eb3f62f326179796ce40256354657d2b2",
+    23476272,
+    "69feb4411e4ba258d3a323c6a554a4bf6ab0539a2cffe2e958b190af95400225",
     "macOS arm64"
   ],
   [
-    23482655,
-    "df3e15f86fdc9f6c15611b46665ccac8d100bfb0493fb2f76a8604b7e94042ce",
+    23492778,
+    "ac864b6c159ab0d5647ffb590a8a8ed06cf6118cfb226b06ae1442c2bebe6081",
     "Linux x64 (glibc 2.35)"
   ]
 ];
-const oldRelease = release.replace("beta.2", "beta.1");
+const oldRelease = release.replace("beta.3", "beta.1");
 for (const a of document.querySelectorAll("[data-file]")) {
   a.href = (a.dataset.file.endsWith(".mp4") ? oldRelease : release) + a.dataset.file;
 }
@@ -72,7 +72,7 @@ function timer(id) {
 const clocks = [timer("first"), timer("second")];
 function language() {
   document.documentElement.lang = text("en","zh-CN");
-  document.title = text("LanMend · Desktop trial","LanMend · 双机测试");
+  document.title = text("LanMend · Desktop trial","LanMend · 桌面试用");
   get("language").textContent = text("简体中文","English");
   get("language").lang = text("zh-CN","en");
   for (const el of translated) el.textContent = text(el.dataset.en, el.dataset.zh);

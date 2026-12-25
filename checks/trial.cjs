@@ -26,12 +26,18 @@ async function check() {
     await page.goto(pathToFileURL(path.resolve('trial/index.html')).href);
     assert(requests.every(s=>s.startsWith('file:')));
     const before = requests.length;
+    for (const form of ['local3','launch3','trial3']) {
+      assert.equal(await page.locator('a[href*="template='+form+'.yml"]').count(),1);
+    }
+    for (const id of ['local','lan','send','receive','resume']) {
+      assert.equal(await page.locator('#'+id).count(),1);
+    }
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
     assert.equal(await page.locator('[data-file]').count(),6);
     const linux = 'LanMend-linux-amd64.tar.gz';
     for (const file of [linux, 'SHA256SUMS.txt','LanMend-macos-arm64.tar.gz','LanMend-windows-amd64.zip']) {
       const url = await page.locator('[data-file="' + file + '"]').getAttribute('href');
-      assert.equal(url, 'https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.2/' + file);
+      assert.equal(url, 'https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.3/' + file);
     }
     for (const width of [1080,375]) {
       await page.setViewportSize({width,height:810});
@@ -39,6 +45,7 @@ async function check() {
         await page.locator('#language').click();
         assert.equal(await page.locator('html').getAttribute('lang'),lang);
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+        assert.match(await page.locator('#local').innerText(),lang==='en'?/Run local test/:/开始单机试跑/);
       }
     }
     const action = page.locator('#first button').first();

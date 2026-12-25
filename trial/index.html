@@ -6,19 +6,21 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>LanMend · Desktop trial</title>
-<link rel="stylesheet" href="trial.css">
-<script defer src="trial.js?v=beta2"></script>
+<link rel="stylesheet" href="trial.css?v=3">
+<script defer src="trial.js?v=beta3"></script>
 </head>
 <body>
-<header><a href="../">↖ LanMend</a><span>v0.1.0-beta.2</span><button id="language" lang="zh-CN">简体中文</button></header>
+<header><a href="../">↖ LanMend</a><span>v0.1.0-beta.3</span><button id="language" lang="zh-CN">简体中文</button></header>
 <main>
-<small data-zh="双机试用　/　约 10–15 分钟">TWO COMPUTERS &nbsp; / &nbsp; 10–15 MIN</small>
-<h1 data-zh="中断后能接着传吗？">Can you pick up where you left off?</h1>
-<p data-zh="请在同一可信局域网的两台电脑上打开此页。仅用生成的样本，接收端至少留 1 GiB。参与自愿，可以随时停止。">Open this guide on two trusted computers on a private LAN. Use only the generated sample. Keep 1 GiB free on the receiver. Participation is voluntary. Stop at any time.</p>
-<div class="tabs" aria-label="Steps">
-<a href="#get" data-zh="01 下载">01 Download</a><a href="#send" data-zh="02 发送">02 Send</a><a href="#receive" data-zh="03 核对">03 Check</a><a href="#resume" data-zh="04 续传">04 Resume</a></div>
+<small data-zh="桌面版　/　断点续传实验">DESKTOP &nbsp; / &nbsp; RECOVERY TEST</small>
+<h1 data-zh="传到一半，重开接着传。">Stop halfway. Pick up where you left off.</h1>
+<p data-zh="先在一台电脑上看清复用了多少，再用两台电脑试一次真正的重连。">See how much survives an interruption on one computer, then try a restart across your LAN.</p>
+<nav class="routes">
+<a href="#get" data-zh="一台电脑 · 64 MiB 自动试跑">One computer · 64 MiB automatic test</a>
+<a href="#lan" data-zh="两台电脑 · 256 MiB 重启测试">Two computers · 256 MiB restart</a>
+</nav>
 <section id="get">
-<h2 data-zh="两端分别下载">Get the app on both computers</h2>
+<h2 data-zh="下载并核对安装包">Download and check your build</h2>
 <p data-zh="安装包未签名，macOS 版未经公证。若系统拦截，请停止，保持防护开启。">Unsigned test builds. The Mac package is not notarized. If your OS blocks launch, stop and keep its protections on.</p>
 <nav class="downloads">
 <a data-file="LanMend-windows-amd64.zip">Windows <span>x64 · ZIP ↓</span></a>
@@ -29,14 +31,26 @@
 <label class="picker"><input type="file" id="archive" accept=".zip,.gz"><span data-zh="核对安装包">Check archive</span></label> <a class="text" data-file="SHA256SUMS.txt">SHA256SUMS.txt ↗</a>
 <output id="archive-status" for="archive" role="status"></output>
 <p data-zh="核对相符后，解压至新的私人文件夹，打开 Relay（Windows 为 Relay.exe）。界面右上角可切换中文。">After a match, extract to a new private folder. Launch Relay (Relay.exe on Windows). Use the language switch in the app if needed.</p>
+<div class="local" id="local">
+<h2 data-zh="单机试跑">Try locally</h2>
+<p data-zh="留出 256 MiB 临时空间。在应用中点「单机试跑 → 开始单机试跑」。程序会传输 64 MiB 样本，过半后自动中断，再连接并校验。无需选择文件。">Leave 256 MiB free in temporary storage. In Relay choose Try locally → Run local test. Relay generates a 64 MiB sample, interrupts the transfer near halfway, reconnects and verifies the file.</p>
+<strong data-zh="看结果：复用量 + 新接收量 = 64 MiB，且显示已校验。">Look for Verified and two positive counts adding up to 64 MiB.</strong>
+<p data-zh="结果留在本机。自愿反馈会公开显示 GitHub 账号。">Results stay local. Optional feedback shows your GitHub account publicly.</p>
+<a class="button" href="https://github.com/zaki-zzz/LanMend/issues/new?template=local3.yml" data-zh="反馈单机结果 ↗">Report local result ↗</a>
+<a class="text" href="#lan" data-zh="试试两台电脑 ↓">Try two computers ↓</a></div>
 <div class="launch">
 <strong data-zh="应用打不开？">App won't open?</strong>
 <p data-zh="请保持系统防护开启。若没能尝试传输，只需选择平台和启动问题。提交完全自愿，GitHub 会公开显示账号。">Keep system protections on. If you could not try a transfer, you can report the platform and problem. Participation is optional and GitHub shows your account publicly.</p>
-<a href="https://github.com/zaki-zzz/LanMend/issues/new?template=launch2.yml" data-zh="反馈启动问题 · 仅两项选择 ↗">Report a launch problem · Two choices ↗</a>
+<a href="https://github.com/zaki-zzz/LanMend/issues/new?template=launch3.yml" data-zh="反馈启动问题 · 仅两项选择 ↗">Report a launch problem · Two choices ↗</a>
 </div>
-<p data-zh="下方视频演示第一版的手动退出流程。新版也可在指定位置自动暂停。">The videos show manual exit in beta 1. Beta 2 also offers a planned pause.</p>
+<p data-zh="下方视频演示第一版的手动退出流程。新版也可在指定位置自动暂停。">The videos show manual exit in beta 1. Beta 3 also offers a planned pause.</p>
 <div class="videos"><a data-file="LanMend-en-zh.mp4">48 s · English ↓</a><a data-file="LanMend-zh-en.mp4">48 秒 · 中文教程 ↓</a></div>
 </section>
+<div id="lan">
+<h2 data-zh="双机重启 · 约 10–15 分钟">Two computers · 10–15 minutes</h2>
+<p data-zh="在同一可信私网的两台电脑上分别下载并打开应用。接收端预留 1 GiB，只使用下方样本。">Download and open Relay on both computers on a trusted private network. Keep 1 GiB free on the receiver. Use the sample below.</p>
+<div class="tabs"><a href="#get" data-zh="01 下载">01 Download</a><a href="#send" data-zh="02 发送">02 Send</a><a href="#receive" data-zh="03 核对">03 Check</a><a href="#resume" data-zh="04 续传">04 Resume</a></div>
+</div>
 <section id="send">
 <h2 data-zh="发送端生成样本">Create the sample on the sender</h2>
 <p data-zh="浏览器在本机生成 256 MiB 文件，无需 Python。只生成一次，两次传输都选择同一个文件。">Generate a disposable 256 MiB file locally, without Python. Generate it once and use the same file for both transfers.</p>
@@ -65,7 +79,7 @@
 <section id="report">
 <h2 data-zh="自愿公开反馈">Optional public feedback</h2>
 <p data-zh="网页核对只在本机进行，不上传文件或计时。刷新页面会清空记录。GitHub 会公开显示账号。仅在同意汇总结果时手动提交一份反馈，请勿提供邀请、地址、文件名、日志或截图。">Checks stay in your browser. Files and times are never uploaded. Reloading clears the timers. GitHub displays your account publicly. If you consent to aggregate reporting, submit one result manually. Omit invitations, addresses, filenames, logs and screenshots.</p>
-<a class="button" href="https://github.com/zaki-zzz/LanMend/issues/new?template=trial2.yml" data-zh="第二版 GitHub 反馈表 ↗">Beta 2 feedback ↗</a>
+<a class="button" href="https://github.com/zaki-zzz/LanMend/issues/new?template=trial3.yml" data-zh="第三版 GitHub 反馈表 ↗">Beta 3 feedback ↗</a>
 <a class="text" href="https://github.com/zaki-zzz/LanMend/issues/new?template=trial.yml" data-zh="第一版反馈 ↗">Beta 1 feedback ↗</a>
 </section>
 </main>
