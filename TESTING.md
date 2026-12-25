@@ -1,13 +1,13 @@
 # Two computers, one interruption
 
-[Download v0.1.0-beta.1](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.1) · [中文说明](#双机中断测试) · [Optional feedback](https://github.com/zaki-zzz/LanMend/issues/new?template=trial.yml)
+[Interactive guide](https://zaki-zzz.github.io/LanMend/trial/) · [中文试用页](https://zaki-zzz.github.io/LanMend/trial/?zh) · [Download v0.1.0-beta.1](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.1) · [中文说明](#双机中断测试) · [Optional feedback](https://github.com/zaki-zzz/LanMend/issues/new?template=trial.yml)
 
 This is a volunteer test of an experimental transfer tool. Budget 10–15 minutes. Use two computers you control on a trusted private network. No administrator rights or changes to your security settings are needed. Stop at any time. The beta is unsigned and the macOS build is not notarized. Skip the test if your OS blocks the app. Do not bypass OS protections. A missing native window is a useful result.
 
 1. Download the package for your platform, compare its SHA-256 with the release checksum and extract it in a new private directory. The app window is called Relay. Open Relay.exe on Windows, Relay.app on macOS or relay on Linux. Select English or 简体中文. Do not run it as root.
-2. Use the included make_sample.py with Python 3 in an empty folder to create a disposable 256 MiB test file. Keep at least 1 GiB free on the receiver. Share only this sample. Never test with personal files, cloud sync folders or a public network.
+2. On the sender, [save the sample in your browser](https://zaki-zzz.github.io/LanMend/trial/#send) or run the included make_sample.py with Python 3 in an empty folder. Both produce the same 256 MiB file. Keep at least 1 GiB free on the receiver. Share only this sample. Never test with personal files, cloud sync folders or a public network.
 3. On the sending computer select **Send**, the sample and the sender’s private IPv4 on this network. Start sharing. Send the invitation only to your other device over a trusted private channel. Anyone with this invitation and access to the sender can retrieve the file while sharing is active.
-4. On the other computer select **Receive**, choose a fresh directory and an unused destination filename. Paste the invitation. Start a timer and receive. For a first attempt, let it finish. Note whether the app verifies the result. A sender can stop sharing at any time.
+4. On the other computer select **Receive**, choose a fresh directory and an unused destination filename. Paste the invitation. Start a timer and receive. For a first attempt, let it finish. Note whether the app verifies the result. After stopping the timer you can [check the received bytes locally](https://zaki-zzz.github.io/LanMend/trial/#receive). A sender can stop sharing at any time.
 5. Optional recovery trial. Use another unused destination. Close both apps around halfway through the transfer. If it finishes too fast, skip this step. Reopen both, share the unchanged sample again, and paste the **new** invitation with the **same second destination** from History. Look for a verified result and reused bytes greater than zero. Record approximate time after restart.
 6. Stop sharing and clear the invitation from your clipboard. Remove only your test directories when done. If interrupted, hidden partial data may remain inside them. The local history keeps destination paths. No automatic telemetry. No file is automatically opened or unzipped.
 
@@ -17,8 +17,8 @@ On one computer, run the executable with the arguments **doctor --json** and **b
 
 自愿参与，随时停止。只在你拥有的可信私网电脑上运行。测试包未签名，macOS 版未经公证，如果系统拦截请停止，不要关闭防护。
 
-1. 核对下载包 SHA-256，在空目录解压。窗口里显示 Relay。选简体中文。用 Python 3 运行 make_sample.py 生成 256 MiB 测试文件。接收端预留 1 GiB，勿用真实资料或同步盘。
-2. 发送端选文件与本机局域网 IPv4，开始分享。仅通过可信私密渠道把邀请发给另一台设备。接收端指定新的保存路径，粘贴邀请，计时直到看到已校验。
+1. 核对下载包 SHA-256，在空目录解压。窗口里显示 Relay。选简体中文。在[试用页](https://zaki-zzz.github.io/LanMend/trial/?zh#send)直接生成 256 MiB 样本，也可用 Python 3 运行 make_sample.py 生成相同内容。接收端预留 1 GiB，勿用真实资料或同步盘。
+2. 发送端选文件与本机局域网 IPv4，开始分享。仅通过可信私密渠道把邀请发给另一台设备。接收端指定新的保存路径，粘贴邀请，计时直到看到已校验。停止计时后可用[本地核对](https://zaki-zzz.github.io/LanMend/trial/?zh#receive)逐字节验证接收文件。
 3. 第二次换一个新目标，进度约一半时关闭两端应用。重新打开后用同一源文件生成新邀请。在接收端历史中选回第二次的原目标，粘贴新邀请。记录是否校验成功、复用字节是否大于零。太快则跳过。无需重启电脑或断开网络。
 4. 停止分享，清空剪贴板，清理自己的测试目录。中断可能留下隐藏缓存，历史会保留本机保存路径。单机诊断不计双机成功。
 

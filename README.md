@@ -2,7 +2,9 @@
 
 Send one file or a folder snapshot to a trusted peer on a private IPv4 network. The receiving computer chooses the destination name. No account service. This is experimental software. Use copies of non-sensitive files and a local folder you control.
 
-[Join the voluntary trial · 参与双机测试](TESTING.md) · [Downloads](https://github.com/zaki-zzz/LanMend/releases)
+[Try a transfer](https://zaki-zzz.github.io/LanMend/trial/) · [中文双机测试](https://zaki-zzz.github.io/LanMend/trial/?zh) · [Text guide](TESTING.md) · [Downloads](https://github.com/zaki-zzz/LanMend/releases)
+
+The interactive guide can generate and check a disposable 256 MiB file in your browser, without Python. It also compares the release archive checksum and times both attempts locally. Feedback is voluntary and public. Never put invitations or logs in the form.
 
 ## Desktop
 

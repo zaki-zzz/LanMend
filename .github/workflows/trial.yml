@@ -1,0 +1,26 @@
+name: Trial guide
+on:
+  push:
+    paths: ['trial/**', 'checks/trial.cjs', 'make_sample.py', '.github/workflows/trial.yml']
+  pull_request:
+    paths: ['trial/**', 'checks/trial.cjs', 'make_sample.py', '.github/workflows/trial.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: npm install --ignore-scripts --no-save --no-package-lock playwright-core@1.66.1
+      - run: npx --no-install playwright-core install --with-deps chromium
+      - run: node checks/trial.cjs

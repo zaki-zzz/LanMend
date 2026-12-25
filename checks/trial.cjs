@@ -1,0 +1,76 @@
+// Run from the repository root with Node 22, Python 3 and playwright-core.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const {pathToFileURL} = require('node:url');
+const {execFileSync} = require('node:child_process');
+const {createHash} = require('node:crypto');
+const {chromium} = require('playwright-core');
+
+async function hash(file) {
+  const h = createHash('sha256');
+  for await (const bytes of fs.createReadStream(file)) h.update(bytes);
+  return h.digest('hex');
+}
+
+async function check() {
+  const browser = await chromium.launch({headless:true, channel:process.env.BROWSER_CHANNEL || undefined});
+  const root = fs.mkdtempSync(path.resolve('tmp-trial-'));
+  const sample = path.join(root,'browser.bin');
+  const reference = path.join(root,'sample-256MiB.bin');
+  try {
+    const page = await browser.newPage({acceptDownloads:true,locale:'en-US'});
+    const errors = [], requests = [];
+    page.on('pageerror', e=>errors.push(e.message));
+    page.on('request', r=>requests.push(r.url()));
+    await page.goto(pathToFileURL(path.resolve('trial/index.html')).href);
+    assert(requests.every(s=>s.startsWith('file:')));
+    const before = requests.length;
+    assert.equal(await page.locator('html').getAttribute('lang'),'en');
+    assert.equal(await page.locator('[data-file]').count(),6);
+    for (const width of [1080,375]) {
+      await page.setViewportSize({width,height:810});
+      for (const lang of ['zh-CN','en']) {
+        await page.locator('#language').click();
+        assert.equal(await page.locator('html').getAttribute('lang'),lang);
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      }
+    }
+    const action = page.locator('#first button').first();
+    await action.click();
+    await action.click();
+    assert.match(await page.locator('#first small').innerText(),/Under 30 s/);
+    assert.equal(await page.locator('#second small').innerText(),'');
+    await page.locator('#first .reset').click();
+    assert.equal(await page.locator('#first small').innerText(),'');
+    const download = page.waitForEvent('download');
+    await page.locator('#make').click();
+    await (await download).saveAs(sample);
+    execFileSync('python',[path.resolve('make_sample.py')],{cwd:root});
+    assert.equal(fs.statSync(sample).size,256*1024*1024);
+    assert.equal(await hash(sample),await hash(reference));
+    async function verify(id,f,ok) {
+      await page.locator('#'+id).setInputFiles(f);
+      await page.waitForFunction(id=>!document.getElementById(id).disabled,id);
+      const result = page.locator('#'+id+'-status');
+      assert((await result.textContent()).length>0);
+      assert.equal((await result.getAttribute('data-error'))===null,ok);
+    }
+    await verify('sample',sample,true);
+    await verify('sample',path.resolve('README.md'),false);
+    const fd = fs.openSync(sample,'r+');
+    try { fs.writeSync(fd,Buffer.from([0]),0,1,fs.statSync(sample).size-1); }
+    finally { fs.closeSync(fd); }
+    await verify('sample',sample,false);
+    assert.match(await page.locator('#sample-status').textContent(),/256/);
+    await verify('archive',path.resolve('README.md'),false);
+    assert.equal(requests.length,before);
+    assert.deepEqual(errors,[]);
+    console.log('Trial guide passed: two languages, two viewports, clocks, byte comparison and no uploads.');
+  } finally {
+    await browser.close();
+    for (const file of [sample,reference]) if (fs.existsSync(file)) fs.unlinkSync(file);
+    fs.rmdirSync(root);
+  }
+}
+check().catch(e=>{console.error(e);process.exitCode=1;});

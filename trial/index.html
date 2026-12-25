@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>LanMend · Desktop trial</title>
+<link rel="stylesheet" href="trial.css">
+<script defer src="trial.js"></script>
+</head>
+<body>
+<header><a href="../">↖ LanMend</a><span>v0.1.0-beta.1</span><button id="language" lang="zh-CN">简体中文</button></header>
+<main>
+<small data-zh="双机试用　/　约 10–15 分钟">TWO COMPUTERS &nbsp; / &nbsp; 10–15 MIN</small>
+<h1 data-zh="中断后能接着传吗？">Can you pick up where you left off?</h1>
+<p data-zh="请在同一可信局域网的两台电脑上打开此页。仅用生成的样本，接收端至少留 1 GiB。参与自愿，可以随时停止。">Open this guide on two trusted computers on a private LAN. Use only the generated sample. Keep 1 GiB free on the receiver. Participation is voluntary. Stop at any time.</p>
+<div class="tabs" aria-label="Steps">
+<a href="#get" data-zh="01 下载">01 Download</a><a href="#send" data-zh="02 发送">02 Send</a><a href="#receive" data-zh="03 核对">03 Check</a><a href="#resume" data-zh="04 续传">04 Resume</a></div>
+<section id="get">
+<h2 data-zh="两端分别下载">Get the app on both computers</h2>
+<p data-zh="安装包未签名，macOS 版未经公证。若系统拦截，请停止，保持防护开启。">Unsigned test builds. The Mac package is not notarized. If your OS blocks launch, stop and keep its protections on.</p>
+<nav class="downloads">
+<a data-file="LanMend-windows-amd64.zip">Windows <span>x64 · ZIP ↓</span></a>
+<a data-file="LanMend-macos-arm64.tar.gz">macOS <span>Apple silicon · TAR.GZ ↓</span></a>
+<a data-file="LanMend-linux-amd64.tar.gz">Linux <span>x64 · TAR.GZ ↓</span></a>
+</nav>
+<p data-zh="解压前，选择刚下载的压缩包，核对其 SHA-256。此步骤核对下载内容，不验证发行者身份。">Before extracting, select the downloaded archive to compare its SHA-256 with the release. This checks the download, not the publisher's identity.</p>
+<label class="picker"><input type="file" id="archive" accept=".zip,.gz"><span data-zh="核对安装包">Check archive</span></label> <a class="text" data-file="SHA256SUMS.txt">SHA256SUMS.txt ↗</a>
+<output id="archive-status" for="archive" role="status"></output>
+<p data-zh="核对相符后，解压至新的私人文件夹，打开 Relay（Windows 为 Relay.exe）。界面右上角可切换中文。">After a match, extract to a new private folder. Launch Relay (Relay.exe on Windows). Use the language switch in the app if needed.</p>
+<div class="videos"><a data-file="LanMend-en-zh.mp4">48 s · English ↓</a><a data-file="LanMend-zh-en.mp4">48 秒 · 中文教程 ↓</a></div>
+</section>
+<section id="send">
+<h2 data-zh="发送端生成样本">Create the sample on the sender</h2>
+<p data-zh="浏览器在本机生成 256 MiB 文件，无需 Python。只生成一次，两次传输都选择同一个文件。">Generate a disposable 256 MiB file locally, without Python. Generate it once and use the same file for both transfers.</p>
+<button id="make" data-zh="生成并保存样本 ↓">Save sample ↓</button>
+<output id="made" for="make" role="status"></output>
+<p data-zh="在发送页选样本和发送端的私网 IPv4。开始分享。仅经私密渠道把邀请交给接收端。切勿将邀请粘贴到网页或问题报告中。">In Send, choose the sample and the sender’s LAN IPv4. Start sharing. Pass the invitation privately to the receiver. Never paste it into a web page or a report.</p>
+</section>
+<section id="receive">
+<h2 data-zh="接收端核对文件">Check the received file</h2>
+<p data-zh="在接收页选择空文件夹和未使用过的文件名，粘贴邀请。开始接收时计时，看到已校验后停止。只选接收的样本，逐字节核对。">In Receive, choose a new path in an empty folder and paste the invitation. Time the transfer until Relay reports verification. Choose only the received sample below to check every byte.</p>
+<div class="clock" id="first"></div>
+<label class="picker"><input type="file" id="sample"><span data-zh="核对接收的样本">Check received sample</span></label>
+<progress id="meter" max="256" value="0" hidden></progress>
+<output id="sample-status" for="sample" role="status"></output>
+</section>
+<section id="resume">
+<h2 data-zh="第二次传输，中途关闭双方">Interrupt a second transfer</h2>
+<ol>
+<li data-zh="仍传同一样本，换一个新的接收路径。传到一半关闭两端应用。若传输过快，跳过续传测试。">Use the same sample with a second unused destination. Close both apps halfway through. If it finishes too fast, skip recovery.</li>
+<li data-zh="重新打开两端。发送端重新分享原文件。接收端用历史记录选回第二次的原路径并粘贴新邀请。">Reopen both apps and share the unchanged source again. In History select the exact second path, then paste the fresh invitation.</li>
+<li data-zh="从点击继续到已校验计时。记录复用字节数是否大于零。再使用上方核对按钮，选择第二次收到的文件。">Time from resume to verification. Check whether reused bytes exceed zero. Use the sample check above again on the second file.</li>
+</ol>
+<div class="clock" id="second"></div>
+<p data-zh="停止分享，清空剪贴板，仅清理自己的测试目录。未完成的文件可能留下缓存，应用历史会保留本地路径。">Stop sharing, clear your clipboard and remove only your test folders. Incomplete transfers can leave cached data. App history keeps local paths.</p>
+</section>
+<section id="report">
+<h2 data-zh="自愿公开反馈">Optional public feedback</h2>
+<p data-zh="网页核对只在本机进行，不上传文件或计时。刷新页面会清空记录。GitHub 会公开显示账号。仅在同意汇总结果时手动提交一份反馈，请勿提供邀请、地址、文件名、日志或截图。">Checks stay in your browser. Files and times are never uploaded. Reloading clears the timers. GitHub displays your account publicly. If you consent to aggregate reporting, submit one result manually. Omit invitations, addresses, filenames, logs and screenshots.</p>
+<a class="button" href="https://github.com/zaki-zzz/LanMend/issues/new?template=trial.yml" data-zh="打开 GitHub 反馈表 ↗">Open GitHub form ↗</a>
+</section>
+</main>
+<footer><a href="https://github.com/zaki-zzz/LanMend/blob/main/TESTING.md" data-zh="文字说明和 Python 备选方案">Text guide and Python fallback</a><a href="https://github.com/zaki-zzz/LanMend">GitHub ↗</a></footer>
+<noscript><p>JavaScript is off. See the text guide for the Python sample generator. 请使用上方文字说明。</p></noscript>
+</body></html>
