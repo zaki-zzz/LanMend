@@ -1,0 +1,31 @@
+{
+  "binary": "9ca006a6292ca39ff3f1dea8ef6b6d219a556ce438ea2d6a65fb99b2bb1f49fd",
+  "rows": [
+    {
+      "offset": 0,
+      "edit": {
+        "received": 138412032,
+        "reused": 130023424,
+        "sha256": "d71d3d091d102314bbff87e3b07d9e206e3dc5991813355edb051b8f5cd6aff0"
+      },
+      "restore": {
+        "received": 134217728,
+        "reused": 134217728,
+        "sha256": "a879dd65a4a3b52417545df81216699bb7ed1b4452ae79a0ccaa5b9e47c85788"
+      }
+    },
+    {
+      "offset": 268435455,
+      "edit": {
+        "received": 134217728,
+        "reused": 134217728,
+        "sha256": "6b5f7857126eae12d2f8a68d8ebcb7844a568c74756844355249389ac610146a"
+      },
+      "restore": {
+        "received": 134217728,
+        "reused": 134217728,
+        "sha256": "a879dd65a4a3b52417545df81216699bb7ed1b4452ae79a0ccaa5b9e47c85788"
+      }
+    }
+  ]
+}

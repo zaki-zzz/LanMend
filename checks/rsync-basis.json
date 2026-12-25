@@ -1,0 +1,133 @@
+{
+  "version": "rsync  version 3.2.7  protocol version 31",
+  "rows": [
+    {
+      "fixture": "demo",
+      "offset": 0,
+      "policy": "partial",
+      "initial": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+      "changed": "1f077e1fc588072bcae35229b94eab739f517c5229c985d631fc4124f24d65ee",
+      "basis_retained": false,
+      "edit": {
+        "literal": 787136,
+        "matched": 267648320
+      },
+      "restore": {
+        "literal": 268435456,
+        "matched": 0
+      }
+    },
+    {
+      "fixture": "demo",
+      "offset": 0,
+      "policy": "copy",
+      "initial": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+      "changed": "1f077e1fc588072bcae35229b94eab739f517c5229c985d631fc4124f24d65ee",
+      "basis_retained": true,
+      "edit": {
+        "literal": 781632,
+        "matched": 267653824
+      },
+      "restore": {
+        "literal": 770048,
+        "matched": 267665408
+      }
+    },
+    {
+      "fixture": "demo",
+      "offset": 268435455,
+      "policy": "partial",
+      "initial": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+      "changed": "40d5d0359d10267fc663628e1201ab5c84bf2ce626d1673731e157ee1c7cee06",
+      "basis_retained": false,
+      "edit": {
+        "literal": 775552,
+        "matched": 267659904
+      },
+      "restore": {
+        "literal": 268435456,
+        "matched": 0
+      }
+    },
+    {
+      "fixture": "demo",
+      "offset": 268435455,
+      "policy": "copy",
+      "initial": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+      "changed": "40d5d0359d10267fc663628e1201ab5c84bf2ce626d1673731e157ee1c7cee06",
+      "basis_retained": true,
+      "edit": {
+        "literal": 775552,
+        "matched": 267659904
+      },
+      "restore": {
+        "literal": 770048,
+        "matched": 267665408
+      }
+    },
+    {
+      "fixture": "random",
+      "offset": 0,
+      "policy": "partial",
+      "initial": "a879dd65a4a3b52417545df81216699bb7ed1b4452ae79a0ccaa5b9e47c85788",
+      "changed": "d71d3d091d102314bbff87e3b07d9e206e3dc5991813355edb051b8f5cd6aff0",
+      "basis_retained": false,
+      "edit": {
+        "literal": 134234816,
+        "matched": 134200640
+      },
+      "restore": {
+        "literal": 268435456,
+        "matched": 0
+      }
+    },
+    {
+      "fixture": "random",
+      "offset": 0,
+      "policy": "copy",
+      "initial": "a879dd65a4a3b52417545df81216699bb7ed1b4452ae79a0ccaa5b9e47c85788",
+      "changed": "d71d3d091d102314bbff87e3b07d9e206e3dc5991813355edb051b8f5cd6aff0",
+      "basis_retained": true,
+      "edit": {
+        "literal": 134234816,
+        "matched": 134200640
+      },
+      "restore": {
+        "literal": 134223232,
+        "matched": 134212224
+      }
+    },
+    {
+      "fixture": "random",
+      "offset": 268435455,
+      "policy": "partial",
+      "initial": "a879dd65a4a3b52417545df81216699bb7ed1b4452ae79a0ccaa5b9e47c85788",
+      "changed": "6b5f7857126eae12d2f8a68d8ebcb7844a568c74756844355249389ac610146a",
+      "basis_retained": false,
+      "edit": {
+        "literal": 134223232,
+        "matched": 134212224
+      },
+      "restore": {
+        "literal": 268435456,
+        "matched": 0
+      }
+    },
+    {
+      "fixture": "random",
+      "offset": 268435455,
+      "policy": "copy",
+      "initial": "a879dd65a4a3b52417545df81216699bb7ed1b4452ae79a0ccaa5b9e47c85788",
+      "changed": "6b5f7857126eae12d2f8a68d8ebcb7844a568c74756844355249389ac610146a",
+      "basis_retained": true,
+      "edit": {
+        "literal": 134223232,
+        "matched": 134212224
+      },
+      "restore": {
+        "literal": 134223232,
+        "matched": 134212224
+      }
+    }
+  ]
+}

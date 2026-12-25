@@ -1,6 +1,8 @@
 # A changed source, the same destination
 # 源文件改过，还能接着传吗？
 
+[Compare rsync on two data patterns / 与 rsync 对照](BASIS.md)
+
 [Windows measurements / Windows 原始数据](versions-win.json) · [Run it / 脚本](version_boundary.py) · [Previous two-version test / 保留两个版本](CHANGED.md)
 
 We paused the 256 MiB sample after 32 blocks (128 MiB) with both sides on beta 3. We stopped both processes and made one of the changes below. Each resume used a fresh invitation, a beta 3 sender and the same vacant destination. The receiver ran with the original release or a local Windows CLI build. Each table entry is newly received file payload in MiB on one loopback run.
