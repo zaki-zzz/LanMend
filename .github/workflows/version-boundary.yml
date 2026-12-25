@@ -1,0 +1,45 @@
+name: Resume after a source edit
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  published:
+    name: Published beta 3 (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            file: LanMend-windows-amd64.zip
+          - os: ubuntu-24.04
+            file: LanMend-linux-amd64.tar.gz
+          - os: macos-latest
+            file: LanMend-macos-arm64.tar.gz
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Check the pinned archive, three changes and two restorations
+        shell: bash
+        env:
+          FILE: ${{ matrix.file }}
+        run: |
+          set -euo pipefail
+          curl -fLsS --retry 3 "https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.3/$FILE" -o "$FILE"
+          python -B checks/version_boundary.py "$FILE" | tee result.json
+          {
+            echo '### Saved blocks, reuse and final checksums / 原有分块、复用与最终校验'
+            echo '~~~json'
+            python -m json.tool result.json
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: receipt-${{ matrix.os }}
+          path: result.json
+          if-no-files-found: error
