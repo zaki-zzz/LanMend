@@ -1,0 +1,73 @@
+{
+  "release": "v0.1.0-beta.4",
+  "windows": "9ca006a6292ca39ff3f1dea8ef6b6d219a556ce438ea2d6a65fb99b2bb1f49fd",
+  "linux": "b1b66efc73792f23029d17b051b3f642462dbd1165f98fd5f1e926bc107054f0",
+  "host": "10.0.26100",
+  "transfers": {
+    "Ubuntu": {
+      "edit": {
+        "Sum": "1f077e1fc588072bcae35229b94eab739f517c5229c985d631fc4124f24d65ee",
+        "Reused": 130023424,
+        "Received": 138412032
+      },
+      "restore": {
+        "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+        "Reused": 134217728,
+        "Received": 134217728
+      },
+      "stopRequestedAfter": 134217728,
+      "recovery": {
+        "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+        "Reused": 142606336,
+        "Received": 125829120
+      }
+    },
+    "Windows": {
+      "edit": {
+        "Sum": "1f077e1fc588072bcae35229b94eab739f517c5229c985d631fc4124f24d65ee",
+        "Reused": 130023424,
+        "Received": 138412032
+      },
+      "restore": {
+        "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+        "Reused": 134217728,
+        "Received": 134217728
+      },
+      "stopRequestedAfter": 134217728,
+      "recovery": {
+        "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+        "Reused": 142606336,
+        "Received": 125829120
+      },
+      "tcp": [
+        {
+          "default": 11,
+          "scoped": 0,
+          "removed": true,
+          "afterRemoval": 11
+        },
+        {
+          "default": 11,
+          "scoped": 0,
+          "removed": true
+        },
+        {
+          "default": 11,
+          "scoped": 0,
+          "removed": true
+        },
+        {
+          "default": 11,
+          "scoped": 0,
+          "removed": true
+        },
+        {
+          "default": 11,
+          "scoped": 0,
+          "removed": true
+        }
+      ]
+    }
+  },
+  "kernel": "6.18.58.1-microsoft-standard-WSL2"
+}
