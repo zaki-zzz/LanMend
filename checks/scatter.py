@@ -1,4 +1,4 @@
-"""Change 32 bytes in a disposable checkpoint, then verify restart receipts."""
+"""Change 32 or four bytes in a disposable checkpoint, then verify restart receipts."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from concurrent.futures import ThreadPoolExecutor
@@ -33,7 +33,7 @@ def send(exe, root, op):
             sender.wait(timeout=10)
 
 
-def run(before, after, layout, blocks):
+def run(before, after, layout, blocks, edits=32, stride=1):
     with TemporaryDirectory(dir=Path.cwd()) as tmp:
         root = Path(tmp)
         sp.run([sys.executable,Path(__file__).resolve().parents[1]/'make_sample.py'],
@@ -50,10 +50,10 @@ def run(before, after, layout, blocks):
         if layout=='boundary':
             positions = range(BLOCK-16,BLOCK+16)
         elif blocks:
-            positions = [i*BLOCK+4096+j for i in range(blocks) for j in range(32//blocks)]
+            positions = [i*stride*BLOCK+4096+j for i in range(blocks) for j in range(edits//blocks)]
         else:
             positions = []
-        assert len(set(positions)) == (32 if blocks else 0)
+        assert len(set(positions)) == (edits if blocks else 0)
         assert len({pos//BLOCK for pos in positions}) == blocks
         for pos in positions:
             i,off = divmod(pos,BLOCK)
@@ -76,6 +76,11 @@ def run(before, after, layout, blocks):
 
 
 if __name__=='__main__':
+    if __debug__ and len(sys.argv)==3 and sys.argv[1]=='--four':
+        exe = Path(sys.argv[2]).resolve(strict=True)
+        for name,count in [('clean',0),('single',1),('spread',4)]:
+            run(exe,exe,name,count,edits=4,stride=2)
+        sys.exit(0)
     if not __debug__ or len(sys.argv)!=3:
         raise SystemExit('Use python checks/scatter.py BEFORE_EXE AFTER_EXE with assertions enabled')
     old,new = (Path(x).resolve(strict=True) for x in sys.argv[1:])

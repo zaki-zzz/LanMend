@@ -1,0 +1,3 @@
+{"layout": "clean", "changed": 0, "blocks": 0, "reused": 134217728, "received": 134217728, "sha256": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"}
+{"layout": "single", "changed": 4, "blocks": 1, "reused": 130023424, "received": 138412032, "sha256": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"}
+{"layout": "spread", "changed": 4, "blocks": 4, "reused": 117440512, "received": 150994944, "sha256": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"}

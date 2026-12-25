@@ -1,11 +1,74 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>LanMend · Resume a desktop transfer</title>
-<style>*{box-sizing:border-box}body{font:18px/1.5 system-ui,sans-serif;color:#183838;background:#eef2eb;width:min(92vw,900px);margin:6vh auto}header,nav{display:flex;gap:15px;flex-wrap:wrap;justify-content:space-between}h1{font:600 clamp(44px,8vw,89px)/1.04 system-ui;letter-spacing:-.06em;max-width:12em;margin:.76em 0 .35em}p{max-width:670px}aside{padding:5%;border-radius:19px;background:#143940;color:white;margin:2em 0}strong{font-size:clamp(20px,5vw,37px)}.bar{display:flex;margin:1em 0 .5em;border-radius:10px;overflow:hidden}.bar span{padding:1em .55em;background:#93edcc;color:#113633;font-weight:600;text-align:center;font-size:clamp(12px,2.8vw,18px)}.bar span+span{background:#ffda95}a{color:#08594f;text-underline-offset:5px}nav a{padding:.85em;background:white;border-radius:8px;text-decoration:none;font-weight:600}nav a:first-child{background:#154d43;color:white}small{font-size:14px}</style>
-<header><b>LANMEND / 01</b><a href="https://github.com/zaki-zzz/LanMend">GitHub · 源码 ↗</a></header>
-<h1>Close both apps.<br>Keep the progress.</h1>
-<p>An experimental LAN transfer app for trusted computers. Share the same file again with a fresh invitation. Resume at the same destination and see how many bytes survived.</p>
-<p lang="zh">中途关掉两端，重新连接后从已校验的分块继续。先在一台电脑上试跑，或用两台电脑传输样本。</p>
-<aside><strong>One recovery · 一次续传 · 100 MiB</strong><div class=bar><span style="width:52%">52 MiB reused</span><span style="width:48%">48 MiB received</span></div><small>Controlled Windows loopback test with a fixed prefix. Changing 32 bytes in one cached block increased the new payload to 52 MiB. Both outputs verified. 单机测试中，100 MiB 文件复用 52 MiB，新接收 48 MiB。若一个分块损坏，新接收量增加到 52 MiB。</small></aside>
-<nav><a href="trial/">Try locally · 单机试跑</a><a href="https://github.com/zaki-zzz/LanMend/releases">Downloads · 下载</a><a href="https://github.com/zaki-zzz/LanMend/issues/new?template=trial3.yml">LAN feedback · 双机反馈</a></nav>
-<p>Windows, macOS and Linux desktop preview. Unsigned binaries. Use generated data only, with at least twice the file size available plus overhead. Never post an invitation. Skip if your OS blocks launch.</p>
-<p><a href="https://github.com/zaki-zzz/LanMend/issues/new?template=launch3.yml">App won’t launch? · 无法启动</a> Two choices. Optional public GitHub report.</p>
-<p lang=zh>只使用自建的测试文件，保留两倍文件大小以上的可用空间。不要上传邀请、日志或私人信息。若系统拦截，请停止。GitHub 反馈将公开显示账号。</p></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>LanMend · Resume a file transfer after both apps restart</title>
+<meta name="description" content="Resume a LAN transfer on Windows, macOS and Linux. Try a 1 MiB recovery experiment in your browser. 在浏览器体验断点续传与损坏修复。">
+<link rel="stylesheet" href="lab/site.css">
+<script defer src="lab/sample.js"></script>
+<script defer src="lab/site.js"></script>
+</head>
+<body>
+<header>
+  <b class="logo"><svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true"><path d="M3 4h11v10H3zM22 18h11v10H22z" fill="#086957"/><path d="M23 4h10v10H23zM3 18h10v10H3z" fill="#b8d746"/><path d="M9 23h8V9h10" stroke="#103b35" stroke-width="3" fill="none"/></svg>LanMend</b>
+  <nav><a href="https://github.com/zaki-zzz/LanMend">GitHub ↗</a><button id="lang" hidden>简体中文</button></nav>
+</header>
+<main>
+<section class="intro">
+  <div>
+    <small>WINDOWS &nbsp; / &nbsp; macOS &nbsp; / &nbsp; LINUX</small>
+    <h1 data-zh="两端都关了，<br>进度还在。">Close both apps.<br>Keep the progress.</h1>
+    <p data-zh="在可信局域网里传文件。重开后，用新邀请恢复到原路径。已校验的分块可以继续用。">Transfer files on a trusted LAN. After a restart, share the same file again and resume at the original destination with a fresh invitation.</p>
+  </div>
+  <div class="links"><a class="primary" href="trial/" id="trial" data-zh="试用桌面版 →">Try the desktop app →</a>
+  <a href="https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.3" data-zh="第三版下载 ↗">Beta 3 downloads ↗</a></div>
+</section>
+<section id="lab" class="lab" aria-labelledby="question">
+  <div class="row"><small data-zh="免安装网页实验　/　每块 64 KiB">BROWSER LAB &nbsp; / &nbsp; 64 KiB BLOCKS</small><span class="chip" id="stage">1 MiB</span></div>
+  <h2 id="question" data-zh="改坏 4 个字节，要多传多少？">How much can four damaged bytes cost?</h2>
+  <p id="caption" data-zh="从本页下载 1 MiB 公开样本，传到一半暂停。选择损坏位置，刷新网页后试试能复用多少。">Pause a 1 MiB sample download halfway. Choose where four bytes go wrong, reload this page and see what survives.</p>
+  <noscript>Enable JavaScript for the browser lab. <a href="trial/?zh">中文桌面版试用</a></noscript>
+  <div id="blocks" aria-hidden="true"></div>
+  <div id="legend" class="row"></div>
+  <fieldset id="choices" hidden>
+    <legend data-zh="选择缓存改动方式">Choose an edit to the saved half</legend>
+    <label><input type="radio" name="mode" value="clean"><span data-zh="不改动">No edits</span></label>
+    <label><input type="radio" name="mode" value="one" checked><span data-zh="4 字节集中在 1 块">4 bytes in one block</span></label>
+    <label><input type="radio" name="mode" value="four"><span data-zh="4 个块各改 1 字节">1 byte in each of 4 blocks</span></label>
+  </fieldset>
+  <div id="metrics" hidden></div>
+  <div class="row actions">
+    <button class="go" id="run" disabled data-zh="检查浏览器…">Checking browser…</button>
+    <button id="clear" hidden data-zh="清空样本">Clear sample</button>
+    <a href="trial/" id="full" hidden data-zh="试试真正的双机重连 →">Try two computers →</a>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+  <details id="details"><summary data-zh="下载、存储和完整性校验">Download, storage and verification</summary>
+  <p data-zh="样本来自本网站。每块 64 KiB，浏览器逐块核对 SHA-256，再校验合并的完整文件。数字只算通过校验的文件数据，不包含协议开销。页面只在本机保存测试样本和进度。清空样本会移除这些记录。">This site serves 16 blocks of 64 KiB. The browser checks SHA-256 for each block and the reassembled file. Counts cover verified file payload and exclude network overhead. Only sample data and progress are stored locally. Clear sample removes both.</p>
+  <p data-zh="浏览器实验使用网页请求和 IndexedDB，不访问个人文件，不提交成绩。清除浏览器数据或关闭隐私窗口可能丢失进度。桌面版通过局域网传输，使用 4 MiB 分块。">The browser lab uses HTTP and IndexedDB. It reads no personal files and sends no results. Clearing browser data or closing a private window can remove progress. The desktop app uses 4 MiB blocks over a LAN.</p>
+  <code id="hash"></code>
+  </details>
+  <p class="feedback"><a href="https://github.com/zaki-zzz/LanMend/issues/new?template=browser.yml" data-zh="反馈网页体验 ↗">Report a browser result ↗</a> <span data-zh="自愿提交，GitHub 账号和回答会公开。">Optional. GitHub shows your account and answers publicly.</span></p>
+</section>
+<section class="desktop">
+  <div><small data-zh="桌面版　/　实测">DESKTOP &nbsp; / &nbsp; MEASUREMENTS</small>
+  <h2 data-zh="同样改 4 字节，分布决定代价。">Same four bytes. Different repair costs.</h2>
+  <p data-zh="桌面版传到 128 MiB 后暂停。改动已保存的分块，再用新邀请恢复到原路径。两套系统的桌面发布包均按 4 MiB 分块。图中是单机回环测试比无损恢复多传的文件数据量。">We paused at 128 MiB, edited the cached blocks and resumed with a new invitation. The desktop apps use 4 MiB blocks. Compare the extra file payload over an undamaged recovery on loopback.</p>
+  <a href="https://github.com/zaki-zzz/LanMend/blob/main/checks/FOUR.md" data-zh="对比 Windows 与 Linux 实测 ↗">Compare Windows and Linux ↗</a></div>
+  <div class="compare">
+    <div class="row"><span data-zh="集中在一块">One block</span><b>+4 MiB</b></div><div class="bar"><i></i></div>
+    <div class="row"><span data-zh="分散在四块">Four blocks</span><b>+16 MiB</b></div><div class="bar"></div>
+  </div>
+</section>
+<footer>
+  <div><b data-zh="愿意试试桌面版？">Can you try the desktop build?</b>
+  <p data-zh="测试版尚未签名。仅使用生成的样本，保留两倍文件大小以上的空间。若系统拦截请停止。GitHub 反馈自愿且公开，切勿发布邀请或日志。">Unsigned preview. Use generated files and allow more than twice their size in free space. Stop if your OS blocks launch. GitHub feedback is optional and public. Keep invitations and logs private.</p></div>
+  <div class="links"><a id="lan" href="trial/#lan" data-zh="双机测试 →">Two-computer trial →</a><a href="https://github.com/zaki-zzz/LanMend/issues/new?template=launch3.yml" data-zh="反馈无法启动 ↗">Report a launch issue ↗</a>
+  <a href="https://github.com/zaki-zzz/LanMend/issues/new?template=trial3.yml" data-zh="双机反馈 ↗">LAN feedback ↗</a></div>
+</footer>
+</main>
+</body>
+</html>

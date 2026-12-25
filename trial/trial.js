@@ -71,6 +71,7 @@ function timer(id) {
 }
 const clocks = [timer("first"), timer("second")];
 function language() {
+  get("web-repair").href = text("../?en#lab","../?zh#lab");
   document.documentElement.lang = text("en","zh-CN");
   document.title = text("LanMend · Desktop trial","LanMend · 桌面试用");
   get("language").textContent = text("简体中文","English");

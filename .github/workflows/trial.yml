@@ -1,9 +1,9 @@
 name: Trial guide
 on:
   push:
-    paths: ['trial/**', 'checks/trial.cjs', 'make_sample.py', '.github/workflows/trial.yml']
+    paths: ['trial/**', 'lab/**', 'index.html', 'checks/lab.cjs', 'checks/web_sample.py', 'checks/trial.cjs', 'make_sample.py', '.github/workflows/trial.yml']
   pull_request:
-    paths: ['trial/**', 'checks/trial.cjs', 'make_sample.py', '.github/workflows/trial.yml']
+    paths: ['trial/**', 'lab/**', 'index.html', 'checks/lab.cjs', 'checks/web_sample.py', 'checks/trial.cjs', 'make_sample.py', '.github/workflows/trial.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,4 +23,6 @@ jobs:
           python-version: '3.12'
       - run: npm install --ignore-scripts --no-save --no-package-lock playwright-core@1.66.1
       - run: npx --no-install playwright-core install --with-deps chromium
+      - run: python checks/web_sample.py
+      - run: node checks/lab.cjs
       - run: node checks/trial.cjs

@@ -1,0 +1,40 @@
+name: Browser lab · 网页修复实验
+description: Optional public report on the 1 MiB sample. 仅限网页实验，独立于桌面试用。
+title: "[Browser] 1 MiB v1"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only for the [1 MiB browser lab](https://zaki-zzz.github.io/LanMend/?en#lab). GitHub shows your account and answers publicly. Keep the title and submit once. Share no files, logs, addresses or invitations.
+
+        仅限 [1 MiB 网页实验](https://zaki-zzz.github.io/LanMend/?zh#lab)。账号和回答会公开。请保留原标题，仅提交一次。请勿附加文件、日志、地址或邀请。
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Consent / 同意
+      options:
+        - label: I agree to aggregate reporting of these public results / 同意汇总
+          required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Browser result / 网页结果
+      options:
+        - "Verified / 完整校验通过"
+        - "Could not start / 无法开始"
+        - "Lost progress on reload / 刷新后进度丢失"
+        - "Could not finish / 未能完成"
+    validations:
+      required: true
+  - type: dropdown
+    id: next
+    attributes:
+      label: Next step / 下一步
+      options:
+        - "Try desktop / 想试桌面版"
+        - "Need another computer / 缺第二台电脑"
+        - "Unsure about downloading / 下载顾虑"
+        - "No current need / 暂时不需要"
+        - "Other / 其他"
+    validations:
+      required: true

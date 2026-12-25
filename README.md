@@ -4,6 +4,8 @@
 
 **Close both apps. Reopen them. See exactly how much of the file survived.**
 
+[**Try a 1 MiB repair in your browser →**](https://zaki-zzz.github.io/LanMend/?en#lab) Damage four cached bytes, reload and compare the extra payload with [the Windows and Linux desktop tests](checks/FOUR.md). No app or personal file needed.
+
 [In 16 Windows tests](checks/SCATTER.md), changing 32 cached bytes cost an extra 4 MiB inside one block or 128 MiB across 32 blocks. Every restored file matched its source.
 
 Send one file or a folder snapshot to a trusted peer on a private IPv4 network. The receiving computer chooses the destination name. No account service. This is experimental software. Use copies of non-sensitive files and a local folder you control.
