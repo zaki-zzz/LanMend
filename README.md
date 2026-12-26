@@ -1,6 +1,8 @@
 # LanMend · Resume a file transfer in another folder
 
-[简体中文](README.zh-CN.md) · [Download Beta 6](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.6) · [Try the interactive demo](https://zaki-zzz.github.io/LanMend/move/?en) · [Desktop and CLI guide](checks/SAVE-ELSEWHERE.md)
+[简体中文](README.zh-CN.md) · [Download Beta 7](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.7) · [Try the interactive demo](https://zaki-zzz.github.io/LanMend/move/?en) · [Desktop and CLI guide](checks/SAVE-ELSEWHERE.md)
+
+**Sender gone?** In **History → Refresh → Finish offline**, check whether your checkpoint and an optional local copy hold every block you need. [Beta 7 guide and three-platform tests →](checks/OFFLINE-FINISH.md)
 
 [**Cut 98,304 bytes out of the middle. Can you get them back? →**](https://zaki-zzz.github.io/LanMend/rescue/?en#gap) Move the slider, recover the file, then cut one byte more. A matching recovery page can repair one missing stretch offline without knowing where it starts. On the same 256 test cuts, the old reader recovered 63 files and the new reader recovered all 256 with identical recovery data. [Compare the runs](checks/GAP.md) · [Upgrade an old page](https://zaki-zzz.github.io/LanMend/rescue/?en#upgrade)
 

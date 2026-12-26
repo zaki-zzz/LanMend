@@ -1,0 +1,135 @@
+{
+  "commit": "f9c51f9fb1b3691f00d0decf0fed97cae5916d95",
+  "block_bytes": 4194304,
+  "runs": [
+    {
+      "platform": "Windows",
+      "run": 51895332811,
+      "url": "https://github.com/zaki-zzz/LanMend/actions/runs/51895332811",
+      "binary_sha256": "fd238c2a4080118c67be422eb153f36fbeac296eb7ff68f73ccbc2b9bdf01d6b",
+      "artifact": "offline-Windows",
+      "crash": {
+        "system": "Windows",
+        "binary_sha256": "fd238c2a4080118c67be422eb153f36fbeac296eb7ff68f73ccbc2b9bdf01d6b",
+        "baseline": false,
+        "partial_bytes": [
+          19202048,
+          19431424
+        ],
+        "assembly_bytes_after_kill": [
+          19202048,
+          19431424
+        ],
+        "leftover_bytes": 0,
+        "receipt": {
+          "Size": 134217728,
+          "Sum": "ec5223559dc61ecef215c97e5b6c1a0fad4cab8530aed3de1608c6cd47892ef9",
+          "Cached": 134217728,
+          "Donor": 0,
+          "Missing": 0
+        }
+      },
+      "donor": {
+        "sender_stopped": true,
+        "original_removed": true,
+        "missing_alone": 134217728,
+        "missing_after_flip": 4194304,
+        "overwrite_refused": true,
+        "donor_preserved": true,
+        "verified": {
+          "Size": 268435456,
+          "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+          "Cached": 134217728,
+          "Donor": 134217728,
+          "Missing": 0
+        }
+      }
+    },
+    {
+      "platform": "Linux",
+      "run": 51895332909,
+      "url": "https://github.com/zaki-zzz/LanMend/actions/runs/51895332909",
+      "binary_sha256": "599fd4a9eb7859961e1a1a1fe18064bee3e67df0ca4ceb904ca453ce8553b0c6",
+      "artifact": "offline-Linux",
+      "crash": {
+        "system": "Linux",
+        "binary_sha256": "599fd4a9eb7859961e1a1a1fe18064bee3e67df0ca4ceb904ca453ce8553b0c6",
+        "baseline": false,
+        "partial_bytes": [
+          9011200,
+          8650752
+        ],
+        "assembly_bytes_after_kill": [
+          9011200,
+          8650752
+        ],
+        "leftover_bytes": 0,
+        "receipt": {
+          "Size": 134217728,
+          "Sum": "ec5223559dc61ecef215c97e5b6c1a0fad4cab8530aed3de1608c6cd47892ef9",
+          "Cached": 134217728,
+          "Donor": 0,
+          "Missing": 0
+        }
+      },
+      "donor": {
+        "sender_stopped": true,
+        "original_removed": true,
+        "missing_alone": 134217728,
+        "missing_after_flip": 4194304,
+        "overwrite_refused": true,
+        "donor_preserved": true,
+        "verified": {
+          "Size": 268435456,
+          "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+          "Cached": 134217728,
+          "Donor": 134217728,
+          "Missing": 0
+        }
+      }
+    },
+    {
+      "platform": "macOS",
+      "run": 51895332816,
+      "url": "https://github.com/zaki-zzz/LanMend/actions/runs/51895332816",
+      "binary_sha256": "447abacf53bf7015cdbc414cf25538369057ab24fea096c094aeb79e709ddec8",
+      "artifact": "offline-macOS",
+      "crash": {
+        "system": "Darwin",
+        "binary_sha256": "447abacf53bf7015cdbc414cf25538369057ab24fea096c094aeb79e709ddec8",
+        "baseline": false,
+        "partial_bytes": [
+          10354688,
+          9830400
+        ],
+        "assembly_bytes_after_kill": [
+          10354688,
+          9830400
+        ],
+        "leftover_bytes": 0,
+        "receipt": {
+          "Size": 134217728,
+          "Sum": "ec5223559dc61ecef215c97e5b6c1a0fad4cab8530aed3de1608c6cd47892ef9",
+          "Cached": 134217728,
+          "Donor": 0,
+          "Missing": 0
+        }
+      },
+      "donor": {
+        "sender_stopped": true,
+        "original_removed": true,
+        "missing_alone": 134217728,
+        "missing_after_flip": 4194304,
+        "overwrite_refused": true,
+        "donor_preserved": true,
+        "verified": {
+          "Size": 268435456,
+          "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+          "Cached": 134217728,
+          "Donor": 134217728,
+          "Missing": 0
+        }
+      }
+    }
+  ]
+}

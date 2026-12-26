@@ -1,6 +1,8 @@
 # LanMend · 换个文件夹也能接着传
 
-[English](README.md) · [下载第六版](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.6) · [交互演示](https://zaki-zzz.github.io/LanMend/move/?zh) · [桌面与命令行指南](checks/SAVE-ELSEWHERE.md)
+[English](README.md) · [下载第七版](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.7) · [交互演示](https://zaki-zzz.github.io/LanMend/move/?zh) · [桌面与命令行指南](checks/SAVE-ELSEWHERE.md)
+
+**发送方已经下线？** 在 **历史 → 刷新 → 离线补齐** 中检查断点，还可以选一份本地副本，凑齐所有分块就能校验并保存。[第七版操作指南和三平台实测 →](checks/OFFLINE-FINISH.md#zh)
 
 [**从文件中间剪掉 98,304 字节，还能补回来吗？→**](https://zaki-zzz.github.io/LanMend/rescue/?zh#gap) 拖动滑块，试一次恢复，再多剪一个字节。只要提前存好配套修复页，断网后也能修复一处连续缺段，无需告诉程序从哪里剪的。用同一份恢复数据做 256 组对照，旧版修好 63 份，新版修好 256 份。[查看实测](checks/GAP.md#zh) · [升级旧修复页](https://zaki-zzz.github.io/LanMend/rescue/?zh#upgrade)
 
