@@ -1,0 +1,146 @@
+{
+  "c_to_d": {
+    "complementary": {
+      "a_indices": [
+        0,
+        31
+      ],
+      "b_indices": [
+        32,
+        63
+      ],
+      "block_bytes": 4194304,
+      "checksum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+      "damaged_a": null,
+      "loopback_tcp_bytes": {
+        "plan": {
+          "down": 6251,
+          "up": 1790
+        },
+        "resume": {
+          "down": 6251,
+          "up": 1790
+        }
+      },
+      "machine": "AMD64",
+      "platform": "Windows",
+      "prior": "abbb6ad1ef39d1f4e462f1c610dc866aaa137a6c3de16ba9bae1e90f39649da6",
+      "receipt": {
+        "Received": 0,
+        "Reused": 268435456,
+        "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"
+      },
+      "receiver": "42fae46604a06d46083f44010607dd9c6a85419757ecf23a80b242d346b61f1a"
+    },
+    "different_volumes": true,
+    "overlap": {
+      "a_indices": [
+        0,
+        31
+      ],
+      "b_indices": [
+        24,
+        55
+      ],
+      "block_bytes": 4194304,
+      "checksum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+      "damaged_a": 27,
+      "loopback_tcp_bytes": {
+        "plan": {
+          "down": 6251,
+          "up": 1790
+        },
+        "refuse": {
+          "down": 6251,
+          "up": 1790
+        },
+        "resume": {
+          "down": 33614013,
+          "up": 9654
+        }
+      },
+      "machine": "AMD64",
+      "platform": "Windows",
+      "prior": "abbb6ad1ef39d1f4e462f1c610dc866aaa137a6c3de16ba9bae1e90f39649da6",
+      "receipt": {
+        "Received": 33554432,
+        "Reused": 234881024,
+        "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"
+      },
+      "receiver": "42fae46604a06d46083f44010607dd9c6a85419757ecf23a80b242d346b61f1a"
+    }
+  },
+  "commit": "663c6e2eb8fdadf2fc262685157a2b8bb4029437",
+  "configuration": "Two NTFS partitions, one physical disk, same Windows host, loopback. Prepared checkpoints. Each trial used fresh temporary folders.",
+  "d_to_c": {
+    "complementary": {
+      "a_indices": [
+        0,
+        31
+      ],
+      "b_indices": [
+        32,
+        63
+      ],
+      "block_bytes": 4194304,
+      "checksum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+      "damaged_a": null,
+      "loopback_tcp_bytes": {
+        "plan": {
+          "down": 6251,
+          "up": 1790
+        },
+        "resume": {
+          "down": 6251,
+          "up": 1790
+        }
+      },
+      "machine": "AMD64",
+      "platform": "Windows",
+      "prior": "abbb6ad1ef39d1f4e462f1c610dc866aaa137a6c3de16ba9bae1e90f39649da6",
+      "receipt": {
+        "Received": 0,
+        "Reused": 268435456,
+        "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"
+      },
+      "receiver": "42fae46604a06d46083f44010607dd9c6a85419757ecf23a80b242d346b61f1a"
+    },
+    "different_volumes": true,
+    "overlap": {
+      "a_indices": [
+        0,
+        31
+      ],
+      "b_indices": [
+        24,
+        55
+      ],
+      "block_bytes": 4194304,
+      "checksum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+      "damaged_a": 27,
+      "loopback_tcp_bytes": {
+        "plan": {
+          "down": 6251,
+          "up": 1790
+        },
+        "refuse": {
+          "down": 6251,
+          "up": 1790
+        },
+        "resume": {
+          "down": 33615647,
+          "up": 11268
+        }
+      },
+      "machine": "AMD64",
+      "platform": "Windows",
+      "prior": "abbb6ad1ef39d1f4e462f1c610dc866aaa137a6c3de16ba9bae1e90f39649da6",
+      "receipt": {
+        "Received": 33554432,
+        "Reused": 234881024,
+        "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"
+      },
+      "receiver": "42fae46604a06d46083f44010607dd9c6a85419757ecf23a80b242d346b61f1a"
+    }
+  }
+}
