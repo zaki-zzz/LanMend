@@ -26,6 +26,7 @@ jobs:
       - run: python repair/build.py --check
       - run: node checks/repair-core.cjs
       - run: node checks/repair-browser.cjs
+      - run: node checks/repair-limit.cjs
       - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod

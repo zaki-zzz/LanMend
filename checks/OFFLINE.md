@@ -50,6 +50,18 @@ The 12,583,029-byte sample uses 4,194,304-byte blocks and a 117-byte tail. At ze
 - [Desktop comparison / 桌面清单对照](bridge_repair.py) · A Windows x64 Beta 6 sender on loopback returned the same manifest as Python and the JS core. Devin separately reported the same four hashes from the Ubuntu 22.04.5 x64 Beta 6 sender using an independent Python implementation. Windows 实测和 Devin 报告的 Ubuntu 结果一致。两端各自连接本机发送端。
 - [Core regression tests / 核心回归](repair-core.cjs) · Includes 16 block-availability combinations, repeated blocks, short tails, invalid requests, changed inputs and wrong final hashes. 覆盖 16 种分块可用组合、重复块、末块、错误请求、输入变化和整份校验失败。
 
+### At the 256 MiB limit · 256 MiB 上限实测
+
+We saved the deployed HTML from the public page and opened it offline in two Edge contexts on Windows. The original was 64 blocks filled with the byte values 1 through 64. The second file had the first 63 blocks. The recipient requested only block 63. Both the independently hashed download and the file selected again in the page matched the source.
+
+从公开网页保存单文件 HTML，在同一台 Windows 电脑上用两个 Edge 离线会话测试。64 个块依次填入字节值 1 至 64，副本只保留前 63 块。修复方只请求了第 63 号块。下载后独立核对散列值，再在网页里选回文件核验，均与原件一致。
+
+| Manifest / 清单 | Request / 请求 | Patch / 补片 | Verified output / 校验通过的成品 |
+|---:|---:|---:|---:|
+| 4,390 B | 106 B | 4,194,304 B | 268,435,456 B |
+
+[Reproduction / 复现脚本](repair-limit.cjs) · SHA-256 `fea6c309deb0365fd3aa33cf0aca06370e2382eae663ef617bf64216750d1633`
+
 ### Reproduce · 复现
 
 From the repository root, use Python 3.12+, Node 22+ and an extracted [Beta 6 executable](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.6). The last two install commands prepare the browser test. 在仓库根目录运行，用解压后的可执行文件替换路径。浏览器测试需先安装依赖。
@@ -61,7 +73,10 @@ python checks/bridge_repair.py PATH_TO_BETA6
 npm install --ignore-scripts --no-save --no-package-lock playwright-core@1.66.1
 npx --no-install playwright-core install chromium
 node checks/repair-browser.cjs
+node checks/repair-limit.cjs
 ~~~
+
+The final check needs at least 1 GiB free in temporary storage and spare memory. 最后一项需预留至少 1 GiB 临时空间和充足内存。
 
 ### Compatibility and boundaries · 适用范围
 
