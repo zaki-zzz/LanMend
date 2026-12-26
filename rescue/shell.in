@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@JS_SUM@'; style-src 'sha256-@CSS_SUM@'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>LanMend · Recovery pages</title>
+<meta name="description" content="Repair a damaged download offline. One HTML file carries the recovery data. 下载损坏时，打开随包保存的修复页离线复原。">
+<style>@CSS@</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M3 4h11v10H3zM22 18h11v10H22z" fill="#006756"/><path d="M23 4h10v10H23z" fill="#abc72c"/><path d="M9 23h8V9h10" stroke="#103b35" stroke-width="3" fill="none"/></svg>LanMend</div>
+ <nav><a href="https://github.com/zaki-zzz/LanMend" rel="noreferrer" target="_blank">GitHub ↗</a><button id="lang">简体中文</button></nav>
+</header>
+<main>
+@CONTENT@
+<noscript>Enable JavaScript to run offline recovery. 请启用 JavaScript 进行离线修复。</noscript>
+</main>
+<footer><span>LanMend · Recovery v1</span><a href="https://github.com/zaki-zzz/LanMend/blob/main/checks/RESCUE.md" rel="noreferrer" target="_blank" data-zh="方法与复算 ↗">How it works ↗</a></footer>
+<script>@JS@</script>
+</body>
+</html>

@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5uycpGD1btHUKtItUAKfcnLl/SXfAeLJ1miZd9R682Y='; style-src 'sha256-/oLgdfwPAelMsm7fO2xVHhwHfwKaPxJJr5cL6sKwC/c='; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>LanMend · Recovery pages</title>
+<meta name="description" content="Repair a damaged download offline. One HTML file carries the recovery data. 下载损坏时，打开随包保存的修复页离线复原。">
+<style>*{box-sizing:border-box}
+:root{--paper:#f7f8f3;--ink:#102f2d;--sub:#506563;--green:#086558;--line:#cbd8d1;--lime:#d3f690;--dark:#0d3532;--orange:#ffae85;--blue:#91d2fa}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+[hidden]{display:none!important}
+header,main,footer{width:min(1110px,92vw);margin:auto}
+header,nav,.brand,.bar,.actions,.choices,footer,.label{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,.bar,footer{justify-content:space-between}
+header{padding:17px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:21px;font-weight:770;letter-spacing:-.65px;gap:8px}
+.brand svg{width:33px;height:33px}
+nav{font-size:14px;gap:18px}
+a{color:var(--green);text-underline-offset:4px;font-weight:670}
+button,.button,input::file-selector-button{font-family:inherit;font-size:14px;line-height:1.35;font-weight:650;border-radius:9px;cursor:pointer;padding:11px 15px;border:1px solid var(--line);color:var(--ink);background:white}
+button:disabled{opacity:.6;cursor:progress}
+button:hover,.button:hover,input::file-selector-button:hover{border-color:var(--green);background:#edf2ea}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d77431;outline-offset:4px}
+button.main,.button{background:var(--green);color:white;border-color:var(--green);text-decoration:none}
+button.main:hover,.button:hover{background:var(--ink)}
+#lang{padding:7px 12px;background:transparent}
+h1,h2,h3,p{margin:0}
+h1{font:760 clamp(35px,4.8vw,63px)/1.1 system-ui;letter-spacing:-.052em;max-width:1020px;margin:10px 0 17px;text-wrap:balance}
+:lang(zh) h1{letter-spacing:-.045em;line-height:1.22}
+h2{font-size:clamp(23px,2.6vw,32px);letter-spacing:-.035em;line-height:1.25}
+h3{font-size:18px;letter-spacing:-.02em}
+p{color:var(--sub);margin:9px 0 15px}
+.lead{font-size:clamp(16px,1.55vw,18px);max-width:850px}
+.intro{margin:35px auto 23px}
+.label,.mono,.tag,.cell,.rowname,code{font:600 13px/1.5 ui-monospace,"Cascadia Code",Consolas,monospace;font-variant-numeric:tabular-nums}
+.label{text-transform:uppercase;letter-spacing:.09em;color:var(--green);font-weight:750;gap:9px}
+.label:before{content:"";width:8px;height:8px;border-radius:50%;background:#208471;box-shadow:0 0 0 4px #dcece4}
+.card{border:1px solid var(--line);border-radius:20px;background:white;padding:clamp(18px,2.6vw,32px)}
+.card+.card{margin-top:16px}
+.tag{color:var(--green);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+input{display:block;min-width:0;width:100%;font-size:15px;background:#f7f9f6;padding:10px;color:var(--ink);border:1px solid var(--line);border-radius:9px;margin-top:6px}
+input::file-selector-button{margin-right:10px;padding:7px 12px;font-size:13px}
+label{display:block;min-width:0;font-size:14px;font-weight:650;margin:12px 0}
+code,.mono{overflow-wrap:anywhere}
+.fine{font-size:14px}
+.notice{color:#9e411c}
+.progress{margin:12px 0 0;min-height:1.5em}
+.actions{gap:9px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.split>*{min-width:0}
+details{margin:13px 0;font-size:14px;color:var(--sub)}
+summary{cursor:pointer;font-weight:650;color:var(--green)}
+footer{margin-top:32px;padding:25px 0 36px;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
+@media(max-width:650px){
+header,nav{gap:9px}header{padding:12px 0}.brand{font-size:18px}.brand svg{width:25px}
+nav{font-size:13px}#lang{padding:6px 8px;font-size:13px}
+.split{grid-template-columns:100%;gap:0}.intro{margin:25px 0 19px}h1{font-size:clamp(30px,7.5vw,46px)}
+button,.button{padding:10px 12px}.card{border-radius:15px}
+}
+
+.actions a:not(.button){padding:10px;font-size:14px}
+.lab{background:var(--dark);border-radius:22px;padding:24px 28px 21px;color:white}
+.choices{gap:8px}
+.choices button,.cell{background:#23524c;color:white;border-color:#416963}
+.choices button[aria-pressed=true]{color:var(--ink);background:var(--lime);border-color:var(--lime)}
+.choices button:hover,.cell:hover{border-color:white;box-shadow:inset 0 0 0 1px white}
+.choices #reset{margin-left:auto;background:transparent}
+.choices #reset[aria-pressed=true]{color:var(--lime)}
+.panels{display:grid;grid-template-columns:1.57fr 1fr;gap:clamp(24px,4vw,54px);margin-top:20px}
+.board{padding:5px 0}
+.board .bar span,#cols,.key,#hint{color:#c4ded7;font-size:13px}
+#cols,#cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+#cols{margin:13px 0 6px;text-align:center;font-size:12px}
+.cell{display:flex;align-items:center;justify-content:space-between;gap:3px;padding:11px 10px;min-width:0;letter-spacing:.04em;border-radius:7px;font-size:15px}
+.cell span{font-size:12px;opacity:.85;line-height:1}
+.repaired{--tint:var(--lime)}.fromB{--tint:var(--blue)}.lost{--tint:var(--orange)}.fromA{--tint:#789d95}
+.cell[aria-pressed=true]{background:var(--tint);border-color:var(--tint);color:var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:15px}
+.key span{display:flex;align-items:center;gap:6px}
+.key span:before{display:block;content:"";width:9px;height:9px;border-radius:2px;background:var(--tint)}
+#hint{margin:9px 0 0}
+#receipt{background:var(--paper);color:var(--ink);padding:clamp(17px,2.2vw,26px);border-radius:15px;display:flex;flex-direction:column}
+#receipt h2{margin:9px 0 13px;font-size:clamp(22px,2.5vw,29px)}
+#receipt p{font-size:14px}
+.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;border-block:1px solid var(--line);padding:11px 0}
+.counts b{font:650 24px/1.12 ui-monospace,Consolas,monospace}
+.counts small{display:block;color:var(--sub);font-size:12px}
+#save{margin-top:auto}
+#labStatus{margin-bottom:0;color:#ffc6a2}
+#labStatus:empty{display:none}
+#kits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#kits article{border:1px solid var(--line);padding:18px;background:var(--paper);border-radius:12px}
+#kits p{font-size:13px;margin:3px 0 12px}
+#kits a{font-size:14px;margin-right:15px;display:inline-block}
+.card h2{margin-top:5px}
+.card{scroll-margin-top:15px}
+#signature{color:var(--green)}
+#tail .actions button[aria-pressed=true]{color:white;background:var(--dark)}
+.readout{display:flex;flex-wrap:wrap;gap:12px 25px;color:var(--green);font:600 14px/1.35 ui-monospace,Consolas,monospace;margin:18px 0 10px;padding:12px 14px;border-radius:9px;background:var(--paper)}
+#reason{margin-bottom:9px}
+@media(max-width:900px){
+.panels{grid-template-columns:minmax(0,1fr) minmax(275px,.86fr);gap:18px}.cell{padding:10px 6px;font-size:13px}
+#kits article{padding:12px}
+}
+@media(max-width:760px){
+.panels,#kits{grid-template-columns:100%}.lab{padding:16px;border-radius:16px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:6px}.choices button{align-self:stretch;padding:9px 3px;font-size:13px}.choices #reset{margin-left:0}
+#cols,#cells{gap:5px}.key{font-size:12px;gap:5px 11px}
+#kits article{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px}#kits h3{font-size:15px}#kits p{margin:0;width:100%;order:3}#kits a{margin:0}
+}
+@media(max-width:385px){.cell{font-size:12px;padding:10px 3px}.cell span{font-size:10px}#cols{font-size:10px}.lab{padding:13px}.key{font-size:11px}.counts small{font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M3 4h11v10H3zM22 18h11v10H22z" fill="#006756"/><path d="M23 4h10v10H23z" fill="#abc72c"/><path d="M9 23h8V9h10" stroke="#103b35" stroke-width="3" fill="none"/></svg>LanMend</div>
+ <nav><a href="https://github.com/zaki-zzz/LanMend" rel="noreferrer" target="_blank">GitHub ↗</a><button id="lang">简体中文</button></nav>
+</header>
+<main>
+<section class="intro">
+ <div class="label" data-zh="文件修复 · 断网也能用">File recovery · works offline</div>
+ <h1 data-zh="坏了六块能修，坏了两块却不行？">Six gaps can be easier to fix than two.</h1>
+ <p class="lead" data-zh="修复页把文件块轮流分到六组，每组能补一块。点选下方的块，看看损坏位置怎样影响恢复结果。">A recovery page can rebuild one block in each of six groups. Toggle blocks below and see why placement matters.</p>
+ <div class="actions"><a class="button" href="#make" data-zh="为自己的文件制作修复页 ↓">Make a recovery page ↓</a><a href="#beta" data-zh="修复 LanMend 下载包">Repair a LanMend download</a></div>
+</section>
+<section class="lab">
+ <div class="choices">
+  <button id="six" data-zh="连续坏六块">Six in a row</button>
+  <button id="two" data-zh="同组坏两块">Two in one group</button>
+  <button id="pair" data-zh="加入第二份副本">Add a second copy</button>
+  <button id="reset" data-zh="清空">Clear</button>
+ </div>
+ <div class="panels">
+  <div class="board">
+   <div class="bar"><b data-zh="副本 A · 选中即损坏">Copy A · select to damage</b><span data-zh="每块 16 KiB">16 KiB each</span></div>
+   <div id="cols"></div>
+   <div id="cells"></div>
+   <div class="key"><span class="fromA" data-zh="完好">Intact</span><span class="fromB" data-zh="取自 B">From B</span><span class="repaired" data-zh="已补回">Rebuilt</span><span class="lost" data-zh="仍缺失">Missing</span></div>
+   <p id="hint"></p>
+  </div>
+  <div id="receipt" aria-live="polite">
+   <div class="tag" data-zh="本机生成的 1 MiB 样本">1 MiB local sample</div>
+   <h2 id="outcome"></h2>
+   <div class="counts">
+    <span><b id="bad"></b><small data-zh="A 损坏">Bad in A</small></span>
+    <span><b id="borrowed"></b><small data-zh="取自 B">From B</small></span>
+    <span><b id="fixed"></b><small data-zh="已补回">Rebuilt</small></span>
+    <span><b id="remain"></b><small data-zh="仍缺失">Missing</small></span>
+   </div>
+   <p id="detail"></p><button class="main" id="save" hidden data-zh="保存校验通过的样本">Save verified sample</button>
+  </div>
+ </div>
+ <p id="labStatus" role="status"></p>
+</section>
+<p class="fine" data-zh="样本只展示前 18 块。每次点击都会改动内存中的副本，实际重算并核对整份文件。副本 B 固定损坏第 6 号块。">Showing 18 of 64 blocks. Each click changes an in-memory copy and reruns recovery. Copy B has a damaged block 6.</p>
+<section class="card" id="tail">
+ <div class="tag" data-zh="断点实验 · 原件 1 MiB + 2,199 字节">Tail experiment · 1 MiB + 2,199 bytes</div>
+ <h2 data-zh="只差一个字节，会怎样？">What changes with one more byte?</h2>
+ <p data-zh="这个样本和 Windows 发行包的末块一样长。删掉末尾 96 KiB 会碰到七个块，首尾两个残块同组。试试改变截断位置。">This sample ends with the same short block length as the Windows release. Cutting 96 KiB touches seven blocks. The first and last affected blocks share a group. Try both cuts.</p>
+ <div class="actions">
+  <button id="cut" data-zh="截掉 98,304 字节">Cut 98,304 bytes</button>
+  <button id="extra" data-zh="截掉 98,305 字节">Cut 98,305 bytes</button>
+ </div>
+ <div id="tailResult" hidden aria-live="polite">
+  <div class="readout">
+   <span id="prefix"></span><span id="tailCount"></span>
+  </div>
+  <h3 id="tailStatus"></h3><p id="reason" class="fine"></p>
+  <button id="saveTail" class="main" hidden data-zh="保存恢复样本">Save recovered sample</button>
+ </div>
+</section>
+<section class="card" id="beta">
+ <div class="tag">LanMend · Beta 6</div>
+ <h2 data-zh="修复已经下载的压缩包">Fix an interrupted download</h2>
+ <p data-zh="选择与已下载文件完全对应的平台。打开或保存下方的修复页，载入受损压缩包。每份页面含对应版本的恢复数据。">Choose the exact archive you downloaded. Open or save its recovery page, then select your damaged archive. Each page carries the data for one build.</p>
+ <div id="kits"><article><h3>Windows x64</h3><p>214,445 B · 0.90%</p><a data-kit="windows.html" href="windows.html" data-zh="打开">Open</a><a href="windows.html" download="LanMend-windows-rescue.html" data-zh="保存修复页 ↓">Save HTML ↓</a></article>
+<article><h3>macOS arm64</h3><p>214,189 B · 0.91%</p><a data-kit="macos.html" href="macos.html" data-zh="打开">Open</a><a href="macos.html" download="LanMend-macos-rescue.html" data-zh="保存修复页 ↓">Save HTML ↓</a></article>
+<article><h3>Linux x64</h3><p>214,401 B · 0.90%</p><a data-kit="linux.html" href="linux.html" data-zh="打开">Open</a><a href="linux.html" download="LanMend-linux-rescue.html" data-zh="保存修复页 ↓">Save HTML ↓</a></article></div>
+ <p class="fine"><a href="https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.6" data-zh="原始文件与发布校验值 ↗">Original files and checksums ↗</a> · <a href="https://github.com/zaki-zzz/LanMend/blob/main/checks/RESCUE.md" data-zh="测试方法和限制 ↗">Tests and limits ↗</a></p>
+</section>
+<section class="card" id="make">
+ <div class="tag" data-zh="发布前准备 · 1 至 256 MiB">Before sharing · 1 to 256 MiB</div>
+ <h2 data-zh="趁文件完好，制作一张修复页">Make a recovery page while the file is intact</h2>
+ <p data-zh="选择完好原件。保存生成的 HTML，和原件分开保管。以后打开它，选择受损副本即可检查，修复时无需连接原件方。">Choose an intact file and store the resulting HTML separately. Later, open it and select a damaged copy. The original holder can be offline.</p>
+ <p class="notice fine" data-zh="修复页含可还原原文的数据，需像原件一样保密。文件只在本机处理。只打开可信来源的 HTML，并通过独立渠道核对原文件的 SHA-256。">Recovery data can reveal original content. Protect the page like the file. Processing stays local. Open HTML only from trusted sources and verify the original SHA-256 independently.</p>
+ <label><span data-zh="选择完好原件">Choose intact file</span><input type="file" id="original"></label>
+ <div class="actions"><button class="main" id="build" data-zh="生成修复页">Build page</button><button id="download" hidden data-zh="保存独立 HTML ↓">Save standalone HTML ↓</button></div>
+ <p id="status" role="status" class="progress"></p>
+ <div id="signature" class="mono"></div>
+</section>
+<section class="card">
+ <h3 data-zh="文件已经损坏，也没有预先制作的修复页？">Already damaged without a recovery page?</h3>
+ <p class="fine" data-zh="如果仍有人保留完好原件，可以请对方现在生成修复页，或用差异补片。只有受损文件时，无法凭空生成丢失的数据。">If someone has the intact file, they can make a page now or use a difference patch. A damaged copy alone cannot recreate missing information.</p>
+ <a id="other" href="../repair/?en&amp;spots" data-zh="试用双副本差异补片 →">Try a two-copy patch →</a>
+</section>
+<template id="template">PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9ImVuIj4KPGhlYWQ+CjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij4KPG1ldGEgbmFtZT0idmlld3BvcnQiIGNvbnRlbnQ9IndpZHRoPWRldmljZS13aWR0aCxpbml0aWFsLXNjYWxlPTEiPgo8bWV0YSBuYW1lPSJyZWZlcnJlciIgY29udGVudD0ibm8tcmVmZXJyZXIiPgo8bWV0YSBodHRwLWVxdWl2PSJDb250ZW50LVNlY3VyaXR5LVBvbGljeSIgY29udGVudD0iZGVmYXVsdC1zcmMgJ25vbmUnOyBzY3JpcHQtc3JjICdzaGEyNTYtVWUxNUNVZTl4NGJVdVVzYi9kZWRVYUdlVW9QOEdld3l2dFVjRFcvSXlLMD0nOyBzdHlsZS1zcmMgJ3NoYTI1Ni1BRUdnRjdXcDFqMFJtL0VQWG9HTjFOUVBCUUdvUVdPMzEydmFObHJyWkk4PSc7IGNvbm5lY3Qtc3JjICdub25lJzsgYmFzZS11cmkgJ25vbmUnOyBmb3JtLWFjdGlvbiAnbm9uZSciPgo8dGl0bGU+TGFuTWVuZCDCtyBSZWNvdmVyeSBwYWdlczwvdGl0bGU+CjxtZXRhIG5hbWU9ImRlc2NyaXB0aW9uIiBjb250ZW50PSJSZXBhaXIgYSBkYW1hZ2VkIGRvd25sb2FkIG9mZmxpbmUuIE9uZSBIVE1MIGZpbGUgY2FycmllcyB0aGUgcmVjb3ZlcnkgZGF0YS4g5LiL6L295o2f5Z2P5pe277yM5omT5byA6ZqP5YyF5L+d5a2Y55qE5L+u5aSN6aG156a757q/5aSN5Y6f44CCIj4KPHN0eWxlPip7Ym94LXNpemluZzpib3JkZXItYm94fQo6cm9vdHstLXBhcGVyOiNmN2Y4ZjM7LS1pbms6IzEwMmYyZDstLXN1YjojNTA2NTYzOy0tZ3JlZW46IzA4NjU1ODstLWxpbmU6I2NiZDhkMTstLWxpbWU6I2QzZjY5MDstLWRhcms6IzBkMzUzMjstLW9yYW5nZTojZmZhZTg1Oy0tYmx1ZTojOTFkMmZhfQpib2R5e21hcmdpbjowO2JhY2tncm91bmQ6dmFyKC0tcGFwZXIpO2NvbG9yOnZhcigtLWluayk7Zm9udDoxNnB4LzEuNTUgc3lzdGVtLXVpLC1hcHBsZS1zeXN0ZW0sIlNlZ29lIFVJIiwiTWljcm9zb2Z0IFlhSGVpIixzYW5zLXNlcmlmfQpbaGlkZGVuXXtkaXNwbGF5Om5vbmUhaW1wb3J0YW50fQpoZWFkZXIsbWFpbixmb290ZXJ7d2lkdGg6bWluKDExMTBweCw5MnZ3KTttYXJnaW46YXV0b30KaGVhZGVyLG5hdiwuYnJhbmQsLmJhciwuYWN0aW9ucywuY2hvaWNlcyxmb290ZXIsLmxhYmVse2Rpc3BsYXk6ZmxleDthbGlnbi1pdGVtczpjZW50ZXI7ZmxleC13cmFwOndyYXA7Z2FwOjEycHh9CmhlYWRlciwuYmFyLGZvb3RlcntqdXN0aWZ5LWNvbnRlbnQ6c3BhY2UtYmV0d2Vlbn0KaGVhZGVye3BhZGRpbmc6MTdweCAwO2JvcmRlci1ib3R0b206MXB4IHNvbGlkIHZhcigtLWxpbmUpfQouYnJhbmR7Zm9udC1zaXplOjIxcHg7Zm9udC13ZWlnaHQ6NzcwO2xldHRlci1zcGFjaW5nOi0uNjVweDtnYXA6OHB4fQouYnJhbmQgc3Zne3dpZHRoOjMzcHg7aGVpZ2h0OjMzcHh9Cm5hdntmb250LXNpemU6MTRweDtnYXA6MThweH0KYXtjb2xvcjp2YXIoLS1ncmVlbik7dGV4dC11bmRlcmxpbmUtb2Zmc2V0OjRweDtmb250LXdlaWdodDo2NzB9CmJ1dHRvbiwuYnV0dG9uLGlucHV0OjpmaWxlLXNlbGVjdG9yLWJ1dHRvbntmb250LWZhbWlseTppbmhlcml0O2ZvbnQtc2l6ZToxNHB4O2xpbmUtaGVpZ2h0OjEuMzU7Zm9udC13ZWlnaHQ6NjUwO2JvcmRlci1yYWRpdXM6OXB4O2N1cnNvcjpwb2ludGVyO3BhZGRpbmc6MTFweCAxNXB4O2JvcmRlcjoxcHggc29saWQgdmFyKC0tbGluZSk7Y29sb3I6dmFyKC0taW5rKTtiYWNrZ3JvdW5kOndoaXRlfQpidXR0b246ZGlzYWJsZWR7b3BhY2l0eTouNjtjdXJzb3I6cHJvZ3Jlc3N9CmJ1dHRvbjpob3ZlciwuYnV0dG9uOmhvdmVyLGlucHV0OjpmaWxlLXNlbGVjdG9yLWJ1dHRvbjpob3Zlcntib3JkZXItY29sb3I6dmFyKC0tZ3JlZW4pO2JhY2tncm91bmQ6I2VkZjJlYX0KYnV0dG9uOmZvY3VzLXZpc2libGUsYTpmb2N1cy12aXNpYmxlLGlucHV0OmZvY3VzLXZpc2libGV7b3V0bGluZTozcHggc29saWQgI2Q3NzQzMTtvdXRsaW5lLW9mZnNldDo0cHh9CmJ1dHRvbi5tYWluLC5idXR0b257YmFja2dyb3VuZDp2YXIoLS1ncmVlbik7Y29sb3I6d2hpdGU7Ym9yZGVyLWNvbG9yOnZhcigtLWdyZWVuKTt0ZXh0LWRlY29yYXRpb246bm9uZX0KYnV0dG9uLm1haW46aG92ZXIsLmJ1dHRvbjpob3ZlcntiYWNrZ3JvdW5kOnZhcigtLWluayl9CiNsYW5ne3BhZGRpbmc6N3B4IDEycHg7YmFja2dyb3VuZDp0cmFuc3BhcmVudH0KaDEsaDIsaDMscHttYXJnaW46MH0KaDF7Zm9udDo3NjAgY2xhbXAoMzVweCw0Ljh2dyw2M3B4KS8xLjEgc3lzdGVtLXVpO2xldHRlci1zcGFjaW5nOi0uMDUyZW07bWF4LXdpZHRoOjEwMjBweDttYXJnaW46MTBweCAwIDE3cHg7dGV4dC13cmFwOmJhbGFuY2V9CjpsYW5nKHpoKSBoMXtsZXR0ZXItc3BhY2luZzotLjA0NWVtO2xpbmUtaGVpZ2h0OjEuMjJ9Cmgye2ZvbnQtc2l6ZTpjbGFtcCgyM3B4LDIuNnZ3LDMycHgpO2xldHRlci1zcGFjaW5nOi0uMDM1ZW07bGluZS1oZWlnaHQ6MS4yNX0KaDN7Zm9udC1zaXplOjE4cHg7bGV0dGVyLXNwYWNpbmc6LS4wMmVtfQpwe2NvbG9yOnZhcigtLXN1Yik7bWFyZ2luOjlweCAwIDE1cHh9Ci5sZWFke2ZvbnQtc2l6ZTpjbGFtcCgxNnB4LDEuNTV2dywxOHB4KTttYXgtd2lkdGg6ODUwcHh9Ci5pbnRyb3ttYXJnaW46MzVweCBhdXRvIDIzcHh9Ci5sYWJlbCwubW9ubywudGFnLC5jZWxsLC5yb3duYW1lLGNvZGV7Zm9udDo2MDAgMTNweC8xLjUgdWktbW9ub3NwYWNlLCJDYXNjYWRpYSBDb2RlIixDb25zb2xhcyxtb25vc3BhY2U7Zm9udC12YXJpYW50LW51bWVyaWM6dGFidWxhci1udW1zfQoubGFiZWx7dGV4dC10cmFuc2Zvcm06dXBwZXJjYXNlO2xldHRlci1zcGFjaW5nOi4wOWVtO2NvbG9yOnZhcigtLWdyZWVuKTtmb250LXdlaWdodDo3NTA7Z2FwOjlweH0KLmxhYmVsOmJlZm9yZXtjb250ZW50OiIiO3dpZHRoOjhweDtoZWlnaHQ6OHB4O2JvcmRlci1yYWRpdXM6NTAlO2JhY2tncm91bmQ6IzIwODQ3MTtib3gtc2hhZG93OjAgMCAwIDRweCAjZGNlY2U0fQouY2FyZHtib3JkZXI6MXB4IHNvbGlkIHZhcigtLWxpbmUpO2JvcmRlci1yYWRpdXM6MjBweDtiYWNrZ3JvdW5kOndoaXRlO3BhZGRpbmc6Y2xhbXAoMThweCwyLjZ2dywzMnB4KX0KLmNhcmQrLmNhcmR7bWFyZ2luLXRvcDoxNnB4fQoudGFne2NvbG9yOnZhcigtLWdyZWVuKTtmb250LXNpemU6MTJweDtsZXR0ZXItc3BhY2luZzouMDRlbTt0ZXh0LXRyYW5zZm9ybTp1cHBlcmNhc2V9CmlucHV0e2Rpc3BsYXk6YmxvY2s7bWluLXdpZHRoOjA7d2lkdGg6MTAwJTtmb250LXNpemU6MTVweDtiYWNrZ3JvdW5kOiNmN2Y5ZjY7cGFkZGluZzoxMHB4O2NvbG9yOnZhcigtLWluayk7Ym9yZGVyOjFweCBzb2xpZCB2YXIoLS1saW5lKTtib3JkZXItcmFkaXVzOjlweDttYXJnaW4tdG9wOjZweH0KaW5wdXQ6OmZpbGUtc2VsZWN0b3ItYnV0dG9ue21hcmdpbi1yaWdodDoxMHB4O3BhZGRpbmc6N3B4IDEycHg7Zm9udC1zaXplOjEzcHh9CmxhYmVse2Rpc3BsYXk6YmxvY2s7bWluLXdpZHRoOjA7Zm9udC1zaXplOjE0cHg7Zm9udC13ZWlnaHQ6NjUwO21hcmdpbjoxMnB4IDB9CmNvZGUsLm1vbm97b3ZlcmZsb3ctd3JhcDphbnl3aGVyZX0KLmZpbmV7Zm9udC1zaXplOjE0cHh9Ci5ub3RpY2V7Y29sb3I6IzllNDExY30KLnByb2dyZXNze21hcmdpbjoxMnB4IDAgMDttaW4taGVpZ2h0OjEuNWVtfQouYWN0aW9uc3tnYXA6OXB4fQouc3BsaXR7ZGlzcGxheTpncmlkO2dyaWQtdGVtcGxhdGUtY29sdW1uczoxZnIgMWZyO2dhcDoxOHB4fQouc3BsaXQ+KnttaW4td2lkdGg6MH0KZGV0YWlsc3ttYXJnaW46MTNweCAwO2ZvbnQtc2l6ZToxNHB4O2NvbG9yOnZhcigtLXN1Yil9CnN1bW1hcnl7Y3Vyc29yOnBvaW50ZXI7Zm9udC13ZWlnaHQ6NjUwO2NvbG9yOnZhcigtLWdyZWVuKX0KZm9vdGVye21hcmdpbi10b3A6MzJweDtwYWRkaW5nOjI1cHggMCAzNnB4O2JvcmRlci10b3A6MXB4IHNvbGlkIHZhcigtLWxpbmUpO2ZvbnQtc2l6ZToxNHB4O2NvbG9yOnZhcigtLXN1Yil9CkBtZWRpYShtYXgtd2lkdGg6NjUwcHgpewpoZWFkZXIsbmF2e2dhcDo5cHh9aGVhZGVye3BhZGRpbmc6MTJweCAwfS5icmFuZHtmb250LXNpemU6MThweH0uYnJhbmQgc3Zne3dpZHRoOjI1cHh9Cm5hdntmb250LXNpemU6MTNweH0jbGFuZ3twYWRkaW5nOjZweCA4cHg7Zm9udC1zaXplOjEzcHh9Ci5zcGxpdHtncmlkLXRlbXBsYXRlLWNvbHVtbnM6MTAwJTtnYXA6MH0uaW50cm97bWFyZ2luOjI1cHggMCAxOXB4fWgxe2ZvbnQtc2l6ZTpjbGFtcCgzMHB4LDcuNXZ3LDQ2cHgpfQpidXR0b24sLmJ1dHRvbntwYWRkaW5nOjEwcHggMTJweH0uY2FyZHtib3JkZXItcmFkaXVzOjE1cHh9Cn0KCiNuYW1le2ZvbnQtc2l6ZTpjbGFtcCgyNnB4LDR2dyw0M3B4KTtvdmVyZmxvdy13cmFwOmFueXdoZXJlO2xldHRlci1zcGFjaW5nOi0uMDRlbX0KI2J1Y2tldHN7ZGlzcGxheTpncmlkO2dyaWQtdGVtcGxhdGUtY29sdW1uczpyZXBlYXQoNiwxZnIpO2dhcDo4cHh9CiNidWNrZXRzIGRpdntwYWRkaW5nOjEycHg7Ym9yZGVyLXJhZGl1czo5cHh9CiNidWNrZXRzIHNtYWxsLCNidWNrZXRzIHN0cm9uZ3tkaXNwbGF5OmJsb2NrfQojYnVja2V0cyAuZml4ZWR7YmFja2dyb3VuZDp2YXIoLS1saW1lKX0KI2J1Y2tldHMgLmJhZHtiYWNrZ3JvdW5kOiNmZmRiYzY7Y29sb3I6IzhiMzIxN30KI2J1Y2tldHMgLmdvb2R7YmFja2dyb3VuZDojZTNlZWU5fQojaGFzaHtjb2xvcjp2YXIoLS1ncmVlbil9Ci5wcm9ncmVzczplbXB0eXtkaXNwbGF5Om5vbmV9CkBtZWRpYShtYXgtd2lkdGg6ODAwcHgpeyNidWNrZXRze2dyaWQtdGVtcGxhdGUtY29sdW1uczpyZXBlYXQoMywxZnIpfSNidWNrZXRzIGRpdntmb250LXNpemU6MTRweDtwYWRkaW5nOjhweH19CkBtZWRpYShtYXgtd2lkdGg6MzkwcHgpeyNidWNrZXRze2dyaWQtdGVtcGxhdGUtY29sdW1uczpyZXBlYXQoMiwxZnIpfX0KPC9zdHlsZT4KPC9oZWFkPgo8Ym9keT4KPGhlYWRlcj4KIDxkaXYgY2xhc3M9ImJyYW5kIj48c3ZnIHZpZXdCb3g9IjAgMCAzNiAzMiIgYXJpYS1oaWRkZW49InRydWUiPjxwYXRoIGQ9Ik0zIDRoMTF2MTBIM3pNMjIgMThoMTF2MTBIMjJ6IiBmaWxsPSIjMDA2NzU2Ii8+PHBhdGggZD0iTTIzIDRoMTB2MTBIMjN6IiBmaWxsPSIjYWJjNzJjIi8+PHBhdGggZD0iTTkgMjNoOFY5aDEwIiBzdHJva2U9IiMxMDNiMzUiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIvPjwvc3ZnPkxhbk1lbmQ8L2Rpdj4KIDxuYXY+PGEgaHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL3pha2ktenp6L0xhbk1lbmQiIHJlbD0ibm9yZWZlcnJlciIgdGFyZ2V0PSJfYmxhbmsiPkdpdEh1YiDihpc8L2E+PGJ1dHRvbiBpZD0ibGFuZyI+566A5L2T5Lit5paHPC9idXR0b24+PC9uYXY+CjwvaGVhZGVyPgo8bWFpbj4KPHNlY3Rpb24gY2xhc3M9ImludHJvIj4KIDxkaXYgY2xhc3M9ImxhYmVsIiBkYXRhLXpoPSLnprvnur/kv67lpI3pobUgwrcg5paH5Lu255WZ5Zyo5pys5py6Ij5PZmZsaW5lIHJlY292ZXJ5IMK3IGxvY2FsIGZpbGVzIG9ubHk8L2Rpdj4KIDxoMSBpZD0ibmFtZSI+PC9oMT4KIDxwIGNsYXNzPSJsZWFkIiBkYXRhLXpoPSLpgInmi6nkuIvovb3kuK3mlq3miJblhoXlrrnlj5fmjZ/nmoTlia/mnKzjgILlj6/lho3pgInkuIDku73vvIzlhYjmiorlrozlpb3nmoTlnZfmi7zotbfmnaXvvIzlho3nlKjmnKzpobXnmoTmgaLlpI3mlbDmja7ooaXnvLrjgIIiPkNob29zZSBhbiBpbmNvbXBsZXRlIG9yIGRhbWFnZWQgY29weS4gQSBzZWNvbmQgY29weSBjYW4gc3VwcGx5IGludGFjdCBibG9ja3MgYmVmb3JlIHRoaXMgcGFnZSB1c2VzIGl0cyByZWNvdmVyeSBkYXRhLjwvcD4KPC9zZWN0aW9uPgo8c2VjdGlvbiBjbGFzcz0iY2FyZCI+CiA8ZGl2IGNsYXNzPSJiYXIiPjxoMiBkYXRhLXpoPSLmoLjlr7nljp/ku7bkv6Hmga8iPkNoZWNrIHRoZSB0YXJnZXQ8L2gyPjxzcGFuIGlkPSJsZW5ndGgiIGNsYXNzPSJ0YWciPjwvc3Bhbj48L2Rpdj4KIDxwIGNsYXNzPSJtb25vIiBpZD0iaGFzaCI+PC9wPgogPHAgY2xhc3M9ImZpbmUiIGRhdGEtemg9IuS7heS7juWPr+S/oeadpea6kOWPluW+l+S/ruWkjemhteOAguivt+WPpuihjOaguOWvueWPkeW4g+iAhee7meWHuueahOWujOaVtCBTSEEtMjU244CC6aG16Z2i5YaF55qE5qCh6aqM5YC85Y+q6IO96aqM6K+B5paH5Lu25LiO5pys6aG15piv5ZCm5Yy56YWN44CCIj5Vc2UgYSB0cnVzdGVkIHJlY292ZXJ5IHBhZ2UuIENoZWNrIHRoZSBmdWxsIFNIQS0yNTYgc2VwYXJhdGVseSB3aXRoIHRoZSBwdWJsaXNoZXIuIEEgZGlnZXN0IHN0b3JlZCBvbiB0aGlzIHBhZ2Ugb25seSBjaGVja3MgYWdyZWVtZW50IHdpdGggdGhpcyBwYWdlLjwvcD4KIDxsYWJlbD48c3BhbiBkYXRhLXpoPSLlj5HluIPogIXnmoQgU0hBLTI1NiDCtyDlj6/pgInvvIw2NCDkvY3ljYHlha3ov5vliLYiPlB1Ymxpc2hlcuKAmXMgU0hBLTI1NiDCtyBvcHRpb25hbCwgNjQgaGV4IGNoYXJhY3RlcnM8L3NwYW4+CiA8aW5wdXQgaWQ9ImV4cGVjdGVkIiB0eXBlPSJ0ZXh0IiBhdXRvY29tcGxldGU9Im9mZiIgc3BlbGxjaGVjaz0iZmFsc2UiIGF1dG9jYXBpdGFsaXplPSJvZmYiPjwvbGFiZWw+CiA8ZGl2IGNsYXNzPSJzcGxpdCI+CiAgPGxhYmVsPjxzcGFuIGRhdGEtemg9IuWJr+acrCBBIMK3IOW/hemAiSI+Q29weSBBIMK3IHJlcXVpcmVkPC9zcGFuPjxpbnB1dCBpZD0iYSIgdHlwZT0iZmlsZSI+PC9sYWJlbD4KICA8bGFiZWw+PHNwYW4gZGF0YS16aD0i5Ymv5pysIEIgwrcg5Y+v6YCJIj5Db3B5IEIgwrcgb3B0aW9uYWw8L3NwYW4+PGlucHV0IGlkPSJiIiB0eXBlPSJmaWxlIj48L2xhYmVsPgogPC9kaXY+CiA8ZGl2IGNsYXNzPSJhY3Rpb25zIj48YnV0dG9uIGlkPSJjaGVjayIgY2xhc3M9Im1haW4iIGRhdGEtemg9IuajgOafpeW5tuWwneivleaBouWkjSI+Q2hlY2sgYW5kIHJlY292ZXI8L2J1dHRvbj48YnV0dG9uIGlkPSJjbGVhciIgaGlkZGVuIGRhdGEtemg9Iuenu+mZpOWJr+acrCBCIj5SZW1vdmUgY29weSBCPC9idXR0b24+PC9kaXY+CiA8cCBjbGFzcz0icHJvZ3Jlc3MiIGlkPSJzdGF0dXMiIHJvbGU9InN0YXR1cyI+PC9wPgo8L3NlY3Rpb24+CjxzZWN0aW9uIGNsYXNzPSJjYXJkIiBpZD0icmVzdWx0IiBoaWRkZW4+CiA8aDIgaWQ9Im91dGNvbWUiPjwvaDI+CiA8cCBpZD0ic3VtbWFyeSI+PC9wPgogPGRpdiBpZD0iYnVja2V0cyI+PC9kaXY+CiA8cCBjbGFzcz0iZmluZSIgaWQ9Im1pc3NpbmciPjwvcD4KIDxkaXYgaWQ9InJlYWR5IiBoaWRkZW4+CiAgPGJ1dHRvbiBjbGFzcz0ibWFpbiIgaWQ9InNhdmUiIGRhdGEtemg9IuWPpuWtmOW3suagoemqjOaWh+S7tiI+U2F2ZSB2ZXJpZmllZCBjb3B5PC9idXR0b24+CiAgPHAgY2xhc3M9ImZpbmUiIGRhdGEtemg9Iuivt+WPpuWtmOS4uuaWsOaWh+S7tu+8jOS/neeVmei+k+WFpeWJr+acrOOAguaZrumAmuaWh+S7tuS/neWtmOS4uiAuYmlu77yM5Y+v6Ieq6KGM5oGi5aSN5omp5bGV5ZCN44CCIj5LZWVwIHlvdXIgaW5wdXRzLiBVc2UgYSBuZXcgZmlsZW5hbWUuIEdlbmVyaWMgb3V0cHV0cyB1c2UgLmJpbiwgc28geW91IG1heSBuZWVkIHRvIHJlc3RvcmUgdGhlIGV4dGVuc2lvbi48L3A+CiAgPGxhYmVsPjxzcGFuIGRhdGEtemg9IuWGjemAieWbnuS/neWtmOeahOaWh+S7tu+8jOWkjeaguOejgeebmOWGheWuuSI+T3B0aW9uYWwgwrcgcmVzZWxlY3QgdGhlIHNhdmVkIGZpbGUgZm9yIGEgZGlzayBjaGVjazwvc3Bhbj48aW5wdXQgaWQ9InNhdmVkIiB0eXBlPSJmaWxlIj48L2xhYmVsPgogIDxwIGlkPSJkaXNrIiByb2xlPSJzdGF0dXMiPjwvcD4KIDwvZGl2Pgo8L3NlY3Rpb24+CjxzZWN0aW9uIGNsYXNzPSJjYXJkIj4KIDxoMyBkYXRhLXpoPSLkuLrku4DkuYjmnInml7bov5jnvLrlnZfvvJ8iPldoeSBjYW4gZ2FwcyByZW1haW4/PC9oMz4KIDxwIGNsYXNzPSJmaW5lIiBkYXRhLXpoPSLmr4/lnZcgMTYgS2lC77yM5oyJ57yW5Y+35b6q546v5YiG5Yiw5YWt57uE44CC5q+P57uE5Y+v6KGl5LiA5Liq5a6M5pW05Z2X44CC5aaC5p6c5LuF5LuO5pyr5bC+5oiq55+t77yM5pyA5aSa5Y+v6KGl5ZueIDk2IEtpQu+8jOi3qOS4g+Wdl+aXtuS5n+iDveWIqeeUqOaui+eVmeeahOW8gOWktOOAgumBh+WIsOWQjOe7hOWGsueqgeWPr+WGjeWKoOS4gOS7veWJr+acrOOAguWJr+acrOmhu+S7juaWh+S7tuW8gOWktOeul+i1t+OAgiI+RWFjaCAxNiBLaUIgYmxvY2sgZ29lcyBpbnRvIG9uZSBvZiBzaXggcmVwZWF0aW5nIGdyb3Vwcy4gRWFjaCBncm91cCBjYW4gcmVzdG9yZSBvbmUgZnVsbCBibG9jay4gRm9yIGEgY2xlYW4gY3V0IGF0IHRoZSBlbmQsIHRoZSBzdXJ2aXZpbmcgcHJlZml4IGxldHMgdXMgcmVjb3ZlciB1cCB0byA5NiBLaUIgZXZlbiBhY3Jvc3Mgc2V2ZW4gYmxvY2tzLiBUcnkgYSBzZWNvbmQgY29weSBmb3IgY29uZmxpY3RzLiBDb3BpZXMgbXVzdCBzdGFydCBhdCBvZmZzZXQgemVyby48L3A+Cjwvc2VjdGlvbj4KPHRlbXBsYXRlIGlkPSJyZWNvcmQiPl9fTEFOTUVORF9SRUNPUkRfXzwvdGVtcGxhdGU+Cgo8bm9zY3JpcHQ+RW5hYmxlIEphdmFTY3JpcHQgdG8gcnVuIG9mZmxpbmUgcmVjb3ZlcnkuIOivt+WQr+eUqCBKYXZhU2NyaXB0IOi/m+ihjOemu+e6v+S/ruWkjeOAgjwvbm9zY3JpcHQ+CjwvbWFpbj4KPGZvb3Rlcj48c3Bhbj5MYW5NZW5kIMK3IFJlY292ZXJ5IHYxPC9zcGFuPjxhIGhyZWY9Imh0dHBzOi8vZ2l0aHViLmNvbS96YWtpLXp6ei9MYW5NZW5kL2Jsb2IvbWFpbi9jaGVja3MvUkVTQ1VFLm1kIiByZWw9Im5vcmVmZXJyZXIiIHRhcmdldD0iX2JsYW5rIiBkYXRhLXpoPSLmlrnms5XkuI7lpI3nrpcg4oaXIj5Ib3cgaXQgd29ya3Mg4oaXPC9hPjwvZm9vdGVyPgo8c2NyaXB0Pi8vIExhbk1lbmQgcmVjb3ZlcnkgcGFnZSB2MS4gQWxsIG9mZnNldHMgYXJlIHplcm8tYmFzZWQuIE5vIGlucHV0IGlzIGV4ZWN1dGVkLgoidXNlIHN0cmljdCI7Cmdsb2JhbFRoaXMuTGFuUmVzY3VlPSgoKT0+ewogIGNvbnN0IEJMT0NLPTE2Mzg0LCBMQU5FUz02LCBNSU49MTA0ODU3NiwgTUFYPTI1NipNSU4sIEJBVENIPTY0OwogIGZ1bmN0aW9uIGNoZWNrKGNvbmRpdGlvbixjb2RlPSJyZWNvcmQiKXsgaWYoIWNvbmRpdGlvbil0aHJvdyBFcnJvcihjb2RlKTsgfQogIGNvbnN0IHZhbGlkPW49Pk51bWJlci5pc1NhZmVJbnRlZ2VyKG4pICYmIG4+PU1JTiAmJiBuPD1NQVg7CiAgY29uc3QgaGV4PWI9PkFycmF5LmZyb20oYix4PT54LnRvU3RyaW5nKDE2KS5wYWRTdGFydCgyLCIwIikpLmpvaW4oIiIpOwogIGFzeW5jIGZ1bmN0aW9uIHNoYShkYXRhKXsKICAgIGNoZWNrKGdsb2JhbFRoaXMuY3J5cHRvPy5zdWJ0bGUsImNyeXB0byIpOwogICAgcmV0dXJuIG5ldyBVaW50OEFycmF5KGF3YWl0IGNyeXB0by5zdWJ0bGUuZGlnZXN0KCJTSEEtMjU2IixkYXRhKSk7CiAgfQogIGFzeW5jIGZ1bmN0aW9uIHN1bShkYXRhKXtyZXR1cm4gaGV4KGF3YWl0IHNoYShkYXRhKSk7fQogIGZ1bmN0aW9uIGVuY29kZShieXRlcyl7CiAgICBsZXQgcz0iIjsKICAgIGZvcihsZXQgaj0wO2o8Ynl0ZXMubGVuZ3RoO2orPTE2Mzg0KXMrPVN0cmluZy5mcm9tQ2hhckNvZGUoLi4uYnl0ZXMuc3ViYXJyYXkoaixqKzE2Mzg0KSk7CiAgICByZXR1cm4gYnRvYShzKTsKICB9CiAgZnVuY3Rpb24gZGVjb2RlKHMsbil7CiAgICBjaGVjayh0eXBlb2Ygcz09PSJzdHJpbmciICYmIHMubGVuZ3RoPT09NCpNYXRoLmNlaWwobi8zKSk7CiAgICBsZXQgcmF3OwogICAgdHJ5e3Jhdz1hdG9iKHMpO31jYXRjaHt0aHJvdyBFcnJvcigicmVjb3JkIik7fQogICAgY2hlY2socmF3Lmxlbmd0aD09PW4gJiYgYnRvYShyYXcpPT09cyk7CiAgICByZXR1cm4gVWludDhBcnJheS5mcm9tKHJhdyxjPT5jLmNoYXJDb2RlQXQoMCkpOwogIH0KICBmdW5jdGlvbiBwYXJzZShyKXsKICAgIGNoZWNrKHI/LnZlcnNpb249PT0xICYmIHZhbGlkKHIuc2l6ZSkgJiYgdHlwZW9mIHIuc2hhMjU2PT09InN0cmluZyIgJiYgL15bYS1mMC05XXs2NH0kLy50ZXN0KHIuc2hhMjU2KSk7CiAgICBjb25zdCBuPU1hdGguY2VpbChyLnNpemUvQkxPQ0spOwogICAgcmV0dXJuIHtuLGhhc2hlczpkZWNvZGUoci5oYXNoZXMsMzIqbikscGFyaXR5OmRlY29kZShyLnBhcml0eSxCTE9DSypMQU5FUyl9OwogIH0KICBjb25zdCBwaWVjZT0oYSxpKT0+YS5zdWJhcnJheShpKkJMT0NLLChpKzEpKkJMT0NLKTsKICBmdW5jdGlvbiB4b3IodGFyZ2V0LHNyYyl7CiAgICBmb3IobGV0IGo9MDtqPHNyYy5sZW5ndGg7aisrKXRhcmdldFtqXV49c3JjW2pdOwogIH0KICAvLyBLZWVwIFdlYiBDcnlwdG8gam9icyBhbmQgdGVtcG9yYXJ5IHJlYWRzIGJvdW5kZWQgZXZlbiBmb3IgdGhlIGxhcmdlc3QgZmlsZS4KICBhc3luYyBmdW5jdGlvbiBiYXRjaChpZHMsZm4scHJvZ3Jlc3MpewogICAgZm9yKGxldCBrPTA7azxpZHMubGVuZ3RoO2srPUJBVENIKXsKICAgICAgYXdhaXQgUHJvbWlzZS5hbGwoaWRzLnNsaWNlKGssaytCQVRDSCkubWFwKGZuKSk7CiAgICAgIGlmKHByb2dyZXNzKXByb2dyZXNzKE1hdGgubWluKGsrQkFUQ0gsaWRzLmxlbmd0aCksaWRzLmxlbmd0aCk7CiAgICB9CiAgfQogIGNvbnN0IGlkcz1uPT5BcnJheS5mcm9tKHtsZW5ndGg6bn0sKF8saSk9PmkpOwogIGFzeW5jIGZ1bmN0aW9uIHBhY2soZmlsZSxwcm9ncmVzcyl7CiAgICBjaGVjayhmaWxlIGluc3RhbmNlb2YgQmxvYiAmJiB2YWxpZChmaWxlLnNpemUpLCJzaXplIik7CiAgICBjb25zdCByYXc9bmV3IFVpbnQ4QXJyYXkoYXdhaXQgZmlsZS5hcnJheUJ1ZmZlcigpKTsKICAgIGNoZWNrKHJhdy5sZW5ndGg9PT1maWxlLnNpemUsInJlYWQiKTsKICAgIGNvbnN0IG49TWF0aC5jZWlsKHJhdy5sZW5ndGgvQkxPQ0spOwogICAgY29uc3QgaGFzaGVzPW5ldyBVaW50OEFycmF5KDMyKm4pLCBwYXJpdHk9bmV3IFVpbnQ4QXJyYXkoQkxPQ0sqTEFORVMpOwogICAgYXdhaXQgYmF0Y2goaWRzKG4pLGFzeW5jIGk9PnsKICAgICAgY29uc3QgZGF0YT1waWVjZShyYXcsaSk7CiAgICAgIHhvcihwaWVjZShwYXJpdHksaSVMQU5FUyksZGF0YSk7CiAgICAgIGhhc2hlcy5zZXQoYXdhaXQgc2hhKGRhdGEpLGkqMzIpOwogICAgfSxwcm9ncmVzcyk7CiAgICByZXR1cm4ge3ZlcnNpb246MSxzaXplOnJhdy5sZW5ndGgsc2hhMjU2OmF3YWl0IHN1bShyYXcpLGhhc2hlczplbmNvZGUoaGFzaGVzKSxwYXJpdHk6ZW5jb2RlKHBhcml0eSl9OwogIH0KICBhc3luYyBmdW5jdGlvbiByZWNvdmVyKHJlY29yZCxjb3BpZXMscHJvZ3Jlc3MpewogICAgY29uc3Qge24saGFzaGVzLHBhcml0eX09cGFyc2UocmVjb3JkKSwge3NpemUsc2hhMjU2fT1yZWNvcmQ7CiAgICBjaGVjayhBcnJheS5pc0FycmF5KGNvcGllcykgJiYgY29waWVzLmxlbmd0aD49MSAmJiBjb3BpZXMubGVuZ3RoPD0yICYmCiAgICAgIGNvcGllcy5ldmVyeShmPT5mIGluc3RhbmNlb2YgQmxvYiAmJiBmLnNpemU8PXNpemUpLCJjb3BpZXMiKTsKICAgIGNvbnN0IFtmaXJzdCxzZWNvbmRdPWNvcGllczsKICAgIGNvbnN0IHJhdz1uZXcgVWludDhBcnJheShzaXplKTsKICAgIGNvbnN0IHNvdXJjZT1uZXcgVWludDhBcnJheShuKTsKICAgIGFzeW5jIGZ1bmN0aW9uIG1hdGNoZXMoaSxieXRlcyl7CiAgICAgIGNvbnN0IGRpZ2VzdD1hd2FpdCBzaGEoYnl0ZXMpOwogICAgICByZXR1cm4gZGlnZXN0LmV2ZXJ5KCh2LGopPT5oYXNoZXNbMzIqaStqXT09PXYpOwogICAgfQogICAgY29uc3QgYWxsPWlkcyhuKTsKICAgIC8vIEZpcnN0IHJldXNlIGNvbXBsZXRlIHZlcmlmaWVkIGJsb2Nrcy4gVGhlIGxhc3QgZGlnZXN0IHVzZXMgdGhlIHRydWUgbGVuZ3RoLgogICAgZm9yKGxldCBrPTA7azxuO2srPUJBVENIKXsKICAgICAgY29uc3Qgc3RvcD1NYXRoLm1pbihrK0JBVENILG4pLGVuZD1NYXRoLm1pbihzdG9wKkJMT0NLLHNpemUpOwogICAgICBpZihrKkJMT0NLPGZpcnN0LnNpemUpcmF3LnNldChuZXcgVWludDhBcnJheShhd2FpdCBmaXJzdC5zbGljZShrKkJMT0NLLGVuZCkuYXJyYXlCdWZmZXIoKSksaypCTE9DSyk7CiAgICAgIGF3YWl0IFByb21pc2UuYWxsKGFsbC5zbGljZShrLHN0b3ApLm1hcChhc3luYyBpPT57CiAgICAgICAgY29uc3QgcGFydD1waWVjZShyYXcsaSksIGJlZ2luPWkqQkxPQ0ssIGZpbmlzaD1iZWdpbitwYXJ0Lmxlbmd0aDsKICAgICAgICBpZihmaW5pc2g8PWZpcnN0LnNpemUgJiYgYXdhaXQgbWF0Y2hlcyhpLHBhcnQpKXNvdXJjZVtpXT0xOwogICAgICAgIGVsc2UgaWYoc2Vjb25kICYmIGZpbmlzaDw9c2Vjb25kLnNpemUpewogICAgICAgICAgY29uc3QgYnl0ZXM9bmV3IFVpbnQ4QXJyYXkoYXdhaXQgc2Vjb25kLnNsaWNlKGJlZ2luLGZpbmlzaCkuYXJyYXlCdWZmZXIoKSk7CiAgICAgICAgICBpZihieXRlcy5sZW5ndGg9PT1wYXJ0Lmxlbmd0aCAmJiBhd2FpdCBtYXRjaGVzKGksYnl0ZXMpKXsKICAgICAgICAgICAgcGFydC5zZXQoYnl0ZXMpO3NvdXJjZVtpXT0yOwogICAgICAgICAgfQogICAgICAgIH0KICAgICAgICBpZihzb3VyY2VbaV0peG9yKHBpZWNlKHBhcml0eSxpJUxBTkVTKSxwYXJ0KTsKICAgICAgfSkpOwogICAgICBpZihwcm9ncmVzcylwcm9ncmVzcyhzdG9wLG4pOwogICAgfQogICAgY29uc3QgYmFkPWFsbC5maWx0ZXIoaT0+IXNvdXJjZVtpXSksIGxhbmVzPWlkcyhMQU5FUykubWFwKCgpPT5bXSk7CiAgICBmb3IoY29uc3QgaSBvZiBiYWQpbGFuZXNbaSVMQU5FU10ucHVzaChpKTsKICAgIC8vIEEgY2xlYW4gc3VmZml4IGxvc3Mgb2Ygc2l4IGJsb2NrcyBjYW4gdG91Y2ggc2V2ZW4gYmxvY2tzLiBJbiB0aGUKICAgIC8vIGNvbGxpZGluZyBsYW5lLCBieXRlcyBiZXlvbmQgdGhlIHNob3J0IGZpbmFsIGJsb2NrIGFyZSBhbHJlYWR5IHNvbHZlZC4KICAgIC8vIFRyeSBhbiBpbnRhY3QgcHJlZml4IG9mIHRoZSBlYXJsaWVyIGJsb2NrIGZvciB0aGUgb3ZlcmxhcC4gQWNjZXB0IHRoaXMKICAgIC8vIHBhaXIgb25seSBhZnRlciBCT1RIIGRpZ2VzdHMgbWF0Y2gsIHdpdGggbm8gbXV0YXRpb25zIG9uIGZhaWx1cmUuCiAgICBhc3luYyBmdW5jdGlvbiBqb2luVGFpbChsYW5lLGdyb3VwKXsKICAgICAgY29uc3QgW2ksal09bGFuZTsKICAgICAgaWYobGFuZS5sZW5ndGghPT0yIHx8IGohPT1uLTEpcmV0dXJuIG51bGw7CiAgICAgIGNvbnN0IGxhc3Q9cGllY2UocmF3LGopLCBzdGFydD1pKkJMT0NLLCBvdmVybGFwPWxhc3QubGVuZ3RoOwogICAgICBpZihvdmVybGFwPT09QkxPQ0spcmV0dXJuIG51bGw7CiAgICAgIGNvbnN0IHJlc2lkdWFsPXBpZWNlKHBhcml0eSxncm91cCk7CiAgICAgIGZvcihjb25zdCBbayxjb3B5XSBvZiBjb3BpZXMuZW50cmllcygpKXsKICAgICAgICBpZihjb3B5LnNpemU8c3RhcnQrb3ZlcmxhcCB8fCBjb3B5LnNpemU+PXN0YXJ0K0JMT0NLKWNvbnRpbnVlOwogICAgICAgIGNvbnN0IHByZWZpeD1uZXcgVWludDhBcnJheShhd2FpdCBjb3B5LnNsaWNlKHN0YXJ0LHN0YXJ0K292ZXJsYXApLmFycmF5QnVmZmVyKCkpOwogICAgICAgIGlmKHByZWZpeC5sZW5ndGghPT1vdmVybGFwKWNvbnRpbnVlOwogICAgICAgIGNvbnN0IGZ1bGw9cmVzaWR1YWwuc2xpY2UoKSwgdGFpbD1yZXNpZHVhbC5zbGljZSgwLG92ZXJsYXApOwogICAgICAgIGZ1bGwuc2V0KHByZWZpeCk7eG9yKHRhaWwscHJlZml4KTsKICAgICAgICBpZihhd2FpdCBtYXRjaGVzKGksZnVsbCkgJiYgYXdhaXQgbWF0Y2hlcyhqLHRhaWwpKXsKICAgICAgICAgIHBpZWNlKHJhdyxpKS5zZXQoZnVsbCk7bGFzdC5zZXQodGFpbCk7CiAgICAgICAgICByZXR1cm4ge2dyb3VwLG92ZXJsYXAsY29weTprfTsKICAgICAgICB9CiAgICAgIH0KICAgICAgcmV0dXJuIG51bGw7CiAgICB9CiAgICBjb25zdCBmaXhlZD1bXSxyZW1haW5pbmc9W10sbmVlZGVkPVtdOwogICAgbGV0IGpvaW5lZD1udWxsOwogICAgZm9yKGNvbnN0IFtncm91cCxsYW5lXSBvZiBsYW5lcy5lbnRyaWVzKCkpewogICAgICBpZihsYW5lLmxlbmd0aD4xKXsKICAgICAgICBjb25zdCBwYWlyPWF3YWl0IGpvaW5UYWlsKGxhbmUsZ3JvdXApOwogICAgICAgIGlmKHBhaXIpewogICAgICAgICAgam9pbmVkPXBhaXI7Zml4ZWQucHVzaCguLi5sYW5lKTsKICAgICAgICAgIGNvbnRpbnVlOwogICAgICAgIH0KICAgICAgICByZW1haW5pbmcucHVzaCguLi5sYW5lKTsKICAgICAgICAvLyBUaGUgZWFybGllc3QgYmxvY2sgaGFzIG1heGltYWwgbGVuZ3RoLiBMZWF2ZSBpdCBmb3IgcGFyaXR5LCByZXF1ZXN0CiAgICAgICAgLy8gdGhlIHJlc3QgKGluY2x1ZGluZyBhIHBvc3NpYmxlIHNob3J0IHRhaWwpLiBObyBndWVzc2VzIG9yIHdyaXRlcy4KICAgICAgICBuZWVkZWQucHVzaCguLi5sYW5lLnNsaWNlKDEpKTsKICAgICAgfWVsc2UgaWYobGFuZS5sZW5ndGg9PT0xKXsKICAgICAgICBjb25zdCBpPWxhbmVbMF0sIGRzdD1waWVjZShyYXcsaSksIGRhdGE9cGllY2UocGFyaXR5LGklTEFORVMpOwogICAgICAgIGNoZWNrKGRhdGEuc3ViYXJyYXkoZHN0Lmxlbmd0aCkuZXZlcnkoeD0+eD09PTApKTsKICAgICAgICBkc3Quc2V0KGRhdGEuc3ViYXJyYXkoMCxkc3QubGVuZ3RoKSk7CiAgICAgICAgY2hlY2soYXdhaXQgbWF0Y2hlcyhpLGRzdCkpOwogICAgICAgIHNvdXJjZVtpXT0zO2ZpeGVkLnB1c2goaSk7CiAgICAgIH1lbHNlIGNoZWNrKHBpZWNlKHBhcml0eSxncm91cCkuZXZlcnkoeD0+eD09PTApKTsKICAgIH0KICAgIGZvcihjb25zdCBsaXN0IG9mIFtmaXhlZCxyZW1haW5pbmcsbmVlZGVkXSlsaXN0LnNvcnQoKGEsYik9PmEtYik7CiAgICBjb25zdCBuZWVkZWRCeXRlcz1uZWVkZWQucmVkdWNlKChhLGkpPT5hK3BpZWNlKHJhdyxpKS5sZW5ndGgsMCk7CiAgICBjb25zdCBib3Jyb3dlZD1hbGwuZmlsdGVyKGk9PnNvdXJjZVtpXT09PTIpOwogICAgbGV0IG91dHB1dD1udWxsOwogICAgaWYoIXJlbWFpbmluZy5sZW5ndGgpewogICAgICBjaGVjayhhd2FpdCBzdW0ocmF3KT09PXNoYTI1Nik7CiAgICAgIG91dHB1dD1uZXcgQmxvYihbcmF3XSx7dHlwZToiYXBwbGljYXRpb24vb2N0ZXQtc3RyZWFtIn0pOwogICAgfQogICAgcmV0dXJuIHtvdXRwdXQsYmFkLGZpeGVkLHJlbWFpbmluZyxib3Jyb3dlZCxuZWVkZWQsbmVlZGVkQnl0ZXMsbGFuZXMsam9pbmVkfTsKICB9CiAgcmV0dXJuIE9iamVjdC5mcmVlemUoe0JMT0NLLExBTkVTLE1JTixNQVgscGFjayxyZWNvdmVyLHN1bSxwYXJzZX0pOwp9KSgpOwoKInVzZSBzdHJpY3QiOwpjb25zdCByPWdsb2JhbFRoaXMuTGFuUmVzY3VlLCAkPWlkPT5kb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCk7CmNvbnN0IHF1ZXJ5PW5ldyBVUkxTZWFyY2hQYXJhbXMobG9jYXRpb24uc2VhcmNoKTsKbGV0IHpoPXF1ZXJ5LmhhcygiemgiKXx8KCFxdWVyeS5oYXMoImVuIikgJiYgbmF2aWdhdG9yLmxhbmd1YWdlLnN0YXJ0c1dpdGgoInpoIikpOwpjb25zdCB0PShlbixjbik9PnpoP2NuOmVuOwpjb25zdCBsYWJlbHM9QXJyYXkuZnJvbShkb2N1bWVudC5xdWVyeVNlbGVjdG9yQWxsKCJbZGF0YS16aF0iKSxlbD0+W2VsLGVsLnRleHRDb250ZW50XSk7CmNvbnN0IG51bT1uPT5uLnRvTG9jYWxlU3RyaW5nKCJlbi1VUyIpOwpjb25zdCBieXRlcz1uPT5udW0obikrdCgiIGJ5dGVzIiwiIOWtl+iKgiIpOwpjb25zdCBzaG93PShpZCxvbik9PnskKGlkKS5oaWRkZW49IW9uO307CmNvbnN0IHR4dD0oaWQsc3RyKT0+eyQoaWQpLnRleHRDb250ZW50PXN0cjt9Owpjb25zdCBwcmVzc2VkPShpZCxiKT0+JChpZCkuc2V0QXR0cmlidXRlKCJhcmlhLXByZXNzZWQiLFN0cmluZyhiKSk7CmZ1bmN0aW9uIHRyYW5zbGF0ZSgpewogIGRvY3VtZW50LmRvY3VtZW50RWxlbWVudC5sYW5nPXQoImVuIiwiemgtQ04iKTsKICBmb3IoY29uc3QgW2VsLGVuXSBvZiBsYWJlbHMpZWwudGV4dENvbnRlbnQ9dChlbixlbC5kYXRhc2V0LnpoKTsKICB0eHQoImxhbmciLHQoIueugOS9k+S4reaWhyIsIkVuZ2xpc2giKSk7CiAgcmVuZGVyKCk7Cn0KJCgibGFuZyIpLm9uY2xpY2s9KCk9Pnt6aD0hemg7dHJhbnNsYXRlKCk7fTsKZnVuY3Rpb24gc2F2ZShibG9iLG5hbWUpewogIGNvbnN0IGxpbms9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgiYSIpOwogIGNvbnN0IHVybD1VUkwuY3JlYXRlT2JqZWN0VVJMKGJsb2IpOwogIGxpbmsuaHJlZj11cmw7bGluay5kb3dubG9hZD1uYW1lOwogIGRvY3VtZW50LmJvZHkuYXBwZW5kKGxpbmspO2xpbmsuY2xpY2soKTtsaW5rLnJlbW92ZSgpOwogIHNldFRpbWVvdXQoKCk9PlVSTC5yZXZva2VPYmplY3RVUkwodXJsKSwzMDAwMCk7Cn0KZnVuY3Rpb24gYnVzeSh2YWx1ZSl7CiAgZm9yKGNvbnN0IGVsZW1lbnQgb2YgZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgiaW5wdXQsYnV0dG9uIikpZWxlbWVudC5kaXNhYmxlZD12YWx1ZTsKfQpmdW5jdGlvbiBleHBsYWluKGNvZGUpewogIGNvbnN0IGVycm9ycz17CiAgICBjcnlwdG86WyJVc2UgSFRUUFMgb3IgYSBzYXZlZCBwYWdlIHdpdGggV2ViIENyeXB0byBzdXBwb3J0LiIsIuivt+S9v+eUqCBIVFRQUyDmiJbmlK/mjIEgV2ViIENyeXB0byDnmoTnprvnur/mtY/op4jlmajjgIIiXSwKICAgIHJlY29yZDpbIlJlY292ZXJ5IGRhdGEgZmFpbGVkIHZhbGlkYXRpb24uIEdldCB0aGUgY29ycmVjdCBwYWdlIGFnYWluLiIsIuaBouWkjeaVsOaNruacqumAmui/h+agoemqjO+8jOivt+mHjeaWsOiOt+WPluWvueW6lOeahOS/ruWkjemhteOAgiJdLAogICAgY29waWVzOlsiQ2hlY2sgYm90aCBmaWxlIHNpemVzLiBOZWl0aGVyIGNhbiBleGNlZWQgdGhlIG9yaWdpbmFsLiIsIuivt+ajgOafpeWJr+acrO+8jOS7u+S4gOWJr+acrOmDveS4jeiDveavlOWOn+S7tuabtOWkp+OAgiJdLAogICAgc2l6ZTpbIkNob29zZSBhIGNvbXBsZXRlIGZpbGUgYmV0d2VlbiAxIE1pQiBhbmQgMjU2IE1pQi4iLCLor7fpgInmi6kgMSBNaUIg6IezIDI1NiBNaUIg55qE5a6M5pW05paH5Lu244CCIl0sCiAgICBleHBlY3RlZDpbIlRoZSBzdXBwbGllZCBTSEEtMjU2IGRvZXMgbm90IG1hdGNoIHRoaXMgcGFnZS4gQ2hlY2sgdGhlIHJlbGVhc2UgdmVyc2lvbi4iLCLovpPlhaXnmoQgU0hBLTI1NiDkuI7mnKzpobXkuI3nrKbvvIzor7fmoLjlr7nlj5HluIPniYjmnKzjgIIiXSwKICAgIHJlYWQ6WyJDaGVjayB0aGUgZmlsZSBzZWxlY3Rpb24sIHBlcm1pc3Npb25zIGFuZCBmcmVlIG1lbW9yeS4iLCLor7fmo4Dmn6XmiYDpgInmlofku7bjgIHor7vlj5bmnYPpmZDlkozlj6/nlKjlhoXlrZjjgIIiXQogIH07CiAgcmV0dXJuIHQoLi4uKE9iamVjdC5oYXNPd24oZXJyb3JzLGNvZGUpP2Vycm9yc1tjb2RlXTplcnJvcnMucmVhZCkpOwp9Cgpjb25zdCByZWxlYXNlTmFtZT1pZD0+KHsiMzllNGZmYzE4OTI5YWU3YWU5YjAyYTBlOGUxMWI4ZjY1YzU1MGJhNzRmNjliMDdhYjA3ZDViMGUxYWY1YWQyMyI6Ikxhbk1lbmQtd2luZG93cy1hbWQ2NC56aXAiLCJjYWQ2NDVkNGY3OWEzMDJiMDNmMmZlZjVkOTI1MWM2OWQ5ZTFhODFiMDNkYzBkYTAyMWIzYmRlMzY3OGJjYTNlIjoiTGFuTWVuZC1tYWNvcy1hcm02NC50YXIuZ3oiLCI4MGQ3MzhiY2E4Y2NmNGY1Y2EyNTU1ZWE3YjYwZjlhZmY1NTc5MzY0NzNiMWQwYTYzNDUyM2EyZDFmNTVkZDk0IjoiTGFuTWVuZC1saW51eC1hbWQ2NC50YXIuZ3oifSlbaWRdOwpsZXQgcmVjb3JkLGVycm9yPSIiLHJlc3VsdCxkaXNrPW51bGw7CnRyeXsKICByZWNvcmQ9SlNPTi5wYXJzZSgkKCJyZWNvcmQiKS5jb250ZW50LnRleHRDb250ZW50KTsKICByLnBhcnNlKHJlY29yZCk7Cn1jYXRjaHtyZWNvcmQ9bnVsbDtlcnJvcj0icmVjb3JkIjt9CmNvbnN0IGZpbGVOYW1lPXJlbGVhc2VOYW1lKHJlY29yZD8uc2hhMjU2KTsKZnVuY3Rpb24gcmVuZGVyKCl7CiAgZG9jdW1lbnQudGl0bGU9dCgiTGFuTWVuZCDCtyBPZmZsaW5lIHJlY292ZXJ5IiwiTGFuTWVuZCDCtyDnprvnur/kv67lpI0iKTsKICB0eHQoIm5hbWUiLGZpbGVOYW1lIHx8IHQoIlJlY292ZXIgeW91ciBmaWxlIiwi5oGi5aSN5paH5Lu2IikpOwogIHR4dCgic3RhdHVzIixlcnJvcj9leHBsYWluKGVycm9yKToiIik7CiAgJCgic3RhdHVzIikuY2xhc3NMaXN0LnRvZ2dsZSgibm90aWNlIiwhIWVycm9yKTsKICBpZighcmVjb3JkKXskKCJjaGVjayIpLmRpc2FibGVkPXRydWU7cmV0dXJuO30KICB0eHQoImxlbmd0aCIsYnl0ZXMocmVjb3JkLnNpemUpKTsKICB0eHQoImhhc2giLCJTSEEtMjU2IMK3ICIrcmVjb3JkLnNoYTI1Nik7CiAgc2hvdygiY2xlYXIiLCEhJCgiYiIpLmZpbGVzLmxlbmd0aCk7CiAgc2hvdygicmVzdWx0IiwhIXJlc3VsdCk7CiAgaWYoIXJlc3VsdClyZXR1cm47CiAgY29uc3Qge291dHB1dCxmaXhlZCxyZW1haW5pbmcsYm9ycm93ZWQsbmVlZGVkLG5lZWRlZEJ5dGVzLGxhbmVzLGpvaW5lZH09cmVzdWx0OwogIHR4dCgib3V0Y29tZSIsb3V0cHV0P3QoIldob2xlIGZpbGUgdmVyaWZpZWQiLCLmlbTku73mlofku7bmoKHpqozpgJrov4ciKTp0KCJNb3JlIGRhdGEgbmVlZGVkIiwi6L+Y6ZyA6KaB5pu05aSa5pWw5o2uIikpOwogIHR4dCgic3VtbWFyeSIsdCgiRnJvbSBCIMK3ICIsIuWJr+acrCBCIOaPkOS+myAiKStudW0oYm9ycm93ZWQubGVuZ3RoKSsKICAgIHQoIiBibG9ja3MuIFJlc3RvcmVkIMK3ICIsIiDlnZfjgILmoKHpqozmlbDmja7mgaLlpI0gIikrZml4ZWQubGVuZ3RoK3QoIi4gU3RpbGwgbWlzc2luZyDCtyAiLCIg5Z2X44CC5LuN57y6ICIpK251bShyZW1haW5pbmcubGVuZ3RoKSt0KCIgYmxvY2tzLiIsIiDlnZfjgIIiKSsKICAgIChqb2luZWQ/dCgiIFR3byBibG9ja3Mgc2hhcmVkIGEgZ3JvdXAuIFJldXNlZCAiLCIg5ZCM57uE5pyJ5Lik5Z2X5Y+X5o2f77yM5Yip55So5Ymv5pysICIpKyhqb2luZWQuY29weT8iQiI6IkEiKSsKICAgICAgdCgi4oCZcyBzdXJ2aXZpbmcgIiwiIOaui+eVmeeahCAiKStieXRlcyhqb2luZWQub3ZlcmxhcCkrdCgiIHRvIHJlc3RvcmUgYm90aC4iLCIg5ZCM5pe25oGi5aSN5Lik5Z2X44CCIik6IiIpKTsKICAkKCJidWNrZXRzIikucmVwbGFjZUNoaWxkcmVuKC4uLmxhbmVzLm1hcCgobGlzdCxpKT0+ewogICAgY29uc3QgZWw9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgiZGl2Iik7CiAgICBlbC5jbGFzc05hbWU9bGlzdC5sZW5ndGg+MT8iYmFkIjpsaXN0Lmxlbmd0aD8iZml4ZWQiOiJnb29kIjsKICAgIGlmKGpvaW5lZD8uZ3JvdXA9PT1pKWVsLmNsYXNzTmFtZT0iZml4ZWQiOwogICAgY29uc3QgbGFiZWw9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgic21hbGwiKSx2YWx1ZT1kb2N1bWVudC5jcmVhdGVFbGVtZW50KCJzdHJvbmciKTsKICAgIGxhYmVsLnRleHRDb250ZW50PXQoIkdyb3VwICIsIuesrCAiKSsoaSsxKSt0KCIiLCIg57uEIik7CiAgICB2YWx1ZS50ZXh0Q29udGVudD1qb2luZWQ/Lmdyb3VwPT09aT90KCJQYWlyIHJlcGFpcmVkIiwi5bey5L+u5aSN5Lik5Z2XIik6bGlzdC5sZW5ndGg+MT9udW0obGlzdC5sZW5ndGgpK3QoIiBnYXBzIiwiIOWdl+e8uuWksSIpOgogICAgICBsaXN0Lmxlbmd0aD90KCJSZXBhaXJlZCIsIuW3suS/ruWkjSIpOnQoIkludGFjdCIsIuWujOWlvSIpOwogICAgZWwuYXBwZW5kKGxhYmVsLHZhbHVlKTtyZXR1cm4gZWw7CiAgfSkpOwogIHR4dCgibWlzc2luZyIsb3V0cHV0PygkKCJleHBlY3RlZCIpLnZhbHVlLnRyaW0oKT90KCJNYXRjaGVzIHRoZSBkaWdlc3QgeW91IGVudGVyZWQuIiwi5LiO6L6T5YWl55qE5qCh6aqM5YC855u456ym44CCIik6dCgiQ2hlY2sgdGhlIHB1Ymxpc2hlcuKAmXMgZGlnZXN0IGJlZm9yZSB1c2UuIiwi5L2/55So5YmN6K+35Y+m6KGM5qC45a+55Y+R5biD6ICF55qE5qCh6aqM5YC844CCIikpOgogICAgdCgiT25lIHN1ZmZpY2llbnQgc2V0IG9mIGludGFjdCBibG9ja3MgKG51bWJlcmVkIGZyb20gMCkgwrcgIiwi6Iul6KGl6b2Q5Lul5LiL5a6M5pW05Z2X5Y2z5Y+v57un57ut77yI57yW5Y+35LuOIDAg5byA5aeL77yJwrcgIikrCiAgICBuZWVkZWQuc2xpY2UoMCwxNikuam9pbigiLCAiKSsobmVlZGVkLmxlbmd0aD4xNj8iIOKApiI6IiIpK3QoIi4gVG90YWwgZm9yIGFsbCAiLCLjgILmiYDpnIAgIikrCiAgICBudW0obmVlZGVkLmxlbmd0aCkrdCgiIGJsb2NrcyDCtyAiLCIg5Z2X5ZCI6K6hICIpK2J5dGVzKG5lZWRlZEJ5dGVzKSt0KCIuIFRyeSBhbm90aGVyIGNvcHkuIiwi44CC6K+35bCd6K+V5re75Yqg5Y+m5LiA5Lu95Ymv5pys44CCIikpOwogIHNob3coInJlYWR5IiwhIW91dHB1dCk7CiAgdHh0KCJkaXNrIixkaXNrPT09bnVsbD8iIjpkaXNrP3QoIlNhdmVkIGNvcHkgdmVyaWZpZWQuIiwi56OB55uY5Ymv5pys5qCh6aqM6YCa6L+H44CCIik6dCgiRGlmZmVyZW50IGZpbGUuIEtlZXAgeW91ciBpbnB1dHMuIiwi5paH5Lu25LiN56ym77yM6K+35L+d55WZ5Y6f5Ymv5pys44CCIikpOwp9CmZ1bmN0aW9uIHJlc2V0KCl7CiAgZXJyb3I9IiI7cmVzdWx0PW51bGw7ZGlzaz1udWxsOwogICQoInNhdmVkIikudmFsdWU9IiI7CiAgcmVuZGVyKCk7Cn0KZm9yKGNvbnN0IGlkIG9mIFsiYSIsImIiLCJleHBlY3RlZCJdKSQoaWQpLm9uaW5wdXQ9JChpZCkub25jaGFuZ2U9cmVzZXQ7CiQoImNsZWFyIikub25jbGljaz0oKT0+eyQoImIiKS52YWx1ZT0iIjtyZXNldCgpO307CiQoImNoZWNrIikub25jbGljaz1hc3luYygpPT57CiAgcmVzZXQoKTtidXN5KHRydWUpOwogIHRyeXsKICAgIGNvbnN0IGV4cGVjdGVkPSQoImV4cGVjdGVkIikudmFsdWUudHJpbSgpLnRvTG93ZXJDYXNlKCk7CiAgICBpZihleHBlY3RlZCAmJiBleHBlY3RlZCE9PXJlY29yZC5zaGEyNTYpdGhyb3cgRXJyb3IoImV4cGVjdGVkIik7CiAgICBjb25zdCBhPSQoImEiKS5maWxlc1swXSxiPSQoImIiKS5maWxlc1swXTsKICAgIGlmKCFhKXRocm93IEVycm9yKCJyZWFkIik7CiAgICByZXN1bHQ9YXdhaXQgci5yZWNvdmVyKHJlY29yZCxiP1thLGJdOlthXSwoaSxuKT0+dHh0KCJzdGF0dXMiLHQoIkNoZWNraW5nICIsIuato+WcqOaguOWvuSAiKStpKyIgLyAiK24pKTsKICB9Y2F0Y2goZSl7ZXJyb3I9ZS5tZXNzYWdlfHwicmVhZCI7fQogIGZpbmFsbHl7YnVzeShmYWxzZSk7cmVuZGVyKCk7fQogIGlmKHJlc3VsdCkkKCJyZXN1bHQiKS5zY3JvbGxJbnRvVmlldyh7YmxvY2s6Im5lYXJlc3QifSk7Cn07CiQoInNhdmUiKS5vbmNsaWNrPSgpPT57CiAgaWYocmVzdWx0Py5vdXRwdXQpc2F2ZShyZXN1bHQub3V0cHV0LGZpbGVOYW1lIHx8ICJyZWNvdmVyZWQtIityZWNvcmQuc2hhMjU2LnNsaWNlKDAsMTIpKyIuYmluIik7Cn07CiQoInNhdmVkIikub25jaGFuZ2U9YXN5bmMoKT0+ewogIGJ1c3kodHJ1ZSk7ZGlzaz1udWxsO2Vycm9yPSIiOwogIHRyeXsKICAgIGNvbnN0IGY9JCgic2F2ZWQiKS5maWxlc1swXTsKICAgIGlmKGYpZGlzaz1mLnNpemU9PT1yZWNvcmQuc2l6ZSAmJiAoYXdhaXQgci5zdW0oYXdhaXQgZi5hcnJheUJ1ZmZlcigpKSk9PT1yZWNvcmQuc2hhMjU2OwogIH1jYXRjaHtlcnJvcj0icmVhZCI7fQogIGZpbmFsbHl7YnVzeShmYWxzZSk7cmVuZGVyKCk7fQp9Owp0cmFuc2xhdGUoKTsKPC9zY3JpcHQ+CjwvYm9keT4KPC9odG1sPgo=</template>
+
+<noscript>Enable JavaScript to run offline recovery. 请启用 JavaScript 进行离线修复。</noscript>
+</main>
+<footer><span>LanMend · Recovery v1</span><a href="https://github.com/zaki-zzz/LanMend/blob/main/checks/RESCUE.md" rel="noreferrer" target="_blank" data-zh="方法与复算 ↗">How it works ↗</a></footer>
+<script>// LanMend recovery page v1. All offsets are zero-based. No input is executed.
+"use strict";
+globalThis.LanRescue=(()=>{
+  const BLOCK=16384, LANES=6, MIN=1048576, MAX=256*MIN, BATCH=64;
+  function check(condition,code="record"){ if(!condition)throw Error(code); }
+  const valid=n=>Number.isSafeInteger(n) && n>=MIN && n<=MAX;
+  const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,"0")).join("");
+  async function sha(data){
+    check(globalThis.crypto?.subtle,"crypto");
+    return new Uint8Array(await crypto.subtle.digest("SHA-256",data));
+  }
+  async function sum(data){return hex(await sha(data));}
+  function encode(bytes){
+    let s="";
+    for(let j=0;j<bytes.length;j+=16384)s+=String.fromCharCode(...bytes.subarray(j,j+16384));
+    return btoa(s);
+  }
+  function decode(s,n){
+    check(typeof s==="string" && s.length===4*Math.ceil(n/3));
+    let raw;
+    try{raw=atob(s);}catch{throw Error("record");}
+    check(raw.length===n && btoa(raw)===s);
+    return Uint8Array.from(raw,c=>c.charCodeAt(0));
+  }
+  function parse(r){
+    check(r?.version===1 && valid(r.size) && typeof r.sha256==="string" && /^[a-f0-9]{64}$/.test(r.sha256));
+    const n=Math.ceil(r.size/BLOCK);
+    return {n,hashes:decode(r.hashes,32*n),parity:decode(r.parity,BLOCK*LANES)};
+  }
+  const piece=(a,i)=>a.subarray(i*BLOCK,(i+1)*BLOCK);
+  function xor(target,src){
+    for(let j=0;j<src.length;j++)target[j]^=src[j];
+  }
+  // Keep Web Crypto jobs and temporary reads bounded even for the largest file.
+  async function batch(ids,fn,progress){
+    for(let k=0;k<ids.length;k+=BATCH){
+      await Promise.all(ids.slice(k,k+BATCH).map(fn));
+      if(progress)progress(Math.min(k+BATCH,ids.length),ids.length);
+    }
+  }
+  const ids=n=>Array.from({length:n},(_,i)=>i);
+  async function pack(file,progress){
+    check(file instanceof Blob && valid(file.size),"size");
+    const raw=new Uint8Array(await file.arrayBuffer());
+    check(raw.length===file.size,"read");
+    const n=Math.ceil(raw.length/BLOCK);
+    const hashes=new Uint8Array(32*n), parity=new Uint8Array(BLOCK*LANES);
+    await batch(ids(n),async i=>{
+      const data=piece(raw,i);
+      xor(piece(parity,i%LANES),data);
+      hashes.set(await sha(data),i*32);
+    },progress);
+    return {version:1,size:raw.length,sha256:await sum(raw),hashes:encode(hashes),parity:encode(parity)};
+  }
+  async function recover(record,copies,progress){
+    const {n,hashes,parity}=parse(record), {size,sha256}=record;
+    check(Array.isArray(copies) && copies.length>=1 && copies.length<=2 &&
+      copies.every(f=>f instanceof Blob && f.size<=size),"copies");
+    const [first,second]=copies;
+    const raw=new Uint8Array(size);
+    const source=new Uint8Array(n);
+    async function matches(i,bytes){
+      const digest=await sha(bytes);
+      return digest.every((v,j)=>hashes[32*i+j]===v);
+    }
+    const all=ids(n);
+    // First reuse complete verified blocks. The last digest uses the true length.
+    for(let k=0;k<n;k+=BATCH){
+      const stop=Math.min(k+BATCH,n),end=Math.min(stop*BLOCK,size);
+      if(k*BLOCK<first.size)raw.set(new Uint8Array(await first.slice(k*BLOCK,end).arrayBuffer()),k*BLOCK);
+      await Promise.all(all.slice(k,stop).map(async i=>{
+        const part=piece(raw,i), begin=i*BLOCK, finish=begin+part.length;
+        if(finish<=first.size && await matches(i,part))source[i]=1;
+        else if(second && finish<=second.size){
+          const bytes=new Uint8Array(await second.slice(begin,finish).arrayBuffer());
+          if(bytes.length===part.length && await matches(i,bytes)){
+            part.set(bytes);source[i]=2;
+          }
+        }
+        if(source[i])xor(piece(parity,i%LANES),part);
+      }));
+      if(progress)progress(stop,n);
+    }
+    const bad=all.filter(i=>!source[i]), lanes=ids(LANES).map(()=>[]);
+    for(const i of bad)lanes[i%LANES].push(i);
+    // A clean suffix loss of six blocks can touch seven blocks. In the
+    // colliding lane, bytes beyond the short final block are already solved.
+    // Try an intact prefix of the earlier block for the overlap. Accept this
+    // pair only after BOTH digests match, with no mutations on failure.
+    async function joinTail(lane,group){
+      const [i,j]=lane;
+      if(lane.length!==2 || j!==n-1)return null;
+      const last=piece(raw,j), start=i*BLOCK, overlap=last.length;
+      if(overlap===BLOCK)return null;
+      const residual=piece(parity,group);
+      for(const [k,copy] of copies.entries()){
+        if(copy.size<start+overlap || copy.size>=start+BLOCK)continue;
+        const prefix=new Uint8Array(await copy.slice(start,start+overlap).arrayBuffer());
+        if(prefix.length!==overlap)continue;
+        const full=residual.slice(), tail=residual.slice(0,overlap);
+        full.set(prefix);xor(tail,prefix);
+        if(await matches(i,full) && await matches(j,tail)){
+          piece(raw,i).set(full);last.set(tail);
+          return {group,overlap,copy:k};
+        }
+      }
+      return null;
+    }
+    const fixed=[],remaining=[],needed=[];
+    let joined=null;
+    for(const [group,lane] of lanes.entries()){
+      if(lane.length>1){
+        const pair=await joinTail(lane,group);
+        if(pair){
+          joined=pair;fixed.push(...lane);
+          continue;
+        }
+        remaining.push(...lane);
+        // The earliest block has maximal length. Leave it for parity, request
+        // the rest (including a possible short tail). No guesses or writes.
+        needed.push(...lane.slice(1));
+      }else if(lane.length===1){
+        const i=lane[0], dst=piece(raw,i), data=piece(parity,i%LANES);
+        check(data.subarray(dst.length).every(x=>x===0));
+        dst.set(data.subarray(0,dst.length));
+        check(await matches(i,dst));
+        source[i]=3;fixed.push(i);
+      }else check(piece(parity,group).every(x=>x===0));
+    }
+    for(const list of [fixed,remaining,needed])list.sort((a,b)=>a-b);
+    const neededBytes=needed.reduce((a,i)=>a+piece(raw,i).length,0);
+    const borrowed=all.filter(i=>source[i]===2);
+    let output=null;
+    if(!remaining.length){
+      check(await sum(raw)===sha256);
+      output=new Blob([raw],{type:"application/octet-stream"});
+    }
+    return {output,bad,fixed,remaining,borrowed,needed,neededBytes,lanes,joined};
+  }
+  return Object.freeze({BLOCK,LANES,MIN,MAX,pack,recover,sum,parse});
+})();
+
+"use strict";
+const r=globalThis.LanRescue, $=id=>document.getElementById(id);
+const query=new URLSearchParams(location.search);
+let zh=query.has("zh")||(!query.has("en") && navigator.language.startsWith("zh"));
+const t=(en,cn)=>zh?cn:en;
+const labels=Array.from(document.querySelectorAll("[data-zh]"),el=>[el,el.textContent]);
+const num=n=>n.toLocaleString("en-US");
+const bytes=n=>num(n)+t(" bytes"," 字节");
+const show=(id,on)=>{$(id).hidden=!on;};
+const txt=(id,str)=>{$(id).textContent=str;};
+const pressed=(id,b)=>$(id).setAttribute("aria-pressed",String(b));
+function translate(){
+  document.documentElement.lang=t("en","zh-CN");
+  for(const [el,en] of labels)el.textContent=t(en,el.dataset.zh);
+  txt("lang",t("简体中文","English"));
+  render();
+}
+$("lang").onclick=()=>{zh=!zh;translate();};
+function save(blob,name){
+  const link=document.createElement("a");
+  const url=URL.createObjectURL(blob);
+  link.href=url;link.download=name;
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function busy(value){
+  for(const element of document.querySelectorAll("input,button"))element.disabled=value;
+}
+function explain(code){
+  const errors={
+    crypto:["Use HTTPS or a saved page with Web Crypto support.","请使用 HTTPS 或支持 Web Crypto 的离线浏览器。"],
+    record:["Recovery data failed validation. Get the correct page again.","恢复数据未通过校验，请重新获取对应的修复页。"],
+    copies:["Check both file sizes. Neither can exceed the original.","请检查副本，任一副本都不能比原件更大。"],
+    size:["Choose a complete file between 1 MiB and 256 MiB.","请选择 1 MiB 至 256 MiB 的完整文件。"],
+    expected:["The supplied SHA-256 does not match this page. Check the release version.","输入的 SHA-256 与本页不符，请核对发布版本。"],
+    read:["Check the file selection, permissions and free memory.","请检查所选文件、读取权限和可用内存。"]
+  };
+  return t(...(Object.hasOwn(errors,code)?errors[code]:errors.read));
+}
+
+const damaged=new Set();
+const scenarios={six:[0,1,2,3,4,5],two:[0,6],pair:[0,6],reset:[]};
+let mode,useB,original,sample,spare,out,page,hash="",problem="",demoError="";
+let tailRecord,tailSource,tailResult,cut,tailError;
+function renderTail(){
+  pressed("cut",cut===98304);pressed("extra",cut===98305);
+  show("tailResult",!!cut);
+  if(!cut)return;
+  const ok=!!tailResult?.output;
+  txt("prefix",t("Prefix left in block 58 · ","第 58 块剩余 ")+bytes(2199+98304-cut));
+  txt("tailCount",t("Block 64 · ","第 64 块长 ")+bytes(2199));
+  txt("tailStatus",tailError?explain(tailError):ok?t("All seven blocks verified","七块均已补回，整份校验通过"):t("One byte short","还差一个字节"));
+  $("tailStatus").classList.toggle("notice",!ok);
+  txt("reason",tailError?"":ok?
+    t("The 2,199 surviving bytes cover the entire overlap. Recovery passed both block checks and the full file digest.",
+      "剩余的 2,199 字节刚好覆盖重叠部分。两个残块各自校验通过，整份文件也与原件一致。"):
+    t("The two gaps now overlap at one position. Five other blocks were rebuilt. No partial download.",
+      "两处缺口在同一位置重叠了一个字节。其他五块可以补回，页面不会提供残缺文件。"));
+  show("saveTail",ok);
+}
+async function truncate(amount){
+  busy(true);cut=amount;tailResult=null;tailError="";
+  try{
+    if(!tailRecord){
+      const bytes=Uint8Array.from({length:r.MIN+2199},(_,i)=>(i*31+Math.floor(i/103)*17+11)%251);
+      tailSource=new Blob([bytes]);
+      tailRecord=await r.pack(tailSource);
+    }
+    tailResult=await r.recover(tailRecord,[tailSource.slice(0,-amount)]);
+  }catch(e){tailError=e.message||"read";}
+  finally{busy(false);renderTail();}
+}
+$("cut").onclick=()=>truncate(98304);
+$("extra").onclick=()=>truncate(98305);
+$("saveTail").onclick=()=>{if(tailResult?.output)save(tailResult.output,"lanmend-tail.bin");};
+function render(){
+  renderTail();
+  document.title=t("LanMend · Recovery pages","LanMend · 离线修复页");
+  $("other").href="../repair/?"+t("en","zh")+"&spots";
+  for(const link of document.querySelectorAll("[data-kit]"))link.href=link.dataset.kit+"?"+t("en","zh");
+  for(const id of Object.keys(scenarios))pressed(id,id==="pair"?useB:id===mode);
+  txt("pair",useB?t("Remove copy B","移除副本 B"):t("Add a second copy","加入第二份副本"));
+  for(let j=0;j<r.LANES;j++)txt("col"+j,t("Group ","第 ")+(j+1)+t(""," 组"));
+  txt("hint",useB?t("B can supply every visible block except 06.","B 可以提供除 06 之外的所有可见块。"):
+    t("Each column shares one recovery block. Try toggling 00 and 06.","每一列共用一个恢复块。试试点选 00 和 06。"));
+  txt("labStatus",demoError?explain(demoError):"");
+  txt("status",problem?explain(problem):page?t("Page ready · ","修复页已生成 · ")+bytes(page.size):"");
+  txt("signature",hash?"SHA-256 · "+hash:"");
+  show("download",!!page);
+  $("status").classList.toggle("notice",!!problem);
+  show("save",!!out?.output);
+  if(!out)return;
+  const {fixed,borrowed,remaining,output,needed,neededBytes}=out;
+  txt("bad",damaged.size);txt("fixed",fixed.length);txt("borrowed",borrowed.length);txt("remain",remaining.length);
+  txt("outcome",output?t("File verified","整份校验通过"):t("Group conflict","同组有多处缺块"));
+  $("outcome").classList.toggle("notice",!output);
+  if(output){
+    txt("detail",!damaged.size?t("All 64 blocks are intact.","64 个块全部完好。"):
+      t("Each group has at most one gap after reusing intact blocks. SHA-256 matches the sample.",
+        "复用完好内容后，每组最多缺一块。恢复文件的 SHA-256 与样本一致。"));
+  }else{
+    txt("detail",t("One way to finish is to supply block IDs ","可补回以下编号的块 ")+
+      needed.join(", ")+t(" from another copy. That’s ","，共 ")+bytes(neededBytes)+
+      t(". No partial file saved.","。未生成残缺文件。"));
+  }
+  for(let i=0;i<18;i++){
+    const btn=$("tile"+i),active=damaged.has(i);
+    const [style,mark,name]=fixed.includes(i)?["repaired","✓",t("Rebuilt","已补回")]:
+      borrowed.includes(i)?["fromB","B",t("From B","取自 B")]:
+      remaining.includes(i)?["lost","×",t("Still missing","缺失")]:["fromA","·",t("Intact","完好")];
+    btn.className="cell "+style;btn.lastElementChild.textContent=mark;
+    btn.setAttribute("aria-pressed",String(active));
+    btn.setAttribute("aria-label",t("Block ","块 ")+i+" · "+name+" · "+
+      (active?t("Undo damage","撤销损坏"):t("Damage this block","损坏此块")));
+  }
+}
+async function simulate(){
+  busy(true);out=null;show("save",false);demoError="";
+  try{
+    if(!sample){
+      original=Uint8Array.from({length:r.MIN},(_,i)=>(i*23+Math.floor(i/127)*11+Math.floor(i/r.BLOCK)*79+7)%251);
+      sample=await r.pack(new Blob([original]));
+      const data=original.slice();data[6*r.BLOCK+7]^=1;
+      spare=new Blob([data]);
+    }
+    const data=original.slice();
+    for(const i of damaged)data[i*r.BLOCK+7]^=1;
+    const a=new Blob([data]);
+    out=await r.recover(sample,useB?[a,spare]:[a]);
+  }catch(e){demoError=e.message||"read";}
+  finally{busy(false);render();}
+}
+function preset(id){
+  mode=id==="pair"?"two":id;useB=id==="pair";damaged.clear();
+  for(const i of scenarios[id])damaged.add(i);
+  return simulate();
+}
+for(const id of ["six","two","reset"])$(id).onclick=()=>preset(id);
+$("pair").onclick=()=>{useB=!useB;return simulate();};
+for(let j=0;j<r.LANES;j++){
+  const col=document.createElement("span");col.id="col"+j;$("cols").append(col);
+}
+for(let i=0;i<18;i++){
+  const btn=document.createElement("button");
+  btn.id="tile"+i;btn.className="cell";
+  btn.textContent=String(i).padStart(2,"0");btn.append(document.createElement("span"));
+  btn.onclick=()=>{
+    mode=null;
+    if(damaged.has(i))damaged.delete(i);else damaged.add(i);
+    return simulate();
+  };
+  $("cells").append(btn);
+}
+$("save").onclick=()=>{if(out?.output)save(out.output,"lanmend-sample.bin");};
+function clear(){page=null;hash="";problem="";render();}
+$("original").onchange=clear;
+$("build").onclick=async()=>{
+  clear();busy(true);
+  try{
+    const data=await r.pack($("original").files[0],(i,n)=>txt("status",t("Building ","正在生成 ")+i+" / "+n));
+    const template=new TextDecoder().decode(Uint8Array.from(atob($("template").content.textContent),c=>c.charCodeAt(0)));
+    const parts=template.split("__LANMEND_RECORD__");
+    if(parts.length!==2)throw Error("record");
+    page=new Blob([parts[0],JSON.stringify(data),parts[1]],{type:"text/html;charset=utf-8"});
+    hash=data.sha256;
+  }catch(e){problem=e.message||"read";}
+  finally{busy(false);render();}
+};
+$("download").onclick=()=>{if(page)save(page,"rescue-"+hash.slice(0,12)+".html");};
+translate();
+const initial=query.get("case");
+preset(Object.hasOwn(scenarios,initial)?initial:"six");
+</script>
+</body>
+</html>

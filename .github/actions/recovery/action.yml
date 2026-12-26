@@ -1,0 +1,29 @@
+name: LanMend recovery page
+description: Generate a standalone HTML repair tool from a finished 1 to 256 MiB release file.
+inputs:
+  file:
+    description: Path to the complete archive on the runner
+    required: true
+  output:
+    description: New .html path in an existing directory
+    required: true
+  sha256:
+    description: Optional expected SHA-256 digest in lowercase hexadecimal
+    default: ''
+    required: false
+runs:
+  using: composite
+  steps:
+    - name: Generate offline recovery page
+      shell: bash
+      env:
+        KIT_FILE: ${{ inputs.file }}
+        KIT_OUTPUT: ${{ inputs.output }}
+        KIT_SHA: ${{ inputs.sha256 }}
+      run: |
+        set -euo pipefail
+        args=()
+        if [[ -n "$KIT_SHA" ]]; then
+          args=(--expect "$KIT_SHA")
+        fi
+        python -B "$GITHUB_ACTION_PATH/../../../rescue/pack.py" "${args[@]}" -- "$KIT_FILE" "$KIT_OUTPUT"

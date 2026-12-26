@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ue15CUe9x4bUuUsb/dedUaGeUoP8GewyvtUcDW/IyK0='; style-src 'sha256-AEGgF7Wp1j0Rm/EPXoGN1NQPBQGoQWO312vaNlrrZI8='; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>LanMend · Recovery pages</title>
+<meta name="description" content="Repair a damaged download offline. One HTML file carries the recovery data. 下载损坏时，打开随包保存的修复页离线复原。">
+<style>*{box-sizing:border-box}
+:root{--paper:#f7f8f3;--ink:#102f2d;--sub:#506563;--green:#086558;--line:#cbd8d1;--lime:#d3f690;--dark:#0d3532;--orange:#ffae85;--blue:#91d2fa}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+[hidden]{display:none!important}
+header,main,footer{width:min(1110px,92vw);margin:auto}
+header,nav,.brand,.bar,.actions,.choices,footer,.label{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,.bar,footer{justify-content:space-between}
+header{padding:17px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:21px;font-weight:770;letter-spacing:-.65px;gap:8px}
+.brand svg{width:33px;height:33px}
+nav{font-size:14px;gap:18px}
+a{color:var(--green);text-underline-offset:4px;font-weight:670}
+button,.button,input::file-selector-button{font-family:inherit;font-size:14px;line-height:1.35;font-weight:650;border-radius:9px;cursor:pointer;padding:11px 15px;border:1px solid var(--line);color:var(--ink);background:white}
+button:disabled{opacity:.6;cursor:progress}
+button:hover,.button:hover,input::file-selector-button:hover{border-color:var(--green);background:#edf2ea}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d77431;outline-offset:4px}
+button.main,.button{background:var(--green);color:white;border-color:var(--green);text-decoration:none}
+button.main:hover,.button:hover{background:var(--ink)}
+#lang{padding:7px 12px;background:transparent}
+h1,h2,h3,p{margin:0}
+h1{font:760 clamp(35px,4.8vw,63px)/1.1 system-ui;letter-spacing:-.052em;max-width:1020px;margin:10px 0 17px;text-wrap:balance}
+:lang(zh) h1{letter-spacing:-.045em;line-height:1.22}
+h2{font-size:clamp(23px,2.6vw,32px);letter-spacing:-.035em;line-height:1.25}
+h3{font-size:18px;letter-spacing:-.02em}
+p{color:var(--sub);margin:9px 0 15px}
+.lead{font-size:clamp(16px,1.55vw,18px);max-width:850px}
+.intro{margin:35px auto 23px}
+.label,.mono,.tag,.cell,.rowname,code{font:600 13px/1.5 ui-monospace,"Cascadia Code",Consolas,monospace;font-variant-numeric:tabular-nums}
+.label{text-transform:uppercase;letter-spacing:.09em;color:var(--green);font-weight:750;gap:9px}
+.label:before{content:"";width:8px;height:8px;border-radius:50%;background:#208471;box-shadow:0 0 0 4px #dcece4}
+.card{border:1px solid var(--line);border-radius:20px;background:white;padding:clamp(18px,2.6vw,32px)}
+.card+.card{margin-top:16px}
+.tag{color:var(--green);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+input{display:block;min-width:0;width:100%;font-size:15px;background:#f7f9f6;padding:10px;color:var(--ink);border:1px solid var(--line);border-radius:9px;margin-top:6px}
+input::file-selector-button{margin-right:10px;padding:7px 12px;font-size:13px}
+label{display:block;min-width:0;font-size:14px;font-weight:650;margin:12px 0}
+code,.mono{overflow-wrap:anywhere}
+.fine{font-size:14px}
+.notice{color:#9e411c}
+.progress{margin:12px 0 0;min-height:1.5em}
+.actions{gap:9px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.split>*{min-width:0}
+details{margin:13px 0;font-size:14px;color:var(--sub)}
+summary{cursor:pointer;font-weight:650;color:var(--green)}
+footer{margin-top:32px;padding:25px 0 36px;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
+@media(max-width:650px){
+header,nav{gap:9px}header{padding:12px 0}.brand{font-size:18px}.brand svg{width:25px}
+nav{font-size:13px}#lang{padding:6px 8px;font-size:13px}
+.split{grid-template-columns:100%;gap:0}.intro{margin:25px 0 19px}h1{font-size:clamp(30px,7.5vw,46px)}
+button,.button{padding:10px 12px}.card{border-radius:15px}
+}
+
+#name{font-size:clamp(26px,4vw,43px);overflow-wrap:anywhere;letter-spacing:-.04em}
+#buckets{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+#buckets div{padding:12px;border-radius:9px}
+#buckets small,#buckets strong{display:block}
+#buckets .fixed{background:var(--lime)}
+#buckets .bad{background:#ffdbc6;color:#8b3217}
+#buckets .good{background:#e3eee9}
+#hash{color:var(--green)}
+.progress:empty{display:none}
+@media(max-width:800px){#buckets{grid-template-columns:repeat(3,1fr)}#buckets div{font-size:14px;padding:8px}}
+@media(max-width:390px){#buckets{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M3 4h11v10H3zM22 18h11v10H22z" fill="#006756"/><path d="M23 4h10v10H23z" fill="#abc72c"/><path d="M9 23h8V9h10" stroke="#103b35" stroke-width="3" fill="none"/></svg>LanMend</div>
+ <nav><a href="https://github.com/zaki-zzz/LanMend" rel="noreferrer" target="_blank">GitHub ↗</a><button id="lang">简体中文</button></nav>
+</header>
+<main>
+<section class="intro">
+ <div class="label" data-zh="离线修复页 · 文件留在本机">Offline recovery · local files only</div>
+ <h1 id="name"></h1>
+ <p class="lead" data-zh="选择下载中断或内容受损的副本。可再选一份，先把完好的块拼起来，再用本页的恢复数据补缺。">Choose an incomplete or damaged copy. A second copy can supply intact blocks before this page uses its recovery data.</p>
+</section>
+<section class="card">
+ <div class="bar"><h2 data-zh="核对原件信息">Check the target</h2><span id="length" class="tag"></span></div>
+ <p class="mono" id="hash"></p>
+ <p class="fine" data-zh="仅从可信来源取得修复页。请另行核对发布者给出的完整 SHA-256。页面内的校验值只能验证文件与本页是否匹配。">Use a trusted recovery page. Check the full SHA-256 separately with the publisher. A digest stored on this page only checks agreement with this page.</p>
+ <label><span data-zh="发布者的 SHA-256 · 可选，64 位十六进制">Publisher’s SHA-256 · optional, 64 hex characters</span>
+ <input id="expected" type="text" autocomplete="off" spellcheck="false" autocapitalize="off"></label>
+ <div class="split">
+  <label><span data-zh="副本 A · 必选">Copy A · required</span><input id="a" type="file"></label>
+  <label><span data-zh="副本 B · 可选">Copy B · optional</span><input id="b" type="file"></label>
+ </div>
+ <div class="actions"><button id="check" class="main" data-zh="检查并尝试恢复">Check and recover</button><button id="clear" hidden data-zh="移除副本 B">Remove copy B</button></div>
+ <p class="progress" id="status" role="status"></p>
+</section>
+<section class="card" id="result" hidden>
+ <h2 id="outcome"></h2>
+ <p id="summary"></p>
+ <div id="buckets"></div>
+ <p class="fine" id="missing"></p>
+ <div id="ready" hidden>
+  <button class="main" id="save" data-zh="另存已校验文件">Save verified copy</button>
+  <p class="fine" data-zh="请另存为新文件，保留输入副本。普通文件保存为 .bin，可自行恢复扩展名。">Keep your inputs. Use a new filename. Generic outputs use .bin, so you may need to restore the extension.</p>
+  <label><span data-zh="再选回保存的文件，复核磁盘内容">Optional · reselect the saved file for a disk check</span><input id="saved" type="file"></label>
+  <p id="disk" role="status"></p>
+ </div>
+</section>
+<section class="card">
+ <h3 data-zh="为什么有时还缺块？">Why can gaps remain?</h3>
+ <p class="fine" data-zh="每块 16 KiB，按编号循环分到六组。每组可补一个完整块。如果仅从末尾截短，最多可补回 96 KiB，跨七块时也能利用残留的开头。遇到同组冲突可再加一份副本。副本须从文件开头算起。">Each 16 KiB block goes into one of six repeating groups. Each group can restore one full block. For a clean cut at the end, the surviving prefix lets us recover up to 96 KiB even across seven blocks. Try a second copy for conflicts. Copies must start at offset zero.</p>
+</section>
+<template id="record">__LANMEND_RECORD__</template>
+
+<noscript>Enable JavaScript to run offline recovery. 请启用 JavaScript 进行离线修复。</noscript>
+</main>
+<footer><span>LanMend · Recovery v1</span><a href="https://github.com/zaki-zzz/LanMend/blob/main/checks/RESCUE.md" rel="noreferrer" target="_blank" data-zh="方法与复算 ↗">How it works ↗</a></footer>
+<script>// LanMend recovery page v1. All offsets are zero-based. No input is executed.
+"use strict";
+globalThis.LanRescue=(()=>{
+  const BLOCK=16384, LANES=6, MIN=1048576, MAX=256*MIN, BATCH=64;
+  function check(condition,code="record"){ if(!condition)throw Error(code); }
+  const valid=n=>Number.isSafeInteger(n) && n>=MIN && n<=MAX;
+  const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,"0")).join("");
+  async function sha(data){
+    check(globalThis.crypto?.subtle,"crypto");
+    return new Uint8Array(await crypto.subtle.digest("SHA-256",data));
+  }
+  async function sum(data){return hex(await sha(data));}
+  function encode(bytes){
+    let s="";
+    for(let j=0;j<bytes.length;j+=16384)s+=String.fromCharCode(...bytes.subarray(j,j+16384));
+    return btoa(s);
+  }
+  function decode(s,n){
+    check(typeof s==="string" && s.length===4*Math.ceil(n/3));
+    let raw;
+    try{raw=atob(s);}catch{throw Error("record");}
+    check(raw.length===n && btoa(raw)===s);
+    return Uint8Array.from(raw,c=>c.charCodeAt(0));
+  }
+  function parse(r){
+    check(r?.version===1 && valid(r.size) && typeof r.sha256==="string" && /^[a-f0-9]{64}$/.test(r.sha256));
+    const n=Math.ceil(r.size/BLOCK);
+    return {n,hashes:decode(r.hashes,32*n),parity:decode(r.parity,BLOCK*LANES)};
+  }
+  const piece=(a,i)=>a.subarray(i*BLOCK,(i+1)*BLOCK);
+  function xor(target,src){
+    for(let j=0;j<src.length;j++)target[j]^=src[j];
+  }
+  // Keep Web Crypto jobs and temporary reads bounded even for the largest file.
+  async function batch(ids,fn,progress){
+    for(let k=0;k<ids.length;k+=BATCH){
+      await Promise.all(ids.slice(k,k+BATCH).map(fn));
+      if(progress)progress(Math.min(k+BATCH,ids.length),ids.length);
+    }
+  }
+  const ids=n=>Array.from({length:n},(_,i)=>i);
+  async function pack(file,progress){
+    check(file instanceof Blob && valid(file.size),"size");
+    const raw=new Uint8Array(await file.arrayBuffer());
+    check(raw.length===file.size,"read");
+    const n=Math.ceil(raw.length/BLOCK);
+    const hashes=new Uint8Array(32*n), parity=new Uint8Array(BLOCK*LANES);
+    await batch(ids(n),async i=>{
+      const data=piece(raw,i);
+      xor(piece(parity,i%LANES),data);
+      hashes.set(await sha(data),i*32);
+    },progress);
+    return {version:1,size:raw.length,sha256:await sum(raw),hashes:encode(hashes),parity:encode(parity)};
+  }
+  async function recover(record,copies,progress){
+    const {n,hashes,parity}=parse(record), {size,sha256}=record;
+    check(Array.isArray(copies) && copies.length>=1 && copies.length<=2 &&
+      copies.every(f=>f instanceof Blob && f.size<=size),"copies");
+    const [first,second]=copies;
+    const raw=new Uint8Array(size);
+    const source=new Uint8Array(n);
+    async function matches(i,bytes){
+      const digest=await sha(bytes);
+      return digest.every((v,j)=>hashes[32*i+j]===v);
+    }
+    const all=ids(n);
+    // First reuse complete verified blocks. The last digest uses the true length.
+    for(let k=0;k<n;k+=BATCH){
+      const stop=Math.min(k+BATCH,n),end=Math.min(stop*BLOCK,size);
+      if(k*BLOCK<first.size)raw.set(new Uint8Array(await first.slice(k*BLOCK,end).arrayBuffer()),k*BLOCK);
+      await Promise.all(all.slice(k,stop).map(async i=>{
+        const part=piece(raw,i), begin=i*BLOCK, finish=begin+part.length;
+        if(finish<=first.size && await matches(i,part))source[i]=1;
+        else if(second && finish<=second.size){
+          const bytes=new Uint8Array(await second.slice(begin,finish).arrayBuffer());
+          if(bytes.length===part.length && await matches(i,bytes)){
+            part.set(bytes);source[i]=2;
+          }
+        }
+        if(source[i])xor(piece(parity,i%LANES),part);
+      }));
+      if(progress)progress(stop,n);
+    }
+    const bad=all.filter(i=>!source[i]), lanes=ids(LANES).map(()=>[]);
+    for(const i of bad)lanes[i%LANES].push(i);
+    // A clean suffix loss of six blocks can touch seven blocks. In the
+    // colliding lane, bytes beyond the short final block are already solved.
+    // Try an intact prefix of the earlier block for the overlap. Accept this
+    // pair only after BOTH digests match, with no mutations on failure.
+    async function joinTail(lane,group){
+      const [i,j]=lane;
+      if(lane.length!==2 || j!==n-1)return null;
+      const last=piece(raw,j), start=i*BLOCK, overlap=last.length;
+      if(overlap===BLOCK)return null;
+      const residual=piece(parity,group);
+      for(const [k,copy] of copies.entries()){
+        if(copy.size<start+overlap || copy.size>=start+BLOCK)continue;
+        const prefix=new Uint8Array(await copy.slice(start,start+overlap).arrayBuffer());
+        if(prefix.length!==overlap)continue;
+        const full=residual.slice(), tail=residual.slice(0,overlap);
+        full.set(prefix);xor(tail,prefix);
+        if(await matches(i,full) && await matches(j,tail)){
+          piece(raw,i).set(full);last.set(tail);
+          return {group,overlap,copy:k};
+        }
+      }
+      return null;
+    }
+    const fixed=[],remaining=[],needed=[];
+    let joined=null;
+    for(const [group,lane] of lanes.entries()){
+      if(lane.length>1){
+        const pair=await joinTail(lane,group);
+        if(pair){
+          joined=pair;fixed.push(...lane);
+          continue;
+        }
+        remaining.push(...lane);
+        // The earliest block has maximal length. Leave it for parity, request
+        // the rest (including a possible short tail). No guesses or writes.
+        needed.push(...lane.slice(1));
+      }else if(lane.length===1){
+        const i=lane[0], dst=piece(raw,i), data=piece(parity,i%LANES);
+        check(data.subarray(dst.length).every(x=>x===0));
+        dst.set(data.subarray(0,dst.length));
+        check(await matches(i,dst));
+        source[i]=3;fixed.push(i);
+      }else check(piece(parity,group).every(x=>x===0));
+    }
+    for(const list of [fixed,remaining,needed])list.sort((a,b)=>a-b);
+    const neededBytes=needed.reduce((a,i)=>a+piece(raw,i).length,0);
+    const borrowed=all.filter(i=>source[i]===2);
+    let output=null;
+    if(!remaining.length){
+      check(await sum(raw)===sha256);
+      output=new Blob([raw],{type:"application/octet-stream"});
+    }
+    return {output,bad,fixed,remaining,borrowed,needed,neededBytes,lanes,joined};
+  }
+  return Object.freeze({BLOCK,LANES,MIN,MAX,pack,recover,sum,parse});
+})();
+
+"use strict";
+const r=globalThis.LanRescue, $=id=>document.getElementById(id);
+const query=new URLSearchParams(location.search);
+let zh=query.has("zh")||(!query.has("en") && navigator.language.startsWith("zh"));
+const t=(en,cn)=>zh?cn:en;
+const labels=Array.from(document.querySelectorAll("[data-zh]"),el=>[el,el.textContent]);
+const num=n=>n.toLocaleString("en-US");
+const bytes=n=>num(n)+t(" bytes"," 字节");
+const show=(id,on)=>{$(id).hidden=!on;};
+const txt=(id,str)=>{$(id).textContent=str;};
+const pressed=(id,b)=>$(id).setAttribute("aria-pressed",String(b));
+function translate(){
+  document.documentElement.lang=t("en","zh-CN");
+  for(const [el,en] of labels)el.textContent=t(en,el.dataset.zh);
+  txt("lang",t("简体中文","English"));
+  render();
+}
+$("lang").onclick=()=>{zh=!zh;translate();};
+function save(blob,name){
+  const link=document.createElement("a");
+  const url=URL.createObjectURL(blob);
+  link.href=url;link.download=name;
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function busy(value){
+  for(const element of document.querySelectorAll("input,button"))element.disabled=value;
+}
+function explain(code){
+  const errors={
+    crypto:["Use HTTPS or a saved page with Web Crypto support.","请使用 HTTPS 或支持 Web Crypto 的离线浏览器。"],
+    record:["Recovery data failed validation. Get the correct page again.","恢复数据未通过校验，请重新获取对应的修复页。"],
+    copies:["Check both file sizes. Neither can exceed the original.","请检查副本，任一副本都不能比原件更大。"],
+    size:["Choose a complete file between 1 MiB and 256 MiB.","请选择 1 MiB 至 256 MiB 的完整文件。"],
+    expected:["The supplied SHA-256 does not match this page. Check the release version.","输入的 SHA-256 与本页不符，请核对发布版本。"],
+    read:["Check the file selection, permissions and free memory.","请检查所选文件、读取权限和可用内存。"]
+  };
+  return t(...(Object.hasOwn(errors,code)?errors[code]:errors.read));
+}
+
+const releaseName=id=>({"39e4ffc18929ae7ae9b02a0e8e11b8f65c550ba74f69b07ab07d5b0e1af5ad23":"LanMend-windows-amd64.zip","cad645d4f79a302b03f2fef5d9251c69d9e1a81b03dc0da021b3bde3678bca3e":"LanMend-macos-arm64.tar.gz","80d738bca8ccf4f5ca2555ea7b60f9aff557936473b1d0a634523a2d1f55dd94":"LanMend-linux-amd64.tar.gz"})[id];
+let record,error="",result,disk=null;
+try{
+  record=JSON.parse($("record").content.textContent);
+  r.parse(record);
+}catch{record=null;error="record";}
+const fileName=releaseName(record?.sha256);
+function render(){
+  document.title=t("LanMend · Offline recovery","LanMend · 离线修复");
+  txt("name",fileName || t("Recover your file","恢复文件"));
+  txt("status",error?explain(error):"");
+  $("status").classList.toggle("notice",!!error);
+  if(!record){$("check").disabled=true;return;}
+  txt("length",bytes(record.size));
+  txt("hash","SHA-256 · "+record.sha256);
+  show("clear",!!$("b").files.length);
+  show("result",!!result);
+  if(!result)return;
+  const {output,fixed,remaining,borrowed,needed,neededBytes,lanes,joined}=result;
+  txt("outcome",output?t("Whole file verified","整份文件校验通过"):t("More data needed","还需要更多数据"));
+  txt("summary",t("From B · ","副本 B 提供 ")+num(borrowed.length)+
+    t(" blocks. Restored · "," 块。校验数据恢复 ")+fixed.length+t(". Still missing · "," 块。仍缺 ")+num(remaining.length)+t(" blocks."," 块。")+
+    (joined?t(" Two blocks shared a group. Reused "," 同组有两块受损，利用副本 ")+(joined.copy?"B":"A")+
+      t("’s surviving "," 残留的 ")+bytes(joined.overlap)+t(" to restore both."," 同时恢复两块。"):""));
+  $("buckets").replaceChildren(...lanes.map((list,i)=>{
+    const el=document.createElement("div");
+    el.className=list.length>1?"bad":list.length?"fixed":"good";
+    if(joined?.group===i)el.className="fixed";
+    const label=document.createElement("small"),value=document.createElement("strong");
+    label.textContent=t("Group ","第 ")+(i+1)+t(""," 组");
+    value.textContent=joined?.group===i?t("Pair repaired","已修复两块"):list.length>1?num(list.length)+t(" gaps"," 块缺失"):
+      list.length?t("Repaired","已修复"):t("Intact","完好");
+    el.append(label,value);return el;
+  }));
+  txt("missing",output?($("expected").value.trim()?t("Matches the digest you entered.","与输入的校验值相符。"):t("Check the publisher’s digest before use.","使用前请另行核对发布者的校验值。")):
+    t("One sufficient set of intact blocks (numbered from 0) · ","若补齐以下完整块即可继续（编号从 0 开始）· ")+
+    needed.slice(0,16).join(", ")+(needed.length>16?" …":"")+t(". Total for all ","。所需 ")+
+    num(needed.length)+t(" blocks · "," 块合计 ")+bytes(neededBytes)+t(". Try another copy.","。请尝试添加另一份副本。"));
+  show("ready",!!output);
+  txt("disk",disk===null?"":disk?t("Saved copy verified.","磁盘副本校验通过。"):t("Different file. Keep your inputs.","文件不符，请保留原副本。"));
+}
+function reset(){
+  error="";result=null;disk=null;
+  $("saved").value="";
+  render();
+}
+for(const id of ["a","b","expected"])$(id).oninput=$(id).onchange=reset;
+$("clear").onclick=()=>{$("b").value="";reset();};
+$("check").onclick=async()=>{
+  reset();busy(true);
+  try{
+    const expected=$("expected").value.trim().toLowerCase();
+    if(expected && expected!==record.sha256)throw Error("expected");
+    const a=$("a").files[0],b=$("b").files[0];
+    if(!a)throw Error("read");
+    result=await r.recover(record,b?[a,b]:[a],(i,n)=>txt("status",t("Checking ","正在核对 ")+i+" / "+n));
+  }catch(e){error=e.message||"read";}
+  finally{busy(false);render();}
+  if(result)$("result").scrollIntoView({block:"nearest"});
+};
+$("save").onclick=()=>{
+  if(result?.output)save(result.output,fileName || "recovered-"+record.sha256.slice(0,12)+".bin");
+};
+$("saved").onchange=async()=>{
+  busy(true);disk=null;error="";
+  try{
+    const f=$("saved").files[0];
+    if(f)disk=f.size===record.size && (await r.sum(await f.arrayBuffer()))===record.sha256;
+  }catch{error="read";}
+  finally{busy(false);render();}
+};
+translate();
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<section class="intro">
+ <div class="label" data-zh="离线修复页 · 文件留在本机">Offline recovery · local files only</div>
+ <h1 id="name"></h1>
+ <p class="lead" data-zh="选择下载中断或内容受损的副本。可再选一份，先把完好的块拼起来，再用本页的恢复数据补缺。">Choose an incomplete or damaged copy. A second copy can supply intact blocks before this page uses its recovery data.</p>
+</section>
+<section class="card">
+ <div class="bar"><h2 data-zh="核对原件信息">Check the target</h2><span id="length" class="tag"></span></div>
+ <p class="mono" id="hash"></p>
+ <p class="fine" data-zh="仅从可信来源取得修复页。请另行核对发布者给出的完整 SHA-256。页面内的校验值只能验证文件与本页是否匹配。">Use a trusted recovery page. Check the full SHA-256 separately with the publisher. A digest stored on this page only checks agreement with this page.</p>
+ <label><span data-zh="发布者的 SHA-256 · 可选，64 位十六进制">Publisher’s SHA-256 · optional, 64 hex characters</span>
+ <input id="expected" type="text" autocomplete="off" spellcheck="false" autocapitalize="off"></label>
+ <div class="split">
+  <label><span data-zh="副本 A · 必选">Copy A · required</span><input id="a" type="file"></label>
+  <label><span data-zh="副本 B · 可选">Copy B · optional</span><input id="b" type="file"></label>
+ </div>
+ <div class="actions"><button id="check" class="main" data-zh="检查并尝试恢复">Check and recover</button><button id="clear" hidden data-zh="移除副本 B">Remove copy B</button></div>
+ <p class="progress" id="status" role="status"></p>
+</section>
+<section class="card" id="result" hidden>
+ <h2 id="outcome"></h2>
+ <p id="summary"></p>
+ <div id="buckets"></div>
+ <p class="fine" id="missing"></p>
+ <div id="ready" hidden>
+  <button class="main" id="save" data-zh="另存已校验文件">Save verified copy</button>
+  <p class="fine" data-zh="请另存为新文件，保留输入副本。普通文件保存为 .bin，可自行恢复扩展名。">Keep your inputs. Use a new filename. Generic outputs use .bin, so you may need to restore the extension.</p>
+  <label><span data-zh="再选回保存的文件，复核磁盘内容">Optional · reselect the saved file for a disk check</span><input id="saved" type="file"></label>
+  <p id="disk" role="status"></p>
+ </div>
+</section>
+<section class="card">
+ <h3 data-zh="为什么有时还缺块？">Why can gaps remain?</h3>
+ <p class="fine" data-zh="每块 16 KiB，按编号循环分到六组。每组可补一个完整块。如果仅从末尾截短，最多可补回 96 KiB，跨七块时也能利用残留的开头。遇到同组冲突可再加一份副本。副本须从文件开头算起。">Each 16 KiB block goes into one of six repeating groups. Each group can restore one full block. For a clean cut at the end, the surviving prefix lets us recover up to 96 KiB even across seven blocks. Try a second copy for conflicts. Copies must start at offset zero.</p>
+</section>
+<template id="record">__LANMEND_RECORD__</template>

@@ -1,0 +1,57 @@
+name: Recovery pages
+on:
+  push:
+    paths: ['rescue/**', 'checks/rescue-*', 'checks/test_rescue_pack.py', '.github/actions/recovery/**', '.github/workflows/recovery.yml']
+  pull_request:
+    paths: ['rescue/**', 'checks/rescue-*', 'checks/test_rescue_pack.py', '.github/actions/recovery/**', '.github/workflows/recovery.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: python -B rescue/build.py --check
+      - run: python -B checks/test_rescue_pack.py
+      - run: node checks/rescue-core.cjs
+      - name: Prepare sample with a space in its name
+        run: python -c "from pathlib import Path; Path('sample file.bin').write_bytes(bytes(range(256))*4096)"
+      - uses: ./.github/actions/recovery
+        with:
+          file: sample file.bin
+          output: sample page.html
+          sha256: fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83
+      - uses: ./.github/actions/recovery
+        with:
+          file: sample file.bin
+          output: unchecked.html
+      - name: Verify byte-for-byte reproducibility
+        run: |
+          python -B rescue/pack.py "sample file.bin" manual.html
+          cmp manual.html "sample page.html"
+          cmp manual.html unchecked.html
+      - run: npm install --ignore-scripts --no-save --no-package-lock playwright-core@1.66.1
+      - run: npx --no-install playwright-core install --with-deps chromium
+      - run: node checks/rescue-browser.cjs
+      - run: node checks/rescue-limit.cjs
+      - name: Rebuild from the three published archives and verify offline
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          mkdir release
+          for name in LanMend-windows-amd64.zip LanMend-macos-arm64.tar.gz LanMend-linux-amd64.tar.gz SHA256SUMS.txt; do
+            curl --fail --silent --show-error --location --retry 2 "https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.6/$name" -o "release/$name"
+          done
+          python -B rescue/build.py --check --archives release
+          node checks/rescue-browser.cjs --archives release

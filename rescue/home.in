@@ -1,0 +1,75 @@
+<section class="intro">
+ <div class="label" data-zh="文件修复 · 断网也能用">File recovery · works offline</div>
+ <h1 data-zh="坏了六块能修，坏了两块却不行？">Six gaps can be easier to fix than two.</h1>
+ <p class="lead" data-zh="修复页把文件块轮流分到六组，每组能补一块。点选下方的块，看看损坏位置怎样影响恢复结果。">A recovery page can rebuild one block in each of six groups. Toggle blocks below and see why placement matters.</p>
+ <div class="actions"><a class="button" href="#make" data-zh="为自己的文件制作修复页 ↓">Make a recovery page ↓</a><a href="#beta" data-zh="修复 LanMend 下载包">Repair a LanMend download</a></div>
+</section>
+<section class="lab">
+ <div class="choices">
+  <button id="six" data-zh="连续坏六块">Six in a row</button>
+  <button id="two" data-zh="同组坏两块">Two in one group</button>
+  <button id="pair" data-zh="加入第二份副本">Add a second copy</button>
+  <button id="reset" data-zh="清空">Clear</button>
+ </div>
+ <div class="panels">
+  <div class="board">
+   <div class="bar"><b data-zh="副本 A · 选中即损坏">Copy A · select to damage</b><span data-zh="每块 16 KiB">16 KiB each</span></div>
+   <div id="cols"></div>
+   <div id="cells"></div>
+   <div class="key"><span class="fromA" data-zh="完好">Intact</span><span class="fromB" data-zh="取自 B">From B</span><span class="repaired" data-zh="已补回">Rebuilt</span><span class="lost" data-zh="仍缺失">Missing</span></div>
+   <p id="hint"></p>
+  </div>
+  <div id="receipt" aria-live="polite">
+   <div class="tag" data-zh="本机生成的 1 MiB 样本">1 MiB local sample</div>
+   <h2 id="outcome"></h2>
+   <div class="counts">
+    <span><b id="bad"></b><small data-zh="A 损坏">Bad in A</small></span>
+    <span><b id="borrowed"></b><small data-zh="取自 B">From B</small></span>
+    <span><b id="fixed"></b><small data-zh="已补回">Rebuilt</small></span>
+    <span><b id="remain"></b><small data-zh="仍缺失">Missing</small></span>
+   </div>
+   <p id="detail"></p><button class="main" id="save" hidden data-zh="保存校验通过的样本">Save verified sample</button>
+  </div>
+ </div>
+ <p id="labStatus" role="status"></p>
+</section>
+<p class="fine" data-zh="样本只展示前 18 块。每次点击都会改动内存中的副本，实际重算并核对整份文件。副本 B 固定损坏第 6 号块。">Showing 18 of 64 blocks. Each click changes an in-memory copy and reruns recovery. Copy B has a damaged block 6.</p>
+<section class="card" id="tail">
+ <div class="tag" data-zh="断点实验 · 原件 1 MiB + 2,199 字节">Tail experiment · 1 MiB + 2,199 bytes</div>
+ <h2 data-zh="只差一个字节，会怎样？">What changes with one more byte?</h2>
+ <p data-zh="这个样本和 Windows 发行包的末块一样长。删掉末尾 96 KiB 会碰到七个块，首尾两个残块同组。试试改变截断位置。">This sample ends with the same short block length as the Windows release. Cutting 96 KiB touches seven blocks. The first and last affected blocks share a group. Try both cuts.</p>
+ <div class="actions">
+  <button id="cut" data-zh="截掉 98,304 字节">Cut 98,304 bytes</button>
+  <button id="extra" data-zh="截掉 98,305 字节">Cut 98,305 bytes</button>
+ </div>
+ <div id="tailResult" hidden aria-live="polite">
+  <div class="readout">
+   <span id="prefix"></span><span id="tailCount"></span>
+  </div>
+  <h3 id="tailStatus"></h3><p id="reason" class="fine"></p>
+  <button id="saveTail" class="main" hidden data-zh="保存恢复样本">Save recovered sample</button>
+ </div>
+</section>
+<section class="card" id="beta">
+ <div class="tag">LanMend · Beta 6</div>
+ <h2 data-zh="修复已经下载的压缩包">Fix an interrupted download</h2>
+ <p data-zh="选择与已下载文件完全对应的平台。打开或保存下方的修复页，载入受损压缩包。每份页面含对应版本的恢复数据。">Choose the exact archive you downloaded. Open or save its recovery page, then select your damaged archive. Each page carries the data for one build.</p>
+ <div id="kits">KITS_HERE</div>
+ <p class="fine"><a href="https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.6" data-zh="原始文件与发布校验值 ↗">Original files and checksums ↗</a> · <a href="https://github.com/zaki-zzz/LanMend/blob/main/checks/RESCUE.md" data-zh="测试方法和限制 ↗">Tests and limits ↗</a></p>
+</section>
+<section class="card" id="make">
+ <div class="tag" data-zh="发布前准备 · 1 至 256 MiB">Before sharing · 1 to 256 MiB</div>
+ <h2 data-zh="趁文件完好，制作一张修复页">Make a recovery page while the file is intact</h2>
+ <p data-zh="选择完好原件。保存生成的 HTML，和原件分开保管。以后打开它，选择受损副本即可检查，修复时无需连接原件方。">Choose an intact file and store the resulting HTML separately. Later, open it and select a damaged copy. The original holder can be offline.</p>
+ <p class="notice fine" data-zh="修复页含可还原原文的数据，需像原件一样保密。文件只在本机处理。只打开可信来源的 HTML，并通过独立渠道核对原文件的 SHA-256。">Recovery data can reveal original content. Protect the page like the file. Processing stays local. Open HTML only from trusted sources and verify the original SHA-256 independently.</p>
+ <label><span data-zh="选择完好原件">Choose intact file</span><input type="file" id="original"></label>
+ <div class="actions"><button class="main" id="build" data-zh="生成修复页">Build page</button><button id="download" hidden data-zh="保存独立 HTML ↓">Save standalone HTML ↓</button></div>
+ <p id="status" role="status" class="progress"></p>
+ <div id="signature" class="mono"></div>
+</section>
+<section class="card">
+ <h3 data-zh="文件已经损坏，也没有预先制作的修复页？">Already damaged without a recovery page?</h3>
+ <p class="fine" data-zh="如果仍有人保留完好原件，可以请对方现在生成修复页，或用差异补片。只有受损文件时，无法凭空生成丢失的数据。">If someone has the intact file, they can make a page now or use a difference patch. A damaged copy alone cannot recreate missing information.</p>
+ <a id="other" href="../repair/?en&amp;spots" data-zh="试用双副本差异补片 →">Try a two-copy patch →</a>
+</section>
+<template id="template">VIEWER_B64</template>

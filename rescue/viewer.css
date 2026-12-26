@@ -1,0 +1,11 @@
+#name{font-size:clamp(26px,4vw,43px);overflow-wrap:anywhere;letter-spacing:-.04em}
+#buckets{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+#buckets div{padding:12px;border-radius:9px}
+#buckets small,#buckets strong{display:block}
+#buckets .fixed{background:var(--lime)}
+#buckets .bad{background:#ffdbc6;color:#8b3217}
+#buckets .good{background:#e3eee9}
+#hash{color:var(--green)}
+.progress:empty{display:none}
+@media(max-width:800px){#buckets{grid-template-columns:repeat(3,1fr)}#buckets div{font-size:14px;padding:8px}}
+@media(max-width:390px){#buckets{grid-template-columns:repeat(2,1fr)}}
