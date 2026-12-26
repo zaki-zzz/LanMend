@@ -81,6 +81,32 @@ globalThis.LanRescue=(()=>{
       }));
       if(progress)progress(stop,n);
     }
+    // A deletion moves all intact following bytes left by the size deficit.
+    // Try that position independently for each copy. Never overwrite a verified
+    // block, and never count either source twice in the parity residual.
+    const shifted=[];
+    for(const [k,copy] of copies.entries()){
+      const gap=size-copy.size;
+      if(!gap)continue;
+      for(let start=0;start<n;start+=BATCH){
+        const todo=all.slice(start,start+BATCH).filter(i=>!source[i] && i*BLOCK>=gap);
+        if(!todo.length)continue;
+        if(progress)progress(start,n,"align");
+        const lo=todo[0]*BLOCK, hi=Math.min((todo.at(-1)+1)*BLOCK,size);
+        const buf=new Uint8Array(await copy.slice(lo-gap,hi-gap).arrayBuffer());
+        check(buf.length===hi-lo,"read");
+        await Promise.all(todo.map(async i=>{
+          const dst=piece(raw,i), at=i*BLOCK-lo, bytes=buf.subarray(at,at+dst.length);
+          if(await matches(i,bytes)){
+            dst.set(bytes);source[i]=k+1;
+            xor(piece(parity,i%LANES),dst);
+            shifted.push(i);
+          }
+        }));
+      }
+    }
+    shifted.sort((a,b)=>a-b);
+    const shiftedBytes=shifted.reduce((s,i)=>s+piece(raw,i).length,0);
     const bad=all.filter(i=>!source[i]), lanes=ids(LANES).map(()=>[]);
     for(const i of bad)lanes[i%LANES].push(i);
     // A clean suffix loss of six blocks can touch seven blocks. In the
@@ -106,11 +132,52 @@ globalThis.LanRescue=(()=>{
       }
       return null;
     }
+    // For one burst of at most six blocks, only the outer two of seven
+    // touched blocks can collide. Their verified neighbors leave X xor Y.
+    // The surviving prefix of X comes from the start-aligned copy. From
+    // the seam onward, Y comes from the end-aligned copy (zero-padded).
+    // Splice those two reconstructions of X. Both blocks must verify.
+    async function joinGap(lane,group){
+      const [i,j]=lane, width=BLOCK*LANES;
+      if(lane.length!==2 || j-i!==LANES || bad[0]!==i || bad.at(-1)!==j)return null;
+      const start=i*BLOCK, overlap=piece(raw,j).length, residual=piece(parity,group);
+      for(const [k,copy] of copies.entries()){
+        const slack=width-(size-copy.size);
+        if(slack<0 || slack>=overlap)continue;
+        const span=overlap+slack;
+        const sample=new Uint8Array(await copy.slice(start,start+span).arrayBuffer());
+        check(sample.length===span,"read");
+        const left=residual.slice();
+        xor(left,sample.subarray(slack));
+        // A burst reaches Y only if its start offset in X exceeds slack.
+        // The bytes beyond a short Y are already solved. Web Crypto calls
+        // are bounded to a batch, even at the 16,384 possible seams limit.
+        left.set(sample.subarray(0,slack));
+        for(let lo=slack;lo<overlap;lo+=BATCH){
+          if(progress)progress(lo-slack,overlap-slack,"seam");
+          const attempts=[];
+          for(let at=lo;at<Math.min(lo+BATCH,overlap);at++){
+            if(left[at]===sample[at] && at!==slack)continue;
+            left[at]=sample[at];
+            const block=left.slice();
+            attempts.push(matches(i,block).then(ok=>ok?block:null));
+          }
+          const x=(await Promise.all(attempts)).find(Boolean);
+          if(!x)continue;
+          const y=residual.slice(0,overlap);
+          xor(y,x.subarray(0,overlap));
+          if(!await matches(j,y))return null;
+          piece(raw,i).set(x);piece(raw,j).set(y);
+          return {group,overlap,copy:k,interior:true};
+        }
+      }
+      return null;
+    }
     const fixed=[],remaining=[],needed=[];
     let joined=null;
     for(const [group,lane] of lanes.entries()){
       if(lane.length>1){
-        const pair=await joinTail(lane,group);
+        const pair=await joinTail(lane,group) || await joinGap(lane,group);
         if(pair){
           joined=pair;fixed.push(...lane);
           continue;
@@ -135,7 +202,7 @@ globalThis.LanRescue=(()=>{
       check(await sum(raw)===sha256);
       output=new Blob([raw],{type:"application/octet-stream"});
     }
-    return {output,bad,fixed,remaining,borrowed,needed,neededBytes,lanes,joined};
+    return {output,bad,fixed,remaining,borrowed,needed,neededBytes,lanes,joined,shifted,shiftedBytes};
   }
   return Object.freeze({BLOCK,LANES,MIN,MAX,pack,recover,sum,parse});
 })();

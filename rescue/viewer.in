@@ -19,6 +19,7 @@
 <section class="card" id="result" hidden>
  <h2 id="outcome"></h2>
  <p id="summary"></p>
+ <p id="aligned" class="fine"></p>
  <div id="buckets"></div>
  <p class="fine" id="missing"></p>
  <div id="ready" hidden>
@@ -30,6 +31,6 @@
 </section>
 <section class="card">
  <h3 data-zh="为什么有时还缺块？">Why can gaps remain?</h3>
- <p class="fine" data-zh="每块 16 KiB，按编号循环分到六组。每组可补一个完整块。如果仅从末尾截短，最多可补回 96 KiB，跨七块时也能利用残留的开头。遇到同组冲突可再加一份副本。副本须从文件开头算起。">Each 16 KiB block goes into one of six repeating groups. Each group can restore one full block. For a clean cut at the end, the surviving prefix lets us recover up to 96 KiB even across seven blocks. Try a second copy for conflicts. Copies must start at offset zero.</p>
+ <p class="fine" data-zh="单处连续丢失最多 96 KiB 时，开头、中间或末尾都可以修复。页面会对齐剩余部分，按六个组恢复缺块。多处损坏或文件变长时可能需要其他数据。">One continuous deletion of up to 96 KiB can be at the start, middle or end. This page realigns the surviving bytes and rebuilds gaps in six groups. Multiple cuts or extra bytes may require other data.</p>
 </section>
 <template id="record">__LANMEND_RECORD__</template>

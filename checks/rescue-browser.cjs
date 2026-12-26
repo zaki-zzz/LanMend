@@ -52,6 +52,19 @@ async function verifyKit(p,kit,raw){
   await p.goto(pageURL(kit)+"?en");
   const hash=sha(raw);
   assert.equal(await p.textContent("#hash"),"SHA-256 · "+hash);
+  // Remove bytes, so all following bytes move left. No offset is passed to the viewer.
+  const at=17*B+2199;
+  const cut=n=>Buffer.concat([raw.subarray(0,at),raw.subarray(at+n)]);
+  await pick(p,"a",copy("middle-gap.bin",cut(6*B)));
+  await restored(p,raw);
+  assert.match(await p.innerText("#aligned"),/realigning from the end/);
+  assert.match(await p.innerText("#summary"),/Rejoined two partial blocks/);
+  const shift=await p.innerText("#aligned");
+  await pick(p,"a",copy("middle-too-far.bin",cut(6*B+1)));
+  await exercise(p);
+  assert.ok(await p.isHidden("#save"));
+  assert.equal(await p.locator("#buckets .bad").count(),1);
+  console.log(JSON.stringify({size:raw.length,at,gap:6*B,shift,sha256:hash,extraByteRejected:true}));
   await pick(p,"a",copy("truncated.bin",raw.subarray(0,-81921)));
   await p.fill("#expected","0".repeat(64));
   await exercise(p);

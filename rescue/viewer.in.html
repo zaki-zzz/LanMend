@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ue15CUe9x4bUuUsb/dedUaGeUoP8GewyvtUcDW/IyK0='; style-src 'sha256-AEGgF7Wp1j0Rm/EPXoGN1NQPBQGoQWO312vaNlrrZI8='; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mvSbyrAc/dnMIl32vbQJLaYguJxIEJuY9v8pkLDmoBk='; style-src 'sha256-AEGgF7Wp1j0Rm/EPXoGN1NQPBQGoQWO312vaNlrrZI8='; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>LanMend · Recovery pages</title>
 <meta name="description" content="Repair a damaged download offline. One HTML file carries the recovery data. 下载损坏时，打开随包保存的修复页离线复原。">
 <style>*{box-sizing:border-box}
@@ -100,6 +100,7 @@ button,.button{padding:10px 12px}.card{border-radius:15px}
 <section class="card" id="result" hidden>
  <h2 id="outcome"></h2>
  <p id="summary"></p>
+ <p id="aligned" class="fine"></p>
  <div id="buckets"></div>
  <p class="fine" id="missing"></p>
  <div id="ready" hidden>
@@ -111,7 +112,7 @@ button,.button{padding:10px 12px}.card{border-radius:15px}
 </section>
 <section class="card">
  <h3 data-zh="为什么有时还缺块？">Why can gaps remain?</h3>
- <p class="fine" data-zh="每块 16 KiB，按编号循环分到六组。每组可补一个完整块。如果仅从末尾截短，最多可补回 96 KiB，跨七块时也能利用残留的开头。遇到同组冲突可再加一份副本。副本须从文件开头算起。">Each 16 KiB block goes into one of six repeating groups. Each group can restore one full block. For a clean cut at the end, the surviving prefix lets us recover up to 96 KiB even across seven blocks. Try a second copy for conflicts. Copies must start at offset zero.</p>
+ <p class="fine" data-zh="单处连续丢失最多 96 KiB 时，开头、中间或末尾都可以修复。页面会对齐剩余部分，按六个组恢复缺块。多处损坏或文件变长时可能需要其他数据。">One continuous deletion of up to 96 KiB can be at the start, middle or end. This page realigns the surviving bytes and rebuilds gaps in six groups. Multiple cuts or extra bytes may require other data.</p>
 </section>
 <template id="record">__LANMEND_RECORD__</template>
 
@@ -201,6 +202,32 @@ globalThis.LanRescue=(()=>{
       }));
       if(progress)progress(stop,n);
     }
+    // A deletion moves all intact following bytes left by the size deficit.
+    // Try that position independently for each copy. Never overwrite a verified
+    // block, and never count either source twice in the parity residual.
+    const shifted=[];
+    for(const [k,copy] of copies.entries()){
+      const gap=size-copy.size;
+      if(!gap)continue;
+      for(let start=0;start<n;start+=BATCH){
+        const todo=all.slice(start,start+BATCH).filter(i=>!source[i] && i*BLOCK>=gap);
+        if(!todo.length)continue;
+        if(progress)progress(start,n,"align");
+        const lo=todo[0]*BLOCK, hi=Math.min((todo.at(-1)+1)*BLOCK,size);
+        const buf=new Uint8Array(await copy.slice(lo-gap,hi-gap).arrayBuffer());
+        check(buf.length===hi-lo,"read");
+        await Promise.all(todo.map(async i=>{
+          const dst=piece(raw,i), at=i*BLOCK-lo, bytes=buf.subarray(at,at+dst.length);
+          if(await matches(i,bytes)){
+            dst.set(bytes);source[i]=k+1;
+            xor(piece(parity,i%LANES),dst);
+            shifted.push(i);
+          }
+        }));
+      }
+    }
+    shifted.sort((a,b)=>a-b);
+    const shiftedBytes=shifted.reduce((s,i)=>s+piece(raw,i).length,0);
     const bad=all.filter(i=>!source[i]), lanes=ids(LANES).map(()=>[]);
     for(const i of bad)lanes[i%LANES].push(i);
     // A clean suffix loss of six blocks can touch seven blocks. In the
@@ -226,11 +253,52 @@ globalThis.LanRescue=(()=>{
       }
       return null;
     }
+    // For one burst of at most six blocks, only the outer two of seven
+    // touched blocks can collide. Their verified neighbors leave X xor Y.
+    // The surviving prefix of X comes from the start-aligned copy. From
+    // the seam onward, Y comes from the end-aligned copy (zero-padded).
+    // Splice those two reconstructions of X. Both blocks must verify.
+    async function joinGap(lane,group){
+      const [i,j]=lane, width=BLOCK*LANES;
+      if(lane.length!==2 || j-i!==LANES || bad[0]!==i || bad.at(-1)!==j)return null;
+      const start=i*BLOCK, overlap=piece(raw,j).length, residual=piece(parity,group);
+      for(const [k,copy] of copies.entries()){
+        const slack=width-(size-copy.size);
+        if(slack<0 || slack>=overlap)continue;
+        const span=overlap+slack;
+        const sample=new Uint8Array(await copy.slice(start,start+span).arrayBuffer());
+        check(sample.length===span,"read");
+        const left=residual.slice();
+        xor(left,sample.subarray(slack));
+        // A burst reaches Y only if its start offset in X exceeds slack.
+        // The bytes beyond a short Y are already solved. Web Crypto calls
+        // are bounded to a batch, even at the 16,384 possible seams limit.
+        left.set(sample.subarray(0,slack));
+        for(let lo=slack;lo<overlap;lo+=BATCH){
+          if(progress)progress(lo-slack,overlap-slack,"seam");
+          const attempts=[];
+          for(let at=lo;at<Math.min(lo+BATCH,overlap);at++){
+            if(left[at]===sample[at] && at!==slack)continue;
+            left[at]=sample[at];
+            const block=left.slice();
+            attempts.push(matches(i,block).then(ok=>ok?block:null));
+          }
+          const x=(await Promise.all(attempts)).find(Boolean);
+          if(!x)continue;
+          const y=residual.slice(0,overlap);
+          xor(y,x.subarray(0,overlap));
+          if(!await matches(j,y))return null;
+          piece(raw,i).set(x);piece(raw,j).set(y);
+          return {group,overlap,copy:k,interior:true};
+        }
+      }
+      return null;
+    }
     const fixed=[],remaining=[],needed=[];
     let joined=null;
     for(const [group,lane] of lanes.entries()){
       if(lane.length>1){
-        const pair=await joinTail(lane,group);
+        const pair=await joinTail(lane,group) || await joinGap(lane,group);
         if(pair){
           joined=pair;fixed.push(...lane);
           continue;
@@ -255,7 +323,7 @@ globalThis.LanRescue=(()=>{
       check(await sum(raw)===sha256);
       output=new Blob([raw],{type:"application/octet-stream"});
     }
-    return {output,bad,fixed,remaining,borrowed,needed,neededBytes,lanes,joined};
+    return {output,bad,fixed,remaining,borrowed,needed,neededBytes,lanes,joined,shifted,shiftedBytes};
   }
   return Object.freeze({BLOCK,LANES,MIN,MAX,pack,recover,sum,parse});
 })();
@@ -322,8 +390,10 @@ function render(){
   txt("outcome",output?t("Whole file verified","整份文件校验通过"):t("More data needed","还需要更多数据"));
   txt("summary",t("From B · ","副本 B 提供 ")+num(borrowed.length)+
     t(" blocks. Restored · "," 块。校验数据恢复 ")+fixed.length+t(". Still missing · "," 块。仍缺 ")+num(remaining.length)+t(" blocks."," 块。")+
-    (joined?t(" Two blocks shared a group. Reused "," 同组有两块受损，利用副本 ")+(joined.copy?"B":"A")+
+    (joined?.interior?t(" Rejoined two partial blocks in one group."," 已接回同组的两个残块。"):joined?t(" Two blocks shared a group. Reused "," 同组有两块受损，利用副本 ")+(joined.copy?"B":"A")+
       t("’s surviving "," 残留的 ")+bytes(joined.overlap)+t(" to restore both."," 同时恢复两块。"):""));
+  txt("aligned",result.shiftedBytes?t("Verified after realigning from the end · ","从末尾重新对齐后核验通过 ")+bytes(result.shiftedBytes)+
+    t(" across ","，共 ")+num(result.shifted.length)+t(" blocks."," 块。"):"");
   $("buckets").replaceChildren(...lanes.map((list,i)=>{
     const el=document.createElement("div");
     el.className=list.length>1?"bad":list.length?"fixed":"good";
@@ -355,7 +425,8 @@ $("check").onclick=async()=>{
     if(expected && expected!==record.sha256)throw Error("expected");
     const a=$("a").files[0],b=$("b").files[0];
     if(!a)throw Error("read");
-    result=await r.recover(record,b?[a,b]:[a],(i,n)=>txt("status",t("Checking ","正在核对 ")+i+" / "+n));
+    result=await r.recover(record,b?[a,b]:[a],(i,n,phase)=>txt("status",
+      (phase==="align"?t("Realigning ","重新对齐 "):phase==="seam"?t("Joining edges ","拼合两端 "):t("Checking ","正在核对 "))+i+" / "+n));
   }catch(e){error=e.message||"read";}
   finally{busy(false);render();}
   if(result)$("result").scrollIntoView({block:"nearest"});

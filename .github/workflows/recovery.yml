@@ -26,6 +26,7 @@ jobs:
       - run: python -B rescue/build.py --check
       - run: python -B checks/test_rescue_pack.py
       - run: node checks/rescue-core.cjs
+      - run: node checks/rescue-gap.cjs
       - name: Prepare sample with a space in its name
         run: python -c "from pathlib import Path; Path('sample file.bin').write_bytes(bytes(range(256))*4096)"
       - uses: ./.github/actions/recovery

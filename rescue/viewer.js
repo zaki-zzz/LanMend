@@ -19,8 +19,10 @@ function render(){
   txt("outcome",output?t("Whole file verified","整份文件校验通过"):t("More data needed","还需要更多数据"));
   txt("summary",t("From B · ","副本 B 提供 ")+num(borrowed.length)+
     t(" blocks. Restored · "," 块。校验数据恢复 ")+fixed.length+t(". Still missing · "," 块。仍缺 ")+num(remaining.length)+t(" blocks."," 块。")+
-    (joined?t(" Two blocks shared a group. Reused "," 同组有两块受损，利用副本 ")+(joined.copy?"B":"A")+
+    (joined?.interior?t(" Rejoined two partial blocks in one group."," 已接回同组的两个残块。"):joined?t(" Two blocks shared a group. Reused "," 同组有两块受损，利用副本 ")+(joined.copy?"B":"A")+
       t("’s surviving "," 残留的 ")+bytes(joined.overlap)+t(" to restore both."," 同时恢复两块。"):""));
+  txt("aligned",result.shiftedBytes?t("Verified after realigning from the end · ","从末尾重新对齐后核验通过 ")+bytes(result.shiftedBytes)+
+    t(" across ","，共 ")+num(result.shifted.length)+t(" blocks."," 块。"):"");
   $("buckets").replaceChildren(...lanes.map((list,i)=>{
     const el=document.createElement("div");
     el.className=list.length>1?"bad":list.length?"fixed":"good";
@@ -52,7 +54,8 @@ $("check").onclick=async()=>{
     if(expected && expected!==record.sha256)throw Error("expected");
     const a=$("a").files[0],b=$("b").files[0];
     if(!a)throw Error("read");
-    result=await r.recover(record,b?[a,b]:[a],(i,n)=>txt("status",t("Checking ","正在核对 ")+i+" / "+n));
+    result=await r.recover(record,b?[a,b]:[a],(i,n,phase)=>txt("status",
+      (phase==="align"?t("Realigning ","重新对齐 "):phase==="seam"?t("Joining edges ","拼合两端 "):t("Checking ","正在核对 "))+i+" / "+n));
   }catch(e){error=e.message||"read";}
   finally{busy(false);render();}
   if(result)$("result").scrollIntoView({block:"nearest"});
