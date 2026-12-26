@@ -15,13 +15,13 @@
 <main>
 <div class="kicker"><span class="dot"></span><span data-zh="本机修复　/　文件留在浏览器">LOCAL REPAIR　/　FILES STAY IN YOUR BROWSER</span></div>
 <h1 data-zh="两份都坏了，还差多少能拼好？">Two damaged copies. What’s missing?</h1>
-<p class="intro" data-zh="用原件的校验清单核对两份副本。只要有一份完好，那一块就不用再传。">Check two copies against a manifest from the original. A good block in either copy saves a trip back to the source.</p>
+<p class="intro" data-zh="用可信清单核对两份副本。完整块直接复用，同一块都损坏时还能比较字节。">Reuse intact blocks from either copy. When both fail, compare the bytes against a trusted original.</p>
 <div id="tabs"><button id="demo" data-zh="试用样本">Try the sample</button><button id="receiver" data-zh="我有损坏副本">I have damaged copies</button><button id="source" data-zh="我有完好原件">I have the original</button></div>
 <section id="lab">
  <div id="sample">
-  <h2 data-zh="拿走一份副本，补片会变多大？">How much does each copy save?</h2>
-  <p data-zh="本机生成 12 MiB 加 117 字节的样本。A 和 B 各有两个字节被改坏，最后一块两份都坏了。">The browser makes a 12 MiB sample plus a 117-byte tail. Two bytes change in each copy. Both copies lose the last block.</p>
-  <div id="choices"><button id="pair" data-zh="合用 A + B">Use A + B</button><button id="onlyA" data-zh="只留 A">Only A</button><button id="onlyB" data-zh="只留 B">Only B</button></div>
+  <h2 id="sampleHeading">How much does each copy save?</h2>
+  <p id="story">The browser makes a 12 MiB sample plus a 117-byte tail. Two bytes change in each copy. Both copies lose the last block.</p>
+  <div id="choices"><div><small data-zh="同块损伤">Same block</small><button id="spots" data-zh="各错一处">Separate errors</button><button id="shared" data-zh="再加一处同错">Add a shared error</button></div><div><small data-zh="短尾损伤">Damaged tail</small><button id="pair" data-zh="合用 A + B">Use A + B</button><button id="onlyA" data-zh="只留 A">Only A</button><button id="onlyB" data-zh="只留 B">Only B</button></div></div>
  </div>
  <div id="receiverBox" hidden>
   <h2 data-zh="核对损坏的副本">Check your copies</h2>
@@ -44,7 +44,7 @@
   <label><span data-zh="来自修复方的缺块请求 · JSON">Request from the recipient · JSON</span><input type="file" id="request" accept=".json"></label>
   <button id="review" data-zh="查看请求">Review request</button>
   <div id="reviewBox" hidden>
-   <p class="mono" id="cost"></p>
+   <p class="mono" id="cost"></p><p id="ruling" hidden></p>
    <p class="warning" data-zh="补片含原文件的明文内容，可能是整份文件。只交给有权取得原件的人。">Patches contain unencrypted original data, possibly the entire file. Share only with someone entitled to the original.</p>
    <button id="build" class="action" data-zh="核验原件并制作补片">Verify original and build patch</button>
    <button hidden id="savePatch" data-zh="保存补片 ↓">Save patch ↓</button>
@@ -55,13 +55,23 @@
    <div class="chart"><div class="overline" data-zh="逐块核验　/　从 0 开始">VERIFIED BLOCKS　/　ZERO-BASED</div>
     <div id="grid"></div>
     <div id="legend"><span class="a" data-zh="仅 A">A only</span><span class="b" data-zh="仅 B">B only</span><span class="ab" data-zh="两份都有">Both</span><span class="gap" data-zh="缺失">Missing</span></div>
+    <div id="precision" hidden>
+     <div id="offsets" hidden><small data-zh="第 01 块内的字节位置 · 从 0 起算">Byte offsets within block 01 · zero-based</small><div id="diagram">
+      <div><small>17</small><b data-zh="A 损坏">A damaged</b></div>
+      <div><small>444</small><b id="common"></b></div>
+      <div><small>4,194,281</small><b data-zh="B 损坏">B damaged</b></div>
+     </div></div>
+     <p id="detail"></p>
+     <button id="toggle" hidden></button>
+     <p id="notice" hidden data-zh="请求会透露差异位置和保留内容的指纹。仅向可信原件方私下发送。">The request reveals difference offsets and fingerprints of retained data. Share privately with a trusted source.</p>
+    </div>
     <p id="impact"></p>
    </div>
    <div class="bill">
-    <div class="overline" data-zh="补片大小　/　字节">PATCH SIZE　/　BYTES</div>
-    <strong id="bytes"></strong><span id="deficit"></span>
+    <div class="overline" id="billTitle">PATCH SIZE　/　BYTES</div>
+    <strong id="bytes"></strong><span id="deficit"></span><div id="fees"></div>
     <button class="action" id="run" data-zh="生成补片并验证恢复">Make patch and verify</button>
-    <button id="ask" hidden data-zh="保存缺块请求 ↓">Save request ↓</button>
+    <button id="ask" hidden>Save request ↓</button>
    </div>
   </div>
   <div id="finish" hidden>
@@ -73,7 +83,7 @@
  <p id="status" role="status" aria-live="polite"></p>
  <div id="verified" hidden>
   <h2 data-zh="整份校验通过，下一步另存文件">Verified in memory. Save your new copy.</h2>
-  <p class="mono" id="sum"></p>
+  <b id="received"></b><p class="mono" id="sum"></p>
   <p data-zh="原文件没有改变。请另存为新文件并检查下载，保留原副本。需要时自行恢复扩展名。">The original files are unchanged. Save under a new name, check the download and keep your copies. Restore the extension if needed.</p>
   <button id="save" class="action" data-zh="另存恢复文件 ↓">Save recovered file ↓</button>
   <button id="saveSample" data-zh="保存样本补片 ↓">Save sample patch ↓</button>
@@ -82,12 +92,13 @@
  </div>
 </section>
 <noscript>Enable JavaScript for local verification. 请启用 JavaScript 进行本地校验。</noscript>
+<p class="trial"><a href="https://github.com/zaki-zzz/LanMend/issues/new?template=spots.yml" rel="noreferrer" target="_blank" data-zh="反馈样本结果 ↗">Report a sample result ↗</a><span data-zh="自愿填写，GitHub 公开显示账号和选择。无需附加文件。">Optional. GitHub shows your account and choices publicly. No attachments needed.</span></p>
 <section class="notes"><b data-zh="使用自己的文件">Using your own files</b>
 <p data-zh="两端可各自保存这一页离线使用。原件方先生成清单，修复方再核验。只用可信清单，私下传递清单、请求和补片。清单与请求含文件指纹，补片含原始数据。">Each person can save this page for offline use. The original holder creates the manifest first. Use only trusted manifests. Exchange privately. Manifests and requests contain file fingerprints. A patch contains actual file data.</p>
 <p data-zh="普通文件 1 字节至 256 MiB。按原位置每 4 MiB 一块，末块可更短。插入、移位或缺失的内容可能要重新传。处理大文件需要充足内存。">Regular files from 1 byte to 256 MiB. Blocks are 4 MiB at fixed offsets, with a possibly shorter tail. Shifted or missing data may need to be sent again. Large files require spare memory.</p>
 </section>
 </main>
-<footer><span>LanMend · SHA-256</span><a href="https://github.com/zaki-zzz/LanMend/blob/main/checks/OFFLINE.md" target="_blank" rel="noreferrer" data-zh="方法与实验数据 ↗">Methods and results ↗</a></footer>
+<footer><span>LanMend · SHA-256</span><a href="https://github.com/zaki-zzz/LanMend/blob/main/checks/SPOTS.md" target="_blank" rel="noreferrer" data-zh="差异补片实测 ↗">Patch costs ↗</a><a href="https://github.com/zaki-zzz/LanMend/blob/main/checks/OFFLINE.md" target="_blank" rel="noreferrer" data-zh="方法与实验数据 ↗">Methods and results ↗</a></footer>
 <script>SCRIPT_SOURCE</script>
 </body>
 </html>

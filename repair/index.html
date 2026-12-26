@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AsUSd7AUCPM8+X27vlQMA60qI3yU+vipIsKMYuEWAJE='; style-src 'sha256-m7+y9bv7fpx/h5DIYzJSZKcMrg7ODvUOmI6Klg3bFSE='; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9XyCZQKpvr2eJ76hQEnEtmqBdYKkn/l/qXd0QhfhlfU='; style-src 'sha256-OvlD6B9agoqQ0Hx1H4KvXWtfYpKfKorYFwHdSIsKeaQ='; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <title>LanMend · Offline repair</title>
 <meta name="description" content="Repair a file from two damaged copies with a verified block list. 在本机合并损坏副本，只给缺块打补丁。">
 <style>*{box-sizing:border-box}
@@ -54,6 +54,29 @@ p{color:var(--muted);margin:9px 0 16px}
 .bill span{font-size:14px;overflow-wrap:anywhere;margin-bottom:9px}
 .bill button{background:var(--lime);color:var(--ink);border:0;margin-top:auto;width:100%}
 .bill button:hover{background:#edffb2}
+#precision{margin:18px 0 0}
+#offsets>small{color:var(--muted);display:block;margin-bottom:6px}
+#diagram{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#diagram div{background:#f6f7f3;padding:9px 7px;border-radius:6px;text-align:center;font-size:14px}
+#diagram small{font:12px/1.6 ui-monospace,Consolas,monospace;color:var(--muted)}
+#diagram b{display:block;color:#923910}
+#diagram #common:not(.bothBad){color:var(--teal)}
+#precision p{font-size:14px;margin:10px 0}
+#fees{font-size:14px;border-top:1px solid #597776;padding:10px 0 6px;width:100%;color:#e3efe8;overflow-wrap:anywhere}
+#choices>div{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#choices{gap:10px 25px}
+#choices small{color:var(--muted);font-weight:600}
+#fees{white-space:pre-line}
+.trial{font-size:14px;margin-top:24px}
+.trial a{font-weight:650;margin-right:12px}
+#choices button{flex:0 1 auto}
+@media(max-width:760px){#choices>div{width:100%}#choices small{min-width:5em}#choices button{flex:1}}
+footer{flex-wrap:wrap}
+@media(max-width:440px){
+ #diagram div{font-size:12px;padding:7px 1px}#diagram small{font-size:10px}
+ #choices small{width:100%;font-size:12px}
+ #choices button{flex:1 1 27%;padding:7px 4px;align-self:stretch}
+}
 .files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 label,input{display:block;font-size:14px}
 label{font-weight:650;margin:14px 0;max-width:100%;min-width:0}
@@ -92,13 +115,13 @@ label{margin:6px 0 12px}
 <main>
 <div class="kicker"><span class="dot"></span><span data-zh="本机修复　/　文件留在浏览器">LOCAL REPAIR　/　FILES STAY IN YOUR BROWSER</span></div>
 <h1 data-zh="两份都坏了，还差多少能拼好？">Two damaged copies. What’s missing?</h1>
-<p class="intro" data-zh="用原件的校验清单核对两份副本。只要有一份完好，那一块就不用再传。">Check two copies against a manifest from the original. A good block in either copy saves a trip back to the source.</p>
+<p class="intro" data-zh="用可信清单核对两份副本。完整块直接复用，同一块都损坏时还能比较字节。">Reuse intact blocks from either copy. When both fail, compare the bytes against a trusted original.</p>
 <div id="tabs"><button id="demo" data-zh="试用样本">Try the sample</button><button id="receiver" data-zh="我有损坏副本">I have damaged copies</button><button id="source" data-zh="我有完好原件">I have the original</button></div>
 <section id="lab">
  <div id="sample">
-  <h2 data-zh="拿走一份副本，补片会变多大？">How much does each copy save?</h2>
-  <p data-zh="本机生成 12 MiB 加 117 字节的样本。A 和 B 各有两个字节被改坏，最后一块两份都坏了。">The browser makes a 12 MiB sample plus a 117-byte tail. Two bytes change in each copy. Both copies lose the last block.</p>
-  <div id="choices"><button id="pair" data-zh="合用 A + B">Use A + B</button><button id="onlyA" data-zh="只留 A">Only A</button><button id="onlyB" data-zh="只留 B">Only B</button></div>
+  <h2 id="sampleHeading">How much does each copy save?</h2>
+  <p id="story">The browser makes a 12 MiB sample plus a 117-byte tail. Two bytes change in each copy. Both copies lose the last block.</p>
+  <div id="choices"><div><small data-zh="同块损伤">Same block</small><button id="spots" data-zh="各错一处">Separate errors</button><button id="shared" data-zh="再加一处同错">Add a shared error</button></div><div><small data-zh="短尾损伤">Damaged tail</small><button id="pair" data-zh="合用 A + B">Use A + B</button><button id="onlyA" data-zh="只留 A">Only A</button><button id="onlyB" data-zh="只留 B">Only B</button></div></div>
  </div>
  <div id="receiverBox" hidden>
   <h2 data-zh="核对损坏的副本">Check your copies</h2>
@@ -121,7 +144,7 @@ label{margin:6px 0 12px}
   <label><span data-zh="来自修复方的缺块请求 · JSON">Request from the recipient · JSON</span><input type="file" id="request" accept=".json"></label>
   <button id="review" data-zh="查看请求">Review request</button>
   <div id="reviewBox" hidden>
-   <p class="mono" id="cost"></p>
+   <p class="mono" id="cost"></p><p id="ruling" hidden></p>
    <p class="warning" data-zh="补片含原文件的明文内容，可能是整份文件。只交给有权取得原件的人。">Patches contain unencrypted original data, possibly the entire file. Share only with someone entitled to the original.</p>
    <button id="build" class="action" data-zh="核验原件并制作补片">Verify original and build patch</button>
    <button hidden id="savePatch" data-zh="保存补片 ↓">Save patch ↓</button>
@@ -132,13 +155,23 @@ label{margin:6px 0 12px}
    <div class="chart"><div class="overline" data-zh="逐块核验　/　从 0 开始">VERIFIED BLOCKS　/　ZERO-BASED</div>
     <div id="grid"></div>
     <div id="legend"><span class="a" data-zh="仅 A">A only</span><span class="b" data-zh="仅 B">B only</span><span class="ab" data-zh="两份都有">Both</span><span class="gap" data-zh="缺失">Missing</span></div>
+    <div id="precision" hidden>
+     <div id="offsets" hidden><small data-zh="第 01 块内的字节位置 · 从 0 起算">Byte offsets within block 01 · zero-based</small><div id="diagram">
+      <div><small>17</small><b data-zh="A 损坏">A damaged</b></div>
+      <div><small>444</small><b id="common"></b></div>
+      <div><small>4,194,281</small><b data-zh="B 损坏">B damaged</b></div>
+     </div></div>
+     <p id="detail"></p>
+     <button id="toggle" hidden></button>
+     <p id="notice" hidden data-zh="请求会透露差异位置和保留内容的指纹。仅向可信原件方私下发送。">The request reveals difference offsets and fingerprints of retained data. Share privately with a trusted source.</p>
+    </div>
     <p id="impact"></p>
    </div>
    <div class="bill">
-    <div class="overline" data-zh="补片大小　/　字节">PATCH SIZE　/　BYTES</div>
-    <strong id="bytes"></strong><span id="deficit"></span>
+    <div class="overline" id="billTitle">PATCH SIZE　/　BYTES</div>
+    <strong id="bytes"></strong><span id="deficit"></span><div id="fees"></div>
     <button class="action" id="run" data-zh="生成补片并验证恢复">Make patch and verify</button>
-    <button id="ask" hidden data-zh="保存缺块请求 ↓">Save request ↓</button>
+    <button id="ask" hidden>Save request ↓</button>
    </div>
   </div>
   <div id="finish" hidden>
@@ -150,7 +183,7 @@ label{margin:6px 0 12px}
  <p id="status" role="status" aria-live="polite"></p>
  <div id="verified" hidden>
   <h2 data-zh="整份校验通过，下一步另存文件">Verified in memory. Save your new copy.</h2>
-  <p class="mono" id="sum"></p>
+  <b id="received"></b><p class="mono" id="sum"></p>
   <p data-zh="原文件没有改变。请另存为新文件并检查下载，保留原副本。需要时自行恢复扩展名。">The original files are unchanged. Save under a new name, check the download and keep your copies. Restore the extension if needed.</p>
   <button id="save" class="action" data-zh="另存恢复文件 ↓">Save recovered file ↓</button>
   <button id="saveSample" data-zh="保存样本补片 ↓">Save sample patch ↓</button>
@@ -159,16 +192,20 @@ label{margin:6px 0 12px}
  </div>
 </section>
 <noscript>Enable JavaScript for local verification. 请启用 JavaScript 进行本地校验。</noscript>
+<p class="trial"><a href="https://github.com/zaki-zzz/LanMend/issues/new?template=spots.yml" rel="noreferrer" target="_blank" data-zh="反馈样本结果 ↗">Report a sample result ↗</a><span data-zh="自愿填写，GitHub 公开显示账号和选择。无需附加文件。">Optional. GitHub shows your account and choices publicly. No attachments needed.</span></p>
 <section class="notes"><b data-zh="使用自己的文件">Using your own files</b>
 <p data-zh="两端可各自保存这一页离线使用。原件方先生成清单，修复方再核验。只用可信清单，私下传递清单、请求和补片。清单与请求含文件指纹，补片含原始数据。">Each person can save this page for offline use. The original holder creates the manifest first. Use only trusted manifests. Exchange privately. Manifests and requests contain file fingerprints. A patch contains actual file data.</p>
 <p data-zh="普通文件 1 字节至 256 MiB。按原位置每 4 MiB 一块，末块可更短。插入、移位或缺失的内容可能要重新传。处理大文件需要充足内存。">Regular files from 1 byte to 256 MiB. Blocks are 4 MiB at fixed offsets, with a possibly shorter tail. Shifted or missing data may need to be sent again. Large files require spare memory.</p>
 </section>
 </main>
-<footer><span>LanMend · SHA-256</span><a href="https://github.com/zaki-zzz/LanMend/blob/main/checks/OFFLINE.md" target="_blank" rel="noreferrer" data-zh="方法与实验数据 ↗">Methods and results ↗</a></footer>
+<footer><span>LanMend · SHA-256</span><a href="https://github.com/zaki-zzz/LanMend/blob/main/checks/SPOTS.md" target="_blank" rel="noreferrer" data-zh="差异补片实测 ↗">Patch costs ↗</a><a href="https://github.com/zaki-zzz/LanMend/blob/main/checks/OFFLINE.md" target="_blank" rel="noreferrer" data-zh="方法与实验数据 ↗">Methods and results ↗</a></footer>
 <script>// Fixed offsets and manifest field names match the desktop sender in engine.go.
 "use strict";
 globalThis.LanRepair = (()=>{
   const BLOCK = 4 * 1024 * 1024, LIMIT = 256 * 1024 * 1024;
+  const MAX_RUNS=512, MAX_REQUEST=16384;
+  // Only ASCII keys, integers and lowercase hex occur in validated requests.
+  const encodedSize=value=>JSON.stringify(value).length;
   const fail = code => { throw new Error(code); };
   const hex = s => typeof s === "string" && /^[0-9a-f]{64}$/.test(s);
   const count = size => Math.ceil(size / BLOCK);
@@ -197,7 +234,33 @@ globalThis.LanRepair = (()=>{
       if(!Number.isSafeInteger(i) || i<=last || i>=count(id.Size))fail("request");
       last=i;
     }
-    return {...id,Indices:[...indices]};
+    const r={...id,Indices:[...indices]};
+    if(!Object.hasOwn(input,"Spots"))return r;
+    const list=input.Spots;
+    if(!Array.isArray(list) || !list.length || list.length>indices.length)fail("request");
+    let prior=-1, available=MAX_RUNS;
+    r.Spots=[];
+    for(const entry of list){
+      const {Block,Runs,Kept}=entry??{};
+      if(!indices.includes(Block) || Block<=prior || !hex(Kept) ||
+         !Array.isArray(Runs) || !Runs.length || Runs.length>available)fail("request");
+      prior=Block;
+      available-=Runs.length;
+      const n=length(id.Size,Block), runs=[];
+      let end=-1;
+      for(const pair of Runs){
+        if(!Array.isArray(pair) || pair.length!==2)fail("request");
+        const [start,len]=pair;
+        // End is exclusive. Adjacent spans must be encoded as a single run.
+        if(!Number.isSafeInteger(start) || !Number.isSafeInteger(len) ||
+           start<=end || len<1 || len>=n || start+len>n)fail("request");
+        end=start+len;
+        runs.push([start,len]);
+      }
+      r.Spots.push({Block,Runs:runs,Kept});
+    }
+    if(encodedSize(r)>MAX_REQUEST)fail("request");
+    return r;
   }
   const total=(size,list)=>list.reduce((n,i)=>n+length(size,i),0);
   async function scan(file){
@@ -226,40 +289,139 @@ globalThis.LanRepair = (()=>{
     }
     return {masks,missing,exclusive,bytes:total(m.Size,missing)};
   }
-  // The original holder must see the exact cost before exporting. Build the
-  // patch from the same byte snapshot used for the whole-file hash.
-  async function createPatch(file,input){
-    const r=request(input);
+  // Derive a compact, reproducible layout from complete aligned copies only.
+  // No byte values from either copy go into the request. One continuous change
+  // costs one run. Stop early on alternating differences or misplaced files.
+  function differences(a,b){
+    const runs=[];
+    let i=0;
+    while(i<a.length){
+      if(a[i]===b[i]){i++;continue;}
+      if(runs.length===MAX_RUNS)return null;
+      const start=i++;
+      while(i<a.length && a[i]!==b[i])i++;
+      runs.push([start,i-start]);
+    }
+    return runs;
+  }
+  function keptDigest(data,runs){
+    const kept=data.slice();
+    for(const [start,len] of runs)kept.fill(0,start,start+len);
+    return digest(kept);
+  }
+  const runBytes=runs=>runs.reduce((n,p)=>n+p[1],0);
+  const smallSize=r=>total(r.Size,r.Indices)-(r.Spots??[]).reduce((n,s)=>
+    n+length(r.Size,s.Block)-runBytes(s.Runs),0);
+  async function proposal(m,copies,missing){
+    if(!missing.length)return null;
+    const base={Size:m.Size,Sum:m.Sum,Indices:missing};
+    if(copies.length!==2)return base;
+    const candidates=[];
+    for(const Block of missing){
+      const n=length(m.Size,Block);
+      const pair=copies.map(f=>portion(f,Block));
+      if(pair.some(p=>p.size!==n))continue;
+      const [a,b]=await Promise.all(pair.map(async p=>new Uint8Array(await p.arrayBuffer())));
+      if(a.length!==n || b.length!==n)fail("changed");
+      const Runs=differences(a,b);
+      if(!Runs?.length)continue;
+      const saved=n-runBytes(Runs);
+      if(saved<=0)continue;
+      const entry={Block,Runs,Kept:await keptDigest(a,Runs)};
+      const gain=saved-encodedSize(entry)-1;
+      if(gain>0)candidates.push({entry,gain});
+    }
+    // Prefer larger net savings. Use block order on the wire and as a tie break.
+    candidates.sort((a,b)=>b.gain-a.gain || a.entry.Block-b.entry.Block);
+    let available=MAX_RUNS;
+    const Spots=[];
+    for(const {entry} of candidates){
+      if(entry.Runs.length>available || encodedSize({...base,Spots:[...Spots,entry]})>MAX_REQUEST)continue;
+      Spots.push(entry);
+      available-=entry.Runs.length;
+    }
+    Spots.sort((a,b)=>a.Block-b.Block);
+    const r={...base,Spots};
+    return Spots.length && smallSize(r)+encodedSize(r)<total(m.Size,missing)+encodedSize(base)?r:base;
+  }
+  async function prepare(input,files){
+    const m=manifest(input), copies=[...files];
+    const gap=await inspect(m,copies);
+    return {gap,offer:await proposal(m,copies,gap.missing)};
+  }
+  async function suggest(input,files){
+    return (await prepare(input,files)).offer;
+  }
+  // All-or-nothing fallback preserves an unambiguous, header-free patch.
+  // In particular, both copies may contain the same wrong byte outside a run.
+  async function snapshot(file,r){
     if(file?.size!==r.Size)fail("original");
     const raw=await file.arrayBuffer();
-    if(await digest(raw)!==r.Sum)fail("original");
-    const bytes=r.Indices.map(i=>new Uint8Array(raw,i*BLOCK,length(r.Size,i)));
-    return new Blob(bytes,{type:"application/octet-stream"});
+    if(raw.byteLength!==r.Size || await digest(raw)!==r.Sum)fail("original");
+    for(const {Block,Runs,Kept} of r.Spots??[]){
+      const part=new Uint8Array(raw,Block*BLOCK,length(r.Size,Block));
+      if(await keptDigest(part,Runs)!==Kept)
+        return {raw,bytes:total(r.Size,r.Indices),fallback:true};
+    }
+    return {raw,bytes:smallSize(r),fallback:false};
   }
-  // No headers or paths from either party. The receiver derives offsets from
-  // fresh verification, checks every patch block, then checks the full output.
+  async function quote(file,input){
+    const {bytes,fallback}=await snapshot(file,request(input));
+    return {bytes,fallback};
+  }
+  async function createPatch(file,input,agreedBytes){
+    const r=request(input);
+    const {raw,bytes,fallback}=await snapshot(file,r);
+    if((r.Spots || agreedBytes!==undefined) && agreedBytes!==bytes)fail("price");
+    const parts=[];
+    for(const i of r.Indices){
+      const spot=!fallback && r.Spots?.find(s=>s.Block===i);
+      if(spot){
+        for(const [start,len] of spot.Runs)parts.push(new Uint8Array(raw,i*BLOCK+start,len));
+      }else parts.push(new Uint8Array(raw,i*BLOCK,length(r.Size,i)));
+    }
+    return new Blob(parts,{type:"application/octet-stream"});
+  }
   async function assemble(input,files,patch=null){
     const m=manifest(input), copies=[...files];
-    const {masks,bytes}=await inspect(m,copies);
-    if((patch?.size??0)!==bytes || (!bytes && patch))fail("patchSize");
+    const {masks,bytes,missing}=await inspect(m,copies);
+    let spots=[];
+    if(!bytes && patch)fail("patchSize");
+    if(bytes && patch?.size!==bytes){
+      if(!patch || !Number.isSafeInteger(patch.size) || patch.size<=0 || patch.size>=bytes)fail("patchSize");
+      const r=await proposal(m,copies,missing);
+      if(!r.Spots || smallSize(r)!==patch.size)fail("patchSize");
+      spots=r.Spots;
+    }
     const raw=new Uint8Array(m.Size);
     let cursor=0;
     for(const [i,mask] of masks.entries()){
-      const n=length(m.Size,i);
-      let part;
-      if(mask)part=portion(copies[mask & 1 ? 0 : 1],i);
-      else {
-        part=patch.slice(cursor,cursor+n);
+      const n=length(m.Size,i), spot=spots.find(s=>s.Block===i);
+      let chunk;
+      if(mask)chunk=new Uint8Array(await portion(copies[mask & 1 ? 0 : 1],i).arrayBuffer());
+      else if(spot){
+        chunk=new Uint8Array(await portion(copies[0],i).arrayBuffer());
+        const len=runBytes(spot.Runs);
+        const delta=new Uint8Array(await patch.slice(cursor,cursor+len).arrayBuffer());
+        if(delta.length!==len || chunk.length!==n)fail("changed");
+        let j=0;
+        for(const [start,width] of spot.Runs){
+          chunk.set(delta.subarray(j,j+width),start);
+          j+=width;
+        }
+        cursor+=len;
+      }else{
+        chunk=new Uint8Array(await patch.slice(cursor,cursor+n).arrayBuffer());
         cursor+=n;
       }
-      const chunk=await part.arrayBuffer();
       if(chunk.byteLength!==n || await digest(chunk)!==m.Blocks[i])fail(mask?"changed":"patch");
-      raw.set(new Uint8Array(chunk),i*BLOCK);
+      raw.set(chunk,i*BLOCK);
     }
+    if(cursor!==(patch?.size??0))fail("patchSize");
     if(await digest(raw)!==m.Sum)fail("final");
     return new Blob([raw],{type:"application/octet-stream"});
   }
-  return Object.freeze({BLOCK,LIMIT,manifest,request,total,scan,inspect,createPatch,assemble});
+  return Object.freeze({BLOCK,LIMIT,manifest,request,total,scan,inspect,prepare,suggest,smallSize,quote,createPatch,assemble});
 })();
 
 "use strict";
@@ -282,8 +444,9 @@ globalThis.LanRepair = (()=>{
     size:["Choose a file from 1 byte to 256 MiB.","请选择 1 字节至 256 MiB 的文件。"],
     copies:["Choose one or two copies no larger than the original.","请选择一到两份副本，每份都不能大于原件。"],
     map:["Invalid manifest. Check the original and generate it again.","清单无效。请检查原件并重新生成。"],
+    price:["The cost changed. Review again before making a patch.","补片大小已变化，请重新核对再制作。"],
     request:["Invalid request. Check the missing blocks again.","请求无效。请重新核验缺块。"],
-    original:["This original does not match the request.","原件与请求不匹配。"],
+    original:["Select the original that matches the request.","原件与请求不匹配。"],
     patchSize:["Patch length differs from the current gap. Check the copies again.","补片大小与当前缺口不符，请重新核验副本。"],
     patch:["Patch verification failed. Ask for a fresh patch.","补片校验失败。请索取正确的补片。"],
     changed:["A copy changed. Check it again.","副本已变化，请重新核验。"],
@@ -332,6 +495,7 @@ globalThis.LanRepair = (()=>{
     document.title=t("LanMend · Offline repair","LanMend · 离线修复");
     for(const [el,en] of labels)el.textContent=t(en,el.dataset.zh);
     text("language",t("简体中文","English"));
+    renderSample();
     if(plan)renderPlan();
     if(review)renderRequest();
     renderDisk();
@@ -364,6 +528,58 @@ globalThis.LanRepair = (()=>{
     };
     return {original,m:await core.scan(original),a:damaged(0,1),b:damaged(2*core.BLOCK,2)};
   }
+  const demoChoices=["spots","shared","pair","onlyA","onlyB"];
+  const isSpotDemo=()=>mode==="demo" && (choice==="spots" || choice==="shared");
+  const costJSON=obj=>JSON.stringify(obj).length;
+  const currentRequest=()=>plan.useSpots?plan.offer:
+    {Size:plan.m.Size,Sum:plan.m.Sum,Indices:plan.gap.missing};
+  function renderBill(){
+    const {m,gap,offer,useSpots,actual}=plan;
+    const example=mode==="demo", sparse=!!offer?.Spots;
+    const req=currentRequest(), low=core.smallSize(req), high=gap.bytes;
+    const estimate=useSpots && !actual;
+    const payload=actual?.bytes??low;
+    const mapCost=example?costJSON(m):file("map").size;
+    const reqCost=high?costJSON(req):0;
+    const side=mapCost+reqCost;
+    const basicCost=costJSON({Size:m.Size,Sum:m.Sum,Indices:gap.missing});
+    text("billTitle",estimate?t("POSSIBLE PATCHES · BYTES","补片预估　/　字节"):
+      t("PATCH SIZE · BYTES","补片大小　/　字节"));
+    text("bytes",number(payload));
+    text("deficit",estimate?t("or ","或 ")+size(high)+t(" after source check","，由原件方核定"):
+      high?t("Missing ","缺块编号 ")+gap.missing.map(i=>"#"+i).join(", "):t("All blocks available","本地已集齐所有块"));
+    text("fees",t("Manifest ","清单 ")+number(mapCost)+t(" + request "," + 请求 ")+number(reqCost)+
+      t(" + patch "," + 补片 ")+number(payload)+(estimate?t(" or "," 或 ")+number(high):"")+
+      "\n"+t("Total ","合计 ")+number(side+payload)+(estimate?t(" or "," 或 ")+number(side+high):"")+t(" bytes"," 字节"));
+    if(useSpots){
+      const saved=gap.bytes+basicCost-reqCost-payload;
+      text("impact",estimate?t("Whole-block option including JSON · ","整块方案合计 ")+size(mapCost+basicCost+gap.bytes):
+        saved>0?t("Saved ","比整块方案少传 ")+size(saved)+t(" vs. whole blocks, including JSON.","，已计入清单和请求。"):
+        t("The longer request adds ","这次仍要补整块，请求比原方案多 ")+size(-saved)+t(" compared with asking for whole blocks.","。"));
+    }
+    text("ask",t("Save request · ","保存请求 · ")+size(reqCost)+" ↓");
+    show("precision",sparse);
+    show("toggle",sparse && !example);
+    show("notice",useSpots && !example);
+    if(!sparse)return;
+    pressed("toggle",useSpots);
+    text("toggle",useSpots?t("Use whole blocks instead","改用整块请求"):t("Try a smaller patch","试算差异补片"));
+    text("detail",actual?.fallback?
+      t("The copies share an error. The original holder must approve a whole block.",
+        "两份副本还有一处相同的损伤。原件方核对后，需要确认补发整块。"):
+      actual?t("The rest matches the original. Only the two differing bytes are needed.",
+        "原件方已核对其余内容。只需补上两个不同位置的字节。"):
+      useSpots?t("The source will check the remaining bytes. If they differ, all missing blocks are needed.",
+        "原件方会核对保留的内容。如果发现共同损伤，需要补回全部缺块。"):
+      t("Both copies failed the same block. Compare their differing bytes to see if a smaller patch could work.",
+        "两份副本有相同的缺块。可以试算仅补回差异位置需要多少字节。"));
+    $("detail").classList.toggle("warning",!!actual?.fallback);
+    show("offsets",isSpotDemo());
+    if(isSpotDemo()){
+      text("common",choice==="shared"?t("Both wrong","两份同错"):t("Both intact","两份完好"));
+      $("common").classList.toggle("bothBad",choice==="shared");
+    }
+  }
   function renderPlan(){
     const {m,gap,files}=plan, example=mode==="demo";
     const {missing,masks,exclusive,bytes}=gap;
@@ -379,9 +595,8 @@ globalThis.LanRepair = (()=>{
       el.setAttribute("aria-label",index+" · "+names[mask]);
       return el;
     }));
-    text("bytes",number(bytes));
-    text("deficit",missing.length?t("Missing ","缺块编号 ")+missing.map(i=>"#"+i).join(", "):t("All blocks available","本地已集齐所有块"));
-    text("impact",files.length===2?
+    renderBill();
+    if(!plan.useSpots)text("impact",files.length===2?
       t("Without A, add ","去掉 A 多补 ")+size(exclusive[0])+t(". Without B, add ","。去掉 B 多补 ")+size(exclusive[1])+t(".","。"):
       t("Verified locally · ","本地通过校验 ")+size(m.Size-bytes));
     show("estimate",true);show("ask",!example && bytes>0);show("run",example);
@@ -390,17 +605,36 @@ globalThis.LanRepair = (()=>{
     if(!bytes)text("recover",t("Verify and assemble locally","本地合并并校验"));
     else text("recover",t("Assemble and verify","合并并校验整份文件"));
   }
+  function renderSample(){
+    if(mode!=="demo")return;
+    text("sampleHeading",isSpotDemo()?t("Can two bytes save a 4 MiB block?","坏了同一块，补两个字节够吗？"):
+      t("How much does each copy save?","拿走一份副本，补片会变多大？"));
+    text("story",isSpotDemo()?t("A and B each have a different bad byte in block 01. Try adding a third error at the same spot in both copies.",
+      "第 01 块里，A 和 B 各有一处损伤。试试让两份副本再错在同一个位置。"):
+      t("In this 12 MiB + 117 byte sample, A and B each have two errors. Both have a damaged tail.",
+        "本机生成 12 MiB 加 117 字节的样本。A 和 B 各有两处损伤，最后一块两份都坏了。"));
+  }
   async function inspect(m,files){
-    const gap=await core.inspect(m,files);
-    plan={m,files,gap};
+    const {gap,offer}=await core.prepare(m,files);
+    const useSpots=!!offer?.Spots && isSpotDemo();
+    const actual=useSpots?await core.quote(demo.original,offer):null;
+    plan={m,files,gap,offer,useSpots,actual};
     renderPlan();
   }
   function choose(id){
-    clearPlan();choice=id;
-    for(const k of ["pair","onlyA","onlyB"])pressed(k,k===choice);
+    clearPlan();choice=id;renderSample();
+    for(const k of demoChoices)pressed(k,k===choice);
     return work(async()=>{
       if(!demo)demo=await makeDemo();
-      const copies=choice==="pair"?[demo.a,demo.b]:[choice==="onlyA"?demo.a:demo.b];
+      let copies=choice==="pair"?[demo.a,demo.b]:[choice==="onlyA"?demo.a:demo.b];
+      if(isSpotDemo()){
+        const bytes=new Uint8Array(await demo.original.arrayBuffer());
+        if(choice==="shared")bytes[core.BLOCK+444]^=1;
+        copies=[core.BLOCK+17,2*core.BLOCK-23].map(index=>{
+          const damaged=bytes.slice();damaged[index]^=1;
+          return new Blob([damaged]);
+        });
+      }
       await inspect(demo.m,copies);
     });
   }
@@ -411,27 +645,41 @@ globalThis.LanRepair = (()=>{
     show("mapReady",false);mode=id;
     for(const k of ["demo","receiver","source"])pressed(k,k===mode);
     show("sample",mode==="demo");show("receiverBox",mode==="receiver");show("sourceBox",mode==="source");
-    if(mode==="demo")choose("pair");
+    if(mode==="demo")choose(query.has("shared")?"shared":query.has("spots")?"spots":"pair");
     else demo=null;
   }
-  const currentRequest=()=>({Size:plan.m.Size,Sum:plan.m.Sum,Indices:plan.gap.missing});
   async function finish(p){
     const finished=await core.assemble(plan.m,plan.files,p);
     output=finished;
     text("sum","SHA-256 · "+plan.m.Sum);
+    text("received",p?t("Verified patch · ","已验证补片 ")+size(p.size):t("Assembled locally.","本地合并完成。"));
     show("verified",true);
     $("verified").scrollIntoView({block:"nearest"});
   }
   function renderRequest(){
-    const total=core.total(review.Size,review.Indices);
-    text("cost",t("Requested ","请求 ")+size(total)+t(" · Blocks "," · 块号 ")+review.Indices.join(", ")+" · SHA-256 "+review.Sum);
+    const {r,price}=review;
+    text("cost",t("Patch ","补片 ")+size(price.bytes)+t(" · Blocks "," · 块号 ")+r.Indices.join(", ")+" · SHA-256 "+r.Sum);
+    show("ruling",!!r.Spots);
+    if(r.Spots){
+      text("ruling",price.fallback?
+        t("The bytes outside the marked ranges differ too. Continuing will include every missing block.",
+          "差异区间之外的内容也不符。继续将制作包含所有缺块的整块补片。"):
+        t("Retained bytes match. Only requested ranges and any other missing blocks will be included.",
+          "保留的内容核对一致。仅补差异区间和其他按整块请求的内容。"));
+      $("ruling").classList.toggle("warning",price.fallback);
+    }
+    text("build",t("Build patch · ","确认制作 · ")+size(price.bytes));
   }
+  $("toggle").onclick=()=>{
+    resetOutput();$("patch").value="";
+    plan.useSpots=!plan.useSpots;renderPlan();
+  };
   for(const k of ["demo","receiver","source"])$(k).onclick=()=>{if(mode!==k)role(k);};
-  for(const k of ["onlyA","onlyB","pair"])$(k).onclick=()=>choose(k);
+  for(const k of demoChoices)$(k).onclick=()=>choose(k);
   $("language").onclick=()=>{zh=!zh;renderLanguage();};
   $("run").onclick=()=>work(async()=>{
     resetOutput();
-    patch=await core.createPatch(demo.original,currentRequest());
+    patch=await core.createPatch(demo.original,currentRequest(),plan.actual?.bytes);
     await finish(patch);
   });
   $("saveSample").onclick=()=>download(patch,"sample.patch");
@@ -475,11 +723,12 @@ globalThis.LanRepair = (()=>{
     resetSource();
     const r=core.request(await readJSON("request"));
     if(need("original").size!==r.Size)throw Error("original");
-    review=r;renderRequest();show("reviewBox",true);
+    const price=r.Spots?await core.quote(need("original"),r):{bytes:core.total(r.Size,r.Indices)};
+    review={r,price};renderRequest();show("reviewBox",true);
   });
   $("build").onclick=()=>work(async()=>{
     resetOutput();
-    patch=await core.createPatch(need("original"),review);
+    patch=await core.createPatch(need("original"),review.r,review.price.bytes);
     show("savePatch",true);
   });
   $("savePatch").onclick=()=>download(patch,"lanmend.patch");

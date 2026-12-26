@@ -2,6 +2,8 @@
 
 [Run the sample](https://zaki-zzz.github.io/LanMend/repair/?en) · [中文试用](https://zaki-zzz.github.io/LanMend/repair/?zh) · [Single HTML file / 离线单文件](../repair/index.html) · [Reference data / 对照数据](repair-reference.json)
 
+[Same 4 MiB block damaged twice? / 两份副本坏了同一块？](SPOTS.md) · [2 bytes](https://zaki-zzz.github.io/LanMend/repair/?en&spots) · [再加一处同错](https://zaki-zzz.github.io/LanMend/repair/?zh&shared)
+
 ## Try the sample
 
 Choose **Only A**, then **Use A + B**. The patch drops from 4,194,421 to **117 bytes**. Choose **Make patch and verify**. The browser generates the missing bytes from a synthetic original, reconstructs the file and checks its SHA-256. Download the result and select it again to check the saved copy.

@@ -25,6 +25,8 @@ jobs:
       - run: npx --no-install playwright-core install --with-deps chromium
       - run: python repair/build.py --check
       - run: node checks/repair-core.cjs
+      - run: node checks/repair-spots.cjs
+      - run: python checks/repair-spots.py --check
       - run: node checks/repair-browser.cjs
       - run: node checks/repair-limit.cjs
       - uses: actions/setup-go@v6

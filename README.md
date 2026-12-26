@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md) · [Download Beta 6](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.6) · [Try the interactive demo](https://zaki-zzz.github.io/LanMend/move/?en) · [Desktop and CLI guide](checks/SAVE-ELSEWHERE.md)
 
+[**Two damaged copies. Will the patch be 2 bytes or 4 MiB? →**](https://zaki-zzz.github.io/LanMend/repair/?en&spots) Click **Make patch and verify**, then **Add a shared error**. In this example both copies fail the same block. Asking for just the differing positions works only when the original confirms the remaining bytes. Including both JSON files, the exchanges cost **599** and **4,194,901 bytes**. [Reproduce the comparison](checks/SPOTS.md) · [Report a sample result](https://github.com/zaki-zzz/LanMend/issues/new?template=spots.yml)
+
 [**Repair two damaged copies with a 117-byte patch →**](https://zaki-zzz.github.io/LanMend/repair/?en) Try a real 12 MiB + 117 byte sample in your browser. Click **Only A**, then **Use A + B** and **Make patch and verify**. Save the page to repeat offline with your own files and a trusted manifest. [Steps and measurements](checks/OFFLINE.md)
 
 **Disk almost full?** Leave the partial download where it is. In **History → Refresh → Save elsewhere**, select a new destination and paste a fresh invitation for the same file. LanMend checks both locations and tells you how much file data is still needed. Confirm before it requests a single file block.

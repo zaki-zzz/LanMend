@@ -229,7 +229,7 @@ function language() {
   for (const [n,en] of words) n.innerHTML = zh ? n.dataset.zh : en;
   $("lang").textContent = zh ? "English" : "简体中文";
   $("lang").hidden = false;
-  $("repair").href="repair/"+t("?en","?zh");
+  $("repair").href="repair/"+t("?en","?zh")+"&spots";
   $("move").href="move/"+t("?en","?zh");
   for (const id of ["trial","lan","full"]) $(id).href = "trial/"+t("?en","?zh")+(id==="trial"?"":"#lan");
   render(current);

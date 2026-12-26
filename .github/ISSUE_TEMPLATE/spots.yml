@@ -1,0 +1,53 @@
+name: Two damaged copies · 双副本补片
+description: Try two built-in cases in your browser. 两个内置案例，无需提供自己的文件。
+title: "[Repair] Two copies v1"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [Start with separate errors](https://zaki-zzz.github.io/LanMend/repair/?en&spots) and make the patch. Choose **Add a shared error** and repeat. Report either outcome. No attachments, hashes, paths or requests. Your account and choices are public. Keep the title. Submit once.
+
+        [从各错一处开始](https://zaki-zzz.github.io/LanMend/repair/?zh&spots)，生成补片并验证。点「再加一处同错」重复一次。失败也欢迎反馈。请勿附文件、校验值、路径或请求。账号和选择会公开。请保留标题，只提交一次。
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Consent / 同意
+      options:
+        - label: I agree to aggregate reporting of these public results / 同意汇总
+          required: true
+  - type: dropdown
+    id: separate
+    attributes:
+      label: Separate errors / 各错一处
+      options:
+        - "Verified 2 bytes / 已验证 2 字节"
+        - "Verified another size / 已验证其他大小"
+        - "Could not start / 无法开始"
+        - "Verification failed / 验证失败"
+        - "Not tried / 未尝试"
+    validations:
+      required: true
+  - type: dropdown
+    id: shared
+    attributes:
+      label: Shared error / 共同损伤
+      options:
+        - "Verified 4 MiB / 已验证 4 MiB"
+        - "Verified another size / 已验证其他大小"
+        - "Could not start / 无法开始"
+        - "Verification failed / 验证失败"
+        - "Not tried / 未尝试"
+    validations:
+      required: true
+  - type: dropdown
+    id: clarity
+    attributes:
+      label: Which number was hard to understand? / 哪个数字最难理解？
+      options:
+        - "Patch size / 补片大小"
+        - "Total including JSON / 含清单与请求的合计"
+        - "Savings / 节省字节"
+        - "All clear / 都清楚"
+        - "Did not see the numbers / 未看到数字"
+    validations:
+      required: true

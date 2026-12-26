@@ -45,6 +45,29 @@ p{color:var(--muted);margin:9px 0 16px}
 .bill span{font-size:14px;overflow-wrap:anywhere;margin-bottom:9px}
 .bill button{background:var(--lime);color:var(--ink);border:0;margin-top:auto;width:100%}
 .bill button:hover{background:#edffb2}
+#precision{margin:18px 0 0}
+#offsets>small{color:var(--muted);display:block;margin-bottom:6px}
+#diagram{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#diagram div{background:#f6f7f3;padding:9px 7px;border-radius:6px;text-align:center;font-size:14px}
+#diagram small{font:12px/1.6 ui-monospace,Consolas,monospace;color:var(--muted)}
+#diagram b{display:block;color:#923910}
+#diagram #common:not(.bothBad){color:var(--teal)}
+#precision p{font-size:14px;margin:10px 0}
+#fees{font-size:14px;border-top:1px solid #597776;padding:10px 0 6px;width:100%;color:#e3efe8;overflow-wrap:anywhere}
+#choices>div{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#choices{gap:10px 25px}
+#choices small{color:var(--muted);font-weight:600}
+#fees{white-space:pre-line}
+.trial{font-size:14px;margin-top:24px}
+.trial a{font-weight:650;margin-right:12px}
+#choices button{flex:0 1 auto}
+@media(max-width:760px){#choices>div{width:100%}#choices small{min-width:5em}#choices button{flex:1}}
+footer{flex-wrap:wrap}
+@media(max-width:440px){
+ #diagram div{font-size:12px;padding:7px 1px}#diagram small{font-size:10px}
+ #choices small{width:100%;font-size:12px}
+ #choices button{flex:1 1 27%;padding:7px 4px;align-self:stretch}
+}
 .files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 label,input{display:block;font-size:14px}
 label{font-weight:650;margin:14px 0;max-width:100%;min-width:0}

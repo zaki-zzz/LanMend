@@ -1,0 +1,69 @@
+{
+  "size": 12583029,
+  "sha256": "a805b2991f9b58c1cf4da155664c58f1871de2ebb4aa1b706d58d718278f14b9",
+  "manifest_bytes": 369,
+  "full_request_bytes": 104,
+  "full_transfer_bytes": 4194777,
+  "separate": {
+    "request": {
+      "Size": 12583029,
+      "Sum": "a805b2991f9b58c1cf4da155664c58f1871de2ebb4aa1b706d58d718278f14b9",
+      "Indices": [
+        1
+      ],
+      "Spots": [
+        {
+          "Block": 1,
+          "Runs": [
+            [
+              17,
+              1
+            ],
+            [
+              4194281,
+              1
+            ]
+          ],
+          "Kept": "a30858bb15e641b414511788f2498d01f725a38ffbd226a060f929fa99613c84"
+        }
+      ]
+    },
+    "request_bytes": 228,
+    "patch_bytes": 2,
+    "patch_sha256": "f3fa0f8cabe259dc441d6c01ef6863268e725f21359e271003462463f69db142",
+    "total_bytes": 599,
+    "saved_bytes": 4194178,
+    "recovered_sha256": "a805b2991f9b58c1cf4da155664c58f1871de2ebb4aa1b706d58d718278f14b9"
+  },
+  "shared": {
+    "request": {
+      "Size": 12583029,
+      "Sum": "a805b2991f9b58c1cf4da155664c58f1871de2ebb4aa1b706d58d718278f14b9",
+      "Indices": [
+        1
+      ],
+      "Spots": [
+        {
+          "Block": 1,
+          "Runs": [
+            [
+              17,
+              1
+            ],
+            [
+              4194281,
+              1
+            ]
+          ],
+          "Kept": "a4b095b312ce5c04b154956d94f093daa008e351119f50240e4ad53d593d8a8f"
+        }
+      ]
+    },
+    "request_bytes": 228,
+    "patch_bytes": 4194304,
+    "patch_sha256": "9a6212963f684bf27034195b46037eb5c686063641375f360903435698a2cd15",
+    "total_bytes": 4194901,
+    "saved_bytes": -124,
+    "recovered_sha256": "a805b2991f9b58c1cf4da155664c58f1871de2ebb4aa1b706d58d718278f14b9"
+  }
+}
