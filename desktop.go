@@ -41,18 +41,19 @@ func desktop() {
 
 type windowState struct {
 	send, ip, out, invite string
+	from                  string
 	folder, archive       bool
 }
 type ui struct {
-	state     windowState
-	app       fyne.App
-	w         fyne.Window
-	life      context.Context
-	tabs      *container.AppTabs
-	lang      *widget.Button
-	zh        bool
-	active    int
-	out, code *widget.Entry
+	state             windowState
+	app               fyne.App
+	w                 fyne.Window
+	life              context.Context
+	tabs              *container.AppTabs
+	lang              *widget.Button
+	zh                bool
+	active            int
+	selectDestination func(target, from string)
 }
 
 func (u *ui) tr(en, zh string) string {
@@ -68,6 +69,11 @@ func note(s string) *widget.Label {
 }
 
 func buildWindow(a fyne.App) (fyne.Window, *container.AppTabs) {
+	u := newRelayUI(a)
+	return u.w, u.tabs
+}
+
+func newRelayUI(a fyne.App) *ui {
 	ctx, closeApp := context.WithCancel(context.Background())
 	w := a.NewWindow("Relay")
 	w.Resize(fyne.NewSize(760, 540))
@@ -84,7 +90,7 @@ func buildWindow(a fyne.App) (fyne.Window, *container.AppTabs) {
 		u.render(tab)
 	})
 	u.render(0)
-	return w, u.tabs
+	return u
 }
 
 func (u *ui) render(index int) {
@@ -121,23 +127,23 @@ func (u *ui) records() fyne.CanvasObject {
 			}
 			detail := fmt.Sprintf("%s  ·  %.1f / %.1f MiB", state, float64(record.Done)/(1<<20), float64(record.Total)/(1<<20))
 			action := widget.NewButton(t("Resume", "继续"), func() {
-				if u.out.Disabled() {
-					return
-				}
-				u.out.SetText(record.Path)
-				u.code.SetText("")
-				u.tabs.SelectIndex(1)
-				u.w.Canvas().Focus(u.code)
+				u.selectDestination(record.Path, "")
 			})
 			if record.State == "verified" || record.State == "receiving" {
 				action.Disable()
 			}
-			list.Add(container.NewBorder(nil, nil, nil, action, container.NewVBox(note(record.Path), note(detail))))
+			actions := container.NewHBox(action)
+			if record.State == "paused" || record.State == "interrupted" {
+				actions.Add(widget.NewButton(t("Save elsewhere", "换位置续传"), func() {
+					u.selectDestination("", record.Path)
+				}))
+			}
+			list.Add(container.NewBorder(nil, nil, nil, actions, container.NewVBox(note(record.Path), note(detail))))
 			list.Add(widget.NewSeparator())
 		}
 	})
 	return container.NewPadded(container.NewBorder(container.NewVBox(
-		note(t("Last 50 destinations. To resume, select a path and paste a fresh invitation.", "最近 50 个目标路径。继续接收时选定路径，再粘贴新邀请。")), reload), nil, nil, nil, container.NewVScroll(list)))
+		note(t("Last 50 destinations. Resume at the same path or choose Save elsewhere to review reuse at a new path. Both need a fresh invitation.", "最近 50 个目标路径。选“继续”保留原路径，或选“换位置续传”核对新路径可复用的数据量。两者均需新邀请。")), reload), nil, nil, nil, container.NewVScroll(list)))
 }
 
 func (u *ui) problem(err error) string {
@@ -147,6 +153,14 @@ func (u *ui) problem(err error) string {
 	hasConnection := errors.As(err, &connection)
 	hasRequest := errors.As(err, &request)
 	switch {
+	case errors.Is(err, errNoCheckpoint):
+		return t("No saved progress matches this file at the original path. Check the history entry and invitation.", "原路径找不到与当前文件匹配的断点。请核对历史记录和邀请。")
+	case errors.Is(err, errSameDestination):
+		return t("Choose another destination or use Resume in History for the original path.", "请换个保存位置。要存到原路径，请在历史中选“继续”。")
+	case errors.Is(err, errCacheChanged):
+		return t("Saved blocks changed after review. Check the transfer again.", "核对后分块发生变化，请重新检查待传数据量。")
+	case errors.Is(err, errNoReuse):
+		return t("No usable blocks remain. To receive the entire file, exit this mode first.", "没有可复用的分块。若要完整接收文件，请先退出换位置续传。")
 	case errors.Is(err, errTrialSource):
 		return t("Trial pause needs the guide sample. For other files leave it off.", "试用暂停仅支持向导中的样本。其他文件请取消勾选。")
 	case errors.Is(err, errSenderCertificate):
@@ -199,11 +213,7 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 			}
 			p := uri.Path()
 			if !sender {
-				name := "received.bin"
-				if mode.Checked {
-					name = "received.zip"
-				}
-				p = filepath.Join(p, name)
+				p = filepath.Join(p, saveName(u.state.from, mode.Checked))
 			}
 			path.SetText(p)
 		}, u.w)
@@ -246,7 +256,8 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 			previous.SetChecked(false)
 		}
 	}
-	var extra fyne.CanvasObject = container.NewVBox(discover, trial, previous, warning)
+	options := container.NewVBox(trial, previous, warning)
+	var extra fyne.CanvasObject = container.NewVBox(discover, options)
 	if sender {
 		action = t("Start sharing", "开始分享")
 		label = t("Source", "发送内容")
@@ -288,7 +299,6 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 		paste.Disable()
 		paste.OnTapped = func() { u.w.Clipboard().SetContent(token.Text) }
 	} else {
-		u.out, u.code = path, token
 		path.SetText(u.state.out)
 		token.SetText(u.state.invite)
 		path.OnChanged = func(s string) { u.state.out = s }
@@ -316,6 +326,53 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 	pause.Disable()
 	start := widget.NewButton(action, nil)
 	start.Importance = widget.HighImportance
+	instructions := note(hint)
+	exitMove := widget.NewButton(t("Exit this mode", "退出换位置续传"), nil)
+	var pathMode fyne.CanvasObject = mode
+	if !sender {
+		source := note("")
+		source.Wrapping = fyne.TextWrapBreak
+		banner := container.NewBorder(nil, nil, nil, exitMove, source)
+		pathMode = container.NewVBox(mode, banner)
+		showMode := func() {
+			if u.state.from == "" {
+				banner.Hide()
+				mode.Show()
+				options.Show()
+				instructions.SetText(hint)
+				start.SetText(action)
+				return
+			}
+			options.Hide()
+			mode.Hide()
+			instructions.SetText(t("Choose a new path and paste a fresh invitation for the same file. Review the byte counts before receiving.", "请选择新路径，粘贴同一文件的新邀请。接收前可以核对待传字节数。"))
+			source.SetText(t("Original checkpoint · ", "原断点 · ") + u.state.from)
+			banner.Show()
+			start.SetText(t("Review transfer", "核对待传数据量"))
+		}
+		u.selectDestination = func(target, from string) {
+			if path.Disabled() {
+				return
+			}
+			u.state.from = from
+			mode.SetChecked(false)
+			trial.SetChecked(false)
+			previous.SetChecked(false)
+			path.SetText(target)
+			token.SetText("")
+			status.SetText(t("Ready", "就绪"))
+			bar.SetValue(0)
+			showMode()
+			u.tabs.SelectIndex(1)
+			if target == "" {
+				u.w.Canvas().Focus(path)
+			} else {
+				u.w.Canvas().Focus(token)
+			}
+		}
+		exitMove.OnTapped = func() { u.selectDestination("", "") }
+		showMode()
+	}
 	start.OnTapped = func() {
 		p, c, addr, folder := path.Text, token.Text, ip.Text, mode.Checked
 		if p == "" || (!sender && c == "") {
@@ -329,6 +386,10 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 		ctx, cancel := context.WithCancel(u.life)
 		stop = cancel
 		opts := receiveOptions{trial: !sender && trial.Checked, previous: !sender && previous.Checked}
+		if !sender && u.state.from != "" {
+			opts = receiveOptions{from: u.state.from, review: u.reviewMove}
+			exitMove.Disable()
+		}
 		previous.SetChecked(false)
 		previous.Disable()
 		trial.SetChecked(false)
@@ -398,6 +459,7 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 					token.SetText("")
 					paste.Disable()
 				} else {
+					exitMove.Enable()
 					token.Enable()
 					paste.Enable()
 				}
@@ -405,7 +467,7 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 				case e == errTrialPaused:
 					token.SetText("")
 					status.SetText(t("Trial paused at 128 MiB. Reopen both apps. Choose History → Refresh → Resume and paste a new invitation.", "已暂停在 128 MiB。重开两端应用，选择历史 → 刷新 → 继续，粘贴新邀请。"))
-				case stopped && e != nil || errors.Is(e, http.ErrServerClosed):
+				case stopped && e != nil || errors.Is(e, context.Canceled) || errors.Is(e, http.ErrServerClosed):
 					status.SetText(t("Stopped", "已停止"))
 				case e != nil:
 					status.SetText(u.problem(e))
@@ -417,5 +479,5 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 			})
 		}()
 	}
-	return container.NewPadded(container.NewVScroll(container.NewVBox(note(hint), mode, widget.NewLabel(label), container.NewBorder(nil, nil, nil, pick, path), extra, container.NewBorder(nil, nil, nil, paste, token), widget.NewSeparator(), container.NewGridWithColumns(2, start, pause), bar, status)))
+	return container.NewPadded(container.NewVScroll(container.NewVBox(instructions, pathMode, widget.NewLabel(label), container.NewBorder(nil, nil, nil, pick, path), extra, container.NewBorder(nil, nil, nil, paste, token), widget.NewSeparator(), container.NewGridWithColumns(2, start, pause), bar, status)))
 }

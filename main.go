@@ -102,6 +102,24 @@ func transferWith(ctx context.Context, code, path string, progress func(int64, i
 	if e != nil {
 		return Receipt{}, e
 	}
+	if opts.from != "" {
+		if opts.trial || opts.previous || opts.review == nil {
+			return Receipt{}, errors.New("incompatible receive modes")
+		}
+		opts.from, e = filepath.Abs(opts.from)
+		if e != nil {
+			return Receipt{}, e
+		}
+		if opts.from == path {
+			return Receipt{}, errSameDestination
+		}
+		// Nonblocking OS locks let simultaneous A→B and B→A attempts fail fast.
+		oldLock, err := lockJob(opts.from)
+		if err != nil {
+			return Receipt{}, err
+		}
+		defer oldLock.Close()
+	}
 	lock, e := lockJob(path)
 	if e != nil {
 		return Receipt{}, e
@@ -112,9 +130,25 @@ func transferWith(ctx context.Context, code, path string, progress func(int64, i
 		return Receipt{}, e
 	}
 	defer db.Close()
-	_, e = db.Exec("INSERT OR REPLACE INTO jobs VALUES(?, 'receiving',0,0)", path)
-	if e != nil {
-		return Receipt{}, e
+	started := false
+	begin := func() error {
+		_, err := db.Exec("INSERT OR REPLACE INTO jobs VALUES(?, 'receiving',0,0)", path)
+		started = err == nil
+		return err
+	}
+	if opts.from != "" {
+		review := opts.review
+		opts.review = func(c context.Context, q Receipt) error {
+			if err := review(c, q); err != nil {
+				return err
+			}
+			if err := c.Err(); err != nil {
+				return err
+			}
+			return begin()
+		}
+	} else if err := begin(); err != nil {
+		return Receipt{}, err
 	}
 	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()
@@ -125,6 +159,9 @@ func transferWith(ctx context.Context, code, path string, progress func(int64, i
 		}
 		progress(d, t)
 	}, opts)
+	if !started {
+		return r, e
+	}
 	if e == nil {
 		state = "verified"
 	} else if state != "cancelled" {
@@ -167,7 +204,7 @@ func cli(args []string) error {
 		return rows.Err()
 	}
 	if len(args) < 2 {
-		return errors.New("usage: relay send FILE [IP] | send-folder DIR [IP] | receive/resume/resume-updated/trial-pause DEST < invitation | pause/cancel DEST | list | verify FILE | discover | doctor/benchmark --json [WORKDIR]")
+		return errors.New("usage: relay send FILE [IP] | send-folder DIR [IP] | receive/resume/resume-updated/trial-pause DEST < invitation | plan-from OLD NEW | resume-from OLD NEW MAX_MiB < invitation | pause/cancel DEST | list | verify FILE | discover | doctor/benchmark --json [WORKDIR]")
 	}
 	switch args[0] {
 	case "send", "send-folder":
@@ -184,6 +221,21 @@ func cli(args []string) error {
 			return nil
 		}
 		return e
+	case "plan-from", "resume-from":
+		printReceipt := func(q Receipt) error { return json.NewEncoder(os.Stdout).Encode(q) }
+		opts, err := moveReview(args, printReceipt)
+		if err != nil {
+			return err
+		}
+		code, _ := bufio.NewReader(os.Stdin).ReadString('\n')
+		r, err := transferWith(ctx, code, args[2], func(d, t int64) { fmt.Fprintln(os.Stderr, d, t) }, opts)
+		if errors.Is(err, errPlanOnly) {
+			return nil
+		}
+		if err != nil {
+			return err
+		}
+		return printReceipt(r)
 	case "receive", "resume", "trial-pause", "resume-updated":
 		code, _ := bufio.NewReader(os.Stdin).ReadString('\n')
 		trial := args[0] == "trial-pause"

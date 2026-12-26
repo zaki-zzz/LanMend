@@ -53,6 +53,16 @@ jobs:
           python3 checks/rehearsal.py desktop/relay
           python3 checks/assembly.py desktop/relay
           python3 restart.py desktop/relay 100:both 100:changed 100:paired 100:flip
+      - name: Verify cross-directory resume and payload refusal
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B checks/resume_from.py desktop/relay | tee move.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resume-from-${{ runner.os }}
+          path: move.json
+          if-no-files-found: error
       - name: Compare beta 3 to this receiver with and without cross-version reuse
         shell: bash
         run: |

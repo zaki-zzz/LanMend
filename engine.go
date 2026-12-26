@@ -239,6 +239,15 @@ func receiveWith(ctx context.Context, code, path string, progress func(int64, in
 	if _, e = db.Exec("CREATE TABLE IF NOT EXISTS staging (path TEXT, hash TEXT, nonce TEXT, PRIMARY KEY(path,hash))"); e != nil {
 		return out, e
 	}
+	var previous previousVersions
+	var plan blockPlan
+	if opts.from != "" {
+		previous, plan, e = planFrom(ctx, db, opts.from, path, m, opts.review)
+		if e != nil {
+			return out, e
+		}
+		defer previous.close()
+	}
 	if _, e = db.Exec("INSERT OR IGNORE INTO staging VALUES(?,?,?)", path, m.Sum, rand.Text()); e != nil {
 		return out, e
 	}
@@ -258,7 +267,12 @@ func receiveWith(ctx context.Context, code, path string, progress func(int64, in
 		return out, errors.New("unsafe staging directory")
 	}
 
-	var previous previousVersions
+	if plan != nil {
+		original, err := previous[0].Stat(".")
+		if err != nil || os.SameFile(original, st) {
+			return out, errSameDestination
+		}
+	}
 	if opts.previous && !trial {
 		previous, e = findPrevious(ctx, db, path, m.Sum)
 		if e != nil {
@@ -282,7 +296,12 @@ func receiveWith(ctx context.Context, code, path string, progress func(int64, in
 				}
 				n := min(int64(block), m.Size-int64(i)*block)
 				target := filepath.Join(dir, strconv.Itoa(i))
-				reused, err := fetchVersion(ctx, previous, target, n, m.Blocks[i], func() ([]byte, error) { return get("/block/"+strconv.Itoa(i), n) })
+				reused, err := fetchVersion(ctx, previous, target, n, m.Blocks[i], func() ([]byte, error) {
+					if !plan.allows(i) {
+						return nil, errCacheChanged
+					}
+					return get("/block/"+strconv.Itoa(i), n)
+				})
 				mu.Lock()
 				if err != nil {
 					if failure == nil {

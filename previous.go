@@ -11,6 +11,8 @@ import (
 type receiveOptions struct {
 	trial    bool
 	previous bool
+	from     string
+	review   func(context.Context, Receipt) error
 }
 
 // A previous checkpoint stays read-only. The sender never selects a path or
