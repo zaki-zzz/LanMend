@@ -1,9 +1,9 @@
 name: Trial guide
 on:
   push:
-    paths: ['move/**', 'checks/move.cjs', 'checks/two-places.json', 'checks/two-volumes.json', 'checks/save-elsewhere.json', 'trial/**', 'lab/**', 'index.html', 'checks/lab.cjs', 'checks/web_sample.py', 'checks/trial.cjs', 'checks/quick.cjs', '.github/ISSUE_TEMPLATE/quick5.yml', 'make_sample.py', '.github/workflows/trial.yml']
+    paths: ['repair/**', 'checks/repair-*', 'checks/bridge_repair.py', 'move/**', 'checks/move.cjs', 'checks/two-places.json', 'checks/two-volumes.json', 'checks/save-elsewhere.json', 'trial/**', 'lab/**', 'index.html', 'checks/lab.cjs', 'checks/web_sample.py', 'checks/trial.cjs', 'checks/quick.cjs', '.github/ISSUE_TEMPLATE/quick5.yml', 'make_sample.py', '.github/workflows/trial.yml']
   pull_request:
-    paths: ['move/**', 'checks/move.cjs', 'checks/two-places.json', 'checks/two-volumes.json', 'checks/save-elsewhere.json', 'trial/**', 'lab/**', 'index.html', 'checks/lab.cjs', 'checks/web_sample.py', 'checks/trial.cjs', 'checks/quick.cjs', '.github/ISSUE_TEMPLATE/quick5.yml', 'make_sample.py', '.github/workflows/trial.yml']
+    paths: ['repair/**', 'checks/repair-*', 'checks/bridge_repair.py', 'move/**', 'checks/move.cjs', 'checks/two-places.json', 'checks/two-volumes.json', 'checks/save-elsewhere.json', 'trial/**', 'lab/**', 'index.html', 'checks/lab.cjs', 'checks/web_sample.py', 'checks/trial.cjs', 'checks/quick.cjs', '.github/ISSUE_TEMPLATE/quick5.yml', 'make_sample.py', '.github/workflows/trial.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,6 +23,14 @@ jobs:
           python-version: '3.12'
       - run: npm install --ignore-scripts --no-save --no-package-lock playwright-core@1.66.1
       - run: npx --no-install playwright-core install --with-deps chromium
+      - run: python repair/build.py --check
+      - run: node checks/repair-core.cjs
+      - run: node checks/repair-browser.cjs
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - run: go build -tags cli -o "${{ runner.temp }}/relay-cli" .
+      - run: python checks/bridge_repair.py "${{ runner.temp }}/relay-cli"
       - run: python checks/web_sample.py
       - run: node checks/lab.cjs
       - run: node checks/trial.cjs

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SCRIPT_HASH'; style-src 'sha256-STYLE_HASH'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>LanMend · Offline repair</title>
+<meta name="description" content="Repair a file from two damaged copies with a verified block list. 在本机合并损坏副本，只给缺块打补丁。">
+<style>STYLE_SOURCE</style>
+</head>
+<body>
+<header><strong><svg width="35" height="30" viewBox="0 0 36 32" aria-hidden="true"><path d="M3 4h11v10H3zM22 18h11v10H22z" fill="#006756"/><path d="M23 4h10v10H23z" fill="#abc72c"/><path d="M9 23h8V9h10" stroke="#103b35" stroke-width="3" fill="none"/></svg> LanMend</strong>
+<nav><a id="offline" href="index.html" download="LanMend-repair.html" data-zh="保存离线网页 ↓">Save offline ↓</a><button id="language">简体中文</button></nav></header>
+<main>
+<div class="kicker"><span class="dot"></span><span data-zh="本机修复　/　文件留在浏览器">LOCAL REPAIR　/　FILES STAY IN YOUR BROWSER</span></div>
+<h1 data-zh="两份都坏了，还差多少能拼好？">Two damaged copies. What’s missing?</h1>
+<p class="intro" data-zh="用原件的校验清单核对两份副本。只要有一份完好，那一块就不用再传。">Check two copies against a manifest from the original. A good block in either copy saves a trip back to the source.</p>
+<div id="tabs"><button id="demo" data-zh="试用样本">Try the sample</button><button id="receiver" data-zh="我有损坏副本">I have damaged copies</button><button id="source" data-zh="我有完好原件">I have the original</button></div>
+<section id="lab">
+ <div id="sample">
+  <h2 data-zh="拿走一份副本，补片会变多大？">How much does each copy save?</h2>
+  <p data-zh="本机生成 12 MiB 加 117 字节的样本。A 和 B 各有两个字节被改坏，最后一块两份都坏了。">The browser makes a 12 MiB sample plus a 117-byte tail. Two bytes change in each copy. Both copies lose the last block.</p>
+  <div id="choices"><button id="pair" data-zh="合用 A + B">Use A + B</button><button id="onlyA" data-zh="只留 A">Only A</button><button id="onlyB" data-zh="只留 B">Only B</button></div>
+ </div>
+ <div id="receiverBox" hidden>
+  <h2 data-zh="核对损坏的副本">Check your copies</h2>
+  <p data-zh="先向原件持有人索取清单。选择同一文件的普通副本，支持末尾截短。保留原文件，勿拔盘。">Get a trusted manifest from the original holder first. Choose ordinary copies of that file. A truncated end is OK. Keep both copies connected.</p>
+  <div class="files">
+   <label><span data-zh="原件校验清单 · JSON">Original manifest · JSON</span><input type="file" id="map" accept=".json"></label>
+   <label><span data-zh="损坏副本 A">Damaged copy A</span><input type="file" id="a"></label>
+   <label><span data-zh="损坏副本 B · 可选">Copy B · optional</span><input type="file" id="b"></label>
+  </div>
+  <button class="action" id="check" data-zh="核验副本">Check copies</button>
+  <button id="clearB" hidden data-zh="取消选择 B">Deselect B</button>
+ </div>
+ <div id="sourceBox" hidden>
+  <h2 data-zh="从原件制作清单或补片">Make a manifest or a patch</h2>
+  <p data-zh="先把校验清单私下交给修复方。若对方还有缺块，请在下方载入对方的请求，核对字节数后再制作补片。">Send the manifest privately to the person repairing a copy. If they send a request back, check its size below before making a patch.</p>
+  <label><span data-zh="选择完好原件">Choose the intact original</span><input type="file" id="original"></label>
+  <button id="makeMap" class="action" data-zh="生成校验清单">Create manifest</button>
+  <div id="mapReady" hidden><p id="sourceHash" class="mono"></p><button id="saveMap" data-zh="保存清单 ↓">Save manifest ↓</button></div>
+  <hr>
+  <label><span data-zh="来自修复方的缺块请求 · JSON">Request from the recipient · JSON</span><input type="file" id="request" accept=".json"></label>
+  <button id="review" data-zh="查看请求">Review request</button>
+  <div id="reviewBox" hidden>
+   <p class="mono" id="cost"></p>
+   <p class="warning" data-zh="补片含原文件的明文内容，可能是整份文件。只交给有权取得原件的人。">Patches contain unencrypted original data, possibly the entire file. Share only with someone entitled to the original.</p>
+   <button id="build" class="action" data-zh="核验原件并制作补片">Verify original and build patch</button>
+   <button hidden id="savePatch" data-zh="保存补片 ↓">Save patch ↓</button>
+  </div>
+ </div>
+ <div id="estimate" hidden>
+  <div id="measure">
+   <div class="chart"><div class="overline" data-zh="逐块核验　/　从 0 开始">VERIFIED BLOCKS　/　ZERO-BASED</div>
+    <div id="grid"></div>
+    <div id="legend"><span class="a" data-zh="仅 A">A only</span><span class="b" data-zh="仅 B">B only</span><span class="ab" data-zh="两份都有">Both</span><span class="gap" data-zh="缺失">Missing</span></div>
+    <p id="impact"></p>
+   </div>
+   <div class="bill">
+    <div class="overline" data-zh="补片大小　/　字节">PATCH SIZE　/　BYTES</div>
+    <strong id="bytes"></strong><span id="deficit"></span>
+    <button class="action" id="run" data-zh="生成补片并验证恢复">Make patch and verify</button>
+    <button id="ask" hidden data-zh="保存缺块请求 ↓">Save request ↓</button>
+   </div>
+  </div>
+  <div id="finish" hidden>
+   <p id="instructions" data-zh="把请求交给原件持有人。收到补片后，保留当前副本，选中补片再修复。">Pass the request to the original holder. Keep your copies and select the returned patch.</p>
+   <label id="patchLabel"><span data-zh="选择补片">Select patch</span><input type="file" id="patch"></label>
+   <button id="recover" class="action" data-zh="合并并校验整份文件">Assemble and verify</button>
+  </div>
+ </div>
+ <p id="status" role="status" aria-live="polite"></p>
+ <div id="verified" hidden>
+  <h2 data-zh="整份校验通过，下一步另存文件">Verified in memory. Save your new copy.</h2>
+  <p class="mono" id="sum"></p>
+  <p data-zh="原文件没有改变。请另存为新文件并检查下载，保留原副本。需要时自行恢复扩展名。">The original files are unchanged. Save under a new name, check the download and keep your copies. Restore the extension if needed.</p>
+  <button id="save" class="action" data-zh="另存恢复文件 ↓">Save recovered file ↓</button>
+  <button id="saveSample" data-zh="保存样本补片 ↓">Save sample patch ↓</button>
+  <label><span data-zh="另存后可重新选择下载的文件，核对磁盘上的副本">Optional · select the saved file to verify the copy on disk</span><input type="file" id="saved"></label>
+  <p role="status" class="mono" id="onDisk"></p>
+ </div>
+</section>
+<noscript>Enable JavaScript for local verification. 请启用 JavaScript 进行本地校验。</noscript>
+<section class="notes"><b data-zh="使用自己的文件">Using your own files</b>
+<p data-zh="两端可各自保存这一页离线使用。原件方先生成清单，修复方再核验。只用可信清单，私下传递清单、请求和补片。清单与请求含文件指纹，补片含原始数据。">Each person can save this page for offline use. The original holder creates the manifest first. Use only trusted manifests. Exchange privately. Manifests and requests contain file fingerprints. A patch contains actual file data.</p>
+<p data-zh="普通文件 1 字节至 256 MiB。按原位置每 4 MiB 一块，末块可更短。插入、移位或缺失的内容可能要重新传。处理大文件需要充足内存。">Regular files from 1 byte to 256 MiB. Blocks are 4 MiB at fixed offsets, with a possibly shorter tail. Shifted or missing data may need to be sent again. Large files require spare memory.</p>
+</section>
+</main>
+<footer><span>LanMend · SHA-256</span><a href="https://github.com/zaki-zzz/LanMend/blob/main/checks/OFFLINE.md" target="_blank" rel="noreferrer" data-zh="方法与实验数据 ↗">Methods and results ↗</a></footer>
+<script>SCRIPT_SOURCE</script>
+</body>
+</html>

@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AsUSd7AUCPM8+X27vlQMA60qI3yU+vipIsKMYuEWAJE='; style-src 'sha256-m7+y9bv7fpx/h5DIYzJSZKcMrg7ODvUOmI6Klg3bFSE='; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>LanMend · Offline repair</title>
+<meta name="description" content="Repair a file from two damaged copies with a verified block list. 在本机合并损坏副本，只给缺块打补丁。">
+<style>*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#0e3534;--muted:#476260;--edge:#cfdbd7;--teal:#006757;--mist:#eff5f1;--lime:#daef90}
+body{margin:0;background:#f5f7f3;color:var(--ink);font:16px/1.58 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+[hidden]{display:none!important}
+header,main,footer{width:min(1060px,92vw);margin:auto}
+header,nav,header strong,footer,.kicker,#tabs,#choices,#legend{display:flex;align-items:center;gap:12px}
+header,footer{justify-content:space-between}
+header{padding:21px 0;border-bottom:1px solid var(--edge)}
+header strong{font-size:20px;letter-spacing:-.6px;gap:6px}
+nav,footer{font-size:14px}
+a{color:var(--teal);font-weight:650;text-underline-offset:4px}
+button,input::file-selector-button{border:1px solid #becfcb;background:#fff;color:var(--ink);border-radius:9px;padding:11px 17px;cursor:pointer;font:inherit;font-size:14px;font-weight:650;line-height:1.35;transition:background .15s}
+button:disabled{cursor:wait;opacity:.65}
+button:hover,input::file-selector-button:hover{background:var(--mist);border-color:var(--teal)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e28332;outline-offset:3px}
+button.action,button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button.action:hover{background:var(--teal)}
+.kicker,.overline{font:700 12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.07em}
+.kicker{margin-top:38px;color:var(--teal);gap:9px}
+.dot{width:9px;height:9px;background:#138468;border-radius:50%;box-shadow:0 0 0 4px #dcece5}
+h1,h2,p{margin:0}
+h1{font-size:clamp(31px,4.3vw,52px);line-height:1.15;letter-spacing:-.045em;margin:12px 0}
+h2{font-size:clamp(21px,2.6vw,27px);line-height:1.3;letter-spacing:-.025em}
+p{color:var(--muted);margin:9px 0 16px}
+.intro{max-width:830px;font-size:17px}
+#tabs,#choices,#legend{gap:7px;flex-wrap:wrap}
+#tabs{margin:25px 0 13px}
+#tabs button{font-size:15px}
+#lab{border:1px solid var(--edge);border-radius:19px;padding:clamp(17px,3.5vw,34px);background:white;box-shadow:0 7px 20px #17382706}
+#choices button{padding:8px 16px}
+#choices button[aria-pressed=true]{background:var(--mist);color:var(--teal);border-color:var(--teal)}
+#measure{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,34%);gap:30px;align-items:stretch;margin-top:24px}
+.chart{padding:13px 0}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(67px,100%),1fr));gap:6px;margin:15px 0}
+#grid div{min-height:53px;display:flex;align-items:center;justify-content:center;border-radius:8px;font:700 16px ui-monospace,Consolas,monospace;gap:6px}
+#grid small{font-size:11px}
+.a{--color:#076754;--fg:white}.b{--color:#375d89;--fg:white}.ab{--color:#d1e4d6;--fg:var(--ink)}.gap{--color:#ffdcc2;--fg:#932d09}
+#grid div,#legend span::before{background:var(--color);color:var(--fg)}
+#legend{gap:8px 19px;font-size:14px}
+#legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+#impact{margin:18px 0 0;font-size:14px}
+.bill{border-radius:14px;padding:22px;background:var(--ink);color:white;display:flex;align-items:flex-start;flex-direction:column;gap:8px}
+.bill .overline{color:#b1d9cb}
+.bill strong{font:650 clamp(25px,3vw,43px)/1.1 system-ui;letter-spacing:-.04em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.bill span{font-size:14px;overflow-wrap:anywhere;margin-bottom:9px}
+.bill button{background:var(--lime);color:var(--ink);border:0;margin-top:auto;width:100%}
+.bill button:hover{background:#edffb2}
+.files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+label,input{display:block;font-size:14px}
+label{font-weight:650;margin:14px 0;max-width:100%;min-width:0}
+input{margin-top:7px;width:100%;background:#f5f7f6;border-radius:10px;border:1px solid var(--edge);padding:9px;color:var(--muted)}
+input::file-selector-button{padding:8px;margin-right:8px;font-size:13px}
+hr{border:0;border-top:1px solid var(--edge);margin:25px 0}
+.mono{font:14px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+#verified,#reviewBox,#mapReady{background:var(--mist);border-radius:14px;padding:20px;margin-top:18px}
+#verified button,#reviewBox button{margin:4px 0}
+#finish{margin-top:18px}
+#status:empty{display:none}
+#status{margin-bottom:0}
+.warning,#status.error{color:#903510}
+.notes{margin:28px 0;font-size:14px;max-width:900px}
+.notes p{margin:5px 0}
+footer{padding:22px 0 35px;border-top:1px solid var(--edge)}
+@media(max-width:760px){
+header{padding:14px 0}header strong{font-size:17px}svg{width:25px}
+nav,header{gap:7px}nav,footer{font-size:12px}nav button{padding:7px 9px;font-size:12px}
+.kicker{margin-top:24px;font-size:10px}.intro,p{font-size:15px}
+#measure,.files{grid-template-columns:minmax(0,1fr);gap:6px}
+#measure{margin-top:12px}.chart{padding:11px 0}
+#tabs,#choices{flex-wrap:nowrap;gap:4px}#tabs button,#choices button{font-size:13px;flex:1;padding:9px 4px;align-self:stretch}
+#grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#grid div{min-height:42px;font-size:14px;gap:3px}
+#legend{gap:7px 11px;font-size:12px}
+.bill{padding:16px;gap:6px}.bill strong{font-size:35px}
+#impact{margin-top:10px}
+label{margin:6px 0 12px}
+}
+</style>
+</head>
+<body>
+<header><strong><svg width="35" height="30" viewBox="0 0 36 32" aria-hidden="true"><path d="M3 4h11v10H3zM22 18h11v10H22z" fill="#006756"/><path d="M23 4h10v10H23z" fill="#abc72c"/><path d="M9 23h8V9h10" stroke="#103b35" stroke-width="3" fill="none"/></svg> LanMend</strong>
+<nav><a id="offline" href="index.html" download="LanMend-repair.html" data-zh="保存离线网页 ↓">Save offline ↓</a><button id="language">简体中文</button></nav></header>
+<main>
+<div class="kicker"><span class="dot"></span><span data-zh="本机修复　/　文件留在浏览器">LOCAL REPAIR　/　FILES STAY IN YOUR BROWSER</span></div>
+<h1 data-zh="两份都坏了，还差多少能拼好？">Two damaged copies. What’s missing?</h1>
+<p class="intro" data-zh="用原件的校验清单核对两份副本。只要有一份完好，那一块就不用再传。">Check two copies against a manifest from the original. A good block in either copy saves a trip back to the source.</p>
+<div id="tabs"><button id="demo" data-zh="试用样本">Try the sample</button><button id="receiver" data-zh="我有损坏副本">I have damaged copies</button><button id="source" data-zh="我有完好原件">I have the original</button></div>
+<section id="lab">
+ <div id="sample">
+  <h2 data-zh="拿走一份副本，补片会变多大？">How much does each copy save?</h2>
+  <p data-zh="本机生成 12 MiB 加 117 字节的样本。A 和 B 各有两个字节被改坏，最后一块两份都坏了。">The browser makes a 12 MiB sample plus a 117-byte tail. Two bytes change in each copy. Both copies lose the last block.</p>
+  <div id="choices"><button id="pair" data-zh="合用 A + B">Use A + B</button><button id="onlyA" data-zh="只留 A">Only A</button><button id="onlyB" data-zh="只留 B">Only B</button></div>
+ </div>
+ <div id="receiverBox" hidden>
+  <h2 data-zh="核对损坏的副本">Check your copies</h2>
+  <p data-zh="先向原件持有人索取清单。选择同一文件的普通副本，支持末尾截短。保留原文件，勿拔盘。">Get a trusted manifest from the original holder first. Choose ordinary copies of that file. A truncated end is OK. Keep both copies connected.</p>
+  <div class="files">
+   <label><span data-zh="原件校验清单 · JSON">Original manifest · JSON</span><input type="file" id="map" accept=".json"></label>
+   <label><span data-zh="损坏副本 A">Damaged copy A</span><input type="file" id="a"></label>
+   <label><span data-zh="损坏副本 B · 可选">Copy B · optional</span><input type="file" id="b"></label>
+  </div>
+  <button class="action" id="check" data-zh="核验副本">Check copies</button>
+  <button id="clearB" hidden data-zh="取消选择 B">Deselect B</button>
+ </div>
+ <div id="sourceBox" hidden>
+  <h2 data-zh="从原件制作清单或补片">Make a manifest or a patch</h2>
+  <p data-zh="先把校验清单私下交给修复方。若对方还有缺块，请在下方载入对方的请求，核对字节数后再制作补片。">Send the manifest privately to the person repairing a copy. If they send a request back, check its size below before making a patch.</p>
+  <label><span data-zh="选择完好原件">Choose the intact original</span><input type="file" id="original"></label>
+  <button id="makeMap" class="action" data-zh="生成校验清单">Create manifest</button>
+  <div id="mapReady" hidden><p id="sourceHash" class="mono"></p><button id="saveMap" data-zh="保存清单 ↓">Save manifest ↓</button></div>
+  <hr>
+  <label><span data-zh="来自修复方的缺块请求 · JSON">Request from the recipient · JSON</span><input type="file" id="request" accept=".json"></label>
+  <button id="review" data-zh="查看请求">Review request</button>
+  <div id="reviewBox" hidden>
+   <p class="mono" id="cost"></p>
+   <p class="warning" data-zh="补片含原文件的明文内容，可能是整份文件。只交给有权取得原件的人。">Patches contain unencrypted original data, possibly the entire file. Share only with someone entitled to the original.</p>
+   <button id="build" class="action" data-zh="核验原件并制作补片">Verify original and build patch</button>
+   <button hidden id="savePatch" data-zh="保存补片 ↓">Save patch ↓</button>
+  </div>
+ </div>
+ <div id="estimate" hidden>
+  <div id="measure">
+   <div class="chart"><div class="overline" data-zh="逐块核验　/　从 0 开始">VERIFIED BLOCKS　/　ZERO-BASED</div>
+    <div id="grid"></div>
+    <div id="legend"><span class="a" data-zh="仅 A">A only</span><span class="b" data-zh="仅 B">B only</span><span class="ab" data-zh="两份都有">Both</span><span class="gap" data-zh="缺失">Missing</span></div>
+    <p id="impact"></p>
+   </div>
+   <div class="bill">
+    <div class="overline" data-zh="补片大小　/　字节">PATCH SIZE　/　BYTES</div>
+    <strong id="bytes"></strong><span id="deficit"></span>
+    <button class="action" id="run" data-zh="生成补片并验证恢复">Make patch and verify</button>
+    <button id="ask" hidden data-zh="保存缺块请求 ↓">Save request ↓</button>
+   </div>
+  </div>
+  <div id="finish" hidden>
+   <p id="instructions" data-zh="把请求交给原件持有人。收到补片后，保留当前副本，选中补片再修复。">Pass the request to the original holder. Keep your copies and select the returned patch.</p>
+   <label id="patchLabel"><span data-zh="选择补片">Select patch</span><input type="file" id="patch"></label>
+   <button id="recover" class="action" data-zh="合并并校验整份文件">Assemble and verify</button>
+  </div>
+ </div>
+ <p id="status" role="status" aria-live="polite"></p>
+ <div id="verified" hidden>
+  <h2 data-zh="整份校验通过，下一步另存文件">Verified in memory. Save your new copy.</h2>
+  <p class="mono" id="sum"></p>
+  <p data-zh="原文件没有改变。请另存为新文件并检查下载，保留原副本。需要时自行恢复扩展名。">The original files are unchanged. Save under a new name, check the download and keep your copies. Restore the extension if needed.</p>
+  <button id="save" class="action" data-zh="另存恢复文件 ↓">Save recovered file ↓</button>
+  <button id="saveSample" data-zh="保存样本补片 ↓">Save sample patch ↓</button>
+  <label><span data-zh="另存后可重新选择下载的文件，核对磁盘上的副本">Optional · select the saved file to verify the copy on disk</span><input type="file" id="saved"></label>
+  <p role="status" class="mono" id="onDisk"></p>
+ </div>
+</section>
+<noscript>Enable JavaScript for local verification. 请启用 JavaScript 进行本地校验。</noscript>
+<section class="notes"><b data-zh="使用自己的文件">Using your own files</b>
+<p data-zh="两端可各自保存这一页离线使用。原件方先生成清单，修复方再核验。只用可信清单，私下传递清单、请求和补片。清单与请求含文件指纹，补片含原始数据。">Each person can save this page for offline use. The original holder creates the manifest first. Use only trusted manifests. Exchange privately. Manifests and requests contain file fingerprints. A patch contains actual file data.</p>
+<p data-zh="普通文件 1 字节至 256 MiB。按原位置每 4 MiB 一块，末块可更短。插入、移位或缺失的内容可能要重新传。处理大文件需要充足内存。">Regular files from 1 byte to 256 MiB. Blocks are 4 MiB at fixed offsets, with a possibly shorter tail. Shifted or missing data may need to be sent again. Large files require spare memory.</p>
+</section>
+</main>
+<footer><span>LanMend · SHA-256</span><a href="https://github.com/zaki-zzz/LanMend/blob/main/checks/OFFLINE.md" target="_blank" rel="noreferrer" data-zh="方法与实验数据 ↗">Methods and results ↗</a></footer>
+<script>// Fixed offsets and manifest field names match the desktop sender in engine.go.
+"use strict";
+globalThis.LanRepair = (()=>{
+  const BLOCK = 4 * 1024 * 1024, LIMIT = 256 * 1024 * 1024;
+  const fail = code => { throw new Error(code); };
+  const hex = s => typeof s === "string" && /^[0-9a-f]{64}$/.test(s);
+  const count = size => Math.ceil(size / BLOCK);
+  const length = (size,i) => Math.min(BLOCK,size-i*BLOCK);
+  const portion = (file,i) => file.slice(i*BLOCK,(i+1)*BLOCK);
+  const validSize = size => Number.isSafeInteger(size) && size>0 && size<=LIMIT;
+  async function digest(buffer){
+    if(!globalThis.crypto?.subtle)fail("crypto");
+    const hash=await crypto.subtle.digest("SHA-256",buffer);
+    return Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,"0")).join("");
+  }
+  function identity(input){
+    if(!input || !validSize(input.Size) || !hex(input.Sum))fail("map");
+    return {Size:input.Size,Sum:input.Sum};
+  }
+  function manifest(input){
+    const id=identity(input), b=input.Blocks;
+    if(!Array.isArray(b) || b.length!==count(id.Size) || !Array.from(b).every(hex))fail("map");
+    return {...id,Blocks:[...b]};
+  }
+  function request(input){
+    const id=identity(input), indices=input.Indices;
+    if(!Array.isArray(indices) || !indices.length || indices.length>count(id.Size))fail("request");
+    let last=-1;
+    for(const i of indices){
+      if(!Number.isSafeInteger(i) || i<=last || i>=count(id.Size))fail("request");
+      last=i;
+    }
+    return {...id,Indices:[...indices]};
+  }
+  const total=(size,list)=>list.reduce((n,i)=>n+length(size,i),0);
+  async function scan(file){
+    if(!validSize(file?.size))fail("size");
+    const raw=await file.arrayBuffer(), Blocks=[];
+    for(let i=0;i<count(raw.byteLength);i++){
+      Blocks.push(await digest(new Uint8Array(raw,i*BLOCK,length(raw.byteLength,i))));
+    }
+    return {Size:raw.byteLength,Sum:await digest(raw),Blocks};
+  }
+  async function inspect(input,files){
+    const m=manifest(input);
+    if(!Array.isArray(files) || files.length!==1 && files.length!==2)fail("copies");
+    const copies=[...files];
+    for(const f of copies)if(!Number.isSafeInteger(f?.size)||f.size<0||f.size>m.Size)fail("copies");
+    const missing=[], masks=[], exclusive=[0,0];
+    for(const [i,expected] of m.Blocks.entries()){
+      let mask=0;
+      for(const [j,file] of copies.entries()){
+        const piece=portion(file,i);
+        if(piece.size===length(m.Size,i) && await digest(await piece.arrayBuffer())===expected)mask|=1<<j;
+      }
+      masks.push(mask);
+      if(!mask)missing.push(i);
+      if(mask===1 || mask===2)exclusive[mask-1]+=length(m.Size,i);
+    }
+    return {masks,missing,exclusive,bytes:total(m.Size,missing)};
+  }
+  // The original holder must see the exact cost before exporting. Build the
+  // patch from the same byte snapshot used for the whole-file hash.
+  async function createPatch(file,input){
+    const r=request(input);
+    if(file?.size!==r.Size)fail("original");
+    const raw=await file.arrayBuffer();
+    if(await digest(raw)!==r.Sum)fail("original");
+    const bytes=r.Indices.map(i=>new Uint8Array(raw,i*BLOCK,length(r.Size,i)));
+    return new Blob(bytes,{type:"application/octet-stream"});
+  }
+  // No headers or paths from either party. The receiver derives offsets from
+  // fresh verification, checks every patch block, then checks the full output.
+  async function assemble(input,files,patch=null){
+    const m=manifest(input), copies=[...files];
+    const {masks,bytes}=await inspect(m,copies);
+    if((patch?.size??0)!==bytes || (!bytes && patch))fail("patchSize");
+    const raw=new Uint8Array(m.Size);
+    let cursor=0;
+    for(const [i,mask] of masks.entries()){
+      const n=length(m.Size,i);
+      let part;
+      if(mask)part=portion(copies[mask & 1 ? 0 : 1],i);
+      else {
+        part=patch.slice(cursor,cursor+n);
+        cursor+=n;
+      }
+      const chunk=await part.arrayBuffer();
+      if(chunk.byteLength!==n || await digest(chunk)!==m.Blocks[i])fail(mask?"changed":"patch");
+      raw.set(new Uint8Array(chunk),i*BLOCK);
+    }
+    if(await digest(raw)!==m.Sum)fail("final");
+    return new Blob([raw],{type:"application/octet-stream"});
+  }
+  return Object.freeze({BLOCK,LIMIT,manifest,request,total,scan,inspect,createPatch,assemble});
+})();
+
+"use strict";
+(()=>{
+  const core=globalThis.LanRepair, $=id=>document.getElementById(id);
+  const query=new URLSearchParams(location.search);
+  let zh=query.has("zh") || (!query.has("en") && navigator.language.startsWith("zh"));
+  const t=(en,cn)=>zh?cn:en;
+  const text=(id,value)=>{$(id).textContent=value;};
+  const show=(id,on)=>{$(id).hidden=!on;};
+  const pressed=(id,on)=>$(id).setAttribute("aria-pressed",String(on));
+  const number=n=>n.toLocaleString("en-US");
+  const size=n=>number(n)+t(" bytes"," 字节");
+  const file=id=>$(id).files[0];
+  const need=id=>{if(!file(id))throw Error("select");return file(id);};
+  const status=(value="",error=false)=>{text("status",value);$("status").classList.toggle("error",error);};
+  const labels=Array.from(document.querySelectorAll("[data-zh]"),el=>[el,el.textContent]);
+  const errors={
+    crypto:["Open over HTTPS or use the saved page in a browser with Web Crypto.","请通过 HTTPS 或在支持 Web Crypto 的浏览器中打开离线页。"],
+    size:["Choose a file from 1 byte to 256 MiB.","请选择 1 字节至 256 MiB 的文件。"],
+    copies:["Choose one or two copies no larger than the original.","请选择一到两份副本，每份都不能大于原件。"],
+    map:["Invalid manifest. Check the original and generate it again.","清单无效。请检查原件并重新生成。"],
+    request:["Invalid request. Check the missing blocks again.","请求无效。请重新核验缺块。"],
+    original:["This original does not match the request.","原件与请求不匹配。"],
+    patchSize:["Patch length differs from the current gap. Check the copies again.","补片大小与当前缺口不符，请重新核验副本。"],
+    patch:["Patch verification failed. Ask for a fresh patch.","补片校验失败。请索取正确的补片。"],
+    changed:["A copy changed. Check it again.","副本已变化，请重新核验。"],
+    final:["Whole-file check failed. Verify your manifest.","整份校验失败，请核对清单。"],
+    select:["Select the files for this step first.","请先选好本步骤所需的文件。"],
+    read:["Could not read the data. Reselect the files and try again.","读取失败。请重新选择文件，确认可读且内存充足。"]
+  };
+  let mode,choice="pair",demo,plan,sourceMap,review,patch,output,busy=false,errorKey,diskMatch;
+  const fail=e=>{
+    errorKey=Object.hasOwn(errors,e.message)?e.message:"read";
+    status(t(...errors[errorKey]),true);
+  };
+  async function work(operation){
+    if(busy)return;
+    busy=true;
+    const controls=document.querySelectorAll("button,input");
+    for(const el of controls)el.disabled=true;
+    errorKey=null;
+    status(t("Checking locally…","正在本机核验…"));
+    try{await operation();status();}
+    catch(e){fail(e);}
+    finally{busy=false;for(const el of controls)el.disabled=false;}
+  }
+  function resetOutput(){
+    output=patch=null;
+    $("saved").value="";
+    diskMatch=null;renderDisk();
+    show("verified",false);
+    show("savePatch",false);
+    status();errorKey=null;
+  }
+  function clearPlan(){
+    resetOutput();
+    plan=null;
+    $("patch").value="";
+    show("estimate",false);
+    show("clearB",mode==="receiver" && !!file("b"));
+  }
+  function resetSource(){
+    resetOutput();
+    review=null;
+    show("reviewBox",false);
+  }
+  function renderLanguage(){
+    document.documentElement.lang=t("en","zh-CN");
+    document.title=t("LanMend · Offline repair","LanMend · 离线修复");
+    for(const [el,en] of labels)el.textContent=t(en,el.dataset.zh);
+    text("language",t("简体中文","English"));
+    if(plan)renderPlan();
+    if(review)renderRequest();
+    renderDisk();
+    if(errorKey)status(t(...errors[errorKey]),true);
+  }
+  function download(blob,name){
+    const a=document.createElement("a");
+    const url=URL.createObjectURL(blob);
+    a.href=url;a.download=name;
+    document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  }
+  const saveJSON=(data,name)=>download(new Blob([JSON.stringify(data)],{type:"application/json"}),name);
+  async function readJSON(id){
+    const f=need(id);
+    if(f.size>16384)throw Error(id);
+    const input=await f.text();
+    try{return JSON.parse(input);}
+    catch{throw Error(id);}
+  }
+  // 3 ordinary blocks and a short tail. Only block 3 is bad in both.
+  async function makeDemo(){
+    const bytes=new Uint8Array(core.BLOCK*3+117);
+    for(let i=0;i<bytes.length;i++)bytes[i]=((i%251)*17+Math.floor(i/core.BLOCK)*41+11)%256;
+    const original=new Blob([bytes]);
+    const damaged=(index,tail)=>{
+      const copy=bytes.slice();
+      copy[index]^=1;copy[bytes.length-tail]^=1;
+      return new Blob([copy]);
+    };
+    return {original,m:await core.scan(original),a:damaged(0,1),b:damaged(2*core.BLOCK,2)};
+  }
+  function renderPlan(){
+    const {m,gap,files}=plan, example=mode==="demo";
+    const {missing,masks,exclusive,bytes}=gap;
+    const isB=example && choice==="onlyB";
+    const keys=["gap","a","b","ab"], names=[t("Missing","缺失"),"A","B","A+B"];
+    $("grid").replaceChildren(...masks.map((mask,index)=>{
+      if(isB && mask===1)mask=2;
+      const el=document.createElement("div"),small=document.createElement("small");
+      el.className=keys[mask];
+      el.textContent=String(index).padStart(2,"0");
+      small.textContent=mask?names[mask]:"×";
+      el.append(small);
+      el.setAttribute("aria-label",index+" · "+names[mask]);
+      return el;
+    }));
+    text("bytes",number(bytes));
+    text("deficit",missing.length?t("Missing ","缺块编号 ")+missing.map(i=>"#"+i).join(", "):t("All blocks available","本地已集齐所有块"));
+    text("impact",files.length===2?
+      t("Without A, add ","去掉 A 多补 ")+size(exclusive[0])+t(". Without B, add ","。去掉 B 多补 ")+size(exclusive[1])+t(".","。"):
+      t("Verified locally · ","本地通过校验 ")+size(m.Size-bytes));
+    show("estimate",true);show("ask",!example && bytes>0);show("run",example);
+    show("finish",!example);show("patchLabel",bytes>0);show("instructions",bytes>0);
+    show("saveSample",example);
+    if(!bytes)text("recover",t("Verify and assemble locally","本地合并并校验"));
+    else text("recover",t("Assemble and verify","合并并校验整份文件"));
+  }
+  async function inspect(m,files){
+    const gap=await core.inspect(m,files);
+    plan={m,files,gap};
+    renderPlan();
+  }
+  function choose(id){
+    clearPlan();choice=id;
+    for(const k of ["pair","onlyA","onlyB"])pressed(k,k===choice);
+    return work(async()=>{
+      if(!demo)demo=await makeDemo();
+      const copies=choice==="pair"?[demo.a,demo.b]:[choice==="onlyA"?demo.a:demo.b];
+      await inspect(demo.m,copies);
+    });
+  }
+  function role(id){
+    clearPlan();resetSource();sourceMap=null;
+    for(const field of document.querySelectorAll("input"))field.value="";
+    show("clearB",false);
+    show("mapReady",false);mode=id;
+    for(const k of ["demo","receiver","source"])pressed(k,k===mode);
+    show("sample",mode==="demo");show("receiverBox",mode==="receiver");show("sourceBox",mode==="source");
+    if(mode==="demo")choose("pair");
+    else demo=null;
+  }
+  const currentRequest=()=>({Size:plan.m.Size,Sum:plan.m.Sum,Indices:plan.gap.missing});
+  async function finish(p){
+    const finished=await core.assemble(plan.m,plan.files,p);
+    output=finished;
+    text("sum","SHA-256 · "+plan.m.Sum);
+    show("verified",true);
+    $("verified").scrollIntoView({block:"nearest"});
+  }
+  function renderRequest(){
+    const total=core.total(review.Size,review.Indices);
+    text("cost",t("Requested ","请求 ")+size(total)+t(" · Blocks "," · 块号 ")+review.Indices.join(", ")+" · SHA-256 "+review.Sum);
+  }
+  for(const k of ["demo","receiver","source"])$(k).onclick=()=>{if(mode!==k)role(k);};
+  for(const k of ["onlyA","onlyB","pair"])$(k).onclick=()=>choose(k);
+  $("language").onclick=()=>{zh=!zh;renderLanguage();};
+  $("run").onclick=()=>work(async()=>{
+    resetOutput();
+    patch=await core.createPatch(demo.original,currentRequest());
+    await finish(patch);
+  });
+  $("saveSample").onclick=()=>download(patch,"sample.patch");
+  for(const k of ["a","b","map"])$(k).onchange=clearPlan;
+  $("clearB").onclick=()=>{$("b").value="";clearPlan();};
+  $("check").onclick=()=>work(async()=>{
+    clearPlan();
+    await inspect(core.manifest(await readJSON("map")),[need("a"),file("b")].filter(Boolean));
+  });
+  $("ask").onclick=()=>saveJSON(currentRequest(),"lanmend-request.json");
+  $("patch").onchange=resetOutput;
+  $("recover").onclick=()=>work(async()=>{
+    resetOutput();
+    await finish(plan.gap.bytes?need("patch"):null);
+  });
+  $("save").onclick=()=>download(output,"recovered.bin");
+  function renderDisk(){
+    $("onDisk").classList.toggle("warning",diskMatch===false);
+    text("onDisk",diskMatch==null?"":diskMatch?
+      t("Selected file matches the original.","重新选择的文件与原件一致。"):
+      t("Different file. Keep your copies and check the download.","文件不符，请保留副本，检查下载的文件。"));
+  }
+  $("saved").onchange=()=>work(async()=>{
+    diskMatch=null;renderDisk();
+    const selected=need("saved");
+    diskMatch=selected.size===plan.m.Size && (await core.scan(selected)).Sum===plan.m.Sum;
+    renderDisk();
+  });
+  $("original").onchange=()=>{
+    resetSource();sourceMap=null;show("mapReady",false);
+  };
+  $("makeMap").onclick=()=>work(async()=>{
+    sourceMap=null;show("mapReady",false);resetSource();
+    sourceMap=await core.scan(need("original"));
+    text("sourceHash","SHA-256 · "+sourceMap.Sum);
+    show("mapReady",true);
+  });
+  $("saveMap").onclick=()=>saveJSON(sourceMap,"lanmend-manifest.json");
+  $("request").onchange=resetSource;
+  $("review").onclick=()=>work(async()=>{
+    resetSource();
+    const r=core.request(await readJSON("request"));
+    if(need("original").size!==r.Size)throw Error("original");
+    review=r;renderRequest();show("reviewBox",true);
+  });
+  $("build").onclick=()=>work(async()=>{
+    resetOutput();
+    patch=await core.createPatch(need("original"),review);
+    show("savePatch",true);
+  });
+  $("savePatch").onclick=()=>download(patch,"lanmend.patch");
+  if(location.protocol==="file:")show("offline",false);
+  renderLanguage();
+  role(query.has("source")?"source":query.has("receiver")?"receiver":"demo");
+})();
+</script>
+</body>
+</html>

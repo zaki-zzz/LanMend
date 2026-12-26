@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md) · [Download Beta 6](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.6) · [Try the interactive demo](https://zaki-zzz.github.io/LanMend/move/?en) · [Desktop and CLI guide](checks/SAVE-ELSEWHERE.md)
 
+[**Repair two damaged copies with a 117-byte patch →**](https://zaki-zzz.github.io/LanMend/repair/?en) Try a real 12 MiB + 117 byte sample in your browser. Click **Only A**, then **Use A + B** and **Make patch and verify**. Save the page to repeat offline with your own files and a trusted manifest. [Steps and measurements](checks/OFFLINE.md)
+
 **Disk almost full?** Leave the partial download where it is. In **History → Refresh → Save elsewhere**, select a new destination and paste a fresh invitation for the same file. LanMend checks both locations and tells you how much file data is still needed. Confirm before it requests a single file block.
 
 [![Two overlapping checkpoints save 224 MiB. A 31 MiB cap stops a 32 MiB request.](move/preview-en.png)](https://zaki-zzz.github.io/LanMend/move/?en&case=both)

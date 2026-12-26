@@ -2,6 +2,8 @@
 
 [English](README.md) · [下载第六版](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.6) · [交互演示](https://zaki-zzz.github.io/LanMend/move/?zh) · [桌面与命令行指南](checks/SAVE-ELSEWHERE.md)
 
+[**两份文件都坏了，用 117 字节的补片修好 →**](https://zaki-zzz.github.io/LanMend/repair/?zh) 浏览器会生成 12 MiB 加 117 字节的样本。先点「只留 A」，再点「合用 A + B」和「生成补片并验证恢复」。保存这个网页后也能离线处理自己的文件，需要来自完好原件的可信清单。[操作与实测](checks/OFFLINE.md)
+
 **原盘快满了？** 把原断点留在原地。在 **历史 → 刷新 → 换位置续传** 中指定新路径，粘贴同一文件的新邀请。LanMend 会核验两处已有的分块，算出还要补传多少。确认后才请求文件块。
 
 [![两份断点合起来复用 224 MiB，31 MiB 的上限拦住 32 MiB 的补传](move/preview-zh.png)](https://zaki-zzz.github.io/LanMend/move/?zh&case=both)

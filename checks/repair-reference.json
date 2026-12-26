@@ -1,0 +1,38 @@
+{
+  "source": "Devin report, independent Python implementation using the released Linux sender on Ubuntu 22.04.5 x86_64 via loopback. The offline reference consumed its manifest. The browser CI test independently checks each digest, length and missing index.",
+  "linux_archive_sha256": "80d738bca8ccf4f5ca2555ea7b60f9aff557936473b1d0a634523a2d1f55dd94",
+  "manifest": {
+    "Size": 12583029,
+    "Sum": "a805b2991f9b58c1cf4da155664c58f1871de2ebb4aa1b706d58d718278f14b9",
+    "Blocks": [
+      "37f07926f7d0674869c796cff71a131a03ddae36e6d4937ac7579ff77e827b0a",
+      "9a6212963f684bf27034195b46037eb5c686063641375f360903435698a2cd15",
+      "61a35f87ca12a1a0a867b44de4f296581d6cc5a57f1fffef86d5e2139676ee22",
+      "d9f578e60e08aa24d9280d034cde0eba98d21e16bf78b3409dce2c6ed137924f"
+    ]
+  },
+  "onlyA": {
+    "bytes": 4194421,
+    "missing": [
+      0,
+      3
+    ],
+    "sha256": "43f062863442c1ad687568f441f6383800654e3bd57ef37965e594979b5fc767"
+  },
+  "onlyB": {
+    "bytes": 4194421,
+    "missing": [
+      2,
+      3
+    ],
+    "sha256": "38184ac35ef6fe92d05d2584abe22989113069a55fa637dad274228cf43d5151"
+  },
+  "pair": {
+    "bytes": 117,
+    "missing": [
+      3
+    ],
+    "sha256": "d9f578e60e08aa24d9280d034cde0eba98d21e16bf78b3409dce2c6ed137924f"
+  },
+  "restored_identical_and_mutated_patch_rejected_all": true
+}
