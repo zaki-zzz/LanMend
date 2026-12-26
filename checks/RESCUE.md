@@ -1,5 +1,7 @@
 # Give a release its own repair page · 给发行包配一张修复页
 
+[**Cut a stretch anywhere**](https://zaki-zzz.github.io/LanMend/rescue/?en#gap) · [**从任意位置剪掉一段**](https://zaki-zzz.github.io/LanMend/rescue/?zh#gap) · [256 paired cases / 256 组配对实测](GAP.md) · [Upgrade a saved page / 升级旧修复页](https://zaki-zzz.github.io/LanMend/rescue/?zh#upgrade)
+
 [Try it](https://zaki-zzz.github.io/LanMend/rescue/?en) · [中文版](#cn) · [GitHub Actions](#publish) · [Reproduce / 复现](#run)
 
 Save the HTML alongside a download. If the archive later comes up short, open the matching page, pick your damaged copy and click **Check and recover**. The page contains the repair code, block digests and recovery bytes for that exact build. The person with the original can be offline.
@@ -11,7 +13,7 @@ Save the HTML alongside a download. If the archive later comes up short, open th
 ### Use a page
 
 1. Get the right page for the **exact version and platform** from a trusted publisher. [Beta 6 pages](https://zaki-zzz.github.io/LanMend/rescue/?en#beta) · [Original archives and SHA256SUMS.txt](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.6)
-2. Open the saved HTML in a desktop browser with Web Crypto. Paste the archive SHA-256 obtained independently. Pick one or two copies that start at byte zero. Keep the originals.
+2. Open the saved HTML in a desktop browser with Web Crypto. Paste the archive SHA-256 obtained independently. Pick one or two damaged copies. A single cut can start anywhere. Keep the originals.
 3. Save the result to a new file. Select it again in the last field to check what reached disk. If gaps remain, the page lists blocks that another copy could supply. Try a second copy or download the archive again.
 
 **Make a page before you need it.** Pick the complete file in the [local generator](https://zaki-zzz.github.io/LanMend/rescue/?en#make) or use the action below. Keep the HTML separately. It can reveal original data, so give it the same protection as the file. Only open trusted HTML. Anyone who replaces both a page and its embedded checksum can change what it verifies.
@@ -24,7 +26,7 @@ Save the HTML alongside a download. If the archive later comes up short, open th
 [![连续坏六块，每组各补一块](rescue-zh.png)](https://zaki-zzz.github.io/LanMend/rescue/?zh)
 
 1. 在[第六版修复页列表](https://zaki-zzz.github.io/LanMend/rescue/?zh#beta)选对平台，保存对应 HTML。其他文件请趁原件完好时[制作自己的修复页](https://zaki-zzz.github.io/LanMend/rescue/?zh#make)，与原件分开保管。只有损坏副本时，需要向发布者索取对应修复页或其他数据。
-2. 用支持 Web Crypto 的桌面浏览器打开可信的 HTML，按[发布记录](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.6)另行核对压缩包的 SHA-256。选一份从文件开头开始的副本，点「检查并尝试恢复」。同组有冲突时可再加一份受损副本。
+2. 用支持 Web Crypto 的桌面浏览器打开可信的 HTML，按[发布记录](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.6)另行核对压缩包的 SHA-256。选一份受损副本，单处缺段可位于任意位置，点「检查并尝试恢复」。同组有冲突时可再加一份受损副本。
 3. 整份校验通过后另存新文件。页面底部可以重新选择磁盘上的结果复核。修复页含可还原部分原文的数据，按原件的保密等级存放。内置校验值只能验证与该页的一致性，请独立确认来源。
 
 <a id="publish"></a>
@@ -38,7 +40,7 @@ After building the final archive on an Ubuntu runner, add these steps to your jo
 - uses: actions/setup-python@v6
   with:
     python-version: '3.12'
-- uses: zaki-zzz/LanMend/.github/actions/recovery@3e58121026e149a4b07758139ced8786cf87ec8b
+- uses: zaki-zzz/LanMend/.github/actions/recovery@cfa47af68ad4cfdce7b5f729897bdf3290e7ad4c
   with:
     file: dist/app.zip
     output: dist/app-repair.html
@@ -60,13 +62,13 @@ For the Windows archive, a clean cut of 96 KiB leaves **2,199 bytes** of block 1
 
 | Beta 6 archive / 原包 | Original bytes / 原件 | HTML bytes / 修复页 | Ratio / 比例 | Shared group / 同组块号 | Overlap / 重叠字节 |
 |---|---:|---:|---:|---|---:|
-| Windows x64 | 23,758,999 | 214,445 | 0.903% | 1444, 1450 | 2,199 |
-| macOS arm64 | 23,667,132 | 214,189 | 0.905% | 1438, 1444 | 8,636 |
-| Linux x64 | 23,748,966 | 214,401 | 0.903% | 1443, 1449 | 8,550 |
+| Windows x64 | 23,758,999 | 218,332 | 0.919% | 1444, 1450 | 2,199 |
+| macOS arm64 | 23,667,132 | 218,076 | 0.921% | 1438, 1444 | 8,636 |
+| Linux x64 | 23,748,966 | 218,288 | 0.919% | 1443, 1449 | 8,550 |
 
-HTML size includes the interface, hashes, encoding and 98,304 recovery bytes. These percentages apply to these builds. Small files have proportionally higher overhead. The supported range is 1–256 MiB. The browser needs memory for the output and temporary copies. An insertion, deletion in the middle or several damaged blocks in one group can require another copy.
+HTML size includes the interface, hashes, encoding and 98,304 recovery bytes. These percentages apply to these builds. Small files have proportionally higher overhead. The supported range is 1–256 MiB. The browser needs memory for the output and temporary copies. The updated page handles one continuous deletion up to 96 KiB with the rest intact. Insertions, multiple cuts or other damage in the same group may require another copy.
 
-表中大小包含界面、校验值、编码和 98,304 字节恢复数据。占比只针对本次三个包，小文件占比更高。支持 1 至 256 MiB，浏览器须有足够内存保存输出和临时副本。仅尾部截短且保留部分完好时，最多补回 96 KiB。中间插入、删除造成错位，或同组多块受损时可能仍需另一份副本。
+表中大小包含界面、校验值、编码和 98,304 字节恢复数据。占比只针对本次三个包，小文件占比更高。支持 1 至 256 MiB，浏览器须有足够内存保存输出和临时副本。新版可补回不超过 96 KiB 的单处连续缺段，前提是其余数据完好。插入、多处删除或同组的其他损坏可能仍需另一份副本。
 
 ### Related tools · 相关工具
 
@@ -85,6 +87,8 @@ Python 3.12, Node 22, Chromium. Run at the repository root. For the last two com
 python -B rescue/build.py --check
 python -B checks/test_rescue_pack.py
 node checks/rescue-core.cjs
+node checks/rescue-gap.cjs
+node checks/rescue-matrix.cjs
 npm install --ignore-scripts --no-save --no-package-lock playwright-core@1.66.1
 npx --no-install playwright-core install chromium
 node checks/rescue-browser.cjs
@@ -97,6 +101,8 @@ node checks/rescue-browser.cjs --archives release
 
 | Test on the three archives / 三个原包的测试 | Expected result / 结果 |
 |---|---|
+| Cut 98,304 bytes at offset 280,727 / 从偏移 280,727 处剪去 98,304 字节 | Original restored and reopened / 恢复并回读一致 |
+| Cut 98,305 bytes there / 同处多剪一字节 | No download / 停止输出 |
 | Remove last 81,921 or 98,304 bytes / 末尾截短 | Original restored and reopened / 恢复并回读一致 |
 | Remove last 98,305 bytes / 末尾多截一字节 | No download / 停止输出 |
 | Damage blocks 0 and 6 in A / A 同组两块损坏 | No download / 停止输出 |

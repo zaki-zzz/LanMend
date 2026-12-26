@@ -50,7 +50,7 @@ jobs:
       - run: node checks/rescue-limit.cjs
       - name: Run the pinned example as a consumer
         if: github.event_name == 'workflow_dispatch'
-        uses: zaki-zzz/LanMend/.github/actions/recovery@a57d0354e59f8cfe6ed235ac7ea5b7d865e53de7
+        uses: zaki-zzz/LanMend/.github/actions/recovery@cfa47af68ad4cfdce7b5f729897bdf3290e7ad4c
         with:
           file: sample file.bin
           output: pinned.html

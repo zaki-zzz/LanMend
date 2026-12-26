@@ -2,6 +2,8 @@
 
 [English](README.md) · [下载第六版](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.6) · [交互演示](https://zaki-zzz.github.io/LanMend/move/?zh) · [桌面与命令行指南](checks/SAVE-ELSEWHERE.md)
 
+[**从文件中间剪掉 98,304 字节，还能补回来吗？→**](https://zaki-zzz.github.io/LanMend/rescue/?zh#gap) 拖动滑块，试一次恢复，再多剪一个字节。只要提前存好配套修复页，断网后也能修复一处连续缺段，无需告诉程序从哪里剪的。用同一份恢复数据做 256 组对照，旧版修好 63 份，新版修好 256 份。[查看实测](checks/GAP.md#zh) · [升级旧修复页](https://zaki-zzz.github.io/LanMend/rescue/?zh#upgrade)
+
 [**为什么坏六块反而比坏两块好修？→**](https://zaki-zzz.github.io/LanMend/rescue/?zh) 先点「同组坏两块」，再点「加入第二份副本」。下载时顺手存一份[第六版修复页](https://zaki-zzz.github.io/LanMend/rescue/?zh#beta)，以后断网也能在浏览器里修复对应的压缩包。三个修复页各自都不到原包的 1%。仅从末尾截短时，[最多能补回 96 KiB](https://zaki-zzz.github.io/LanMend/rescue/?zh#tail)。[用 GitHub Actions 给自己的项目生成修复页](checks/RESCUE.md#publish)
 
 [**同一块损坏，补 2 字节还是 4 MiB？→**](https://zaki-zzz.github.io/LanMend/repair/?zh&spots) 点「生成补片并验证恢复」，再点「再加一处同错」。两个样本都只有两个字节不同。原件方会核对其余内容，决定能否只发这两个字节。算上清单和请求，两次分别要传 **599 字节**和 **4,194,901 字节**。[复算对照](checks/SPOTS.md) · [反馈样本结果](https://github.com/zaki-zzz/LanMend/issues/new?template=spots.yml)
