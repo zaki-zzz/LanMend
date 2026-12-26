@@ -1,9 +1,9 @@
 name: Trial guide
 on:
   push:
-    paths: ['move/**', 'checks/move.cjs', 'checks/two-places.json', 'checks/save-elsewhere.json', 'trial/**', 'lab/**', 'index.html', 'checks/lab.cjs', 'checks/web_sample.py', 'checks/trial.cjs', 'checks/quick.cjs', '.github/ISSUE_TEMPLATE/quick5.yml', 'make_sample.py', '.github/workflows/trial.yml']
+    paths: ['move/**', 'checks/move.cjs', 'checks/two-places.json', 'checks/two-volumes.json', 'checks/save-elsewhere.json', 'trial/**', 'lab/**', 'index.html', 'checks/lab.cjs', 'checks/web_sample.py', 'checks/trial.cjs', 'checks/quick.cjs', '.github/ISSUE_TEMPLATE/quick5.yml', 'make_sample.py', '.github/workflows/trial.yml']
   pull_request:
-    paths: ['move/**', 'checks/move.cjs', 'checks/two-places.json', 'checks/save-elsewhere.json', 'trial/**', 'lab/**', 'index.html', 'checks/lab.cjs', 'checks/web_sample.py', 'checks/trial.cjs', 'checks/quick.cjs', '.github/ISSUE_TEMPLATE/quick5.yml', 'make_sample.py', '.github/workflows/trial.yml']
+    paths: ['move/**', 'checks/move.cjs', 'checks/two-places.json', 'checks/two-volumes.json', 'checks/save-elsewhere.json', 'trial/**', 'lab/**', 'index.html', 'checks/lab.cjs', 'checks/web_sample.py', 'checks/trial.cjs', 'checks/quick.cjs', '.github/ISSUE_TEMPLATE/quick5.yml', 'make_sample.py', '.github/workflows/trial.yml']
   workflow_dispatch:
 permissions:
   contents: read

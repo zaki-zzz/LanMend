@@ -10,6 +10,10 @@
 
 Windows x64 · Ubuntu 22.04 及以上 x64 · macOS arm64。先核对 SHA256SUMS.txt。预览包未签名，仅在可信局域网使用。保留两块盘的连接，新位置预留两份文件和额外开销的空间。应用名为 Relay。
 
+[**用两台电脑试一次**](https://zaki-zzz.github.io/LanMend/move/?zh&case=clean#walk) · 暂停一次，重开两端应用，换个文件夹，查看复用量和新接收量是否各为 128 MiB。
+
+[**上限设成 0 也能完成吗？**](https://zaki-zzz.github.io/LanMend/move/?zh&case=full) 两个 Windows 分区各有互补的一半，两个方向都通过了整份校验，没下载任何文件块。发送端仍要在线提供清单。[复现实验](checks/SAVE-ELSEWHERE.md#volumes)
+
 ## 此前的测试与指南
 
 [第五版双机快测](https://zaki-zzz.github.io/LanMend/trial/?zh&quick) · [保存路径与流量实测](checks/DESTINATIONS.md) · [文字步骤](TESTING.md)

@@ -10,6 +10,10 @@
 
 Windows x64 · Ubuntu 22.04+ x64 · macOS arm64. Check SHA256SUMS.txt. Unsigned preview for trusted LANs. Keep both disks connected and allow space for two copies plus overhead at the new destination. The app is named Relay.
 
+[**Try it on two computers**](https://zaki-zzz.github.io/LanMend/move/?en&case=clean#walk) · Pause once, reopen both apps, pick a new folder and check for 128 MiB reused and 128 MiB received.
+
+[**Can the limit be zero?**](https://zaki-zzz.github.io/LanMend/move/?en&case=full) With one half of the file on each of two Windows partitions, both directions passed verification without downloading a file block. The sender still provided the manifest. [Reproduce the experiment](checks/SAVE-ELSEWHERE.md#volumes)
+
 ## Earlier tests and guides
 
 [Beta 5 quick trial](https://zaki-zzz.github.io/LanMend/trial/?en&quick) · [What changed when the destination changed?](checks/DESTINATIONS.md) · [More tests](TESTING.md)

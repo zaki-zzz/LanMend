@@ -44,7 +44,7 @@ section{padding:24px 28px;background:white;border:1px solid var(--line);border-r
 footer{margin:18px 0 42px}
 @media(max-width:775px){
 .layout{grid-template-columns:1fr}section{padding:17px}
-#grid{gap:4px}#presets{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+#grid{gap:4px}#presets{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
 nav{gap:10px}button,#download{font-size:13px;padding:9px}
 #grid button{height:31px;font-size:12px}
 .start{display:grid}#download{text-align:center}

@@ -16,6 +16,14 @@ const fs=require("node:fs");
   const q=s=>page.locator(s);
   const union=JSON.parse(fs.readFileSync(path.resolve(__dirname,"two-places.json"))).windows;
   const single=JSON.parse(fs.readFileSync(path.resolve(__dirname,"save-elsewhere.json"))).windows;
+  const volumes=JSON.parse(fs.readFileSync(path.resolve(__dirname,"two-volumes.json")));
+  for(const run of [volumes.c_to_d,volumes.d_to_c]){
+    assert.equal(run.different_volumes,true);
+    assert.deepEqual(run.overlap.receipt,union.receipt);
+    assert.deepEqual(run.complementary.receipt,{Sum:union.checksum,Received:0,Reused:256*1048576});
+    const down=run.complementary.loopback_tcp_bytes.resume.down;
+    assert.ok(down>0 && down<1048576);
+  }
   for(const width of [1100,375,320]){
     await page.setViewportSize({width,height:980});
     await page.goto(base+(width===1100?"?en":"?zh"));
@@ -40,6 +48,25 @@ const fs=require("node:fs");
       assert.equal(await q("#result.stop").count(),0);
       assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth));
     }
+    await q('[data-set="full"]').click();
+    assert.equal(await q("#grid .a").count(),32);
+    assert.equal(await q("#grid .b").count(),32);
+    assert.equal(await q("#required").textContent(),"0");
+    assert.equal(await q("#budget").inputValue(),"0");
+    assert.equal(await q("#result.stop").count(),0);
+    assert.equal(await q("#raw").getAttribute("href"),"../checks/two-volumes.json");
+    await q("#grid button").nth(63).click();
+    await q("#grid button").nth(63).click();
+    assert.equal(await q("#required").textContent(),"4");
+    assert.equal(await q("#result.stop").count(),1);
+    assert.ok(await q("#raw").isHidden());
+    await page.goto(base+"?zh&case=clean#walk");
+    assert.ok(await q("#fixture").isVisible());
+    assert.equal(await q("#required").textContent(),"128");
+    assert.match(await q("#three").textContent(),/换位置续传/);
+    await q("#language").click();
+    assert.match(await q("#three").textContent(),/Save elsewhere/);
+    assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth));
     console.log("Checkpoint explorer OK",width);
   }
   await page.goto(base+"?blocks="+"0".repeat(64)+"&cap=256");

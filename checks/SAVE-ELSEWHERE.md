@@ -6,6 +6,12 @@ If the original disk is nearly full, leave its checkpoint there. Use the space o
 
 ## Desktop · 桌面操作
 
+[Two-computer trial](https://zaki-zzz.github.io/LanMend/move/?en&case=clean#walk) · [双机试用](https://zaki-zzz.github.io/LanMend/move/?zh&case=clean#walk)
+
+For the 128 MiB trial pause, skip the prompt suggesting **Resume**. That would finish in the original folder. Use **Save elsewhere** for this test. One pause produces a single checkpoint. The expected receipt shows 128 MiB reused and 128 MiB received.
+
+样本传到 128 MiB 自动暂停后，跳过提示中的“继续”，那会回原目录。本次选“换位置续传”。一次暂停会产生一份断点，预计复用和新收各 128 MiB。
+
 1. Open **History → Refresh → Save elsewhere** on a paused or interrupted job. On the sender, share the exact same file again.
 2. Choose a vacant path. Paste a fresh invitation. Click **Review transfer** to check the old and new locations together.
 3. Read the local reuse and maximum new payload. Confirm to start. Cancel to keep the selection without requesting file blocks. To abandon this mode, choose **Exit this mode**.
@@ -62,12 +68,41 @@ Start with two beta 5 trial pauses. For a controlled test, keep A’s blocks 0�
 
 用第五版各暂停一次，A 保留 0–31 号块，B 人工布置同一样本的 24–55 号块。A 的第 27 号块改坏一个字节，B 仍有完好副本。两处分别有 31、32 个有效块，重叠 7 个，去重得到 56 个。31 MiB 上限时没有请求文件块，32 MiB 时只补 8 块并完成整份校验。Ubuntu 上由 Devin 另写脚本，对同一版本的代码进行复测。两次测试拒绝时下行均为 6,251 字节，完成时均为 33,612,247 字节。
 
+<a id="volumes"></a>
+
+## Two Windows partitions · Windows 跨分区测试
+
+[Interactive example](https://zaki-zzz.github.io/LanMend/move/?en&case=full) · [中文演示](https://zaki-zzz.github.io/LanMend/move/?zh&case=full) · [Receipts / 实测数据](two-volumes.json)
+
+We ran the released Windows builds on one computer, with two NTFS partitions on one physical disk and the network connection on loopback. We repeated the overlap test in both directions. For the complementary case we prepared blocks 0–31 in A and 32–63 in B. The receiver verified the entire 256 MiB file with a 0 MiB limit. The original checkpoint stayed in place. Each preview and each transfer made a separate connection to the sender.
+
+在同一台 Windows 电脑上使用发布包测试，两个 NTFS 分区位于同一块物理硬盘，网络走回环。两个方向都复测了重叠情形。互补情形在 A 放好 0–31 号块，在 B 放好 32–63 号块。补传上限设为 0 MiB，接收端完成 256 MiB 文件并通过整份校验，原断点保持不变。预览和实际接收分别连接发送端。
+
+| Prepared blocks / 人工布置的断点 | File payload / 新收文件 | C → D downstream / 下行字节 | D → C downstream / 下行字节 |
+|---|---:|---:|---:|
+| Overlap, 31 MiB cap / 重叠，超额停止 | 0 MiB | 6,251 | 6,251 |
+| Overlap, 32 MiB cap / 重叠，完成 | 32 MiB | 33,614,013 | 33,615,647 |
+| Complementary, 0 MiB cap / 互补，完成 | 0 MiB | 6,251 | 6,251 |
+
+Downstream counts cover each transfer attempt at the TCP proxy, excluding the separate preview. The same file payload can have different protocol overhead across runs. These are measured examples.
+
+下行字节由 TCP 代理按次记录，表中未加上单独预览的流量。同样的文件补传量，协议开销也会随运行变化。
+
+## Reproduce · 复现
+
+Extract the [experiment archive](https://github.com/zaki-zzz/LanMend/archive/1a78d153c089ea039e06fe3de18dbc178fdc3211.zip) and run from its root. The Beta 6 tag points to the binary build. This archive adds the later test scripts and measurements. Use the executables from [Beta 5](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.5) and [Beta 6](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.6). For the optional last command, supply two existing writable directories on different volumes. It creates temporary subdirectories for generated samples. Allow 2 GiB of free space per volume.
+
+解压[完整实验包](https://github.com/zaki-zzz/LanMend/archive/1a78d153c089ea039e06fe3de18dbc178fdc3211.zip)，在解压后的项目根目录运行。第六版标签对应程序构建时的源码，实验包另含后来加入的测试和数据。把下方路径替换为第五版和第六版解压后的可执行文件。可选的最后一条命令需要两个分区上已存在的可写目录，脚本会新建临时子目录存放生成的样本。各预留 2 GiB 空间。
+
 ~~~text
 python checks/resume_from.py PATH_TO_BETA6
 python checks/two_places.py PATH_TO_BETA5 PATH_TO_BETA6
+python checks/two_places.py PATH_TO_BETA5 PATH_TO_BETA6 --volumes DIR_A DIR_B
 ~~~
 
 ## Related implementations · 已有实现
+
+[BiglyBT Swarm Merging](https://github.com/BiglySoftware/BiglyBT/wiki/Swarm-Merging) can reuse data from matching files across torrents. BiglyBT 已能在不同种子中合并匹配文件的数据。
 
 [rsync](https://github.com/RsyncProject/rsync/blob/master/rsync.1.md) supports alternate basis directories. [rclone](https://rclone.org/docs/#max-transfer-sizesuffix) exposes transfer limits and cutoff modes. [LANSyncBox](https://github.com/LisseldeE/LANSyncBox) documents indexed block resume. LanMend binds the review to the set of missing block indices across two explicitly chosen checkpoints. A worker cannot silently substitute a new download for a local block that disappears after review.
 
