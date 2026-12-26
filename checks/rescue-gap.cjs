@@ -62,6 +62,14 @@ async function run() {
   const tooLarge = cut(src,34*B,W+1);
   assert.equal((await r.recover(record,[tooLarge])).output,null);
 
+  // The surviving prefix of the earlier block can be longer than the
+  // final block, despite having a whole block to read in the shifted copy.
+  const nearEnd=Buffer.alloc(MiB+5000);
+  for(let j=0;j<nearEnd.length;j++)nearEnd[j]=next()>>>24;
+  const shortTail=await fixture(nearEnd);
+  for(const slack of [B-5000,B-4999,12000,B-2]){
+    await shortTail.verify([58*B+Math.max(15000,slack+1),W-slack]);
+  }
   const repeated = await fixture(Buffer.alloc(MiB+23).fill("XYZ12345"));
   await repeated.verify([13*B+9,B]);               // Phase unchanged after deletion.
   await repeated.verify([5*B+71,B+3]);             // Phase shifted after deletion.

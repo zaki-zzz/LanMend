@@ -1,9 +1,37 @@
 <section class="intro">
  <div class="label" data-zh="文件修复 · 断网也能用">File recovery · works offline</div>
- <h1 data-zh="坏了六块能修，坏了两块却不行？">Six gaps can be easier to fix than two.</h1>
- <p class="lead" data-zh="修复页把文件块轮流分到六组，每组能补一块。点选下方的块，看看损坏位置怎样影响恢复结果。">A recovery page can rebuild one block in each of six groups. Toggle blocks below and see why placement matters.</p>
- <div class="actions"><a class="button" href="#make" data-zh="为自己的文件制作修复页 ↓">Make a recovery page ↓</a><a href="#beta" data-zh="修复 LanMend 下载包">Repair a LanMend download</a></div>
+ <h1 data-zh="文件中间少了一段，能补回来吗？">Can you mend a hole in a file?</h1>
+ <p class="lead" data-zh="先给完好文件保存一张修复页。以后只丢一段，最多 96 KiB，断网也能补回来。">Make a repair page while your file is intact. Later, use it offline to recover a single missing stretch of up to 96 KiB.</p>
+ <div class="actions"><a class="button" href="#make" data-zh="为自己的文件制作修复页 ↓">Make a recovery page ↓</a><a href="#beta" data-zh="修复 LanMend 下载包">Repair a LanMend download</a><a href="#upgrade" data-zh="升级旧修复页">Update a saved page</a></div>
 </section>
+<section class="card" id="gap">
+ <div class="tag" data-zh="动手试试 · 本机样本 1,052,974 字节">Local sample · 1,052,974 bytes</div>
+ <h2 data-zh="从文件中间剪掉一段">Cut a hole anywhere</h2>
+ <p data-zh="拖动滑块，选择从哪里剪。右侧的蓝色部分会向左移动。修复时，程序只收到变短的副本和事先制作的修复数据。">Drag to choose where to cut. The blue section shifts left. The repair code gets only the shortened copy and recovery data made before the cut.</p>
+ <div class="gapGrid">
+  <div>
+   <div class="bar"><label for="position" data-zh="缺段起点">Cut starts at</label><output id="offset" for="position"></output></div>
+   <input type="range" min="0" max="1000" step="1" value="500" id="position">
+   <div class="ends"><span data-zh="文件头">Start</span><span data-zh="文件中间">Middle</span><span data-zh="文件尾">End</span></div>
+   <div class="strip"><span data-zh="剪掉橙色段">Remove orange</span><svg viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><rect class="leftBar"/><rect class="gapBar"/><rect class="rightBar"/></svg></div>
+   <div class="strip"><span data-zh="副本变短">Short copy</span><svg viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><rect class="leftBar"/><rect class="rightBar"/></svg></div>
+   <div class="strip"><span id="finalLabel"></span><svg viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><rect class="leftBar"/><rect class="gapBar"/><rect class="rightBar"/></svg></div>
+   <div class="actions">
+    <button class="main" id="gapCut" data-zh="剪掉 98,304 字节并恢复">Cut 98,304 bytes and recover</button>
+    <button id="gapExtra" data-zh="试试剪掉 98,305 字节">Try 98,305 bytes</button>
+   </div>
+  </div>
+  <div class="gapReport" aria-live="polite">
+   <span class="tag" data-zh="这一次的结果">This run</span>
+   <h3 id="gapStatus"></h3>
+   <p class="fine" id="gapDetails"></p>
+   <button id="gapSave" hidden data-zh="保存恢复样本 ↓">Save restored sample ↓</button>
+  </div>
+ </div>
+ <p class="fine" data-zh="自己的文件需要配套的修复页。原件完好时先制作，或向有原件的人索取。">For your own file, make its matching recovery page while the original is intact, or get one from someone who still has it.</p>
+ <div class="actions"><a href="#make" data-zh="制作修复页 →">Make a page →</a><a href="#upgrade" data-zh="已有旧修复页 →">Use an older page →</a><a href="https://github.com/zaki-zzz/LanMend/issues/new?template=gap.yml" target="_blank" rel="noreferrer" data-zh="反馈样本结果（GitHub 公开）↗">Report sample results publicly on GitHub ↗</a></div>
+</section>
+<h2 data-zh="坏了六块能修，坏了两块却不行？">Six gaps can be easier to fix than two.</h2>
 <section class="lab">
  <div class="choices">
   <button id="six" data-zh="连续坏六块">Six in a row</button>
@@ -49,6 +77,15 @@
   <h3 id="tailStatus"></h3><p id="reason" class="fine"></p>
   <button id="saveTail" class="main" hidden data-zh="保存恢复样本">Save recovered sample</button>
  </div>
+</section>
+<section class="card" id="upgrade">
+ <div class="tag" data-zh="沿用原来的恢复数据">Reuse your recovery data</div>
+ <h2 data-zh="升级旧版 LanMend 修复页">Update a saved LanMend recovery page</h2>
+ <p data-zh="选择以前保存的配套 HTML。这里读取第 1 版恢复记录，用新程序生成另一份修复页。无需完好原件，旧文件保持不变。">Choose an existing v1 recovery HTML. This reads its data record and creates another page with the new repair code. You can keep the old page. No intact original required.</p>
+ <p class="fine" data-zh="仅使用可信的修复页。升级只沿用原来的校验值和恢复数据，不确认发布者身份。请独立核对原件的 SHA-256，并将修复页当作原件保密。">Use a trusted page and verify the original SHA-256 independently. Updating carries over the original digests and recovery bytes. Protect both pages like the file.</p>
+ <label><span data-zh="已保存的单文件修复页">Saved single-file recovery page</span><input type="file" id="older" accept=".html"></label>
+ <div class="actions"><button id="upgradePage" class="main" data-zh="读取旧版恢复数据">Read saved data</button><button id="saveUpgrade" hidden data-zh="另存新版 HTML ↓">Save updated HTML ↓</button></div>
+ <p id="upgradeStatus" role="status" class="fine mono"></p>
 </section>
 <section class="card" id="beta">
  <div class="tag">LanMend · Beta 6</div>

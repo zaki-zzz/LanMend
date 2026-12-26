@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mvSbyrAc/dnMIl32vbQJLaYguJxIEJuY9v8pkLDmoBk='; style-src 'sha256-AEGgF7Wp1j0Rm/EPXoGN1NQPBQGoQWO312vaNlrrZI8='; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-X1XkQuiVPIZ9wzhLo7JS8zcd+KB6ijUwX/bxVHThrjo='; style-src 'sha256-AEGgF7Wp1j0Rm/EPXoGN1NQPBQGoQWO312vaNlrrZI8='; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>LanMend · Recovery pages</title>
 <meta name="description" content="Repair a damaged download offline. One HTML file carries the recovery data. 下载损坏时，打开随包保存的修复页离线复原。">
 <style>*{box-sizing:border-box}
@@ -264,7 +264,10 @@ globalThis.LanRescue=(()=>{
       const start=i*BLOCK, overlap=piece(raw,j).length, residual=piece(parity,group);
       for(const [k,copy] of copies.entries()){
         const slack=width-(size-copy.size);
-        if(slack<0 || slack>=overlap)continue;
+        if(slack<0 || slack>=BLOCK)continue;
+        // A short Y may end before the seam. Then X supplies every
+        // overlapping column, even if a whole block of input is readable.
+        const firstColumn=Math.min(slack,overlap-1);
         const span=overlap+slack;
         const sample=new Uint8Array(await copy.slice(start,start+span).arrayBuffer());
         check(sample.length===span,"read");
@@ -273,12 +276,12 @@ globalThis.LanRescue=(()=>{
         // A burst reaches Y only if its start offset in X exceeds slack.
         // The bytes beyond a short Y are already solved. Web Crypto calls
         // are bounded to a batch, even at the 16,384 possible seams limit.
-        left.set(sample.subarray(0,slack));
-        for(let lo=slack;lo<overlap;lo+=BATCH){
-          if(progress)progress(lo-slack,overlap-slack,"seam");
+        left.set(sample.subarray(0,firstColumn));
+        for(let lo=firstColumn;lo<overlap;lo+=BATCH){
+          if(progress)progress(lo-firstColumn,overlap-firstColumn,"seam");
           const attempts=[];
           for(let at=lo;at<Math.min(lo+BATCH,overlap);at++){
-            if(left[at]===sample[at] && at!==slack)continue;
+            if(left[at]===sample[at] && at!==firstColumn)continue;
             left[at]=sample[at];
             const block=left.slice();
             attempts.push(matches(i,block).then(ok=>ok?block:null));

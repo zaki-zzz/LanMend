@@ -1,0 +1,49 @@
+name: Single missing stretch · 单处缺段
+description: Test the built-in sample only. 仅测试内置样本，无需自己的文件。
+title: "[Recovery] One cut v1"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [Open the sample](https://zaki-zzz.github.io/LanMend/rescue/?en#gap). Keep the slider in the middle. Try both cuts. You can report either one. Keep the title and submit once. Your GitHub account and choices are public. Please omit files, names, paths, digests and screenshots.
+
+        [打开样本](https://zaki-zzz.github.io/LanMend/rescue/?zh#gap)，保持滑块在中间，分别点两个剪切按钮。只测一项也可反馈。请保留标题，每人提交一次。GitHub 账号和选项会公开，请勿附带文件、姓名、路径、校验值或截图。
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Consent / 同意
+      options:
+        - label: I agree to aggregate reporting of these public results / 同意汇总
+          required: true
+  - type: dropdown
+    id: edge
+    attributes:
+      label: "98,304 bytes / 98,304 字节"
+      options:
+        - "Verified with save button / 已校验并可保存"
+        - "No save button / 没有保存按钮"
+        - "Could not run / 无法运行"
+        - "Skipped / 未试"
+    validations:
+      required: true
+  - type: dropdown
+    id: extra
+    attributes:
+      label: "98,305 bytes / 98,305 字节"
+      options:
+        - "No save button / 没有保存按钮"
+        - "Save button appeared / 出现保存按钮"
+        - "Could not run / 无法运行"
+        - "Skipped / 未试"
+    validations:
+      required: true
+  - type: dropdown
+    id: clear
+    attributes:
+      label: "Was the need for a matching recovery page clear? / 是否看懂需要配套修复页？"
+      options:
+        - "Clear / 清楚"
+        - "Unclear / 不清楚"
+        - "Unsure / 不确定"
+    validations:
+      required: true

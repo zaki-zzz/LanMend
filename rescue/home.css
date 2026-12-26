@@ -48,3 +48,20 @@
 #kits article{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px}#kits h3{font-size:15px}#kits p{margin:0;width:100%;order:3}#kits a{margin:0}
 }
 @media(max-width:385px){.cell{font-size:12px;padding:10px 3px}.cell span{font-size:10px}#cols{font-size:10px}.lab{padding:13px}.key{font-size:11px}.counts small{font-size:11px}}
+#gap{margin:16px 0 36px}
+.gapGrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(245px,1fr);gap:26px;align-items:stretch}
+.gapReport{border-radius:15px;background:var(--dark);padding:22px 24px;color:white;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.gapReport h3{font-size:22px;line-height:1.25;margin:12px 0 0}
+.gapReport .tag{color:var(--lime)}
+.gapReport p{color:#d8ece4}
+#position{padding:0;margin:0;accent-color:var(--green);cursor:ew-resize}
+.ends{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--sub);margin:4px 0 17px}
+#offset{font:bold 14px ui-monospace,Consolas,monospace;color:var(--green)}
+.strip{display:grid;grid-template-columns:9em 1fr;gap:8px;align-items:center;font-size:13px;font-weight:650;margin:8px 0}
+.strip svg{width:100%;height:24px;border-radius:5px;background:#e8efea}
+.strip rect{height:30px}
+.leftBar{fill:#147864}.gapBar{fill:#ee9146}.rightBar{fill:#4779af}
+#gap .healed{fill:#89cb37}#gap .empty{fill:transparent}
+#gap .actions{margin-top:16px}
+#gap .actions a{padding:0 10px 0 0}
+@media(max-width:780px){.gapGrid{grid-template-columns:100%;gap:17px}.strip{grid-template-columns:7em 1fr;font-size:12px}.gapReport{padding:18px}.strip svg{height:20px}}

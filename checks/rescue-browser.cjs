@@ -129,6 +129,35 @@ async function test(){
     for(const width of [768,375,320]){
       await p.setViewportSize({width,height:840});await noOverflow(p);
     }
+    // Dragging invalidates old downloads. Reproduce the missing middle
+    // independently and check actual bytes downloaded after the repair.
+    const demo=Buffer.alloc(1048576+4398);
+    let state=20261226;
+    for(let i=0;i<demo.length;i++){
+      state^=state<<13;state^=state>>>17;state^=state<<5;demo[i]=state>>>24;
+    }
+    for(const [key,position] of [["Home",0],["End",1000],["Home",0]]){
+      await p.focus("#position");await p.keyboard.press(key);
+      assert.equal(Number(await p.inputValue("#position")),position);
+      assert.ok(await p.isHidden("#gapSave"));
+      await p.click("#gapCut");await ready();
+      assert.ok((await download(p,"gapSave")).equals(demo));
+    }
+    await p.locator("#position").fill("500");
+    assert.ok(await p.isHidden("#gapSave"));
+    await p.click("#gapCut");await ready();
+    assert.ok((await download(p,"gapSave")).equals(demo));
+    assert.match(await p.innerText("#gapDetails"),/7 blocks\./);
+    await p.click("#lang");
+    assert.match(await p.innerText("#gapStatus"),/整份文件校验通过/);
+    const startAt=await p.innerText("#offset");
+    await p.click("#gapExtra");await ready();
+    assert.equal(await p.innerText("#offset"),startAt);
+    assert.match(await p.innerText("#gapDetails"),/多 1 字节/);
+    assert.ok(await p.isHidden("#gapSave"));
+    assert.match(await p.innerText("#gapStatus"),/多剪/);
+    await p.click("#lang");
+    await noOverflow(p);
     await p.click("#cut");await ready();
     assert.equal(await p.innerText("#tailStatus"),"All seven blocks verified");
     const tail=await download(p,"saveTail");
@@ -151,6 +180,23 @@ async function test(){
     assert.ok(await p.isHidden("#download"));
     await p.click("#build");await ready();
     assert.match(await p.innerText("#status"),/1 MiB/);
+    // Treat old pages as data only. Ignore all existing markup and scripts.
+    const marker='<template id="record">';
+    const payload=kit.toString().split(marker)[1].split("</template>")[0];
+    const wrap=text=>"<script>throw Error('old script ran')</script>"+marker+text+"</template>";
+    await pick(p,"older",copy("previous.html",wrap(payload)));
+    await p.click("#upgradePage");await ready();
+    assert.ok((await download(p,"saveUpgrade")).equals(kit));
+    const fields=JSON.parse(payload);
+    for(const bad of [wrap(payload)+wrap(payload),wrap(payload.slice(1)),
+      wrap(JSON.stringify({...fields,extra:"additional text"})),
+      wrap(JSON.stringify({...fields,hashes:"invalid"})),wrap(JSON.stringify({...fields,version:2}))]){
+      await pick(p,"older",copy("not-a-kit.html",bad));
+      assert.ok(await p.isHidden("#saveUpgrade"));
+      await p.click("#upgradePage");await ready();
+      assert.ok(await p.isHidden("#saveUpgrade"));
+      assert.match(await p.innerText("#upgradeStatus"),/validation/);
+    }
     await verifyKit(p,saved,sample);
     if(archives){
       const sums=read(path.join(archives,"SHA256SUMS.txt"),"utf8").trim().split(/\r?\n/);

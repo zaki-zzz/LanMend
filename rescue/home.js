@@ -34,7 +34,7 @@ $("cut").onclick=()=>truncate(98304);
 $("extra").onclick=()=>truncate(98305);
 $("saveTail").onclick=()=>{if(tailResult?.output)save(tailResult.output,"lanmend-tail.bin");};
 function render(){
-  renderTail();
+  renderTail();renderGap();renderUpgrade();
   document.title=t("LanMend · Recovery pages","LanMend · 离线修复页");
   $("other").href="../repair/?"+t("en","zh")+"&spots";
   for(const link of document.querySelectorAll("[data-kit]"))link.href=link.dataset.kit+"?"+t("en","zh");
@@ -118,15 +118,113 @@ $("build").onclick=async()=>{
   clear();busy(true);
   try{
     const data=await r.pack($("original").files[0],(i,n)=>txt("status",t("Building ","正在生成 ")+i+" / "+n));
-    const template=new TextDecoder().decode(Uint8Array.from(atob($("template").content.textContent),c=>c.charCodeAt(0)));
-    const parts=template.split("__LANMEND_RECORD__");
-    if(parts.length!==2)throw Error("record");
-    page=new Blob([parts[0],JSON.stringify(data),parts[1]],{type:"text/html;charset=utf-8"});
+    page=pageFrom(data);
     hash=data.sha256;
   }catch(e){problem=e.message||"read";}
   finally{busy(false);render();}
 };
 $("download").onclick=()=>{if(page)save(page,"rescue-"+hash.slice(0,12)+".html");};
+// The demo knows the cut location. The recovery API receives only the copy.
+const gapSize=r.MIN+4398;
+let demoSource,demoRecord,gapLength=98304,gapResult=null,gapError="",gapRunning=false;
+const gapStart=()=>Math.min(gapSize-gapLength,Math.round((gapSize-98304)*Number($("position").value)/1000));
+function renderGap(){
+  const at=gapStart(), tail=gapSize-at-gapLength, ok=!!gapResult?.output;
+  txt("offset",bytes(at));
+  $("position").setAttribute("aria-valuetext",bytes(at));
+  const figures=document.querySelectorAll("#gap .strip svg");
+  function draw(el,x,len){
+    el.setAttribute("x",1000*x/gapSize);
+    el.setAttribute("width",1000*len/gapSize);
+  }
+  figures.forEach((el,i)=>{
+    draw(el.querySelector(".leftBar"),0,at);
+    draw(el.querySelector(".rightBar"),at+(i===1?0:gapLength),tail);
+    if(i!==1)draw(el.querySelector(".gapBar"),at,gapLength);
+  });
+  figures[2].querySelector(".gapBar").setAttribute("class","gapBar "+(ok?"healed":"empty"));
+  txt("finalLabel",ok?t("Verified","已校验"):t("Realigned","对齐后"));
+  let status=t("Try a cut","试着剪掉一段");
+  let detail=t("The recovery page has 98,304 bytes of repair data. Can it put the file back together?",
+    "修复页有 98,304 字节的恢复数据。试试能不能把文件拼回来。");
+  if(gapRunning)status=t("Checking the sample…","正在核对样本…");
+  else if(gapError){status=explain(gapError);detail="";}
+  else if(gapResult){
+    status=ok?t("Whole file verified","整份文件校验通过"):t("One byte too far","多剪了一个字节");
+    detail=ok?t("Removed 98,304 bytes. Realigning the intact suffix recovered ","剪掉 98,304 字节。尾部重新对齐后核验通过 ")+
+      bytes(gapResult.shiftedBytes)+t(". Rebuilt ","。恢复了 ")+gapResult.fixed.length+t(" blocks."," 块。"):
+      t("The cut was 98,305 bytes. That exceeds the 98,304 recovery bytes by one. The sample could not be verified, so saving is disabled.",
+        "剪掉了 98,305 字节，比修复页里的恢复数据多 1 字节。无法校验完整样本，因此不提供保存。");
+  }
+  txt("gapStatus",status);txt("gapDetails",detail);show("gapSave",ok);
+}
+$("position").oninput=()=>{gapError="";gapResult=null;renderGap();};
+async function tryGap(count){
+  busy(true);gapLength=count;gapError="";gapResult=null;gapRunning=true;renderGap();
+  try{
+    if(!demoRecord){
+      const data=new Uint8Array(gapSize);
+      let state=20261226;
+      for(let i=0;i<gapSize;i++){
+        state^=state<<13;state^=state>>>17;state^=state<<5;data[i]=state>>>24;
+      }
+      demoSource=new Blob([data]);
+      demoRecord=await r.pack(demoSource);
+    }
+    const pos=gapStart();
+    const short=new Blob([demoSource.slice(0,pos),demoSource.slice(pos+count)]);
+    gapResult=await r.recover(demoRecord,[short]);
+  }catch(e){gapError=e.message||"read";}
+  finally{busy(false);gapRunning=false;renderGap();}
+}
+$("gapCut").onclick=()=>tryGap(98304);
+$("gapExtra").onclick=()=>tryGap(98305);
+$("gapSave").onclick=()=>{if(gapResult?.output)save(gapResult.output,"lanmend-restored.bin");};
+
+// Read old pages as inert text. Only the five validated v1 data fields go
+// into the current template. Never copy markup, file names or scripts.
+function pageFrom(data){
+  const template=new TextDecoder().decode(Uint8Array.from(atob($("template").content.textContent),c=>c.charCodeAt(0)));
+  const parts=template.split("__LANMEND_RECORD__");
+  if(parts.length!==2)throw Error("record");
+  r.parse(data);
+  const {version,size,sha256,hashes,parity}=data;
+  const payload=JSON.stringify({version,size,sha256,hashes,parity});
+  return new Blob([parts[0],payload,parts[1]],{type:"text/html;charset=utf-8"});
+}
+let upgraded=null,oldHash="",upgradeError="";
+function renderUpgrade(){
+  show("saveUpgrade",!!upgraded);
+  txt("upgradeStatus",upgradeError?explain(upgradeError):upgraded?
+    t("New page ready · SHA-256 of the original · ","新版已生成 · 原文件 SHA-256 · ")+oldHash:"");
+  $("upgradeStatus").classList.toggle("notice",!!upgradeError);
+}
+function resetUpgrade(){
+  upgraded=null;oldHash="";upgradeError="";renderUpgrade();
+}
+$("older").onchange=resetUpgrade;
+$("upgradePage").onclick=async()=>{
+  busy(true);resetUpgrade();
+  try{
+    const file=$("older").files[0];
+    if(!file || file.size>2*r.MIN)throw Error("record");
+    const raw=await file.text();
+    const mark='<template id="record">';
+    const parts=raw.split(mark);
+    if(parts.length!==2)throw Error("record");
+    const end=parts[1].indexOf("</template>");
+    if(end<1)throw Error("record");
+    const payload=parts[1].slice(0,end);
+    const data=JSON.parse(payload);
+    const {version,size,sha256,hashes,parity}=data;
+    if(payload!==JSON.stringify({version,size,sha256,hashes,parity}))throw Error("record");
+    upgraded=pageFrom(data);
+    oldHash=sha256;
+  }catch{upgradeError="record";}
+  finally{busy(false);renderUpgrade();}
+};
+$("saveUpgrade").onclick=()=>{if(upgraded)save(upgraded,"updated-"+oldHash.slice(0,12)+".html");};
+
 translate();
 const initial=query.get("case");
 preset(Object.hasOwn(scenarios,initial)?initial:"six");

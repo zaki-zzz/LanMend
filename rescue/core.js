@@ -143,7 +143,10 @@ globalThis.LanRescue=(()=>{
       const start=i*BLOCK, overlap=piece(raw,j).length, residual=piece(parity,group);
       for(const [k,copy] of copies.entries()){
         const slack=width-(size-copy.size);
-        if(slack<0 || slack>=overlap)continue;
+        if(slack<0 || slack>=BLOCK)continue;
+        // A short Y may end before the seam. Then X supplies every
+        // overlapping column, even if a whole block of input is readable.
+        const firstColumn=Math.min(slack,overlap-1);
         const span=overlap+slack;
         const sample=new Uint8Array(await copy.slice(start,start+span).arrayBuffer());
         check(sample.length===span,"read");
@@ -152,12 +155,12 @@ globalThis.LanRescue=(()=>{
         // A burst reaches Y only if its start offset in X exceeds slack.
         // The bytes beyond a short Y are already solved. Web Crypto calls
         // are bounded to a batch, even at the 16,384 possible seams limit.
-        left.set(sample.subarray(0,slack));
-        for(let lo=slack;lo<overlap;lo+=BATCH){
-          if(progress)progress(lo-slack,overlap-slack,"seam");
+        left.set(sample.subarray(0,firstColumn));
+        for(let lo=firstColumn;lo<overlap;lo+=BATCH){
+          if(progress)progress(lo-firstColumn,overlap-firstColumn,"seam");
           const attempts=[];
           for(let at=lo;at<Math.min(lo+BATCH,overlap);at++){
-            if(left[at]===sample[at] && at!==slack)continue;
+            if(left[at]===sample[at] && at!==firstColumn)continue;
             left[at]=sample[at];
             const block=left.slice();
             attempts.push(matches(i,block).then(ok=>ok?block:null));
