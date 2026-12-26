@@ -89,6 +89,10 @@ func ledgerAt(dir string) (*sql.DB, error) {
 		db.Close()
 		return nil, e
 	}
+	if _, e = db.Exec(offlineSchema); e != nil {
+		db.Close()
+		return nil, e
+	}
 	return db, nil
 }
 func transfer(ctx context.Context, code, path string, progress func(int64, int64)) (Receipt, error) {
@@ -179,6 +183,9 @@ func cli(args []string) error {
 	if args[0] == "doctor" || args[0] == "benchmark" {
 		return diagnostics(ctx, args, os.Stdout)
 	}
+	if args[0] == "check-offline" || args[0] == "finish-offline" {
+		return offlineCommand(ctx, args, os.Stdout)
+	}
 	if args[0] == "discover" {
 		return discover()
 	}
@@ -204,7 +211,7 @@ func cli(args []string) error {
 		return rows.Err()
 	}
 	if len(args) < 2 {
-		return errors.New("usage: relay send FILE [IP] | send-folder DIR [IP] | receive/resume/resume-updated/trial-pause DEST < invitation | plan-from OLD NEW | resume-from OLD NEW MAX_MiB < invitation | pause/cancel DEST | list | verify FILE | discover | doctor/benchmark --json [WORKDIR]")
+		return errors.New("usage: relay send FILE [IP] | send-folder DIR [IP] | receive/resume/resume-updated/trial-pause DEST < invitation | plan-from OLD NEW | resume-from OLD NEW MAX_MiB < invitation | check-offline/finish-offline DEST [LOCAL_FILE] | pause/cancel DEST | list | verify FILE | discover | doctor/benchmark --json [WORKDIR]")
 	}
 	switch args[0] {
 	case "send", "send-folder":

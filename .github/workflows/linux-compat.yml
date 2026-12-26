@@ -46,6 +46,19 @@ jobs:
           python3 restart.py desktop/relay 100:both 100:changed 100:paired 100:flip
           cd desktop
           sha256sum relay > relay.sha256
+      - name: Finish after both processes exit, with and without a local file
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B checks/assembly.py desktop/relay --offline | tee crash-offline.json
+          python3 -B checks/finish_offline.py desktop/relay | tee donor-offline.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-${{ runner.os }}
+          path: |
+            crash-offline.json
+            donor-offline.json
+          if-no-files-found: error
       - name: Verify cross-directory resume and payload refusal
         shell: bash
         run: |

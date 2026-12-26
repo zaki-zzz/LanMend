@@ -50,7 +50,7 @@ def interrupt(exe, dst, env, code, old):
                 p.kill()
 
 
-def measure(exe, baseline):
+def measure(exe, baseline, offline=False):
     with tempfile.TemporaryDirectory(dir=Path.cwd()) as tmp:
         root = Path(tmp)
         env = dict(os.environ, HOME=tmp, XDG_CONFIG_HOME=tmp, APPDATA=tmp)
@@ -71,12 +71,21 @@ def measure(exe, baseline):
                     footprints.append(sum(f.stat().st_size for f in old))
                     if footprints[-1] != (sum(cuts) if baseline else cuts[-1]):
                         raise RuntimeError(f"unexpected staging bytes {footprints}")
-                result = sp.run([exe, "resume", dst], input=code, env=env,
-                                timeout=45, check=True, stdout=sp.PIPE, stderr=sp.PIPE)
+                if not offline:
+                    result = sp.run([exe, "resume", dst], input=code, env=env,
+                                    timeout=45, check=True, stdout=sp.PIPE, stderr=sp.PIPE)
             finally:
                 sender.kill()
+        expected = dict(Sum=digest, Received=0, Reused=SIZE)
+        if offline:
+            if sender.poll() is None:
+                raise RuntimeError("sender still running")
+            src.unlink()
+            result = sp.run([exe, "finish-offline", dst], stdin=sp.DEVNULL, env=env,
+                            timeout=45, check=True, stdout=sp.PIPE, stderr=sp.PIPE)
+            expected = dict(Sum=digest, Size=SIZE, Cached=SIZE, Donor=0, Missing=0)
         receipt = json.loads(result.stdout)
-        if receipt != dict(Sum=digest, Received=0, Reused=SIZE) or sha(dst) != digest:
+        if receipt != expected or sha(dst) != digest:
             raise RuntimeError("incorrect final bytes or receipt")
         leftover = sum(f.stat().st_size for f in root.glob(".relay-*/*"))
         if leftover != (sum(cuts) if baseline else 0):
@@ -92,5 +101,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("exe", type=Path)
     parser.add_argument("--baseline", action="store_true", help="expect beta.4 residue")
+    parser.add_argument("--offline", action="store_true", help="stop sender and remove source before finishing")
     args = parser.parse_args()
-    print(json.dumps(measure(args.exe.resolve(), args.baseline)))
+    if args.offline and args.baseline:
+        parser.error("offline requires a new receiver")
+    print(json.dumps(measure(args.exe.resolve(), args.baseline, args.offline)))

@@ -137,13 +137,18 @@ func (u *ui) records() fyne.CanvasObject {
 				actions.Add(widget.NewButton(t("Save elsewhere", "换位置续传"), func() {
 					u.selectDestination("", record.Path)
 				}))
+				actions.Add(widget.NewButton(t("Finish offline", "离线补齐"), func() {
+					u.openOffline(record.Path)
+				}))
 			}
-			list.Add(container.NewBorder(nil, nil, nil, actions, container.NewVBox(note(record.Path), note(detail))))
+			label := note(record.Path)
+			label.Wrapping = fyne.TextWrapBreak
+			list.Add(container.NewVBox(label, container.NewBorder(nil, nil, nil, actions, note(detail))))
 			list.Add(widget.NewSeparator())
 		}
 	})
 	return container.NewPadded(container.NewBorder(container.NewVBox(
-		note(t("Last 50 destinations. Resume at the same path or choose Save elsewhere to review reuse at a new path. Both need a fresh invitation.", "最近 50 个目标路径。选“继续”保留原路径，或选“换位置续传”核对新路径可复用的数据量。两者均需新邀请。")), reload), nil, nil, nil, container.NewVScroll(list)))
+		note(t("Last 50 destinations. Finish offline checks local data. Resume and Save elsewhere need a fresh invitation.", "最近 50 个目标路径。“离线补齐”只检查本地数据。“继续”和“换位置续传”需要新邀请。")), reload), nil, nil, nil, container.NewVScroll(list)))
 }
 
 func (u *ui) problem(err error) string {
@@ -153,6 +158,14 @@ func (u *ui) problem(err error) string {
 	hasConnection := errors.As(err, &connection)
 	hasRequest := errors.As(err, &request)
 	switch {
+	case errors.Is(err, errNoOffline):
+		return t("No local block list. Resume once with this version and a fresh invitation.", "没有本机分块清单。请先用新版和新邀请继续一次接收。")
+	case errors.Is(err, errOfflineChanged):
+		return t("The local data changed. Check again before saving.", "本地数据已变化，保存前请重新检查。")
+	case errors.Is(err, errOfflineDonor):
+		return t("Choose a regular file outside the checkpoint folder, up to 256 GiB.", "请选择断点目录以外、不超过 256 GiB 的普通文件。")
+	case errors.Is(err, errOfflineMismatch):
+		return t("File verification failed. No output saved. Resume with a trusted sender.", "整份文件未通过校验，未保存。请联系可信的发送方继续接收。")
 	case errors.Is(err, errNoCheckpoint):
 		return t("No saved progress matches this file at the original path. Check the history entry and invitation.", "原路径找不到与当前文件匹配的断点。请核对历史记录和邀请。")
 	case errors.Is(err, errSameDestination):

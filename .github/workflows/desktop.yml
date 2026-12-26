@@ -42,6 +42,19 @@ jobs:
           python checks/rehearsal.py desktop/relay.exe
           python checks/assembly.py desktop/relay.exe
           python restart.py desktop/relay.exe 100:both 100:changed 100:paired 100:flip
+      - name: Finish after both processes exit, with and without a local file
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B checks/assembly.py desktop/relay.exe --offline | tee crash-offline.json
+          python -B checks/finish_offline.py desktop/relay.exe | tee donor-offline.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-${{ runner.os }}
+          path: |
+            crash-offline.json
+            donor-offline.json
+          if-no-files-found: error
       - name: Verify cross-directory resume and payload refusal
         shell: bash
         run: |

@@ -204,16 +204,8 @@ func receiveWith(ctx context.Context, code, path string, progress func(int64, in
 	if e != nil {
 		return out, e
 	}
-	var m Manifest
-	if json.Unmarshal(b, &m) != nil || m.Size < 0 || m.Size > 1<<38 || int64(len(m.Blocks)) != (m.Size+block-1)/block || len(m.Sum) != 64 {
-		return out, errors.New("bad manifest")
-	}
-	for _, hash := range m.Blocks {
-		if _, e := hex.DecodeString(hash); e != nil || len(hash) != 64 {
-			return out, errors.New("bad block digest")
-		}
-	}
-	if _, e = hex.DecodeString(m.Sum); e != nil {
+	m, e := parseManifest(b)
+	if e != nil {
 		return out, e
 	}
 	limit := len(m.Blocks)
@@ -279,6 +271,9 @@ func receiveWith(ctx context.Context, code, path string, progress func(int64, in
 			return out, e
 		}
 		defer previous.close()
+	}
+	if e = rememberOffline(ctx, db, path, nonce, m); e != nil {
+		return out, e
 	}
 	out.Sum = m.Sum
 	ctx, cancel := context.WithCancel(ctx)
@@ -368,6 +363,7 @@ func receiveWith(ctx context.Context, code, path string, progress func(int64, in
 	if e = os.Link(tmp.Name(), path); e != nil {
 		return out, e
 	}
+	db.Exec("DELETE FROM offline WHERE path=? AND nonce=?", path, nonce)
 	for i := range m.Blocks {
 		os.Remove(filepath.Join(dir, strconv.Itoa(i)))
 	}
