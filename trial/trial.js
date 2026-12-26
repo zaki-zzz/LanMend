@@ -120,27 +120,12 @@ language();
 
 const MiB = 1024 * 1024;
 // Same 256 records as make_sample.py. Reuse the immutable payload for all records.
-const payload = new Uint8Array(MiB - 256);
-for (let i = 0; i < payload.length; ++i) payload[i] = i & 255;
+const payload = trialPayload();
 get("make").onclick = () => makeSample(false);
 get("edit").onclick = () => makeSample(true);
 function makeSample(edited) {
   try {
-    const body = new Blob([payload]), chunks = [];
-    for (let i = 0; i < 256; ++i) {
-      const header = new Uint8Array(256);
-      header[0] = edited && i === 0 ? 1 : i;
-      chunks.push(header, body);
-    }
-    const file = new Blob(chunks, {type:"application/octet-stream"});
-    const anchor = document.createElement("a");
-    const href = URL.createObjectURL(file);
-    anchor.href = href;
-    anchor.download = edited ? "edited-256MiB.bin" : "sample-256MiB.bin";
-    document.body.append(anchor);
-    anchor.click();
-    anchor.remove();
-    setTimeout(() => URL.revokeObjectURL(href), 60000);
+    saveTrialSample(edited);
     if (edited) return status("edited","Check downloads for edited-256MiB.bin.","请在下载记录中确认 edited-256MiB.bin。");
     status("made","Check the browser’s downloads for sample-256MiB.bin (256 MiB).","请在浏览器下载记录中确认 sample-256MiB.bin（256 MiB）。");
   } catch {

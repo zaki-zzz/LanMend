@@ -1,0 +1,287 @@
+{
+  "commit": "663c6e2eb8fdadf2fc262685157a2b8bb4029437",
+  "linux": {
+    "executable": "15d0f679dd954e0c087c0f92212a5a4eb562be6163a31bd7df792303d880ccd0",
+    "loopback_tcp_bytes": {
+      "clean": {
+        "down": 134422973,
+        "up": 20334
+      },
+      "clean_plan": {
+        "down": 6251,
+        "up": 1790
+      },
+      "damaged_plan": {
+        "down": 6251,
+        "up": 1790
+      },
+      "ordinary": {
+        "down": 268835965,
+        "up": 35640
+      },
+      "original": {
+        "down": 138617754,
+        "up": 15667
+      },
+      "pause": {
+        "down": 134417675,
+        "up": 15482
+      },
+      "refused": {
+        "down": 6251,
+        "up": 1790
+      },
+      "repair": {
+        "down": 138621286,
+        "up": 18895
+      }
+    },
+    "machine": "x86_64",
+    "paused": 134217728,
+    "plans": {
+      "clean_plan": {
+        "received": 134217728,
+        "reused": 134217728
+      },
+      "damaged_plan": {
+        "received": 138412032,
+        "reused": 130023424
+      }
+    },
+    "platform": "Linux",
+    "receipts": {
+      "clean": {
+        "received": 134217728,
+        "reused": 134217728
+      },
+      "ordinary": {
+        "received": 268435456,
+        "reused": 0
+      },
+      "original": {
+        "received": 138412032,
+        "reused": 130023424
+      },
+      "repair": {
+        "received": 138412032,
+        "reused": 130023424
+      }
+    },
+    "refused_limit_mib": 128,
+    "run": "https://github.com/zaki-zzz/LanMend/actions/runs/51870047803",
+    "sample": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"
+  },
+  "macos": {
+    "executable": "521a3c2762ffb4309f8d74cdf8375a55f7e674a48773c7744f27916ece8cf4a9",
+    "loopback_tcp_bytes": {
+      "clean": {
+        "down": 134421207,
+        "up": 18720
+      },
+      "clean_plan": {
+        "down": 6251,
+        "up": 1790
+      },
+      "damaged_plan": {
+        "down": 6251,
+        "up": 1790
+      },
+      "ordinary": {
+        "down": 268830799,
+        "up": 30798
+      },
+      "original": {
+        "down": 138624818,
+        "up": 22123
+      },
+      "pause": {
+        "down": 134421207,
+        "up": 18710
+      },
+      "refused": {
+        "down": 6251,
+        "up": 1790
+      },
+      "repair": {
+        "down": 138624818,
+        "up": 22123
+      }
+    },
+    "machine": "arm64",
+    "paused": 134217728,
+    "plans": {
+      "clean_plan": {
+        "received": 134217728,
+        "reused": 134217728
+      },
+      "damaged_plan": {
+        "received": 138412032,
+        "reused": 130023424
+      }
+    },
+    "platform": "Darwin",
+    "receipts": {
+      "clean": {
+        "received": 134217728,
+        "reused": 134217728
+      },
+      "ordinary": {
+        "received": 268435456,
+        "reused": 0
+      },
+      "original": {
+        "received": 138412032,
+        "reused": 130023424
+      },
+      "repair": {
+        "received": 138412032,
+        "reused": 130023424
+      }
+    },
+    "refused_limit_mib": 128,
+    "run": "https://github.com/zaki-zzz/LanMend/actions/runs/51870047865",
+    "sample": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"
+  },
+  "macos_latest": {
+    "executable": "ecaabb165f1456a94f474206c833dade3b047db2ff423b6404e593b53151bcb2",
+    "loopback_tcp_bytes": {
+      "clean": {
+        "down": 134421207,
+        "up": 18720
+      },
+      "clean_plan": {
+        "down": 6251,
+        "up": 1790
+      },
+      "damaged_plan": {
+        "down": 6251,
+        "up": 1790
+      },
+      "ordinary": {
+        "down": 268839365,
+        "up": 38868
+      },
+      "original": {
+        "down": 138622920,
+        "up": 20509
+      },
+      "pause": {
+        "down": 134428271,
+        "up": 25166
+      },
+      "refused": {
+        "down": 6251,
+        "up": 1790
+      },
+      "repair": {
+        "down": 138624686,
+        "up": 22123
+      }
+    },
+    "machine": "arm64",
+    "paused": 134217728,
+    "plans": {
+      "clean_plan": {
+        "received": 134217728,
+        "reused": 134217728
+      },
+      "damaged_plan": {
+        "received": 138412032,
+        "reused": 130023424
+      }
+    },
+    "platform": "Darwin",
+    "receipts": {
+      "clean": {
+        "received": 134217728,
+        "reused": 134217728
+      },
+      "ordinary": {
+        "received": 268435456,
+        "reused": 0
+      },
+      "original": {
+        "received": 138412032,
+        "reused": 130023424
+      },
+      "repair": {
+        "received": 138412032,
+        "reused": 130023424
+      }
+    },
+    "refused_limit_mib": 128,
+    "run": "https://github.com/zaki-zzz/LanMend/actions/runs/51870987778",
+    "sample": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"
+  },
+  "windows": {
+    "executable": "42fae46604a06d46083f44010607dd9c6a85419757ecf23a80b242d346b61f1a",
+    "loopback_tcp_bytes": {
+      "clean": {
+        "down": 134408845,
+        "up": 7422
+      },
+      "clean_plan": {
+        "down": 6251,
+        "up": 1790
+      },
+      "damaged_plan": {
+        "down": 6251,
+        "up": 1790
+      },
+      "ordinary": {
+        "down": 268816671,
+        "up": 17886
+      },
+      "original": {
+        "down": 138608924,
+        "up": 7597
+      },
+      "pause": {
+        "down": 134414143,
+        "up": 12254
+      },
+      "refused": {
+        "down": 6251,
+        "up": 1790
+      },
+      "repair": {
+        "down": 138610690,
+        "up": 9211
+      }
+    },
+    "machine": "AMD64",
+    "paused": 134217728,
+    "plans": {
+      "clean_plan": {
+        "received": 134217728,
+        "reused": 134217728
+      },
+      "damaged_plan": {
+        "received": 138412032,
+        "reused": 130023424
+      }
+    },
+    "platform": "Windows",
+    "receipts": {
+      "clean": {
+        "received": 134217728,
+        "reused": 134217728
+      },
+      "ordinary": {
+        "received": 268435456,
+        "reused": 0
+      },
+      "original": {
+        "received": 138412032,
+        "reused": 130023424
+      },
+      "repair": {
+        "received": 138412032,
+        "reused": 130023424
+      }
+    },
+    "refused_limit_mib": 128,
+    "run": "https://github.com/zaki-zzz/LanMend/actions/runs/51870047824",
+    "sample": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"
+  }
+}

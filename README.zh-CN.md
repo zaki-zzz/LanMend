@@ -1,12 +1,18 @@
-# LanMend · 关掉两端，重开接着传
+# LanMend · 换个文件夹也能接着传
 
-[双机快测](https://zaki-zzz.github.io/LanMend/trial/?zh&quick) · 只传一个 256 MiB 样本。传到一半自动暂停时退出两端应用，重开后看看还要传多少。接收端保留指南网页，用第 02 步给出的文件名保存。只有重新开始测试时才点「另开一轮」。
+[English](README.md) · [下载第六版](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.6) · [交互演示](https://zaki-zzz.github.io/LanMend/move/?zh) · [桌面与命令行指南](checks/SAVE-ELSEWHERE.md)
 
-**文件名没错，复用却是零？** 打开历史，再核对一下文件夹。[查看四种路径情形的独立流量实测](checks/DESTINATIONS.md)
+**原盘快满了？** 把原断点留在原地。在 **历史 → 刷新 → 换位置续传** 中指定新路径，粘贴同一文件的新邀请。LanMend 会核验两处已有的分块，算出还要补传多少。确认后才请求文件块。
 
-**Windows + Linux** · SHA256SUMS.txt　**Mac arm64** · SHA256SUMS-macos.txt
+[![两份断点合起来复用 224 MiB，31 MiB 的上限拦住 32 MiB 的补传](move/preview-zh.png)](https://zaki-zzz.github.io/LanMend/move/?zh&case=both)
 
-[English](README.md) · [下载第五版](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.5) · [交互试用](https://zaki-zzz.github.io/LanMend/trial/?zh) · [文字步骤](TESTING.md)
+**试试把上限从 31 MiB 调到 32 MiB。** [本机回环实验](checks/two-places.json)里预先布置了两份有重叠的断点，其中一份坏了一个字节。256 MiB 的文件有 224 MiB 能在本地通过校验，完成后原断点保留。上限只计本次请求的文件数据，建连和读取清单仍有流量。
+
+Windows x64 · Ubuntu 22.04 及以上 x64 · macOS arm64。先核对 SHA256SUMS.txt。预览包未签名，仅在可信局域网使用。保留两块盘的连接，新位置预留两份文件和额外开销的空间。应用名为 Relay。
+
+## 此前的测试与指南
+
+[第五版双机快测](https://zaki-zzz.github.io/LanMend/trial/?zh&quick) · [保存路径与流量实测](checks/DESTINATIONS.md) · [文字步骤](TESTING.md)
 
 **组装到一半意外退出？** 第五版重新接收同一个文件时，会核对并清理自己登记的组装残件。原分块继续使用。请保持保存路径不变，预留两份文件的空间。[两次强制退出实测](checks/ASSEMBLY.md)
 
@@ -56,6 +62,8 @@ Ubuntu 22.04 x64 需要桌面 OpenGL 库和 Wayland 客户端运行库（libwayl
 |---|---|
 | `relay send INPUT [LOCAL_IP]` / `relay send-folder DIR [LOCAL_IP]` | 分享文件或目录快照，标准输出为私密邀请 |
 | `relay receive OUTPUT` / `relay resume OUTPUT` | 从标准输入读取一行邀请，返回 JSON 收据 |
+| `relay plan-from OLD NEW` | 核验两处断点并预估，标准输入读取邀请 |
+| `relay resume-from OLD NEW MAX_MiB` | 重新核验后限额补传，标准输入读取邀请 |
 | `relay trial-pause OUTPUT` | 让向导样本在 128 MiB 处暂停 |
 | `relay list` / `relay discover` | 列出本地进度或发现局域网地址 |
 | `relay pause OUTPUT` / `relay cancel OUTPUT` | 请求在检查点停止，保留分块，邀请仍有效 |

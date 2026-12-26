@@ -1,5 +1,9 @@
 # Test recovery · 断点续传测试
 
+[Beta 6 sample and steps](https://zaki-zzz.github.io/LanMend/move/?en) · [第六版样本与步骤](https://zaki-zzz.github.io/LanMend/move/?zh) · [Receipts / 收据](checks/SAVE-ELSEWHERE.md)
+
+## Beta 5 · 第五版
+
 [Quick trial on two computers](https://zaki-zzz.github.io/LanMend/trial/?en&quick) · Send one 256 MiB sample. Quit both apps at the automatic halfway pause and measure how much comes over after reopening.
 
 [双机快测](https://zaki-zzz.github.io/LanMend/trial/?zh&quick) · 只传一个 256 MiB 样本。传到一半自动暂停时退出两端应用，重开后看看还要传多少。

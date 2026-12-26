@@ -34,3 +34,41 @@ The cap applies to requested **file payload per attempt**. The manifest, TLS, HT
 上限只计**本次请求的文件内容**。清单、TLS、HTTP 和网络重试仍会产生流量。若超额，首个文件块请求前即停止。原断点找不到、整份文件摘要不符或两处均无可用块时停止。按块位置、长度和 SHA-256 核验，重叠块只算一次。本轮已判为本地命中的块不会向发送方请求。如果确认后两处都读不到该块，就停止并重新核算。整份校验通过且目标未占用后才发布成品。
 
 [Loopback test / 回环测试](resume_from.py) · [Union and late changes / 断点并集与确认后变化](../move_test.go)
+
+## Measurements · 实测
+
+[Source commit](https://github.com/zaki-zzz/LanMend/commit/663c6e2eb8fdadf2fc262685157a2b8bb4029437) · [Single checkpoint](save-elsewhere.json) · [Two checkpoints](two-places.json) · [Explore in a browser](https://zaki-zzz.github.io/LanMend/move/?en)
+
+A fresh ordinary receive in another folder fetched 256 MiB of file data. Save elsewhere fetched 128 MiB. We flipped a byte in block 7 of the original checkpoint. A 128 MiB ceiling stopped the next attempt before any block request. Raising it to 132 MiB completed the transfer. Finally, resuming in the original directory still worked. Each test used a separate invitation on loopback.
+
+256 MiB 样本传到一半，换目录普通接收重新传了 256 MiB，换位置续传只补 128 MiB。随后在原断点第 7 号块改坏一个字节。设置 128 MiB 的限额时，没有发出任何文件块请求。限额提高到 132 MiB 即完成。最后回到原目录还能续传。每次使用新邀请，在单机回环上运行。
+
+The table counts **actual downstream bytes** forwarded by a separate process, including TLS and HTTP. It excludes reverse traffic, network headers and retransmission below the TCP stream. These are single runs per environment. The macos-latest job built its own binary. The Mac download is the macOS 15 build.
+
+表中单位为字节，由进程外计量器统计实际下行数据。含 TLS 和 HTTP 开销，不含反向数据、网络包头和更底层的重传。每个环境各跑一次。Mac 下载包取自固定在 macOS 15 的构建，另用 macos-latest 独立构建验证。
+
+| Run / 点击查看 | Ordinary / 普通 | New path / 换位置 | Preview / 预览 | Refused / 超额 | Repair / 修复 |
+|---|---:|---:|---:|---:|---:|
+| [Windows x64](https://github.com/zaki-zzz/LanMend/actions/runs/51870047824) | 268,816,671 | 134,408,845 | 6,251 | 6,251 | 138,610,690 |
+| [Ubuntu 22.04 x64](https://github.com/zaki-zzz/LanMend/actions/runs/51870047803) | 268,835,965 | 134,422,973 | 6,251 | 6,251 | 138,621,286 |
+| [macOS 15 arm64](https://github.com/zaki-zzz/LanMend/actions/runs/51870047865) | 268,830,799 | 134,421,207 | 6,251 | 6,251 | 138,624,818 |
+| [macos-latest arm64](https://github.com/zaki-zzz/LanMend/actions/runs/51870987778) | 268,839,365 | 134,421,207 | 6,251 | 6,251 | 138,624,686 |
+
+## Overlap test · 两个断点合并
+
+[Windows script](two_places.py) · [Raw bytes and separate Ubuntu report](two-places.json)
+
+Start with two beta 5 trial pauses. For a controlled test, keep A’s blocks 0–31 and arrange B’s blocks at 24–55 from the same sample. Damage one byte in A’s block 27. B has a verified copy. There are 31 valid blocks in A, 32 in B and 7 in both. The union contains 56 blocks. A 31 MiB limit stops file requests. A 32 MiB limit retrieves the remaining eight blocks and passes whole-file verification. On Ubuntu, Devin used a separately written fixture on the same source revision. Both runs measured 6,251 downstream bytes on refusal and 33,612,247 on completion.
+
+用第五版各暂停一次，A 保留 0–31 号块，B 人工布置同一样本的 24–55 号块。A 的第 27 号块改坏一个字节，B 仍有完好副本。两处分别有 31、32 个有效块，重叠 7 个，去重得到 56 个。31 MiB 上限时没有请求文件块，32 MiB 时只补 8 块并完成整份校验。Ubuntu 上由 Devin 另写脚本，对同一版本的代码进行复测。两次测试拒绝时下行均为 6,251 字节，完成时均为 33,612,247 字节。
+
+~~~text
+python checks/resume_from.py PATH_TO_BETA6
+python checks/two_places.py PATH_TO_BETA5 PATH_TO_BETA6
+~~~
+
+## Related implementations · 已有实现
+
+[rsync](https://github.com/RsyncProject/rsync/blob/master/rsync.1.md) supports alternate basis directories. [rclone](https://rclone.org/docs/#max-transfer-sizesuffix) exposes transfer limits and cutoff modes. [LANSyncBox](https://github.com/LisseldeE/LANSyncBox) documents indexed block resume. LanMend binds the review to the set of missing block indices across two explicitly chosen checkpoints. A worker cannot silently substitute a new download for a local block that disappears after review.
+
+rsync 可指定其他对照目录，rclone 提供传输限额和停止策略，LANSyncBox 已有分块续传。这里将用户核对的范围落实到两处断点合并后的缺块编号。确认后若本来能在本地读取的块消失，程序会停止，不能临时增加补传请求。

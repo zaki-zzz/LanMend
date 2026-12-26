@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>LanMend · Save elsewhere</title>
+<meta name="description" content="Explore two saved checkpoints for one interrupted file transfer. 换位置续传，试试两个断点能省多少流量。">
+<link rel="stylesheet" href="style.css">
+<script src="../trial/fixture.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><a href="../" id="home"><span>▚</span> LanMend</a><nav><a href="https://github.com/zaki-zzz/LanMend">GitHub ↗</a><button id="language">简体中文</button></nav></header>
+<main>
+<p class="cap" id="cap"></p>
+<h1 id="title"></h1>
+<p class="intro" id="intro"></p>
+<div id="presets">
+<button data-set="clean"></button><button data-set="broken"></button><button data-set="both"></button>
+</div>
+<div class="layout">
+<section class="map">
+<div class="between"><h2 id="sample"></h2><span class="tag">256 MiB</span></div>
+<p id="help"></p>
+<div id="grid"></div>
+<div id="legend"></div>
+</section>
+<section class="total">
+<div class="between"><h2 id="label"></h2><span class="tag" id="kind"></span></div>
+<div class="hero"><strong id="required"></strong> MiB</div>
+<p id="sum"></p>
+<div class="bar" aria-hidden="true"><div id="saved"></div></div>
+<div class="between"><label id="allow" for="budget"></label><output id="current" for="budget"></output></div>
+<input type="range" id="budget" min="0" max="256" step="1" value="31">
+<div class="between"><button id="less">− 1 MiB</button><button id="enough"></button><button id="more">+ 1 MiB</button></div>
+<div id="result" aria-live="polite"></div>
+<p id="limits"></p>
+</section>
+</div>
+<section class="proof">
+<h2 id="proof"></h2>
+<p id="caption"></p>
+<a id="raw" href="../checks/two-places.json">JSON ↗</a>
+</section>
+<section class="start">
+<div><h2 id="try"></h2><p id="steps"></p></div>
+<a id="download" href="https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.6"></a>
+</section>
+<details>
+<summary id="walk"></summary>
+<ol><li id="one"></li><li id="two"></li><li id="three"></li></ol>
+<button id="fixture"></button><span role="status" id="made"></span>
+<p id="warning"></p><a id="feedback" href="https://github.com/zaki-zzz/LanMend/issues/new?template=move6.yml"></a>
+</details>
+<footer><a id="guide" href="https://github.com/zaki-zzz/LanMend/blob/main/checks/SAVE-ELSEWHERE.md"></a>
+<a id="source" href="https://github.com/zaki-zzz/LanMend/blob/main/checks/two_places.py"></a></footer>
+<noscript><a href="https://github.com/zaki-zzz/LanMend/blob/main/checks/SAVE-ELSEWHERE.md">Read the guide · 中文指南</a></noscript>
+</main>
+</body></html>

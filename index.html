@@ -12,7 +12,7 @@
 <meta name="description" content="Resume a LAN transfer on Windows, macOS and Linux. Try a 1 MiB recovery experiment in your browser. 在浏览器体验断点续传与损坏修复。">
 <link rel="stylesheet" href="lab/site.css">
 <script defer src="lab/sample.js"></script>
-<script defer src="lab/site.js"></script>
+<script defer src="lab/site.js?v=6"></script>
 </head>
 <body>
 <header>
@@ -24,10 +24,11 @@
   <div>
     <small>WINDOWS &nbsp; / &nbsp; macOS &nbsp; / &nbsp; LINUX</small>
     <h1 data-zh="两端都关了，<br>进度还在。">Close both apps.<br>Keep the progress.</h1>
-    <p data-zh="在可信局域网里传文件。重开后，用新邀请恢复到原路径。已校验的分块可以继续用。">Transfer files on a trusted LAN. After a restart, share the same file again and resume at the original destination with a fresh invitation.</p>
+    <p data-zh="在可信局域网里传文件。重开后用新邀请，换个盘也能复用原断点。先看还要收多少，再决定是否继续。">On a trusted LAN, reopen both apps and use a fresh invitation. Keep your progress even on a different disk. See how much is left before you resume.</p>
   </div>
-  <div class="links"><a class="primary" href="trial/" id="trial" data-zh="试用桌面版 →">Try the desktop app →</a>
-  <a href="https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.5" data-zh="第五版下载 ↗">Beta 5 downloads ↗</a></div>
+  <div class="links"><a class="primary" href="move/" id="move" data-zh="换位置续传 →">Save elsewhere →</a>
+  <a href="https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.6" data-zh="第六版下载 ↗">Beta 6 downloads ↗</a>
+  <a href="trial/" id="trial" data-zh="第五版向导">Beta 5 guide</a></div>
 </section>
 <section id="lab" class="lab" aria-labelledby="question">
   <div class="row"><small data-zh="免安装网页实验　/　每块 64 KiB">BROWSER LAB &nbsp; / &nbsp; 64 KiB BLOCKS</small><span class="chip" id="stage">1 MiB</span></div>

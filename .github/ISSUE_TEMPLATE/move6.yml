@@ -1,0 +1,32 @@
+name: Save elsewhere · 换位置续传
+description: Beta 6 only · Two computers, one sample, two locations · 第六版双机测试
+title: "[Move] v0.1.0-beta.6"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One report per pair from the receiver. Your account and answers will be public. Leave out invitations, filenames, paths and logs.
+        仅由接收方提交一次。账号和回答会公开，请勿粘贴邀请、文件名、路径或日志。
+        [Guide](https://zaki-zzz.github.io/LanMend/move/?en) · [指南](https://zaki-zzz.github.io/LanMend/move/?zh)
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Consent / 同意
+      options:
+        - label: I agree to aggregate reporting of these public results / 同意汇总
+          required: true
+  - type: dropdown
+    id: route
+    attributes:
+      label: "Sender → receiver / 发送端 → 接收端"
+      options: ["Windows → Windows", "Windows → macOS", "Windows → Linux", "macOS → Windows", "macOS → macOS", "macOS → Linux", "Linux → Windows", "Linux → macOS", "Linux → Linux"]
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: "Outcome / 结果"
+      description: "Use the last option only after restarting both apps and changing the destination folder. 只有在重开两端应用并更换目录后才可选最后一项。"
+      options: ["Could not start / 无法启动", "No checkpoint / 找不到断点", "Review unavailable / 无法核对", "Declined / 未确认接收", "Transfer failed / 接收失败", "Counts differed / 数量不符", "Other or unsure / 其他或不确定", "Verified plan and receipt both 128 + 128 MiB / 预估和收据均各 128 MiB 且校验通过"]
+    validations:
+      required: true

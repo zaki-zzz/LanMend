@@ -1,12 +1,18 @@
-# LanMend · Relay desktop preview
+# LanMend · Resume a file transfer in another folder
 
-[Quick trial on two computers](https://zaki-zzz.github.io/LanMend/trial/?en&quick) · Send one 256 MiB sample. Quit both apps at the automatic halfway pause and measure how much comes over after reopening. Keep the receiver guide open and save under the name in step 02. Click **New trial** only when starting over.
+[简体中文](README.zh-CN.md) · [Download Beta 6](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.6) · [Try the interactive demo](https://zaki-zzz.github.io/LanMend/move/?en) · [Desktop and CLI guide](checks/SAVE-ELSEWHERE.md)
 
-**Right filename, zero bytes reused?** Open History and check the folder too. [See independent traffic counts for four destinations](checks/DESTINATIONS.md)
+**Disk almost full?** Leave the partial download where it is. In **History → Refresh → Save elsewhere**, select a new destination and paste a fresh invitation for the same file. LanMend checks both locations and tells you how much file data is still needed. Confirm before it requests a single file block.
 
-**Windows + Linux** · SHA256SUMS.txt　**Mac arm64** · SHA256SUMS-macos.txt
+[![Two overlapping checkpoints save 224 MiB. A 31 MiB cap stops a 32 MiB request.](move/preview-en.png)](https://zaki-zzz.github.io/LanMend/move/?en&case=both)
 
-[简体中文](README.zh-CN.md) · [English guide](TESTING.md)
+**Try changing the limit from 31 to 32 MiB.** In the [loopback test](checks/two-places.json) we prepared two overlapping checkpoints with a damaged byte in one copy. Of 256 MiB, 224 MiB passed verification locally. The original checkpoint remained intact. The limit covers requested file data per attempt. Connecting and reading the manifest still use bandwidth.
+
+Windows x64 · Ubuntu 22.04+ x64 · macOS arm64. Check SHA256SUMS.txt. Unsigned preview for trusted LANs. Keep both disks connected and allow space for two copies plus overhead at the new destination. The app is named Relay.
+
+## Earlier tests and guides
+
+[Beta 5 quick trial](https://zaki-zzz.github.io/LanMend/trial/?en&quick) · [What changed when the destination changed?](checks/DESTINATIONS.md) · [More tests](TESTING.md)
 
 **Quit halfway through final assembly?** Beta 5 checks and removes its interrupted working copy on retry. Keep the original destination and allow space for two copies. [See the two-crash test](checks/ASSEMBLY.md)
 
@@ -66,6 +72,7 @@ Use Go 1.27.5, a C compiler and the platform Fyne prerequisites in the workflow.
 
 - `relay send INPUT [LOCAL_IP]` prints an invitation on stdout. Use 127.0.0.1 for a same-machine check.
 - `relay receive OUTPUT` or `relay resume OUTPUT` reads one invitation line on stdin. Byte progress is on stderr. The final JSON receipt separates verified cached content from newly downloaded payload.
+- `relay plan-from OLD NEW` checks both checkpoints. `relay resume-from OLD NEW MAX_MiB` rechecks them and enforces the payload ceiling. Both read an invitation on stdin.
 - `relay list` prints local SQLite records as JSON lines. Records reflect the last checkpoint. A process kill may leave a receiving label. Resume rehashes cached chunks regardless of this label.
 - `relay pause OUTPUT` and `relay cancel OUTPUT` request interruption at a transfer checkpoint. Both keep partial files. Neither revokes the sender's invitation.
 - `relay verify FILE` computes the whole-file SHA-256 for comparison. `relay discover` listens briefly for mDNS advertisements. Discovery is informational and never conveys a secret.
