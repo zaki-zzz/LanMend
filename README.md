@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md) · [Download Beta 6](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.6) · [Try the interactive demo](https://zaki-zzz.github.io/LanMend/move/?en) · [Desktop and CLI guide](checks/SAVE-ELSEWHERE.md)
 
+[**Why can six broken blocks be easier to fix than two? →**](https://zaki-zzz.github.io/LanMend/rescue/?en) Pick **Two in one group**, then **Add a second copy**. Save a [Beta 6 recovery page](https://zaki-zzz.github.io/LanMend/rescue/?en#beta) to repair a damaged download offline in your browser. Each page weighs less than 1% of its matching archive and can restore a clean cut of [up to 96 KiB from the end](https://zaki-zzz.github.io/LanMend/rescue/?en#tail). [Make one for your release with GitHub Actions](checks/RESCUE.md#publish)
+
 [**Two damaged copies. Will the patch be 2 bytes or 4 MiB? →**](https://zaki-zzz.github.io/LanMend/repair/?en&spots) Click **Make patch and verify**, then **Add a shared error**. In this example both copies fail the same block. Asking for just the differing positions works only when the original confirms the remaining bytes. Including both JSON files, the exchanges cost **599** and **4,194,901 bytes**. [Reproduce the comparison](checks/SPOTS.md) · [Report a sample result](https://github.com/zaki-zzz/LanMend/issues/new?template=spots.yml)
 
 [**Repair two damaged copies with a 117-byte patch →**](https://zaki-zzz.github.io/LanMend/repair/?en) Try a real 12 MiB + 117 byte sample in your browser. Click **Only A**, then **Use A + B** and **Make patch and verify**. Save the page to repeat offline with your own files and a trusted manifest. [Steps and measurements](checks/OFFLINE.md)

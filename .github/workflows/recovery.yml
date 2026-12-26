@@ -46,9 +46,17 @@ jobs:
       - run: npx --no-install playwright-core install --with-deps chromium
       - run: node checks/rescue-browser.cjs
       - run: node checks/rescue-limit.cjs
+      - name: Run the pinned example as a consumer
+        if: github.event_name == 'workflow_dispatch'
+        uses: zaki-zzz/LanMend/.github/actions/recovery@3e58121026e149a4b07758139ced8786cf87ec8b
+        with:
+          file: sample file.bin
+          output: pinned.html
+          sha256: fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83
       - name: Rebuild from the three published archives and verify offline
         if: github.event_name == 'workflow_dispatch'
         run: |
+          cmp manual.html pinned.html
           mkdir release
           for name in LanMend-windows-amd64.zip LanMend-macos-arm64.tar.gz LanMend-linux-amd64.tar.gz SHA256SUMS.txt; do
             curl --fail --silent --show-error --location --retry 2 "https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.6/$name" -o "release/$name"
