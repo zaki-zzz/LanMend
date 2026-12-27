@@ -1,0 +1,41 @@
+name: CDC lab
+on:
+  pull_request:
+    paths: ['checks/cdc-lab/**', '.github/workflows/cdc-lab.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reconstruct:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: checks/cdc-lab
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: checks/cdc-lab/go.mod
+          cache: false
+      - run: GOPROXY=off go test -count=1 ./...
+      - run: ./run.sh -out "$RUNNER_TEMP/results.json"
+      - name: Compare Linux reconstructions with Windows counts
+        run: |
+          python3 - "$RUNNER_TEMP/results.json" <<'PY'
+          import json,sys
+          from pathlib import Path
+          def rows(name):
+              return json.loads(Path(name).read_bytes())["rows"]
+          for a,b in zip(rows(sys.argv[1]), rows("windows.json"), strict=True):
+              assert all(a[k]==b[k] for k in ("case","basis_sha256","source_sha256"))
+              assert len(a["results"])==5
+              for x,y in zip(a["results"][:4], b["results"][:4], strict=True):
+                  assert x["output_sha256"]==a["source_sha256"]
+                  assert all(x[k]==y[k] for k in ("method","literal_file_bytes","reused_file_bytes"))
+              r = a["results"][-1]
+              assert r["method"]=="rsync" and r["output_sha256"]==a["source_sha256"]
+              print(a["case"], [item["literal_file_bytes"] for item in a["results"]])
+          PY

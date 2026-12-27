@@ -15,3 +15,13 @@ Scope is an archived comparison of Windows receiver and Ubuntu rsync receipts. N
 Run `python reproduce.py` from the repository root with Python 3.10+ and the standard library. This replays a bounded comparison offline. Source review and a fresh run of `python reproduce.py --promote` are required for every public claim.
 
 Python 3.10+ 标准库即可在仓库根目录离线复算。每次公开宣传前须复核原始来源并在对应提交重新执行推广检查。
+
+## CDC lab · 分块试验
+
+The standalone lab preserves the production protocol. Compare 4 MiB same-offset blocks, FastCDC (64/256/1024 KiB, normalization 2) and the union of verified ranges. SHA-256 and length identify each reusable chunk. Overlaps must count only once. Rebuild each candidate, check output SHA-256, and separate modeled missing content from measured rsync literals. Retain the original 16 MiB Linux receipts and rerun the exact 256 MiB inputs in checks/BASIS.md. Record counterexamples and exclude CPU timing from the correctness criterion.
+
+独立实验不更改传输协议。对比同位置 4 MiB 固定分块、FastCDC 和两者已校验区间的并集。每段核对长度和 SHA-256，重叠处仅计一次。逐个重建成品并验摘要。估计缺失量和 rsync 实测新传字节分开列出。保留 16 MiB Linux 回执，复测原 256 MiB 样本。报告反例，性能计时不计入正确性标准。
+
+After observing that both methods missed 128 MiB on the repetitive demo, add an exploratory fourth arm. Combine their verified ranges with 4 KiB aligned matches at any offset on that grid. Report the digest budget for a naive full basis index and the number of unique digests. Do not treat this post hoc control as a network speed claim.
+
+看到原演示样本两种方法都缺 128 MiB 后，追加探索性第四组。将按 4 KiB 对齐、可跨位置复用的匹配段加入并集。报告完整索引的摘要字节预算和去重摘要数。该组是事后对照，不声称网络提速。
