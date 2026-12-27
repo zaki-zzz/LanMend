@@ -13,7 +13,9 @@
     "https://github.com/folbricht/desync",
     "https://rsync.samba.org/tech_report/",
     "https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.7",
-    "https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.3"
+    "https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.3",
+    "https://github.com/jotfs/fastcdc-go/tree/v0.2.0",
+    "https://github.com/AppImageCommunity/zsync2"
   ],
   "inputs": {
     "checks/rsync-basis.json": "e12498580ccda9d5e1ed201a003b7e1b6b375314c94ab0f1856b5598156685b7",
@@ -22,7 +24,9 @@
     "checks/cdc-lab/linux-original.json": "f3df4f172788938ab11b944464828d2f808c6235bdb807222744c299227bc42b",
     "checks/cdc-lab/windows.json": "e85dc87fe88f0fc36390a500bd58b0378947e11ff54501c3e6b8c6aaaf28b429",
     "checks/cdc-lab/basis-windows.json": "1d5826ad4493a7867e9979ea49953a468d7206f882115bb1301531f4f6c08781",
-    "checks/identity-win.json": "2ca56428f63ab346f903a356ce793ac5d9ea563f1a7ac6f1961144e2f5674e97"
+    "checks/identity-win.json": "2ca56428f63ab346f903a356ce793ac5d9ea563f1a7ac6f1961144e2f5674e97",
+    "checks/salvage-win.json": "7e41491b33811a1d13b301e314a685dfeb802150fd5084cb5b8f0a7111eecaf8",
+    "checks/salvage-move-win.json": "771a27f591d8e6262584bd861bc06cea7fbac7a5318e5af68f8a4eccc50708d7"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -212,6 +216,43 @@
           134217728
         ]
       }
+    },
+    "salvage": {
+      "insert-first": [
+        16777217,
+        140501,
+        576
+      ],
+      "one-bit": [
+        16777216,
+        325867,
+        612
+      ],
+      "overlap": [
+        16777216,
+        0,
+        0
+      ],
+      "shifted-pair": [
+        16777216,
+        0,
+        1116
+      ],
+      "no-match": [
+        16777216,
+        16777216,
+        2232
+      ],
+      "repeated": [
+        16777216,
+        0,
+        0
+      ],
+      "move": [
+        268435456,
+        16777216,
+        576
+      ]
     }
   }
 }

@@ -1,0 +1,172 @@
+{
+  "platform": "Windows",
+  "binary_sha256": "5fa95f20f16487bcaa46bed510e52594df11baa00952a468ea7b041c3d0e1604",
+  "rows": [
+    {
+      "case": "insert-first",
+      "bytes": 16777217,
+      "seeds": [
+        "2fc91adddf8440716dd454a7bd11c781e5cccb8c17da4a44a7c459f7927e06e1"
+      ],
+      "control": {
+        "Sum": "81ee6909b1e661f316f1e0ce22d9a957aade65c29abe53a97e2ecc4d233b94c4",
+        "Reused": 0,
+        "Received": 16777217
+      },
+      "plan": {
+        "Sum": "81ee6909b1e661f316f1e0ce22d9a957aade65c29abe53a97e2ecc4d233b94c4",
+        "Reused": 16636716,
+        "Received": 140501,
+        "Checkpoint": 0,
+        "Copies": [
+          16636716
+        ],
+        "MapBytes": 576
+      },
+      "actual": {
+        "Sum": "81ee6909b1e661f316f1e0ce22d9a957aade65c29abe53a97e2ecc4d233b94c4",
+        "Reused": 16636716,
+        "Received": 140501
+      }
+    },
+    {
+      "case": "one-bit",
+      "bytes": 16777216,
+      "seeds": [
+        "7a19c0691d2c36a0cb4264a05620c125a07faf63dd68353dc8c3284f30c5a839"
+      ],
+      "control": {
+        "Sum": "2fc91adddf8440716dd454a7bd11c781e5cccb8c17da4a44a7c459f7927e06e1",
+        "Reused": 0,
+        "Received": 16777216
+      },
+      "plan": {
+        "Sum": "2fc91adddf8440716dd454a7bd11c781e5cccb8c17da4a44a7c459f7927e06e1",
+        "Reused": 16451349,
+        "Received": 325867,
+        "Checkpoint": 0,
+        "Copies": [
+          16451349
+        ],
+        "MapBytes": 612
+      },
+      "actual": {
+        "Sum": "2fc91adddf8440716dd454a7bd11c781e5cccb8c17da4a44a7c459f7927e06e1",
+        "Reused": 16451349,
+        "Received": 325867
+      }
+    },
+    {
+      "case": "overlap",
+      "bytes": 16777216,
+      "seeds": [
+        "8437692014018e53e6b57fe148709627b8d154e2af9dc1626d401b419d676b0b",
+        "799b880c55ae6b3edad9970625a9abe4b782bee3ab1f68d063477114ad13c676"
+      ],
+      "control": {
+        "Sum": "2fc91adddf8440716dd454a7bd11c781e5cccb8c17da4a44a7c459f7927e06e1",
+        "Reused": 0,
+        "Received": 16777216
+      },
+      "plan": {
+        "Sum": "2fc91adddf8440716dd454a7bd11c781e5cccb8c17da4a44a7c459f7927e06e1",
+        "Reused": 16777216,
+        "Received": 0,
+        "Checkpoint": 0,
+        "Copies": [
+          12582912,
+          4194304
+        ],
+        "MapBytes": 0
+      },
+      "actual": {
+        "Sum": "2fc91adddf8440716dd454a7bd11c781e5cccb8c17da4a44a7c459f7927e06e1",
+        "Reused": 16777216,
+        "Received": 0
+      }
+    },
+    {
+      "case": "shifted-pair",
+      "bytes": 16777216,
+      "seeds": [
+        "69c51c1be9376ba1b3023e2c597f0670df0634b56f46487534b644ea888c9e26",
+        "7968004cfabe110f63851a3ef358dbdb3ac96bca46a2f346bbd78530b4b29f5f"
+      ],
+      "control": {
+        "Sum": "2fc91adddf8440716dd454a7bd11c781e5cccb8c17da4a44a7c459f7927e06e1",
+        "Reused": 0,
+        "Received": 16777216
+      },
+      "plan": {
+        "Sum": "2fc91adddf8440716dd454a7bd11c781e5cccb8c17da4a44a7c459f7927e06e1",
+        "Reused": 16777216,
+        "Received": 0,
+        "Checkpoint": 0,
+        "Copies": [
+          10227989,
+          6549227
+        ],
+        "MapBytes": 1116
+      },
+      "actual": {
+        "Sum": "2fc91adddf8440716dd454a7bd11c781e5cccb8c17da4a44a7c459f7927e06e1",
+        "Reused": 16777216,
+        "Received": 0
+      }
+    },
+    {
+      "case": "no-match",
+      "bytes": 16777216,
+      "seeds": [
+        "080acf35a507ac9849cfcba47dc2ad83e01b75663a516279c8b9d243b719643e"
+      ],
+      "control": {
+        "Sum": "2fc91adddf8440716dd454a7bd11c781e5cccb8c17da4a44a7c459f7927e06e1",
+        "Reused": 0,
+        "Received": 16777216
+      },
+      "plan": {
+        "Sum": "2fc91adddf8440716dd454a7bd11c781e5cccb8c17da4a44a7c459f7927e06e1",
+        "Reused": 0,
+        "Received": 16777216,
+        "Checkpoint": 0,
+        "Copies": [
+          0
+        ],
+        "MapBytes": 2232
+      },
+      "actual": {
+        "Sum": "2fc91adddf8440716dd454a7bd11c781e5cccb8c17da4a44a7c459f7927e06e1",
+        "Reused": 0,
+        "Received": 16777216
+      }
+    },
+    {
+      "case": "repeated",
+      "bytes": 16777216,
+      "seeds": [
+        "2daeb1f36095b44b318410b3f4e8b5d989dcc7bb023d1426c492dab0a3053e74"
+      ],
+      "control": {
+        "Sum": "080acf35a507ac9849cfcba47dc2ad83e01b75663a516279c8b9d243b719643e",
+        "Reused": 0,
+        "Received": 16777216
+      },
+      "plan": {
+        "Sum": "080acf35a507ac9849cfcba47dc2ad83e01b75663a516279c8b9d243b719643e",
+        "Reused": 16777216,
+        "Received": 0,
+        "Checkpoint": 0,
+        "Copies": [
+          16777216
+        ],
+        "MapBytes": 0
+      },
+      "actual": {
+        "Sum": "080acf35a507ac9849cfcba47dc2ad83e01b75663a516279c8b9d243b719643e",
+        "Reused": 16777216,
+        "Received": 0
+      }
+    }
+  ]
+}

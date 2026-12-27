@@ -42,6 +42,7 @@ func desktop() {
 type windowState struct {
 	send, ip, out, invite string
 	from                  string
+	seeds                 []string
 	folder, archive       bool
 }
 type ui struct {
@@ -158,6 +159,12 @@ func (u *ui) problem(err error) string {
 	hasConnection := errors.As(err, &connection)
 	hasRequest := errors.As(err, &request)
 	switch {
+	case errors.Is(err, errSeeds):
+		return t("Choose up to eight regular files outside the checkpoint folders, at most 256 GiB combined.", "请选择断点目录外的普通文件，最多八份，合计不超过 256 GiB。")
+	case errors.Is(err, errSeedChanged):
+		return t("A local copy changed. Review recovery again.", "本地副本已变化，请重新核对抢救方案。")
+	case errors.Is(err, errSeedMap):
+		return t("Cannot read a recovery map. Check the connection and the sender version.", "未能读取抢救清单，请检查连接和发送端版本。")
 	case errors.Is(err, errNoOffline):
 		return t("No local block list. Resume once with this version and a fresh invitation.", "没有本机分块清单。请先用新版和新邀请继续一次接收。")
 	case errors.Is(err, errOfflineChanged):
@@ -270,7 +277,8 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 		}
 	}
 	options := container.NewVBox(trial, previous, warning)
-	var extra fyne.CanvasObject = container.NewVBox(discover, options)
+	copies := widget.NewButton(t("Local copies", "本地副本"), nil)
+	var extra fyne.CanvasObject = container.NewVBox(container.NewGridWithColumns(2, discover, copies), options)
 	if sender {
 		action = t("Start sharing", "开始分享")
 		label = t("Source", "发送内容")
@@ -348,6 +356,24 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 		banner := container.NewBorder(nil, nil, nil, exitMove, source)
 		pathMode = container.NewVBox(mode, banner)
 		showMode := func() {
+			n := len(u.state.seeds)
+			copies.SetText(fmt.Sprintf(t("Local copies (%d)", "本地副本（%d）"), n))
+			if n > 0 {
+				trial.SetChecked(false)
+				previous.SetChecked(false)
+				options.Hide()
+				if u.state.from == "" {
+					banner.Hide()
+					mode.Show()
+				} else {
+					mode.Hide()
+					source.SetText(t("Original checkpoint · ", "原断点 · ") + u.state.from)
+					banner.Show()
+				}
+				instructions.SetText(t("Review matching copies before receiving. Use a trusted sender. Skips may reveal matches.", "接收前核对本地副本与待传量。仅限可信发送方，跳过的分块可能透露已有内容。"))
+				start.SetText(t("Review recovery", "核对抢救方案"))
+				return
+			}
 			if u.state.from == "" {
 				banner.Hide()
 				mode.Show()
@@ -363,11 +389,15 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 			banner.Show()
 			start.SetText(t("Review transfer", "核对待传数据量"))
 		}
+		copies.OnTapped = func() {
+			u.seedPicker(func(paths []string) { u.state.seeds = paths; showMode() }).Show()
+		}
 		u.selectDestination = func(target, from string) {
 			if path.Disabled() {
 				return
 			}
 			u.state.from = from
+			u.state.seeds = nil
 			mode.SetChecked(false)
 			trial.SetChecked(false)
 			previous.SetChecked(false)
@@ -403,6 +433,13 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 			opts = receiveOptions{from: u.state.from, review: u.reviewMove}
 			exitMove.Disable()
 		}
+		if !sender && len(u.state.seeds) > 0 {
+			selection := &seedSelection{paths: append([]string(nil), u.state.seeds...)}
+			opts = receiveOptions{from: u.state.from, seeds: selection, review: func(ctx context.Context, _ Receipt) error {
+				return u.confirmTransfer(ctx, func(respond func(bool)) *dialog.ConfirmDialog { return u.seedDialog(selection, respond) })
+			}}
+		}
+		copies.Disable()
 		previous.SetChecked(false)
 		previous.Disable()
 		trial.SetChecked(false)
@@ -419,6 +456,9 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 		u.lang.Disable()
 		bar.SetValue(0)
 		status.SetText(t("Preparing…", "正在准备…"))
+		if opts.seeds != nil {
+			status.SetText(t("Checking local copies and requesting chunk maps…", "正在检查本地副本并读取分块清单…"))
+		}
 		go func() {
 			defer cancel()
 			var e error
@@ -461,6 +501,7 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 					u.lang.Enable()
 				}
 				trial.Enable()
+				copies.Enable()
 				previous.Enable()
 				start.Enable()
 				pause.Disable()

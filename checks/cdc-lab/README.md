@@ -1,8 +1,8 @@
 # What survives a one-byte edit? · 改一个字节还剩多少可用数据？
 
-This offline lab reconstructs each output in a temporary directory and checks its SHA-256. The first four columns estimate missing file **bytes** by copying misses from the source. The last column uses rsync's literal-data statistic. The transfer protocol and production application are unchanged.
+This offline lab reconstructs each output in a temporary directory and checks its SHA-256. The first four columns estimate missing file **bytes** by copying misses from the source. The last column uses rsync's literal-data statistic. These historical lab runs used no transfer protocol. See [multi-source recovery](../SALVAGE.md) for real transfers in newer builds.
 
-实验在临时目录实际重建成品并核对 SHA-256。前四列为模型从源文件读取的缺失内容字节数，最后一列是 rsync 进程报告的新传字节。实验未改动正式传输协议或桌面程序。
+实验在临时目录实际重建成品并核对 SHA-256。前四列为模型从源文件读取的缺失内容字节数，最后一列是 rsync 进程报告的新传字节。此处仅记录原离线实验。新版实传另见[多来源抢救](../SALVAGE.md)。
 
 | Case / 场景 | Fixed 4 MiB | FastCDC | Union / 并集 | +4 KiB | rsync |
 |---|---:|---:|---:|---:|---:|

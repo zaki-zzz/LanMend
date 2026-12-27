@@ -112,6 +112,7 @@ func offer(ctx context.Context, path, address string, ready func(string)) error 
 	secret := rand.Text()
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /manifest", func(w http.ResponseWriter, r *http.Request) { json.NewEncoder(w).Encode(m) })
+	mountSalvage(mux, f, m)
 	mux.HandleFunc("GET /block/{i}", func(w http.ResponseWriter, r *http.Request) {
 		i, e := strconv.Atoi(r.PathValue("i"))
 		if e != nil || i < 0 || i >= len(m.Blocks) {
@@ -233,7 +234,28 @@ func receiveWith(ctx context.Context, code, path string, progress func(int64, in
 	}
 	var previous previousVersions
 	var plan blockPlan
-	if opts.from != "" {
+	var salvage seedPlan
+	if opts.seeds != nil {
+		if opts.review == nil || trial || opts.previous {
+			return out, errSeeds
+		}
+		var src *os.Root
+		if opts.from != "" {
+			src, e = registeredRoot(ctx, db, opts.from, m.Sum)
+			if e != nil {
+				return out, e
+			}
+			if src == nil {
+				return out, errNoCheckpoint
+			}
+			previous = previousVersions{src}
+			defer previous.close()
+		}
+		defer salvage.close()
+		if e = salvage.prepare(ctx, db, path, m, opts, src, get); e != nil {
+			return out, e
+		}
+	} else if opts.from != "" {
 		previous, plan, e = planFrom(ctx, db, opts.from, path, m, opts.review)
 		if e != nil {
 			return out, e
@@ -259,7 +281,7 @@ func receiveWith(ctx context.Context, code, path string, progress func(int64, in
 		return out, errors.New("unsafe staging directory")
 	}
 
-	if plan != nil {
+	if plan != nil || opts.seeds != nil && len(previous) > 0 {
 		original, err := previous[0].Stat(".")
 		if err != nil || os.SameFile(original, st) {
 			return out, errSameDestination
@@ -291,7 +313,13 @@ func receiveWith(ctx context.Context, code, path string, progress func(int64, in
 				}
 				n := min(int64(block), m.Size-int64(i)*block)
 				target := filepath.Join(dir, strconv.Itoa(i))
+				var local int64
 				reused, err := fetchVersion(ctx, previous, target, n, m.Blocks[i], func() ([]byte, error) {
+					if opts.seeds != nil {
+						data, count, err := salvage.load(ctx, i, get)
+						local = count
+						return data, err
+					}
 					if !plan.allows(i) {
 						return nil, errCacheChanged
 					}
@@ -305,10 +333,10 @@ func receiveWith(ctx context.Context, code, path string, progress func(int64, in
 					cancel()
 				} else {
 					if reused {
-						out.Reused += n
-					} else {
-						out.Received += n
+						local = n
 					}
+					out.Reused += local
+					out.Received += n - local
 					progress(out.Reused+out.Received, m.Size)
 				}
 				mu.Unlock()

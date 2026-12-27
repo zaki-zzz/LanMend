@@ -106,6 +106,63 @@ def desktop_identity(record):
             "reused_bytes": totals}
 
 
+def check_salvage(receipts, move):
+    from hashlib import sha256, shake_256
+    def checksum(b):
+        return sha256(b).hexdigest()
+
+    def balance(row, length, checksum, checkpoint):
+        quote, actual = row["plan"], row["actual"]
+        if (any(type(n) is not int or n < 0 for n in
+                [*quote["Copies"], quote["Checkpoint"], quote["Received"], quote["MapBytes"]]) or
+                quote["MapBytes"] % 36 or quote["Checkpoint"] != checkpoint or
+                sum(quote["Copies"]) + checkpoint != quote["Reused"] or
+                quote["Reused"] + quote["Received"] != length or quote["Sum"] != checksum or
+                actual != {k: quote[k] for k in ("Reused", "Received", "Sum")}):
+            raise ValueError("invalid recovery accounting")
+        return [length, quote["Received"], quote["MapBytes"]]
+
+    unit = 1 << 20
+    base = shake_256(b"LanMend multi-source v1").digest(16*unit)
+    damage = base[:6*unit] + bytes([base[6*unit] ^ 1]) + base[6*unit+1:]
+    fixtures = {
+        "insert-first": (b"!" + base, [base]),
+        "one-bit": (base, [damage]),
+        "overlap": (base, [base[:12*unit], base[8*unit:]]),
+        "shifted-pair": (base, [b"!" + base[:10*unit], base[7*unit:] + b"?"]),
+        "no-match": (base, [bytes(len(base))]),
+        "repeated": (bytes(len(base)), [bytes(8*unit)]),
+    }
+    if [r["case"] for r in receipts["rows"]] != list(fixtures):
+        raise ValueError("recovery scenario coverage")
+    results = {}
+    for row in receipts["rows"]:
+        case = row["case"]
+        target, donors = fixtures[case]
+        if (row["bytes"] != len(target) or row["seeds"] != list(map(checksum, donors))
+                or len(row["plan"]["Copies"]) != len(donors)
+                or row["control"] != dict(Sum=checksum(target), Reused=0, Received=len(target))):
+            raise ValueError("recovery input mismatch")
+        results[case] = balance(row, len(target), checksum(target), 0)
+    if (not move["different_volumes"] or move["invitations"] != 4
+            or move["binary_sha256"] != receipts["binary_sha256"]
+            or move["checkpoint_bytes"] != 128*unit
+            or move["plan"]["Copies"] != [64*unit, 48*unit]):
+        raise ValueError("checkpoint or copy mismatch")
+    # Recreate the 256 MiB sample and both overlapping seeds in bounded memory.
+    hashes = [sha256(), sha256(), sha256()]
+    body = bytes(range(256))*4095
+    for i in range(256):
+        piece = i.to_bytes(256, "little") + body
+        for h, (left, right) in zip(hashes, ((0,256), (120,192), (188,240))):
+            if left <= i < right:
+                h.update(piece)
+    if [h.hexdigest() for h in hashes[1:]] != move["seeds"]:
+        raise ValueError("cross-volume seed mismatch")
+    results["move"] = balance(move, 256*unit, hashes[0].hexdigest(), 128*unit)
+    return results
+
+
 def replay():
     runs = read("versions-hosted.json")["platforms"]["windows"]["receipts"]
     demo, = [r for r in runs if r.get("opt_in") is True]
@@ -142,7 +199,8 @@ def replay():
     baseline, observed = outputs[f"seeded-{size-1}-partial"]["restore"]
     return dict(baseline=baseline, observed=observed, all_bytes=outputs,
                 cdc_lab=compare_lab(outputs),
-                desktop=desktop_identity(read("identity-win.json")))
+                desktop=desktop_identity(read("identity-win.json")),
+                salvage=check_salvage(read("salvage-win.json"), read("salvage-move-win.json")))
 
 
 if __name__ == "__main__":

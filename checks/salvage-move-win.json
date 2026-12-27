@@ -1,0 +1,27 @@
+{
+  "platform": "Windows",
+  "binary_sha256": "5fa95f20f16487bcaa46bed510e52594df11baa00952a468ea7b041c3d0e1604",
+  "seeds": [
+    "a4e8c40fc7f6012a75737691ceef9d4bee6b1ad6173c6e23c6a7e34eafe927e9",
+    "346b268dbd64dae09161941588e58732a26d9b80ce44a31ba7173ee38eaf7b3e"
+  ],
+  "different_volumes": true,
+  "checkpoint_bytes": 134217728,
+  "invitations": 4,
+  "plan": {
+    "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+    "Reused": 251658240,
+    "Received": 16777216,
+    "Checkpoint": 134217728,
+    "Copies": [
+      67108864,
+      50331648
+    ],
+    "MapBytes": 576
+  },
+  "actual": {
+    "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+    "Reused": 251658240,
+    "Received": 16777216
+  }
+}

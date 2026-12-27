@@ -43,6 +43,10 @@ func (u *ui) moveDialog(plan Receipt, respond func(bool)) *dialog.ConfirmDialog 
 // Called by the receiver worker. Neither the dialog nor window shutdown
 // should have to wait for the worker to consume the answer.
 func (u *ui) reviewMove(ctx context.Context, plan Receipt) error {
+	return u.confirmTransfer(ctx, func(answer func(bool)) *dialog.ConfirmDialog { return u.moveDialog(plan, answer) })
+}
+
+func (u *ui) confirmTransfer(ctx context.Context, build func(func(bool)) *dialog.ConfirmDialog) error {
 	if err := ctx.Err(); err != nil {
 		return err
 	}
@@ -52,7 +56,7 @@ func (u *ui) reviewMove(ctx context.Context, plan Receipt) error {
 		if ctx.Err() != nil {
 			return
 		}
-		d = u.moveDialog(plan, func(ok bool) {
+		d = build(func(ok bool) {
 			select {
 			case answer <- ok:
 			default:

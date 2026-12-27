@@ -48,6 +48,19 @@ jobs:
           python checks/rehearsal.py desktop/${{ steps.native.outputs.exe }}
           python checks/assembly.py desktop/${{ steps.native.outputs.exe }}
           python restart.py desktop/${{ steps.native.outputs.exe }} 100:both 100:changed 100:paired 100:flip
+      - name: Exercise multi-source recovery and payload refusal
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B checks/salvage.py desktop/${{ steps.native.outputs.exe }} | tee salvage.json
+          python -B checks/salvage_move.py desktop/${{ steps.native.outputs.exe }} | tee move-seeds.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recovery-${{ runner.os }}
+          path: |
+            salvage.json
+            move-seeds.json
+          if-no-files-found: error
       - name: Finish after both processes exit, with and without a local file
         shell: bash
         run: |

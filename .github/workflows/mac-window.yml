@@ -54,6 +54,19 @@ jobs:
           python3 checks/rehearsal.py desktop/LanMend.app/Contents/MacOS/lanmend
           python3 checks/assembly.py desktop/LanMend.app/Contents/MacOS/lanmend
           python3 restart.py desktop/LanMend.app/Contents/MacOS/lanmend 100:both 100:changed 100:paired 100:flip
+      - name: Exercise multi-source recovery and payload refusal
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B checks/salvage.py desktop/LanMend.app/Contents/MacOS/lanmend | tee salvage.json
+          python3 -B checks/salvage_move.py desktop/LanMend.app/Contents/MacOS/lanmend | tee move-seeds.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recovery-${{ runner.os }}
+          path: |
+            salvage.json
+            move-seeds.json
+          if-no-files-found: error
       - name: Finish after both processes exit, with and without a local file
         shell: bash
         run: |

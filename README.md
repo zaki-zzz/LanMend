@@ -1,5 +1,7 @@
 # LanMend
 
+[Multi-source recovery in source builds](checks/SALVAGE.md) · Combine checkpoints and overlapping local copies. Review missing bytes before receiving. Beta 7 predates this feature.
+
 [One-byte edits and local recovery across offsets](checks/cdc-lab/README.md) · Nine reconstructions including a FastCDC regression.
 
 **Resilient LAN file transfer and offline block recovery for Windows, macOS, and Linux.**
