@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
-:root{color-scheme:light;--ink:#0e3534;--muted:#476260;--edge:#cfdbd7;--teal:#006757;--mist:#eff5f1;--lime:#daef90}
-body{margin:0;background:#f5f7f3;color:var(--ink);font:16px/1.58 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+:root{color-scheme:light;--ink:#142825;--muted:#4b5e58;--edge:#cdd7d0;--teal:#155e4b;--mist:#edf1ed;--lime:#d6eb83;--pine:#142f2d}
+body{margin:0;background:#f6f7f4;color:var(--ink);font:16px/1.58 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;text-autospace:normal;text-spacing-trim:space-first}
 [hidden]{display:none!important}
 header,main,footer{width:min(1060px,92vw);margin:auto}
 header,nav,header strong,footer,.kicker,#tabs,#choices,#legend{display:flex;align-items:center;gap:12px}
@@ -17,16 +17,17 @@ button.action,button[aria-pressed=true]{background:var(--ink);color:white;border
 button.action:hover{background:var(--teal)}
 .kicker,.overline{font:700 12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.07em}
 .kicker{margin-top:38px;color:var(--teal);gap:9px}
-.dot{width:9px;height:9px;background:#138468;border-radius:50%;box-shadow:0 0 0 4px #dcece5}
+.dot{width:8px;height:8px;background:var(--teal);border-radius:2px}
 h1,h2,p{margin:0}
-h1{font-size:clamp(31px,4.3vw,52px);line-height:1.15;letter-spacing:-.045em;margin:12px 0}
-h2{font-size:clamp(21px,2.6vw,27px);line-height:1.3;letter-spacing:-.025em}
+h1{font-size:clamp(25px,3.1vw,36px);line-height:1.22;letter-spacing:-.022em;margin:10px 0}
+h2{font-size:clamp(19px,2.2vw,24px);line-height:1.32;letter-spacing:-.015em}
+:lang(zh) h1,:lang(zh-CN) h1,:lang(zh) h2,:lang(zh-CN) h2{letter-spacing:0;line-height:1.34}
 p{color:var(--muted);margin:9px 0 16px}
 .intro{max-width:830px;font-size:17px}
 #tabs,#choices,#legend{gap:7px;flex-wrap:wrap}
 #tabs{margin:25px 0 13px}
 #tabs button{font-size:15px}
-#lab{border:1px solid var(--edge);border-radius:19px;padding:clamp(17px,3.5vw,34px);background:white;box-shadow:0 7px 20px #17382706}
+#lab{border:1px solid var(--edge);border-radius:12px;padding:clamp(16px,2.8vw,28px);background:white}
 #choices button{padding:8px 16px}
 #choices button[aria-pressed=true]{background:var(--mist);color:var(--teal);border-color:var(--teal)}
 #measure{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,34%);gap:30px;align-items:stretch;margin-top:24px}
@@ -39,12 +40,12 @@ p{color:var(--muted);margin:9px 0 16px}
 #legend{gap:8px 19px;font-size:14px}
 #legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
 #impact{margin:18px 0 0;font-size:14px}
-.bill{border-radius:14px;padding:22px;background:var(--ink);color:white;display:flex;align-items:flex-start;flex-direction:column;gap:8px}
+.bill{border-radius:12px;padding:20px;background:var(--pine);color:white;display:flex;align-items:flex-start;flex-direction:column;gap:8px}
 .bill .overline{color:#b1d9cb}
-.bill strong{font:650 clamp(25px,3vw,43px)/1.1 system-ui;letter-spacing:-.04em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.bill strong{font:650 clamp(24px,2.8vw,38px)/1.12 system-ui;letter-spacing:-.03em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .bill span{font-size:14px;overflow-wrap:anywhere;margin-bottom:9px}
-.bill button{background:var(--lime);color:var(--ink);border:0;margin-top:auto;width:100%}
-.bill button:hover{background:#edffb2}
+.bill button{background:var(--lime);color:#142f2d;border:0;margin-top:auto;width:100%}
+.bill button:hover{background:#cbe36d}
 #precision{margin:18px 0 0}
 #offsets>small{color:var(--muted);display:block;margin-bottom:6px}
 #diagram{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
@@ -75,7 +76,7 @@ input{margin-top:7px;width:100%;background:#f5f7f6;border-radius:10px;border:1px
 input::file-selector-button{padding:8px;margin-right:8px;font-size:13px}
 hr{border:0;border-top:1px solid var(--edge);margin:25px 0}
 .mono{font:14px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
-#verified,#reviewBox,#mapReady{background:var(--mist);border-radius:14px;padding:20px;margin-top:18px}
+#verified,#reviewBox,#mapReady{background:var(--mist);border:1px solid var(--edge);border-radius:12px;padding:18px;margin-top:18px}
 #verified button,#reviewBox button{margin:4px 0}
 #finish{margin-top:18px}
 #status:empty{display:none}
