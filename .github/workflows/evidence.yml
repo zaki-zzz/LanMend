@@ -1,0 +1,37 @@
+name: Evidence
+on:
+  pull_request:
+  merge_group:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    name: Evidence replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -B -m unittest test_evidence
+      - name: Check contract and replay
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || "$GITHUB_REF" == refs/tags/* ]]; then
+            python -B reproduce.py --promote
+          elif [[ -n "$BASE" && "$BASE" != 0000000000000000000000000000000000000000 ]]; then
+            python -B reproduce.py --base "$BASE"
+          else
+            python -B reproduce.py
+          fi

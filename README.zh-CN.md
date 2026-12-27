@@ -4,6 +4,8 @@
 
 [English](README.md) · [下载 Beta 7（Windows / Linux / macOS）](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.7) · [在线交互实验](https://zaki-zzz.github.io/LanMend/move/?zh) · [桌面与命令行指南](checks/SAVE-ELSEWHERE.md)
 
+[一键复算对照结果](SPEC.md) · Python 3.10+ · `python reproduce.py`
+
 LanMend（桌面端与命令行程序名 **`Relay`**，配套免安装单文件浏览器修复页）用于在可信 IPv4 局域网传输大文件或文件夹快照，专门解决普通传输工具只能“推倒重传”的四类棘手现场：**原分区快满了要换盘续传、发送方中途离线、下载包缺了一截、两份副本各自坏了不同位置**。
 
 [![合并两处重叠断点复用 224 MiB，并用 31 MiB 上限拦截超额补传](move/preview-zh.png)](https://zaki-zzz.github.io/LanMend/move/?zh&case=both)

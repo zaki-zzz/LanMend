@@ -1,6 +1,7 @@
 .codegraph/
 .cursor/
 AGENTS.md
+!/AGENTS.md
 tmp*/
 *.exe
 __pycache__/

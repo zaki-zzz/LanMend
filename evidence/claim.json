@@ -1,0 +1,105 @@
+{
+  "scope": "Restore original seeded 256 MiB file after last-byte edit with 128 MiB retained prefix.",
+  "overlap": "rsync already reuses partial files and retained alternate destinations.",
+  "difference": "Compare one specific automatic basis lifecycle. Include copy-dest plus all edit and restore receipts.",
+  "baseline": "rsync 3.2.7 --partial-dir after successful edit",
+  "method": "LanMend opt-in retained checkpoint",
+  "unit": "New file payload bytes on return",
+  "limits": "Archived single observations. --copy-dest also retains a basis. Repeated last-byte edit favors rsync 775552 vs 134217728. No protocol, speed or two-device claim.",
+  "sources": [
+    "https://download.samba.org/pub/rsync/rsync.1",
+    "https://github.com/RsyncProject/rsync/blob/master/rsync.1.md"
+  ],
+  "inputs": {
+    "checks/rsync-basis.json": "e12498580ccda9d5e1ed201a003b7e1b6b375314c94ab0f1856b5598156685b7",
+    "checks/seeded-win.json": "ecd0ad594389088a2c551d57b00b3305480ac0b5e6c2f20733da153197f72429",
+    "checks/versions-hosted.json": "c1c70dfb86ef220359d866b47aed05a78e1dcf4a9f3c2044089d558223fcb06d"
+  },
+  "checked": "2026-12-27",
+  "expected": {
+    "all_bytes": {
+      "demo-0-copy": {
+        "edit": [
+          781632,
+          138412032
+        ],
+        "restore": [
+          770048,
+          134217728
+        ]
+      },
+      "demo-0-partial": {
+        "edit": [
+          787136,
+          138412032
+        ],
+        "restore": [
+          268435456,
+          134217728
+        ]
+      },
+      "demo-268435455-copy": {
+        "edit": [
+          775552,
+          134217728
+        ],
+        "restore": [
+          770048,
+          134217728
+        ]
+      },
+      "demo-268435455-partial": {
+        "edit": [
+          775552,
+          134217728
+        ],
+        "restore": [
+          268435456,
+          134217728
+        ]
+      },
+      "seeded-0-copy": {
+        "edit": [
+          134234816,
+          138412032
+        ],
+        "restore": [
+          134223232,
+          134217728
+        ]
+      },
+      "seeded-0-partial": {
+        "edit": [
+          134234816,
+          138412032
+        ],
+        "restore": [
+          268435456,
+          134217728
+        ]
+      },
+      "seeded-268435455-copy": {
+        "edit": [
+          134223232,
+          134217728
+        ],
+        "restore": [
+          134223232,
+          134217728
+        ]
+      },
+      "seeded-268435455-partial": {
+        "edit": [
+          134223232,
+          134217728
+        ],
+        "restore": [
+          268435456,
+          134217728
+        ]
+      }
+    },
+    "baseline": 268435456,
+    "observed": 134217728
+  }
+}

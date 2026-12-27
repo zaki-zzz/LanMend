@@ -4,6 +4,8 @@
 
 [简体中文](README.zh-CN.md) · [Download Beta 7](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.7) · [Interactive Browser Labs](https://zaki-zzz.github.io/LanMend/move/?en) · [Desktop & CLI Guide](checks/SAVE-ELSEWHERE.md)
 
+[Replay the comparison](SPEC.md) · Python 3.10+ · `python reproduce.py`
+
 LanMend (desktop and CLI binary **`Relay`**, paired with standalone zero-install browser recovery pages) transfers large files or folder snapshots over a private IPv4 LAN — and recovers cleanly from the failure modes where ordinary transfers restart from scratch: **full destination disks, disconnected senders, unlocated mid-file byte cuts, and dual corrupted copies**.
 
 [![Merging two overlapping checkpoints to reuse 224 MiB of a 256 MiB transfer while enforcing a 31 MiB download cap](move/preview-en.png)](https://zaki-zzz.github.io/LanMend/move/?en&case=both)
