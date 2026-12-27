@@ -21,7 +21,7 @@ const brand = "LanMend"
 //go:embed VERSION
 var versionText string
 
-const usage = "usage: lanmend send FILE [IP] | send-folder DIR [IP] | receive/resume/resume-updated/trial-pause DEST < invitation | plan-salvage DEST [--from OLD] SEED... | salvage DEST SHA256 MAX_BYTES [--from OLD] SEED... | plan-from OLD NEW | resume-from OLD NEW MAX_MiB < invitation | check-offline/finish-offline DEST [LOCAL_FILE] | pause/cancel DEST | list | verify FILE | discover | doctor/benchmark --json [WORKDIR] | --version | --help"
+const usage = "usage: lanmend send FILE [IP] | send-folder DIR [IP] | receive/resume/resume-updated/trial-pause DEST < invitation | plan-salvage DEST [--from OLD] SEED... | salvage DEST SHA256 MAX_BYTES [--from OLD] SEED... | plan-from OLD NEW | resume-from OLD NEW MAX_MiB < invitation | check-offline/finish-offline DEST [LOCAL_FILE] | pause/cancel DEST | list | verify FILE | discover | doctor/benchmark --json [WORKDIR] | field-send IP SENDER.json | field-receive RECEIVER.json [OLD_PARENT NEW_PARENT] | --version | --help"
 
 const trialDigest = "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"
 
@@ -202,6 +202,9 @@ func cli(args []string) error {
 	}
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
+	if args[0] == "field-send" || args[0] == "field-receive" {
+		return fieldCommand(ctx, args, os.Stdin, os.Stdout)
+	}
 	if args[0] == "doctor" || args[0] == "benchmark" {
 		return diagnostics(ctx, args, os.Stdout)
 	}

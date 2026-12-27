@@ -79,3 +79,20 @@ SHA-256 and the archived control. Report regressions and limitations.
 跳过哪些数据会暴露匹配情况。接收前显示逐来源复用量和还需传输的文件字节数，
 分块清单另计。预览不创建任务、断点或成品。超出预算、摘要变化、来源失效时停止，
 不自动扩大下载。用真实回环对照普通传输，核对分块、成品、回执及原件完整性。
+
+## Metered field trial v1 · 双端计量试跑
+
+Run an opt-in isolated experiment on the fixed 256 MiB guide sample. Do not change ordinary requests, mDNS, the ledger format or desktop behavior. Use the production TLS certificate pin and invitation checks, with a separate field-only phase header. No private files. No automated network changes. Sender binds only an explicitly selected private or loopback IPv4 address. Receiver writes only into new scratch directories under the chosen parents. Neither report may contain the invitation, addresses, certificate, paths, usernames or machine IDs.
+
+CLI commands are `field-send IP SENDER.json` and `field-receive RECEIVER.json [OLD_PARENT NEW_PARENT]`. Sender prints a fresh invitation on stdout and stops on a line from stdin after the transfer. Receiver reads one invitation on stdin. Never overwrite a report. The common fields are Schema ("lanmend-field/1"), Role ("sender" or "receiver"), Run (64 lowercase hex chars derived from the ephemeral certificate fingerprint with domain separation), OS, Arch, Version, Route ("loopback" or "private-ip") and Sum (trialDigest). No report establishes physical separation, radio failure or authorship.
+
+Both add Phases with exactly the keys baseline, cut, resume, salvage. Sender phases carry integer Payload, Maps, Manifests (HTTP response body bytes accepted by Write), and Cuts (count of shortened block responses). Receiver phases carry integer Received, Reused, ElapsedMS and boolean Verified. Receiver also has Checkpoint (bytes), Copies (two integer byte counts) and MapBytes. All monetary, speed and traffic claims are out of scope. Report unverified transport overhead separately from file bytes. Reject unknown fields, duplicates, bad digests, counts and mixed runs when pairing.
+
+1. Transfer an ordinary clean baseline to an empty location. Re-read and verify the completed SHA-256.
+2. In a separate attempt, send at most 2 MiB of each requested 4 MiB block with zero-based index >=32, retaining the declared length. The resulting incomplete HTTP body must interrupt the real receiver. Save only full verified blocks. The successful checkpoint can vary with worker scheduling. Do not silently use the planned halfway size.
+3. Reopen that checkpoint twice, delivering to separate new paths. First use only its intact blocks. Then additionally make the synthetic sample ranges [120,192) and [188,240) MiB available as local seed files. Verify final SHA-256 on every completed run and compare the planned and actual content bytes. No checkpoints from the baseline or resume output may leak into another attempt.
+4. Compare sender and receiver at equal file digest and retained checkpoint. Measure additional content saved versus checkpoint-only recovery, record map bytes separately and preserve interruption waste. Count verified file content once. A loopback trial remains local even across volumes.
+
+试跑只使用固定 256 MiB 合成文件。四轮依次为全量对照、文件块传到一半截断、仅用原断点、原断点加两份有交叠的本地副本。截断时保留原始声明长度，触发真实读取失败。并发保存的块数以实际落盘并复验的记录为准。完成场景逐个重新校验成品。报告区分发送端写入的响应正文、接收端已验证内容、分块清单和中断损耗。普通传输兼容性保持不变。
+
+两端仅写新回执。邀请只经标准输入输出传递，禁止放进回执、公开输出与命令行参数。禁止根据私网地址判定双物理机，也不能将受控响应截断称作 Wi-Fi 实测。先在回环完成对照，再单列物理机实测。

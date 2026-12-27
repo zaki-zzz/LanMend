@@ -1,0 +1,349 @@
+{
+  "cases": [
+    {
+      "sender": {
+        "Schema": "lanmend-field/1",
+        "Role": "sender",
+        "Run": "fe812bee49c7168bb3e272a131cd01bd39962bfc26f49825cc02bef967cb2c1b",
+        "OS": "windows",
+        "Arch": "amd64",
+        "Version": "0.1.0-beta.8",
+        "Route": "loopback",
+        "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+        "Phases": {
+          "baseline": {
+            "Payload": 268435456,
+            "Maps": 0,
+            "Manifests": 4391,
+            "Cuts": 0
+          },
+          "cut": {
+            "Payload": 136322830,
+            "Maps": 0,
+            "Manifests": 4391,
+            "Cuts": 3
+          },
+          "resume": {
+            "Payload": 134217728,
+            "Maps": 0,
+            "Manifests": 4391,
+            "Cuts": 0
+          },
+          "salvage": {
+            "Payload": 16777216,
+            "Maps": 576,
+            "Manifests": 4391,
+            "Cuts": 0
+          }
+        }
+      },
+      "receiver": {
+        "Schema": "lanmend-field/1",
+        "Role": "receiver",
+        "Run": "fe812bee49c7168bb3e272a131cd01bd39962bfc26f49825cc02bef967cb2c1b",
+        "OS": "windows",
+        "Arch": "amd64",
+        "Version": "0.1.0-beta.8",
+        "Route": "loopback",
+        "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+        "Phases": {
+          "baseline": {
+            "Received": 268435456,
+            "Reused": 0,
+            "ElapsedMS": 1816,
+            "Verified": true
+          },
+          "cut": {
+            "Received": 134217728,
+            "Reused": 0,
+            "ElapsedMS": 382,
+            "Verified": false
+          },
+          "resume": {
+            "Received": 134217728,
+            "Reused": 134217728,
+            "ElapsedMS": 1692,
+            "Verified": true
+          },
+          "salvage": {
+            "Received": 16777216,
+            "Reused": 251658240,
+            "ElapsedMS": 1904,
+            "Verified": true
+          }
+        },
+        "Checkpoint": 134217728,
+        "Copies": [
+          67108864,
+          50331648
+        ],
+        "MapBytes": 576
+      },
+      "report": {
+        "schema": "lanmend-loopback/1",
+        "binary_sha256": "8e85672d063b94de27095338bbb710a9380f067329763e22db27e868bce21e82",
+        "different_volumes": true,
+        "scratch_clean": true,
+        "receiver_storage": {
+          "sampled_peak_logical_bytes": 801157120,
+          "samples": 127,
+          "missed_scans": 0,
+          "poll_delay_ms": 50
+        },
+        "verified": {
+          "route": "loopback",
+          "checkpoint_bytes": 134217728,
+          "resume_bytes": 134217728,
+          "salvage_bytes": 16777216,
+          "saved_bytes": 117440512,
+          "map_bytes": 576,
+          "interrupted_excess_bytes": 2105102,
+          "baseline_bytes": 268435456,
+          "copy_bytes": [
+            67108864,
+            50331648
+          ],
+          "manifest_bytes_per_phase": 4391,
+          "elapsed_ms": {
+            "baseline": 1816,
+            "cut": 382,
+            "resume": 1692,
+            "salvage": 1904
+          },
+          "transport_overhead_bytes": null,
+          "physical_hosts_verified": false
+        }
+      }
+    },
+    {
+      "sender": {
+        "Schema": "lanmend-field/1",
+        "Role": "sender",
+        "Run": "6c802259cfe8a3bb368dff6e7256c789ed1c81b2d458735fae4e72b5a639203a",
+        "OS": "windows",
+        "Arch": "amd64",
+        "Version": "0.1.0-beta.8",
+        "Route": "loopback",
+        "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+        "Phases": {
+          "baseline": {
+            "Payload": 268435456,
+            "Maps": 0,
+            "Manifests": 4391,
+            "Cuts": 0
+          },
+          "cut": {
+            "Payload": 137121671,
+            "Maps": 0,
+            "Manifests": 4391,
+            "Cuts": 2
+          },
+          "resume": {
+            "Payload": 134217728,
+            "Maps": 0,
+            "Manifests": 4391,
+            "Cuts": 0
+          },
+          "salvage": {
+            "Payload": 16777216,
+            "Maps": 576,
+            "Manifests": 4391,
+            "Cuts": 0
+          }
+        }
+      },
+      "receiver": {
+        "Schema": "lanmend-field/1",
+        "Role": "receiver",
+        "Run": "6c802259cfe8a3bb368dff6e7256c789ed1c81b2d458735fae4e72b5a639203a",
+        "OS": "windows",
+        "Arch": "amd64",
+        "Version": "0.1.0-beta.8",
+        "Route": "loopback",
+        "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+        "Phases": {
+          "baseline": {
+            "Received": 268435456,
+            "Reused": 0,
+            "ElapsedMS": 1408,
+            "Verified": true
+          },
+          "cut": {
+            "Received": 134217728,
+            "Reused": 0,
+            "ElapsedMS": 365,
+            "Verified": false
+          },
+          "resume": {
+            "Received": 134217728,
+            "Reused": 134217728,
+            "ElapsedMS": 1870,
+            "Verified": true
+          },
+          "salvage": {
+            "Received": 16777216,
+            "Reused": 251658240,
+            "ElapsedMS": 2470,
+            "Verified": true
+          }
+        },
+        "Checkpoint": 134217728,
+        "Copies": [
+          67108864,
+          50331648
+        ],
+        "MapBytes": 576
+      },
+      "report": {
+        "schema": "lanmend-loopback/1",
+        "binary_sha256": "8e85672d063b94de27095338bbb710a9380f067329763e22db27e868bce21e82",
+        "different_volumes": false,
+        "scratch_clean": true,
+        "receiver_storage": {
+          "sampled_peak_logical_bytes": 801157120,
+          "samples": 137,
+          "missed_scans": 0,
+          "poll_delay_ms": 50
+        },
+        "verified": {
+          "route": "loopback",
+          "checkpoint_bytes": 134217728,
+          "resume_bytes": 134217728,
+          "salvage_bytes": 16777216,
+          "saved_bytes": 117440512,
+          "map_bytes": 576,
+          "interrupted_excess_bytes": 2903943,
+          "baseline_bytes": 268435456,
+          "copy_bytes": [
+            67108864,
+            50331648
+          ],
+          "manifest_bytes_per_phase": 4391,
+          "elapsed_ms": {
+            "baseline": 1408,
+            "cut": 365,
+            "resume": 1870,
+            "salvage": 2470
+          },
+          "transport_overhead_bytes": null,
+          "physical_hosts_verified": false
+        }
+      }
+    },
+    {
+      "sender": {
+        "Schema": "lanmend-field/1",
+        "Role": "sender",
+        "Run": "c9b721388775c68b94fcc9c8afc11632b49d5bffcc2a7289b004cd55ce6f6cbc",
+        "OS": "windows",
+        "Arch": "amd64",
+        "Version": "0.1.0-beta.8",
+        "Route": "loopback",
+        "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+        "Phases": {
+          "baseline": {
+            "Payload": 268435456,
+            "Maps": 0,
+            "Manifests": 4391,
+            "Cuts": 0
+          },
+          "cut": {
+            "Payload": 136011534,
+            "Maps": 0,
+            "Manifests": 4391,
+            "Cuts": 2
+          },
+          "resume": {
+            "Payload": 138412032,
+            "Maps": 0,
+            "Manifests": 4391,
+            "Cuts": 0
+          },
+          "salvage": {
+            "Payload": 16777216,
+            "Maps": 576,
+            "Manifests": 4391,
+            "Cuts": 0
+          }
+        }
+      },
+      "receiver": {
+        "Schema": "lanmend-field/1",
+        "Role": "receiver",
+        "Run": "c9b721388775c68b94fcc9c8afc11632b49d5bffcc2a7289b004cd55ce6f6cbc",
+        "OS": "windows",
+        "Arch": "amd64",
+        "Version": "0.1.0-beta.8",
+        "Route": "loopback",
+        "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+        "Phases": {
+          "baseline": {
+            "Received": 268435456,
+            "Reused": 0,
+            "ElapsedMS": 1520,
+            "Verified": true
+          },
+          "cut": {
+            "Received": 130023424,
+            "Reused": 0,
+            "ElapsedMS": 440,
+            "Verified": false
+          },
+          "resume": {
+            "Received": 138412032,
+            "Reused": 130023424,
+            "ElapsedMS": 2139,
+            "Verified": true
+          },
+          "salvage": {
+            "Received": 16777216,
+            "Reused": 251658240,
+            "ElapsedMS": 2124,
+            "Verified": true
+          }
+        },
+        "Checkpoint": 130023424,
+        "Copies": [
+          71303168,
+          50331648
+        ],
+        "MapBytes": 576
+      },
+      "report": {
+        "schema": "lanmend-loopback/1",
+        "binary_sha256": "8e85672d063b94de27095338bbb710a9380f067329763e22db27e868bce21e82",
+        "different_volumes": true,
+        "scratch_clean": true,
+        "receiver_storage": {
+          "sampled_peak_logical_bytes": 796962816,
+          "samples": 134,
+          "missed_scans": 0,
+          "poll_delay_ms": 50
+        },
+        "verified": {
+          "route": "loopback",
+          "checkpoint_bytes": 130023424,
+          "resume_bytes": 138412032,
+          "salvage_bytes": 16777216,
+          "saved_bytes": 121634816,
+          "map_bytes": 576,
+          "interrupted_excess_bytes": 5988110,
+          "baseline_bytes": 268435456,
+          "copy_bytes": [
+            71303168,
+            50331648
+          ],
+          "manifest_bytes_per_phase": 4391,
+          "elapsed_ms": {
+            "baseline": 1520,
+            "cut": 440,
+            "resume": 2139,
+            "salvage": 2124
+          },
+          "transport_overhead_bytes": null,
+          "physical_hosts_verified": false
+        }
+      }
+    }
+  ]
+}
