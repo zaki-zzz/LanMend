@@ -27,14 +27,28 @@ jobs:
       # Use the desktop build's path mode so cold workers can reuse CGo dependencies.
       # 测试与打包统一路径设置，避免冷启动时重复编译图形依赖。
       - run: go test -trimpath -tags cli ./...
-      - name: Render all four tabs in English and Chinese
-        run: go test -trimpath -run "TestLayout|TestSample" .
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Prepare the macOS release renderer
+        if: runner.os == 'macOS'
+        run: |
+          go mod download
+          python -B checks/mac_format.py "$(go list -m -f '{{.Dir}}' github.com/go-gl/glfw/v3.4/glfw)"
+          test -z "$(git status --porcelain)"
+      - name: Render all four tabs in English and Chinese
+        shell: bash
+        run: |
+          args=()
+          if [[ "$RUNNER_OS" == macOS ]]; then args+=(-modfile=.mac-build/compat.mod); fi
+          go test -trimpath "${args[@]}" -run "TestLayout|TestSample" .
       - name: Build and check the native package identity
         id: native
-        run: python -B checks/build_desktop.py
+        shell: bash
+        run: |
+          args=()
+          if [[ "$RUNNER_OS" == macOS ]]; then args+=(--mac-compat); fi
+          python -B checks/build_desktop.py "${args[@]}"
       - name: Read Windows VERSIONINFO
         if: runner.os == 'Windows'
         shell: pwsh
@@ -102,13 +116,11 @@ jobs:
             default.json
             updated.json
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        with:
-          name: desktop-${{ matrix.os }}
-          path: desktop/
       - name: Check the native window on hosted desktops
         if: runner.os == 'macOS'
-        run: python checks/window.py desktop/${{ steps.native.outputs.exe }}
+        run: |
+          python checks/window.py desktop/${{ steps.native.outputs.exe }}
+          python checks/window.py desktop/${{ steps.native.outputs.exe }}
       - name: Install the MSYS2 UCRT64 Mesa package in the hosted runner
         if: runner.os == 'Windows'
         shell: pwsh
@@ -128,3 +140,8 @@ jobs:
           $python = (Get-Command python.exe).Source
           $env:Path = "$bin;$env:Path"
           & $python checks/window.py testframe/LanMend.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.os }}
+          path: desktop/
+          if-no-files-found: error
