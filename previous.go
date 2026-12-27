@@ -9,6 +9,7 @@ import (
 )
 
 type receiveOptions struct {
+	compact  bool
 	seeds    *seedSelection
 	trial    bool
 	previous bool

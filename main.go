@@ -21,7 +21,7 @@ const brand = "LanMend"
 //go:embed VERSION
 var versionText string
 
-const usage = "usage: lanmend send FILE [IP] | send-folder DIR [IP] | receive/resume/resume-updated/trial-pause DEST < invitation | plan-salvage DEST [--from OLD] SEED... | salvage DEST SHA256 MAX_BYTES [--from OLD] SEED... | plan-from OLD NEW | resume-from OLD NEW MAX_MiB < invitation | check-offline/finish-offline DEST [LOCAL_FILE] | pause/cancel DEST | list | verify FILE | discover | doctor/benchmark --json [WORKDIR] | field-send IP SENDER.json | field-receive RECEIVER.json [OLD_PARENT NEW_PARENT] | --version | --help"
+const usage = "usage: lanmend send FILE [IP] | send-folder DIR [IP] | receive/resume/receive-compact/resume-updated/trial-pause DEST < invitation | plan-salvage DEST [--from OLD] SEED... | salvage DEST SHA256 MAX_BYTES [--from OLD] SEED... | plan-from OLD NEW | resume-from OLD NEW MAX_MiB < invitation | check-offline/finish-offline DEST [LOCAL_FILE] | pause/cancel DEST | list | verify FILE | discover | doctor/benchmark --json [WORKDIR] | field-send IP SENDER.json | field-receive RECEIVER.json [OLD_PARENT NEW_PARENT] | --version | --help"
 
 const trialDigest = "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"
 
@@ -94,6 +94,10 @@ func ledgerAt(dir string) (*sql.DB, error) {
 	}
 	_, e = db.Exec("CREATE TABLE IF NOT EXISTS jobs (path TEXT PRIMARY KEY,state TEXT,done INTEGER,total INTEGER)")
 	if e != nil {
+		db.Close()
+		return nil, e
+	}
+	if _, e = db.Exec(compactSchema); e != nil {
 		db.Close()
 		return nil, e
 	}
@@ -270,10 +274,13 @@ func cli(args []string) error {
 			return err
 		}
 		return printReceipt(r)
-	case "receive", "resume", "trial-pause", "resume-updated":
+	case "receive", "receive-compact", "resume", "trial-pause", "resume-updated":
+		if args[0] == "receive-compact" && (len(args) != 2 || args[1] == "") {
+			return errors.New(usage)
+		}
 		code, _ := bufio.NewReader(os.Stdin).ReadString('\n')
 		trial := args[0] == "trial-pause"
-		r, e := transferWith(ctx, code, args[1], func(d, t int64) { fmt.Fprintln(os.Stderr, d, t) }, receiveOptions{trial: trial, previous: args[0] == "resume-updated"})
+		r, e := transferWith(ctx, code, args[1], func(d, t int64) { fmt.Fprintln(os.Stderr, d, t) }, receiveOptions{compact: args[0] == "receive-compact", trial: trial, previous: args[0] == "resume-updated"})
 		if trial && e == errTrialPaused {
 			return json.NewEncoder(os.Stdout).Encode(map[string]any{"state": "paused", "bytes": r.Reused + r.Received})
 		}

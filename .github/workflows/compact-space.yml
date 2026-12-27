@@ -1,0 +1,56 @@
+name: Compact receiver on a 132 MiB volume
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/compact-space.yml'
+      - '*.go'
+      - 'go.*'
+      - 'VERSION'
+      - 'checks/assembly.py'
+      - 'checks/compact_space.py'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/compact-space.yml'
+      - '*.go'
+      - 'go.*'
+      - 'VERSION'
+      - 'checks/assembly.py'
+      - 'checks/compact_space.py'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      image: ubuntu:22.04
+      options: --tmpfs /quota:rw,size=132m,mode=1777
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      CGO_ENABLED: '1'
+    steps:
+      - name: Install the native toolchain and test runtime
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends git gcc libc6-dev ca-certificates curl python3
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Build one CLI for both arms
+        run: go build -trimpath -tags cli -o ./lanmend .
+      - name: Fill the volume, then test single-file recovery after a process kill
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B checks/compact_space.py ./lanmend | tee compact.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compact-linux
+          path: compact.json
+          if-no-files-found: error

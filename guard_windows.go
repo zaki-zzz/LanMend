@@ -22,3 +22,9 @@ func oneLink(f *os.File) bool {
 func takeLock(f *os.File) error {
 	return windows.LockFileEx(windows.Handle(f.Fd()), windows.LOCKFILE_EXCLUSIVE_LOCK|windows.LOCKFILE_FAIL_IMMEDIATELY, 0, 1, 0, &windows.Overlapped{})
 }
+
+// Best effort. If unsupported, truncating the file can reserve its full size.
+func requestSparse(f *os.File) {
+	var returned uint32
+	_ = windows.DeviceIoControl(windows.Handle(f.Fd()), windows.FSCTL_SET_SPARSE, nil, 0, nil, 0, &returned, nil)
+}

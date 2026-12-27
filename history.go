@@ -14,6 +14,7 @@ type jobRecord struct {
 	Path        string
 	State       string
 	Done, Total int64
+	Compact     bool
 }
 
 func history() ([]jobRecord, error) {
@@ -22,7 +23,7 @@ func history() ([]jobRecord, error) {
 		return nil, e
 	}
 	defer db.Close()
-	rows, e := db.Query("SELECT path,state,done,total FROM jobs ORDER BY rowid DESC LIMIT 50")
+	rows, e := db.Query("SELECT path,state,done,total,EXISTS(SELECT 1 FROM compact WHERE compact.path=jobs.path) FROM jobs ORDER BY rowid DESC LIMIT 50")
 	if e != nil {
 		return nil, e
 	}
@@ -30,7 +31,7 @@ func history() ([]jobRecord, error) {
 	var items []jobRecord
 	for rows.Next() {
 		var job jobRecord
-		if e = rows.Scan(&job.Path, &job.State, &job.Done, &job.Total); e != nil {
+		if e = rows.Scan(&job.Path, &job.State, &job.Done, &job.Total, &job.Compact); e != nil {
 			return nil, e
 		}
 		if job.State == "receiving" {

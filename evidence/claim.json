@@ -5,7 +5,7 @@
   "baseline": "rsync 3.2.7 --partial-dir after successful edit",
   "method": "LanMend opt-in retained checkpoint",
   "unit": "New file payload bytes on return",
-  "limits": "Archived single observations. --copy-dest also retains a basis. Repeated last-byte edit favors rsync 775552 vs 134217728. No protocol, speed or two-device claim. Field receipts separately compare checkpoint-only and two-copy recovery after response truncation on Windows loopback.",
+  "limits": "Archived single observations. --copy-dest also retains a basis. Repeated last-byte edit favors rsync 775552 vs 134217728. No protocol, speed or two-device claim. Field receipts separately compare checkpoint-only and two-copy recovery after response truncation on Windows loopback. The compact check separately replays a single Windows loopback restart with one damaged committed block. Quota tests use a separate Linux volume.",
   "sources": [
     "https://download.samba.org/pub/rsync/rsync.1",
     "https://github.com/RsyncProject/rsync/blob/master/rsync.1.md",
@@ -17,7 +17,9 @@
     "https://github.com/jotfs/fastcdc-go/tree/v0.2.0",
     "https://github.com/AppImageCommunity/zsync2",
     "https://github.com/Shopify/toxiproxy",
-    "https://software.es.net/iperf/invoking.html"
+    "https://software.es.net/iperf/invoking.html",
+    "https://docs.syncthing.net/users/syncing.html",
+    "https://learn.microsoft.com/en-us/windows/win32/fileio/sparse-file-operations"
   ],
   "inputs": {
     "checks/rsync-basis.json": "e12498580ccda9d5e1ed201a003b7e1b6b375314c94ab0f1856b5598156685b7",
@@ -31,11 +33,20 @@
     "checks/salvage-move-win.json": "771a27f591d8e6262584bd861bc06cea7fbac7a5318e5af68f8a4eccc50708d7",
     "field.go": "649a047775f8f92c35b380210219b3b4c1fdd97e29e29b7e69ed33b6782affa8",
     "field_meter.go": "b75c762ec5239182370f81603505107f9365e7c2072acd9bb29b7aee71750cf0",
-    "engine.go": "33e2f8257d7b9702702965a95e988e9e3163f32a0eff307f289cb4f830b1cca0",
-    "main.go": "6a0f3a1444eb29de1fb89f7ce69a46795d8d24f32dbe9f213671810e02be77d5",
+    "engine.go": "081e20850e524fafadb6d6225800fdfc5f7f6d0da5f30f8dda78a08adf7f976d",
+    "main.go": "f068b4d5cca6981303adb61c984ab6f3dc284e53989b0d746a21a87ef25a8c32",
     "checks/field_loopback.py": "9a7c8114edaf104a7192669fd997029a521b55eb4b0f037e9eaa46ec5cace2ed",
     "checks/field_pair.py": "26c144fcfdbba7573a06bda7aa723be55b82bc42c83bb93fcb051dfa3d3b92fd",
-    "checks/field-win.json": "2f88fbe19561653cc304b5a8abcfb5ed61413ac345a31481e232c806b8fdc579"
+    "checks/field-win.json": "2f88fbe19561653cc304b5a8abcfb5ed61413ac345a31481e232c806b8fdc579",
+    "checks/compact-win.json": "17a85e864a055dc5ac97d50b9759ba235a44b7e863dbaddbae4440a38699e639",
+    "checks/compact_restart.py": "4cc4dc126fd3a1dc9845806abdc77f656a086ff8254ecdcb26f8291d6ca007b7",
+    "checks/compact_space.py": "fa60e540cbeb9a362c5dcac920240846d58f7bc52ca6e10dba86eb9d8c08803c",
+    "compact.go": "cbbeff4fd9b58becf2827a87507898d2d77fbd70fa9b5a7992e22352c33be28e",
+    "desktop.go": "54d0b7d73e590353d7bda15de020dbf99afac9b81ad977f836d303da9b3a94d7",
+    "guard_unix.go": "b366d5fc07e6530a8f04de5bacd67a5f3a89f4a347030c5b1ea29376e2ded4d2",
+    "guard_windows.go": "1fe7211d57a56a5d6aacedf0df4cc849790e3a51e364ed97ee3771de486859a1",
+    "history.go": "d5118c0f1e1d72cd4de39947c4b4cac542ad53902e0bdf94177e8eea0fa394aa",
+    "previous.go": "bcba74bcaf46fad5b21f8404cda587c6e6a4e242c1fadcb3ac2707668b88ffe0"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -291,6 +302,12 @@
         "map_bytes": 576,
         "interrupted_excess_bytes": 5988110
       }
-    ]
+    ],
+    "compact": {
+      "committed_bytes": 8388608,
+      "damaged_bytes": 4194304,
+      "reused_bytes": 4194304,
+      "received_bytes": 130088961
+    }
   }
 }

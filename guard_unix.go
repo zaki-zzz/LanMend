@@ -32,3 +32,6 @@ func oneLink(f *os.File) bool {
 func takeLock(f *os.File) error {
 	return syscall.Flock(int(f.Fd()), syscall.LOCK_EX|syscall.LOCK_NB)
 }
+
+// Extending a new file leaves holes on filesystems that support them.
+func requestSparse(f *os.File) {}

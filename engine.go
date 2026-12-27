@@ -163,6 +163,8 @@ func receiveMode(ctx context.Context, code, path string, progress func(int64, in
 }
 
 func receiveWith(ctx context.Context, code, path string, progress func(int64, int64), opts receiveOptions) (Receipt, error) {
+	ctx, cancel := context.WithCancel(ctx)
+	defer cancel()
 	trial := opts.trial
 	var out Receipt
 	a := strings.Split(strings.TrimSpace(code), "#")
@@ -249,6 +251,19 @@ func receiveWith(ctx context.Context, code, path string, progress func(int64, in
 	if _, e = db.Exec("CREATE TABLE IF NOT EXISTS staging (path TEXT, hash TEXT, nonce TEXT, PRIMARY KEY(path,hash))"); e != nil {
 		return out, e
 	}
+	if opts.compact {
+		if trial || opts.seeds != nil || opts.previous || opts.from != "" || opts.review != nil {
+			return out, errors.New("incompatible receive modes")
+		}
+		return receiveCompact(ctx, cancel, db, path, m, get, progress)
+	}
+	var active bool
+	if e = db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM compact WHERE path=?)", path).Scan(&active); e != nil {
+		return out, e
+	}
+	if active {
+		return out, errUseCompact
+	}
 	var previous previousVersions
 	var plan blockPlan
 	var salvage seedPlan
@@ -315,57 +330,37 @@ func receiveWith(ctx context.Context, code, path string, progress func(int64, in
 		return out, e
 	}
 	out.Sum = m.Sum
-	ctx, cancel := context.WithCancel(ctx)
-	defer cancel()
-	var wg sync.WaitGroup
 	var mu sync.Mutex
-	var failure error
-	var next atomic.Int64
-	for w := 0; w < workers; w++ {
-		wg.Go(func() {
-			for ctx.Err() == nil {
-				i := int(next.Add(1) - 1)
-				if i >= limit {
-					return
-				}
-				n := min(int64(block), m.Size-int64(i)*block)
-				target := filepath.Join(dir, strconv.Itoa(i))
-				var local int64
-				reused, err := fetchVersion(ctx, previous, target, n, m.Blocks[i], func() ([]byte, error) {
-					if opts.seeds != nil {
-						data, count, err := salvage.load(ctx, i, get)
-						local = count
-						return data, err
-					}
-					if !plan.allows(i) {
-						return nil, errCacheChanged
-					}
-					return get("/block/"+strconv.Itoa(i), n)
-				})
-				mu.Lock()
-				if err != nil {
-					if failure == nil {
-						failure = err
-					}
-					cancel()
-				} else {
-					if reused {
-						local = n
-					}
-					out.Reused += local
-					out.Received += n - local
-					progress(out.Reused+out.Received, m.Size)
-				}
-				mu.Unlock()
+	e = runBlockWorkers(ctx, cancel, limit, func(i int) error {
+		n := min(int64(block), m.Size-int64(i)*block)
+		target := filepath.Join(dir, strconv.Itoa(i))
+		var local int64
+		reused, err := fetchVersion(ctx, previous, target, n, m.Blocks[i], func() ([]byte, error) {
+			if opts.seeds != nil {
+				data, count, err := salvage.load(ctx, i, get)
+				local = count
+				return data, err
 			}
+			if !plan.allows(i) {
+				return nil, errCacheChanged
+			}
+			return get("/block/"+strconv.Itoa(i), n)
 		})
-	}
-	wg.Wait()
-	if failure != nil {
-		return out, failure
-	}
-	if ctx.Err() != nil {
-		return out, ctx.Err()
+		if err != nil {
+			return err
+		}
+		mu.Lock()
+		defer mu.Unlock()
+		if reused {
+			local = n
+		}
+		out.Reused += local
+		out.Received += n - local
+		progress(out.Reused+out.Received, m.Size)
+		return nil
+	})
+	if e != nil {
+		return out, e
 	}
 	if trial {
 		return out, errTrialPaused
@@ -471,4 +466,31 @@ func persist(f durableWriter, b []byte) error {
 		return io.ErrShortWrite
 	}
 	return f.Sync()
+}
+
+// Both stores share the worker count, cancellation and first-error semantics.
+func runBlockWorkers(ctx context.Context, cancel context.CancelFunc, limit int, job func(int) error) error {
+	var wg sync.WaitGroup
+	var next atomic.Int64
+	var once sync.Once
+	var failure error
+	for w := 0; w < workers; w++ {
+		wg.Go(func() {
+			for ctx.Err() == nil {
+				i := int(next.Add(1) - 1)
+				if i >= limit {
+					return
+				}
+				if err := job(i); err != nil {
+					once.Do(func() { failure = err; cancel() })
+					return
+				}
+			}
+		})
+	}
+	wg.Wait()
+	if failure != nil {
+		return failure
+	}
+	return ctx.Err()
 }
