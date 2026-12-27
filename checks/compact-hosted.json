@@ -1,0 +1,1132 @@
+[
+  {
+    "checks": {
+      "compact-linux": {
+        "artifact": 17971771938,
+        "attempt": 1,
+        "receipts": {
+          "compact.json": {
+            "binary_sha256": "fc12ca330bb5b944dff24ff98ace5a63dd5fa0e68652df5815639e0d886666c9",
+            "capacity_bytes": 138412032,
+            "compact": {
+              "allocated_bytes": 134217728,
+              "leftover_bytes": 0,
+              "output_sha256": "ec5223559dc61ecef215c97e5b6c1a0fad4cab8530aed3de1608c6cd47892ef9",
+              "paused_allocated_bytes": 14004224,
+              "published": true,
+              "receipt": {
+                "Received": 125829120,
+                "Reused": 8388608,
+                "Sum": "ec5223559dc61ecef215c97e5b6c1a0fad4cab8530aed3de1608c6cd47892ef9"
+              },
+              "reported_bytes": 8388608,
+              "stop": "SIGKILL"
+            },
+            "ordinary": {
+              "allocated_bytes": 134217728,
+              "error": "ENOSPC",
+              "published": false,
+              "receipt": {
+                "Received": 134217728,
+                "Reused": 0,
+                "Sum": "ec5223559dc61ecef215c97e5b6c1a0fad4cab8530aed3de1608c6cd47892ef9"
+              }
+            },
+            "os": "linux",
+            "schema": "lanmend-compact-space/1",
+            "size_bytes": 134217728,
+            "source_sha256": "ec5223559dc61ecef215c97e5b6c1a0fad4cab8530aed3de1608c6cd47892ef9"
+          }
+        },
+        "run": "https://github.com/zaki-zzz/LanMend/actions/runs/52098706402",
+        "sha256": "sha256:a290559ce392653034ad674182e088dfd71ec5cbdfccf7486311eb6d974706da",
+        "summary": {
+          "bytes": 134217728,
+          "limit": 138412032,
+          "new": true,
+          "old": "ENOSPC",
+          "resumed": 8388608
+        }
+      },
+      "compact-restart-Linux": {
+        "artifact": 17970824577,
+        "attempt": 1,
+        "receipts": {
+          "compact-restart.json": {
+            "binary_sha256": "820da6e5e4e0ccc83dda34ce5a827cd644111629689143f9e53ba42a26902220",
+            "committed": [
+              [
+                2,
+                "561056acc5f5b81a4b30a1d72d07fd68d7610ad48259dc2267857b6bd42f1a9d",
+                "b95e4ae9f4f479ff4fb23e1aebce64f6360a893c57e1dc9b3ed68135ae4d0070"
+              ],
+              [
+                3,
+                "cb2e94436d8a1e5b315c4941c7a66d57493897662ea5e667d99b18d425486dfb",
+                "cb2e94436d8a1e5b315c4941c7a66d57493897662ea5e667d99b18d425486dfb"
+              ]
+            ],
+            "damaged": 2,
+            "fresh_invitation": true,
+            "leftover_blocks": 0,
+            "leftover_files": 0,
+            "os": "linux",
+            "output_sha256": "c3dad87ede0af826742f05e90c2fac413c1f8f8c3322285f16353de3edfacbed",
+            "progress": 8388608,
+            "receipt": {
+              "Received": 130088961,
+              "Reused": 4194304,
+              "Sum": "c3dad87ede0af826742f05e90c2fac413c1f8f8c3322285f16353de3edfacbed"
+            },
+            "schema": "lanmend-compact-restart/1",
+            "size": 134283265,
+            "source_sha256": "c3dad87ede0af826742f05e90c2fac413c1f8f8c3322285f16353de3edfacbed"
+          }
+        },
+        "run": "https://github.com/zaki-zzz/LanMend/actions/runs/52098706533",
+        "sha256": "sha256:9cf11e4db8265e50613241f0d5ffb0cf211b8a7706ff8e53c6180b5faf171325",
+        "summary": {
+          "committed_bytes": 8388608,
+          "damaged_bytes": 4194304,
+          "received_bytes": 130088961,
+          "reused_bytes": 4194304
+        }
+      },
+      "compact-restart-Windows": {
+        "artifact": 17971368775,
+        "attempt": 1,
+        "receipts": {
+          "compact-restart.json": {
+            "binary_sha256": "150a536b1c783a6133e25b4a50941e214e2fc5205dfc36389c68b8f463ab6c62",
+            "committed": [
+              [
+                1,
+                "e4eb88707af669a2324ae8aad3950ac7b3f7837dec7823c94d4983a99ef13181",
+                "5657898a56c1542bda26b749bdff0c896e07f95059f8e292ecea625413f46c7d"
+              ],
+              [
+                2,
+                "561056acc5f5b81a4b30a1d72d07fd68d7610ad48259dc2267857b6bd42f1a9d",
+                "561056acc5f5b81a4b30a1d72d07fd68d7610ad48259dc2267857b6bd42f1a9d"
+              ]
+            ],
+            "damaged": 1,
+            "fresh_invitation": true,
+            "leftover_blocks": 0,
+            "leftover_files": 0,
+            "os": "windows",
+            "output_sha256": "c3dad87ede0af826742f05e90c2fac413c1f8f8c3322285f16353de3edfacbed",
+            "progress": 8388608,
+            "receipt": {
+              "Received": 130088961,
+              "Reused": 4194304,
+              "Sum": "c3dad87ede0af826742f05e90c2fac413c1f8f8c3322285f16353de3edfacbed"
+            },
+            "schema": "lanmend-compact-restart/1",
+            "size": 134283265,
+            "source_sha256": "c3dad87ede0af826742f05e90c2fac413c1f8f8c3322285f16353de3edfacbed"
+          }
+        },
+        "run": "https://github.com/zaki-zzz/LanMend/actions/runs/52098706533",
+        "sha256": "sha256:d63da527de66a388bfa785abfb55dcb110cc6adc72dc4fe89a7279c15d5736ee",
+        "summary": {
+          "committed_bytes": 8388608,
+          "damaged_bytes": 4194304,
+          "received_bytes": 130088961,
+          "reused_bytes": 4194304
+        }
+      },
+      "compact-restart-macOS": {
+        "artifact": 17971579011,
+        "attempt": 1,
+        "receipts": {
+          "compact-restart.json": {
+            "binary_sha256": "ed5f8911f9f926b18b088652e19e858825628898a0fa5a363eea9b36ba9a8ceb",
+            "committed": [
+              [
+                2,
+                "561056acc5f5b81a4b30a1d72d07fd68d7610ad48259dc2267857b6bd42f1a9d",
+                "b95e4ae9f4f479ff4fb23e1aebce64f6360a893c57e1dc9b3ed68135ae4d0070"
+              ],
+              [
+                3,
+                "cb2e94436d8a1e5b315c4941c7a66d57493897662ea5e667d99b18d425486dfb",
+                "cb2e94436d8a1e5b315c4941c7a66d57493897662ea5e667d99b18d425486dfb"
+              ]
+            ],
+            "damaged": 2,
+            "fresh_invitation": true,
+            "leftover_blocks": 0,
+            "leftover_files": 0,
+            "os": "darwin",
+            "output_sha256": "c3dad87ede0af826742f05e90c2fac413c1f8f8c3322285f16353de3edfacbed",
+            "progress": 8388608,
+            "receipt": {
+              "Received": 130088961,
+              "Reused": 4194304,
+              "Sum": "c3dad87ede0af826742f05e90c2fac413c1f8f8c3322285f16353de3edfacbed"
+            },
+            "schema": "lanmend-compact-restart/1",
+            "size": 134283265,
+            "source_sha256": "c3dad87ede0af826742f05e90c2fac413c1f8f8c3322285f16353de3edfacbed"
+          }
+        },
+        "run": "https://github.com/zaki-zzz/LanMend/actions/runs/52098706533",
+        "sha256": "sha256:7f3dfb5160f4b83ef0c592ced260f7a4961b21c8aacee19fb3098825040c089c",
+        "summary": {
+          "committed_bytes": 8388608,
+          "damaged_bytes": 4194304,
+          "received_bytes": 130088961,
+          "reused_bytes": 4194304
+        }
+      },
+      "field-Linux": {
+        "artifact": 17971243382,
+        "attempt": 1,
+        "receipts": {
+          "receiver.json": {
+            "Arch": "amd64",
+            "Checkpoint": 134217728,
+            "Copies": [
+              67108864,
+              50331648
+            ],
+            "MapBytes": 576,
+            "OS": "linux",
+            "Phases": {
+              "baseline": {
+                "ElapsedMS": 3365,
+                "Received": 268435456,
+                "Reused": 0,
+                "Verified": true
+              },
+              "cut": {
+                "ElapsedMS": 639,
+                "Received": 134217728,
+                "Reused": 0,
+                "Verified": false
+              },
+              "resume": {
+                "ElapsedMS": 3701,
+                "Received": 134217728,
+                "Reused": 134217728,
+                "Verified": true
+              },
+              "salvage": {
+                "ElapsedMS": 3617,
+                "Received": 16777216,
+                "Reused": 251658240,
+                "Verified": true
+              }
+            },
+            "Role": "receiver",
+            "Route": "loopback",
+            "Run": "69bc7cacf9db97346bfc78876943d45f1ece3e55993b05097c228285dfe4db66",
+            "Schema": "lanmend-field/1",
+            "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+            "Version": "0.1.0-beta.8"
+          },
+          "report.json": {
+            "binary_sha256": "820da6e5e4e0ccc83dda34ce5a827cd644111629689143f9e53ba42a26902220",
+            "different_volumes": false,
+            "receiver_storage": {
+              "missed_scans": 0,
+              "poll_delay_ms": 50,
+              "sampled_peak_logical_bytes": 801177600,
+              "samples": 254
+            },
+            "schema": "lanmend-loopback/1",
+            "scratch_clean": true,
+            "verified": {
+              "baseline_bytes": 268435456,
+              "checkpoint_bytes": 134217728,
+              "copy_bytes": [
+                67108864,
+                50331648
+              ],
+              "elapsed_ms": {
+                "baseline": 3365,
+                "cut": 639,
+                "resume": 3701,
+                "salvage": 3617
+              },
+              "interrupted_excess_bytes": 2097152,
+              "manifest_bytes_per_phase": 4391,
+              "map_bytes": 576,
+              "physical_hosts_verified": false,
+              "resume_bytes": 134217728,
+              "route": "loopback",
+              "salvage_bytes": 16777216,
+              "saved_bytes": 117440512,
+              "transport_overhead_bytes": null
+            }
+          },
+          "sender.json": {
+            "Arch": "amd64",
+            "OS": "linux",
+            "Phases": {
+              "baseline": {
+                "Cuts": 0,
+                "Manifests": 4391,
+                "Maps": 0,
+                "Payload": 268435456
+              },
+              "cut": {
+                "Cuts": 1,
+                "Manifests": 4391,
+                "Maps": 0,
+                "Payload": 136314880
+              },
+              "resume": {
+                "Cuts": 0,
+                "Manifests": 4391,
+                "Maps": 0,
+                "Payload": 134217728
+              },
+              "salvage": {
+                "Cuts": 0,
+                "Manifests": 4391,
+                "Maps": 576,
+                "Payload": 16777216
+              }
+            },
+            "Role": "sender",
+            "Route": "loopback",
+            "Run": "69bc7cacf9db97346bfc78876943d45f1ece3e55993b05097c228285dfe4db66",
+            "Schema": "lanmend-field/1",
+            "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+            "Version": "0.1.0-beta.8"
+          }
+        },
+        "run": "https://github.com/zaki-zzz/LanMend/actions/runs/52098706533",
+        "sha256": "sha256:66062fb931e3e713fd59f5f56fecdc79c2e2f128405c5ea7ec7f467ab193bab4",
+        "summary": {
+          "checkpoint_bytes": 134217728,
+          "resume_bytes": 134217728,
+          "salvage_bytes": 16777216,
+          "saved_bytes": 117440512
+        }
+      },
+      "field-Windows": {
+        "artifact": 17971424873,
+        "attempt": 1,
+        "receipts": {
+          "receiver.json": {
+            "Arch": "amd64",
+            "Checkpoint": 134217728,
+            "Copies": [
+              67108864,
+              50331648
+            ],
+            "MapBytes": 576,
+            "OS": "windows",
+            "Phases": {
+              "baseline": {
+                "ElapsedMS": 4088,
+                "Received": 268435456,
+                "Reused": 0,
+                "Verified": true
+              },
+              "cut": {
+                "ElapsedMS": 855,
+                "Received": 134217728,
+                "Reused": 0,
+                "Verified": false
+              },
+              "resume": {
+                "ElapsedMS": 4065,
+                "Received": 134217728,
+                "Reused": 134217728,
+                "Verified": true
+              },
+              "salvage": {
+                "ElapsedMS": 4401,
+                "Received": 16777216,
+                "Reused": 251658240,
+                "Verified": true
+              }
+            },
+            "Role": "receiver",
+            "Route": "loopback",
+            "Run": "1c699202530835ac95307adfeead88965c1c7e2b4c09f950afe777641fbd0b37",
+            "Schema": "lanmend-field/1",
+            "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+            "Version": "0.1.0-beta.8"
+          },
+          "report.json": {
+            "binary_sha256": "150a536b1c783a6133e25b4a50941e214e2fc5205dfc36389c68b8f463ab6c62",
+            "different_volumes": false,
+            "receiver_storage": {
+              "missed_scans": 0,
+              "poll_delay_ms": 50,
+              "sampled_peak_logical_bytes": 801177600,
+              "samples": 268
+            },
+            "schema": "lanmend-loopback/1",
+            "scratch_clean": true,
+            "verified": {
+              "baseline_bytes": 268435456,
+              "checkpoint_bytes": 134217728,
+              "copy_bytes": [
+                67108864,
+                50331648
+              ],
+              "elapsed_ms": {
+                "baseline": 4088,
+                "cut": 855,
+                "resume": 4065,
+                "salvage": 4401
+              },
+              "interrupted_excess_bytes": 2097152,
+              "manifest_bytes_per_phase": 4391,
+              "map_bytes": 576,
+              "physical_hosts_verified": false,
+              "resume_bytes": 134217728,
+              "route": "loopback",
+              "salvage_bytes": 16777216,
+              "saved_bytes": 117440512,
+              "transport_overhead_bytes": null
+            }
+          },
+          "sender.json": {
+            "Arch": "amd64",
+            "OS": "windows",
+            "Phases": {
+              "baseline": {
+                "Cuts": 0,
+                "Manifests": 4391,
+                "Maps": 0,
+                "Payload": 268435456
+              },
+              "cut": {
+                "Cuts": 1,
+                "Manifests": 4391,
+                "Maps": 0,
+                "Payload": 136314880
+              },
+              "resume": {
+                "Cuts": 0,
+                "Manifests": 4391,
+                "Maps": 0,
+                "Payload": 134217728
+              },
+              "salvage": {
+                "Cuts": 0,
+                "Manifests": 4391,
+                "Maps": 576,
+                "Payload": 16777216
+              }
+            },
+            "Role": "sender",
+            "Route": "loopback",
+            "Run": "1c699202530835ac95307adfeead88965c1c7e2b4c09f950afe777641fbd0b37",
+            "Schema": "lanmend-field/1",
+            "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+            "Version": "0.1.0-beta.8"
+          }
+        },
+        "run": "https://github.com/zaki-zzz/LanMend/actions/runs/52098706533",
+        "sha256": "sha256:db57e0090783371f165a5580bf0a43cb5b719fa91e3962a17b626543edcce1f0",
+        "summary": {
+          "checkpoint_bytes": 134217728,
+          "resume_bytes": 134217728,
+          "salvage_bytes": 16777216,
+          "saved_bytes": 117440512
+        }
+      },
+      "field-macOS": {
+        "artifact": 17972355389,
+        "attempt": 1,
+        "receipts": {
+          "receiver.json": {
+            "Arch": "arm64",
+            "Checkpoint": 125829120,
+            "Copies": [
+              71303168,
+              50331648
+            ],
+            "MapBytes": 720,
+            "OS": "darwin",
+            "Phases": {
+              "baseline": {
+                "ElapsedMS": 962,
+                "Received": 268435456,
+                "Reused": 0,
+                "Verified": true
+              },
+              "cut": {
+                "ElapsedMS": 246,
+                "Received": 125829120,
+                "Reused": 0,
+                "Verified": false
+              },
+              "resume": {
+                "ElapsedMS": 717,
+                "Received": 142606336,
+                "Reused": 125829120,
+                "Verified": true
+              },
+              "salvage": {
+                "ElapsedMS": 1382,
+                "Received": 20971520,
+                "Reused": 247463936,
+                "Verified": true
+              }
+            },
+            "Role": "receiver",
+            "Route": "loopback",
+            "Run": "2ed9e3a4804a9f062e7dc0e84048f7c2a81d1fba39fc5445eaa9530001e7e41c",
+            "Schema": "lanmend-field/1",
+            "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+            "Version": "0.1.0-beta.8"
+          },
+          "report.json": {
+            "binary_sha256": "ed5f8911f9f926b18b088652e19e858825628898a0fa5a363eea9b36ba9a8ceb",
+            "different_volumes": false,
+            "receiver_storage": {
+              "missed_scans": 0,
+              "poll_delay_ms": 50,
+              "sampled_peak_logical_bytes": 785514496,
+              "samples": 65
+            },
+            "schema": "lanmend-loopback/1",
+            "scratch_clean": true,
+            "verified": {
+              "baseline_bytes": 268435456,
+              "checkpoint_bytes": 125829120,
+              "copy_bytes": [
+                71303168,
+                50331648
+              ],
+              "elapsed_ms": {
+                "baseline": 962,
+                "cut": 246,
+                "resume": 717,
+                "salvage": 1382
+              },
+              "interrupted_excess_bytes": 8534111,
+              "manifest_bytes_per_phase": 4391,
+              "map_bytes": 720,
+              "physical_hosts_verified": false,
+              "resume_bytes": 142606336,
+              "route": "loopback",
+              "salvage_bytes": 20971520,
+              "saved_bytes": 121634816,
+              "transport_overhead_bytes": null
+            }
+          },
+          "sender.json": {
+            "Arch": "arm64",
+            "OS": "darwin",
+            "Phases": {
+              "baseline": {
+                "Cuts": 0,
+                "Manifests": 4391,
+                "Maps": 0,
+                "Payload": 268435456
+              },
+              "cut": {
+                "Cuts": 2,
+                "Manifests": 4391,
+                "Maps": 0,
+                "Payload": 134363231
+              },
+              "resume": {
+                "Cuts": 0,
+                "Manifests": 4391,
+                "Maps": 0,
+                "Payload": 142606336
+              },
+              "salvage": {
+                "Cuts": 0,
+                "Manifests": 4391,
+                "Maps": 720,
+                "Payload": 20971520
+              }
+            },
+            "Role": "sender",
+            "Route": "loopback",
+            "Run": "2ed9e3a4804a9f062e7dc0e84048f7c2a81d1fba39fc5445eaa9530001e7e41c",
+            "Schema": "lanmend-field/1",
+            "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+            "Version": "0.1.0-beta.8"
+          }
+        },
+        "run": "https://github.com/zaki-zzz/LanMend/actions/runs/52098706533",
+        "sha256": "sha256:6515d5229ad505fe6bc205392646e51497b2db4c6b786aeadc89d7f769e9b378",
+        "summary": {
+          "checkpoint_bytes": 125829120,
+          "resume_bytes": 142606336,
+          "salvage_bytes": 20971520,
+          "saved_bytes": 121634816
+        }
+      }
+    },
+    "commit": "17dc87954320d5b4425ec7da16ecd963aa6aaafa"
+  },
+  {
+    "checks": {
+      "compact-linux": {
+        "artifact": 17970949844,
+        "attempt": 1,
+        "receipts": {
+          "compact.json": {
+            "binary_sha256": "ce393beadeec047edb6aa5f211499e6d35d510cbf03819af5f92a9e06fd2619d",
+            "capacity_bytes": 138412032,
+            "compact": {
+              "allocated_bytes": 134217728,
+              "leftover_bytes": 0,
+              "output_sha256": "ec5223559dc61ecef215c97e5b6c1a0fad4cab8530aed3de1608c6cd47892ef9",
+              "paused_allocated_bytes": 16777216,
+              "published": true,
+              "receipt": {
+                "Received": 125829120,
+                "Reused": 8388608,
+                "Sum": "ec5223559dc61ecef215c97e5b6c1a0fad4cab8530aed3de1608c6cd47892ef9"
+              },
+              "reported_bytes": 8388608,
+              "stop": "SIGKILL"
+            },
+            "ordinary": {
+              "allocated_bytes": 134217728,
+              "error": "ENOSPC",
+              "published": false,
+              "receipt": {
+                "Received": 134217728,
+                "Reused": 0,
+                "Sum": "ec5223559dc61ecef215c97e5b6c1a0fad4cab8530aed3de1608c6cd47892ef9"
+              }
+            },
+            "os": "linux",
+            "schema": "lanmend-compact-space/1",
+            "size_bytes": 134217728,
+            "source_sha256": "ec5223559dc61ecef215c97e5b6c1a0fad4cab8530aed3de1608c6cd47892ef9"
+          }
+        },
+        "run": "https://github.com/zaki-zzz/LanMend/actions/runs/52098421982",
+        "sha256": "sha256:d12264dd18f44fe5d3ef1eadf00c346baac6d497bb94d1b2c9d337bd3620553d",
+        "summary": {
+          "bytes": 134217728,
+          "limit": 138412032,
+          "new": true,
+          "old": "ENOSPC",
+          "resumed": 8388608
+        }
+      },
+      "compact-restart-Linux": {
+        "artifact": 17971631881,
+        "attempt": 1,
+        "receipts": {
+          "compact-restart.json": {
+            "binary_sha256": "60ad8c44c758378b6ddf43698b498e5aaf76f31a1e7fedce0fad815c05bf4a92",
+            "committed": [
+              [
+                0,
+                "5d2bafc266e711ed1e303de871e5b281fea2083d96e579dd504798bba5a34b42",
+                "d9d0da0af1ab864ef61099c21feb41c8394014b9ae7eb06132ef7c6d8ebbc713"
+              ],
+              [
+                3,
+                "cb2e94436d8a1e5b315c4941c7a66d57493897662ea5e667d99b18d425486dfb",
+                "cb2e94436d8a1e5b315c4941c7a66d57493897662ea5e667d99b18d425486dfb"
+              ]
+            ],
+            "damaged": 0,
+            "fresh_invitation": true,
+            "leftover_blocks": 0,
+            "leftover_files": 0,
+            "os": "linux",
+            "output_sha256": "c3dad87ede0af826742f05e90c2fac413c1f8f8c3322285f16353de3edfacbed",
+            "progress": 8388608,
+            "receipt": {
+              "Received": 130088961,
+              "Reused": 4194304,
+              "Sum": "c3dad87ede0af826742f05e90c2fac413c1f8f8c3322285f16353de3edfacbed"
+            },
+            "schema": "lanmend-compact-restart/1",
+            "size": 134283265,
+            "source_sha256": "c3dad87ede0af826742f05e90c2fac413c1f8f8c3322285f16353de3edfacbed"
+          }
+        },
+        "run": "https://github.com/zaki-zzz/LanMend/actions/runs/52098421994",
+        "sha256": "sha256:6012da2c9ac06d38c8edd082222c3240abdfe5b78ef7a19bdb11f52f37f13ee4",
+        "summary": {
+          "committed_bytes": 8388608,
+          "damaged_bytes": 4194304,
+          "received_bytes": 130088961,
+          "reused_bytes": 4194304
+        }
+      },
+      "compact-restart-Windows": {
+        "artifact": 17971198120,
+        "attempt": 1,
+        "receipts": {
+          "compact-restart.json": {
+            "binary_sha256": "2393af1ec2e2eef8cb717ea7f31c9a0be3bd43add41f16237f7e5c8634440ab4",
+            "committed": [
+              [
+                1,
+                "e4eb88707af669a2324ae8aad3950ac7b3f7837dec7823c94d4983a99ef13181",
+                "5657898a56c1542bda26b749bdff0c896e07f95059f8e292ecea625413f46c7d"
+              ],
+              [
+                2,
+                "561056acc5f5b81a4b30a1d72d07fd68d7610ad48259dc2267857b6bd42f1a9d",
+                "561056acc5f5b81a4b30a1d72d07fd68d7610ad48259dc2267857b6bd42f1a9d"
+              ]
+            ],
+            "damaged": 1,
+            "fresh_invitation": true,
+            "leftover_blocks": 0,
+            "leftover_files": 0,
+            "os": "windows",
+            "output_sha256": "c3dad87ede0af826742f05e90c2fac413c1f8f8c3322285f16353de3edfacbed",
+            "progress": 8388608,
+            "receipt": {
+              "Received": 130088961,
+              "Reused": 4194304,
+              "Sum": "c3dad87ede0af826742f05e90c2fac413c1f8f8c3322285f16353de3edfacbed"
+            },
+            "schema": "lanmend-compact-restart/1",
+            "size": 134283265,
+            "source_sha256": "c3dad87ede0af826742f05e90c2fac413c1f8f8c3322285f16353de3edfacbed"
+          }
+        },
+        "run": "https://github.com/zaki-zzz/LanMend/actions/runs/52098421994",
+        "sha256": "sha256:a276b88e64b4933fd6177133803f0f26cbb90c50b9c37d046a8e7715d92381d0",
+        "summary": {
+          "committed_bytes": 8388608,
+          "damaged_bytes": 4194304,
+          "received_bytes": 130088961,
+          "reused_bytes": 4194304
+        }
+      },
+      "compact-restart-macOS": {
+        "artifact": 17972106090,
+        "attempt": 1,
+        "receipts": {
+          "compact-restart.json": {
+            "binary_sha256": "b9a7523c290ccbc5fc636a90ec37d83e97a2db515f56d2d30d41d5895320e406",
+            "committed": [
+              [
+                0,
+                "5d2bafc266e711ed1e303de871e5b281fea2083d96e579dd504798bba5a34b42",
+                "d9d0da0af1ab864ef61099c21feb41c8394014b9ae7eb06132ef7c6d8ebbc713"
+              ],
+              [
+                2,
+                "561056acc5f5b81a4b30a1d72d07fd68d7610ad48259dc2267857b6bd42f1a9d",
+                "561056acc5f5b81a4b30a1d72d07fd68d7610ad48259dc2267857b6bd42f1a9d"
+              ]
+            ],
+            "damaged": 0,
+            "fresh_invitation": true,
+            "leftover_blocks": 0,
+            "leftover_files": 0,
+            "os": "darwin",
+            "output_sha256": "c3dad87ede0af826742f05e90c2fac413c1f8f8c3322285f16353de3edfacbed",
+            "progress": 8388608,
+            "receipt": {
+              "Received": 130088961,
+              "Reused": 4194304,
+              "Sum": "c3dad87ede0af826742f05e90c2fac413c1f8f8c3322285f16353de3edfacbed"
+            },
+            "schema": "lanmend-compact-restart/1",
+            "size": 134283265,
+            "source_sha256": "c3dad87ede0af826742f05e90c2fac413c1f8f8c3322285f16353de3edfacbed"
+          }
+        },
+        "run": "https://github.com/zaki-zzz/LanMend/actions/runs/52098421994",
+        "sha256": "sha256:6402e61799fe721da5a407eb424175e791e367c180849d128a5f10af94aa38b3",
+        "summary": {
+          "committed_bytes": 8388608,
+          "damaged_bytes": 4194304,
+          "received_bytes": 130088961,
+          "reused_bytes": 4194304
+        }
+      },
+      "field-Linux": {
+        "artifact": 17971916045,
+        "attempt": 1,
+        "receipts": {
+          "receiver.json": {
+            "Arch": "amd64",
+            "Checkpoint": 130023424,
+            "Copies": [
+              71303168,
+              50331648
+            ],
+            "MapBytes": 576,
+            "OS": "linux",
+            "Phases": {
+              "baseline": {
+                "ElapsedMS": 3181,
+                "Received": 268435456,
+                "Reused": 0,
+                "Verified": true
+              },
+              "cut": {
+                "ElapsedMS": 639,
+                "Received": 130023424,
+                "Reused": 0,
+                "Verified": false
+              },
+              "resume": {
+                "ElapsedMS": 2954,
+                "Received": 138412032,
+                "Reused": 130023424,
+                "Verified": true
+              },
+              "salvage": {
+                "ElapsedMS": 2725,
+                "Received": 16777216,
+                "Reused": 251658240,
+                "Verified": true
+              }
+            },
+            "Role": "receiver",
+            "Route": "loopback",
+            "Run": "02d4998759dabc1495fd3c03825c1e28ebbc311429ce6426b435f6c333f8c5f0",
+            "Schema": "lanmend-field/1",
+            "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+            "Version": "0.1.0-beta.8"
+          },
+          "report.json": {
+            "binary_sha256": "60ad8c44c758378b6ddf43698b498e5aaf76f31a1e7fedce0fad815c05bf4a92",
+            "different_volumes": false,
+            "receiver_storage": {
+              "missed_scans": 0,
+              "poll_delay_ms": 50,
+              "sampled_peak_logical_bytes": 796983296,
+              "samples": 201
+            },
+            "schema": "lanmend-loopback/1",
+            "scratch_clean": true,
+            "verified": {
+              "baseline_bytes": 268435456,
+              "checkpoint_bytes": 130023424,
+              "copy_bytes": [
+                71303168,
+                50331648
+              ],
+              "elapsed_ms": {
+                "baseline": 3181,
+                "cut": 639,
+                "resume": 2954,
+                "salvage": 2725
+              },
+              "interrupted_excess_bytes": 6291456,
+              "manifest_bytes_per_phase": 4391,
+              "map_bytes": 576,
+              "physical_hosts_verified": false,
+              "resume_bytes": 138412032,
+              "route": "loopback",
+              "salvage_bytes": 16777216,
+              "saved_bytes": 121634816,
+              "transport_overhead_bytes": null
+            }
+          },
+          "sender.json": {
+            "Arch": "amd64",
+            "OS": "linux",
+            "Phases": {
+              "baseline": {
+                "Cuts": 0,
+                "Manifests": 4391,
+                "Maps": 0,
+                "Payload": 268435456
+              },
+              "cut": {
+                "Cuts": 1,
+                "Manifests": 4391,
+                "Maps": 0,
+                "Payload": 136314880
+              },
+              "resume": {
+                "Cuts": 0,
+                "Manifests": 4391,
+                "Maps": 0,
+                "Payload": 138412032
+              },
+              "salvage": {
+                "Cuts": 0,
+                "Manifests": 4391,
+                "Maps": 576,
+                "Payload": 16777216
+              }
+            },
+            "Role": "sender",
+            "Route": "loopback",
+            "Run": "02d4998759dabc1495fd3c03825c1e28ebbc311429ce6426b435f6c333f8c5f0",
+            "Schema": "lanmend-field/1",
+            "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+            "Version": "0.1.0-beta.8"
+          }
+        },
+        "run": "https://github.com/zaki-zzz/LanMend/actions/runs/52098421994",
+        "sha256": "sha256:fe1c4e354ad003c46db46673ca79a5335ff0ae6e2b33990bc312523179337256",
+        "summary": {
+          "checkpoint_bytes": 130023424,
+          "resume_bytes": 138412032,
+          "salvage_bytes": 16777216,
+          "saved_bytes": 121634816
+        }
+      },
+      "field-Windows": {
+        "artifact": 17971931034,
+        "attempt": 1,
+        "receipts": {
+          "receiver.json": {
+            "Arch": "amd64",
+            "Checkpoint": 134217728,
+            "Copies": [
+              67108864,
+              50331648
+            ],
+            "MapBytes": 576,
+            "OS": "windows",
+            "Phases": {
+              "baseline": {
+                "ElapsedMS": 6243,
+                "Received": 268435456,
+                "Reused": 0,
+                "Verified": true
+              },
+              "cut": {
+                "ElapsedMS": 1590,
+                "Received": 134217728,
+                "Reused": 0,
+                "Verified": false
+              },
+              "resume": {
+                "ElapsedMS": 5981,
+                "Received": 134217728,
+                "Reused": 134217728,
+                "Verified": true
+              },
+              "salvage": {
+                "ElapsedMS": 5850,
+                "Received": 16777216,
+                "Reused": 251658240,
+                "Verified": true
+              }
+            },
+            "Role": "receiver",
+            "Route": "loopback",
+            "Run": "47ce08f0ee8b1cf630ebc4e83079a57ae97f8303b38abd9743cadc80f80f8fff",
+            "Schema": "lanmend-field/1",
+            "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+            "Version": "0.1.0-beta.8"
+          },
+          "report.json": {
+            "binary_sha256": "2393af1ec2e2eef8cb717ea7f31c9a0be3bd43add41f16237f7e5c8634440ab4",
+            "different_volumes": false,
+            "receiver_storage": {
+              "missed_scans": 0,
+              "poll_delay_ms": 50,
+              "sampled_peak_logical_bytes": 801177600,
+              "samples": 387
+            },
+            "schema": "lanmend-loopback/1",
+            "scratch_clean": true,
+            "verified": {
+              "baseline_bytes": 268435456,
+              "checkpoint_bytes": 134217728,
+              "copy_bytes": [
+                67108864,
+                50331648
+              ],
+              "elapsed_ms": {
+                "baseline": 6243,
+                "cut": 1590,
+                "resume": 5981,
+                "salvage": 5850
+              },
+              "interrupted_excess_bytes": 2097152,
+              "manifest_bytes_per_phase": 4391,
+              "map_bytes": 576,
+              "physical_hosts_verified": false,
+              "resume_bytes": 134217728,
+              "route": "loopback",
+              "salvage_bytes": 16777216,
+              "saved_bytes": 117440512,
+              "transport_overhead_bytes": null
+            }
+          },
+          "sender.json": {
+            "Arch": "amd64",
+            "OS": "windows",
+            "Phases": {
+              "baseline": {
+                "Cuts": 0,
+                "Manifests": 4391,
+                "Maps": 0,
+                "Payload": 268435456
+              },
+              "cut": {
+                "Cuts": 1,
+                "Manifests": 4391,
+                "Maps": 0,
+                "Payload": 136314880
+              },
+              "resume": {
+                "Cuts": 0,
+                "Manifests": 4391,
+                "Maps": 0,
+                "Payload": 134217728
+              },
+              "salvage": {
+                "Cuts": 0,
+                "Manifests": 4391,
+                "Maps": 576,
+                "Payload": 16777216
+              }
+            },
+            "Role": "sender",
+            "Route": "loopback",
+            "Run": "47ce08f0ee8b1cf630ebc4e83079a57ae97f8303b38abd9743cadc80f80f8fff",
+            "Schema": "lanmend-field/1",
+            "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+            "Version": "0.1.0-beta.8"
+          }
+        },
+        "run": "https://github.com/zaki-zzz/LanMend/actions/runs/52098421994",
+        "sha256": "sha256:fa6238bba0b680f5403cfadb0280eb64f70d36dedfaca722fed0c3411b83d736",
+        "summary": {
+          "checkpoint_bytes": 134217728,
+          "resume_bytes": 134217728,
+          "salvage_bytes": 16777216,
+          "saved_bytes": 117440512
+        }
+      },
+      "field-macOS": {
+        "artifact": 17971721739,
+        "attempt": 1,
+        "receipts": {
+          "receiver.json": {
+            "Arch": "arm64",
+            "Checkpoint": 134217728,
+            "Copies": [
+              67108864,
+              50331648
+            ],
+            "MapBytes": 576,
+            "OS": "darwin",
+            "Phases": {
+              "baseline": {
+                "ElapsedMS": 1647,
+                "Received": 268435456,
+                "Reused": 0,
+                "Verified": true
+              },
+              "cut": {
+                "ElapsedMS": 344,
+                "Received": 134217728,
+                "Reused": 0,
+                "Verified": false
+              },
+              "resume": {
+                "ElapsedMS": 1091,
+                "Received": 134217728,
+                "Reused": 134217728,
+                "Verified": true
+              },
+              "salvage": {
+                "ElapsedMS": 1559,
+                "Received": 16777216,
+                "Reused": 251658240,
+                "Verified": true
+              }
+            },
+            "Role": "receiver",
+            "Route": "loopback",
+            "Run": "c8c8adb9de9356e7379e607f3621d83b3dfa3d5abcc33ccdc5904badb9758dee",
+            "Schema": "lanmend-field/1",
+            "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+            "Version": "0.1.0-beta.8"
+          },
+          "report.json": {
+            "binary_sha256": "b9a7523c290ccbc5fc636a90ec37d83e97a2db515f56d2d30d41d5895320e406",
+            "different_volumes": false,
+            "receiver_storage": {
+              "missed_scans": 0,
+              "poll_delay_ms": 50,
+              "sampled_peak_logical_bytes": 795934720,
+              "samples": 90
+            },
+            "schema": "lanmend-loopback/1",
+            "scratch_clean": true,
+            "verified": {
+              "baseline_bytes": 268435456,
+              "checkpoint_bytes": 134217728,
+              "copy_bytes": [
+                67108864,
+                50331648
+              ],
+              "elapsed_ms": {
+                "baseline": 1647,
+                "cut": 344,
+                "resume": 1091,
+                "salvage": 1559
+              },
+              "interrupted_excess_bytes": 4194304,
+              "manifest_bytes_per_phase": 4391,
+              "map_bytes": 576,
+              "physical_hosts_verified": false,
+              "resume_bytes": 134217728,
+              "route": "loopback",
+              "salvage_bytes": 16777216,
+              "saved_bytes": 117440512,
+              "transport_overhead_bytes": null
+            }
+          },
+          "sender.json": {
+            "Arch": "arm64",
+            "OS": "darwin",
+            "Phases": {
+              "baseline": {
+                "Cuts": 0,
+                "Manifests": 4391,
+                "Maps": 0,
+                "Payload": 268435456
+              },
+              "cut": {
+                "Cuts": 2,
+                "Manifests": 4391,
+                "Maps": 0,
+                "Payload": 138412032
+              },
+              "resume": {
+                "Cuts": 0,
+                "Manifests": 4391,
+                "Maps": 0,
+                "Payload": 134217728
+              },
+              "salvage": {
+                "Cuts": 0,
+                "Manifests": 4391,
+                "Maps": 576,
+                "Payload": 16777216
+              }
+            },
+            "Role": "sender",
+            "Route": "loopback",
+            "Run": "c8c8adb9de9356e7379e607f3621d83b3dfa3d5abcc33ccdc5904badb9758dee",
+            "Schema": "lanmend-field/1",
+            "Sum": "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5",
+            "Version": "0.1.0-beta.8"
+          }
+        },
+        "run": "https://github.com/zaki-zzz/LanMend/actions/runs/52098421994",
+        "sha256": "sha256:561b622c6bd3333813f5aec46e849b04021cf53163b746a04d9649c57736b795",
+        "summary": {
+          "checkpoint_bytes": 134217728,
+          "resume_bytes": 134217728,
+          "salvage_bytes": 16777216,
+          "saved_bytes": 117440512
+        }
+      }
+    },
+    "commit": "9ac23a4c617f21e4f29b08b57b61bb7aa0473fbb"
+  }
+]

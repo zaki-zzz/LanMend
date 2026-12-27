@@ -63,3 +63,68 @@ limit, independent of throughput, power failure and physical Wi-Fi testing.
 [限额测试](compact_space.py)在 Linux 独立的 132 MiB 内存盘上，以同一份 128 MiB
 样本和同一程序比较两种模式。源文件、账本和回执位于盘外。普通拼装必须实际报空间
 不足，单文件接收强退续传后必须原位发布。吞吐、断电与双机无线网络需分别实测。
+
+### How much must fit? · 目标盘需要多少空间
+
+The [Linux capacity comparison](https://github.com/zaki-zzz/LanMend/actions/runs/52098706402)
+used a 132 MiB tmpfs with identical 128 MiB input and the same binary.
+Ordinary receive verified all 32 blocks and failed to assemble with ENOSPC.
+Compact receive resumed 8 MiB after forced termination and completed in
+the original working file. The [PR run](https://github.com/zaki-zzz/LanMend/actions/runs/52098421982)
+gave the same outcome. Each test started from an empty volume.
+
+Linux 限额 132 MiB，两种模式分别从空盘开始接收同一个 128 MiB 文件。
+普通模式验证完 32 块后拼装报空间不足。单文件模式遭强退后复用 8 MiB，
+原位完成。合并前后两次结果一致。发送端、账本和回执在卷外。
+
+| Test / 测试 | Windows | Linux | macOS |
+|---|---:|---:|---:|
+| Compact committed → intact MiB, both runs / 两轮单文件已登记 → 完好 | 8 → 4 | 8 → 4 | 8 → 4 |
+| [PR](https://github.com/zaki-zzz/LanMend/actions/runs/52098421994) ordinary → two donors MiB / 分块模式补传 | 128 → 16 | 132 → 16 | 128 → 16 |
+| [Main](https://github.com/zaki-zzz/LanMend/actions/runs/52098706533) ordinary → two donors MiB / 分块模式补传 | 128 → 16 | 128 → 16 | 136 → 20 |
+
+The first row covers one deliberate bit change after a crash on a
+128 MiB + 65,537 byte sample. The last two rows cover a separate 256 MiB
+[interruption trial](FIELD.md) using ordinary storage. On the merged macOS run,
+120 MiB of checkpoints survived, leaving 20 MiB to receive with the donors.
+Concurrency means the same number of complete blocks need not survive a cut.
+[Both sets of reports](compact-hosted.json) retain all outcomes.
+
+首行是强退后改坏一位的结果。后两行是独立的 256 MiB 普通模式截断测试，
+分别使用原断点、原断点加两份副本。并发落盘顺序有差异。合并后 macOS
+只保住 120 MiB，加入副本后补传 20 MiB。各轮均用本机回环。
+
+### 10 GiB on NTFS · Windows 大文件实测
+
+Use [the scale script](compact_10g.py) only on a scratch volume with more
+than 32 GiB free. It creates a new temporary folder, runs the receiver twice,
+and removes its synthetic files on exit. Use a trusted build of LanMend.exe.
+The [record](compact-scale.json) came from Windows x64 at commit
+[17dc8795](https://github.com/zaki-zzz/LanMend/commit/17dc87954320d5b4425ec7da16ecd963aa6aaafa).
+
+```powershell
+python -I -B checks/compact_10g.py .\LanMend.exe D:\scratch trial.json
+```
+
+| Measurement / 实测项 | Bytes / 字节 |
+|---|---:|
+| File / 文件逻辑长度 | 10,737,483,777 |
+| Allocated after termination / 强退后文件分配量 | 2,151,677,952 |
+| Registered and synced / 已同步登记 | 2,147,483,648 |
+| Reused after one corrupt block / 损坏一块后的复用量 | 2,143,289,344 |
+| Received on retry / 续传补收 | 8,594,194,433 |
+| Allocated after completion / 成品分配量 | 10,737,483,777 |
+
+The receiver reused 511 of 512 recorded ranges. It fetched damaged block
+256 again. The output retained the original staging identity, with the
+expected SHA-256. Windows reported a sparse file. [GetCompressedFileSizeW](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getcompressedfilesizew)
+measures the data allocation at two instants. It excludes the separate ledger,
+and neither observation is a peak measurement. This run took 286.433 seconds
+including generating the file and rechecking the output. Fast offline replay
+verifies the accounting and pinned digest without regenerating 10 GiB.
+
+请在剩余空间超过 32 GiB 的 NTFS 测试盘上运行。脚本临时生成样本，
+只强退自己的接收进程，改坏从 0 开始编号的第 256 块，再用新邀请继续。
+512 个已登记块中复用 511 个，最终文件身份未变，整份摘要通过。两次测量为
+文件本身的分配量，未计入账本、未测峰值。含生成数据和复核用时 286.433 秒。
+`python reproduce.py` 只复核存档摘要和字节账。

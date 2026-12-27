@@ -5,7 +5,7 @@
   "baseline": "rsync 3.2.7 --partial-dir after successful edit",
   "method": "LanMend opt-in retained checkpoint",
   "unit": "New file payload bytes on return",
-  "limits": "Archived single observations. --copy-dest also retains a basis. Repeated last-byte edit favors rsync 775552 vs 134217728. No protocol, speed or two-device claim. Field receipts separately compare checkpoint-only and two-copy recovery after response truncation on Windows loopback. The compact check separately replays a single Windows loopback restart with one damaged committed block. Quota tests use a separate Linux volume.",
+  "limits": "Archived single observations. --copy-dest also retains a basis. Repeated last-byte edit favors rsync 775552 vs 134217728. No protocol, speed or two-device claim. Field receipts separately compare checkpoint-only and two-copy recovery after response truncation on Windows loopback. The compact check separately replays a single Windows loopback restart with one damaged committed block. Quota tests use a separate Linux volume. Replaying the two Linux quota comparisons and the Windows 10 GiB case checks recorded measurements. The Windows trial includes an extra 65,537 bytes and two point-in-time allocation readings.",
   "sources": [
     "https://download.samba.org/pub/rsync/rsync.1",
     "https://github.com/RsyncProject/rsync/blob/master/rsync.1.md",
@@ -19,7 +19,8 @@
     "https://github.com/Shopify/toxiproxy",
     "https://software.es.net/iperf/invoking.html",
     "https://docs.syncthing.net/users/syncing.html",
-    "https://learn.microsoft.com/en-us/windows/win32/fileio/sparse-file-operations"
+    "https://learn.microsoft.com/en-us/windows/win32/fileio/sparse-file-operations",
+    "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getcompressedfilesizew"
   ],
   "inputs": {
     "checks/rsync-basis.json": "e12498580ccda9d5e1ed201a003b7e1b6b375314c94ab0f1856b5598156685b7",
@@ -46,7 +47,11 @@
     "guard_unix.go": "b366d5fc07e6530a8f04de5bacd67a5f3a89f4a347030c5b1ea29376e2ded4d2",
     "guard_windows.go": "1fe7211d57a56a5d6aacedf0df4cc849790e3a51e364ed97ee3771de486859a1",
     "history.go": "d5118c0f1e1d72cd4de39947c4b4cac542ad53902e0bdf94177e8eea0fa394aa",
-    "previous.go": "bcba74bcaf46fad5b21f8404cda587c6e6a4e242c1fadcb3ac2707668b88ffe0"
+    "previous.go": "bcba74bcaf46fad5b21f8404cda587c6e6a4e242c1fadcb3ac2707668b88ffe0",
+    "checks/compact-scale.json": "6a9ab10c6c19241bec9ee0be719ddc783cff1c87f67b828194d02ad2219f6f20",
+    "checks/compact-hosted.json": "a03efd27372d965161cafb9c53ce1c29f3f575b691284ed1f32ecb7bacb66e8f",
+    "checks/compact_replay.py": "93e1f4abb5796c6ddbecdaa6b5c7fa14bc5cc745cf55cbf20afec2381b3894f5",
+    "checks/compact_10g.py": "875ad33181c6f87ea1dff9e2e632d119b9a90fb97e35aa9a0f8e5992624f42ba"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -308,6 +313,63 @@
       "damaged_bytes": 4194304,
       "reused_bytes": 4194304,
       "received_bytes": 130088961
+    },
+    "compact_hosted": {
+      "17dc8795": {
+        "quota": {
+          "bytes": 134217728,
+          "limit": 138412032,
+          "old": "ENOSPC",
+          "new": true,
+          "resumed": 8388608
+        },
+        "Windows": [
+          4194304,
+          134217728,
+          16777216
+        ],
+        "macOS": [
+          4194304,
+          142606336,
+          20971520
+        ],
+        "Linux": [
+          4194304,
+          134217728,
+          16777216
+        ]
+      },
+      "9ac23a4c": {
+        "quota": {
+          "bytes": 134217728,
+          "limit": 138412032,
+          "old": "ENOSPC",
+          "new": true,
+          "resumed": 8388608
+        },
+        "Windows": [
+          4194304,
+          134217728,
+          16777216
+        ],
+        "macOS": [
+          4194304,
+          134217728,
+          16777216
+        ],
+        "Linux": [
+          4194304,
+          138412032,
+          16777216
+        ]
+      }
+    },
+    "compact_scale": {
+      "registered": 2147483648,
+      "reused": 2143289344,
+      "fetched": 8594194433,
+      "at_stop": 2151677952,
+      "at_finish": 10737483777
     }
   }
 }

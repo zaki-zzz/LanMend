@@ -134,3 +134,31 @@ and corruption check across platforms. No network speed or physical LAN claim.
 及多重硬链接。读盘检验总长和摘要后才能发布，绝不覆盖目标或删除旧版断点。
 比较同一 128 MiB 文件在 132 MiB 独立内存盘上的普通拼装与单文件续传，另测强退和
 损坏。空间限额、实际分配量和网络载荷分别记录。保留元数据余量，不承诺断电恢复。
+
+## Compact measurements · 单文件空间与完整性测量
+
+Compare measured Linux ENOSPC and successful completion at the same capacity,
+executable and source. Keep the saved, allocated and reused amounts separate.
+Use the [PR build](https://github.com/zaki-zzz/LanMend/pull/6) and its merged
+tree as separate runs. Recalculate synthetic content hashes from the fixture
+and check Windows, Linux and macOS restart receipts against the binary used for
+each field trial. Include unfavorable scheduling outcomes and exact run URLs.
+
+The Windows scale case uses an independent synthetic input of 10 GiB plus
+65,537 bytes. Concatenate 2,560 outputs of SHAKE128 with 4 MiB per little-endian
+uint32 index starting from zero, then the first 65,537 bytes for index 2,560.
+Terminate only the test receiver at 2 GiB of reported progress. Alter one
+registered block, offer the same file with a new certificate and check the
+entire published file. Record the actual number of committed ranges.
+Measure the file twice with [GetCompressedFileSizeW](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getcompressedfilesizew)
+on NTFS. The two measurements do not identify peak free-space needs. Preserve
+the distinction between a file's logical size and the bytes allocated on disk.
+The fast replay checks accounting against the recorded digest. Full input
+regeneration and transfer are separately invoked and excluded from that timer.
+Source and nearest prior work reviewed 2026-12-27, see Compact receive v1.
+
+Linux 限额对照使用同一程序、同一份数据及容量。三平台强退与双端回执按程序摘要对应。
+合并前后分别存档。Windows 大样本长 10 GiB 加 65,537 字节，在进度达到 2 GiB 时
+终止本次测试的接收进程。改坏一段后用新邀请续传，核对登记区间、成品内容及文件身份。
+强退和完成时分别读取 NTFS 分配量，未测峰值。快速复算仅复核账目与存档摘要。
+重新生成整份样本、启动传输需单独执行。所有网络试验均为单机回环。
