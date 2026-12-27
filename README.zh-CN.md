@@ -8,7 +8,7 @@
 
 [一键复算对照结果](SPEC.md) · Python 3.10+ · `python reproduce.py`
 
-LanMend（桌面端与命令行程序名 **`Relay`**，配套免安装单文件浏览器修复页）用于在可信 IPv4 局域网传输大文件或文件夹快照，专门解决普通传输工具只能“推倒重传”的四类棘手现场：**原分区快满了要换盘续传、发送方中途离线、下载包缺了一截、两份副本各自坏了不同位置**。
+LanMend（桌面程序、命令行和免安装浏览器修复页）用于在可信 IPv4 局域网传输大文件或文件夹快照，专门解决普通传输工具只能“推倒重传”的四类棘手现场：**原分区快满了要换盘续传、发送方中途离线、下载包缺了一截、两份副本各自坏了不同位置**。
 
 [![合并两处重叠断点复用 224 MiB，并用 31 MiB 上限拦截超额补传](move/preview-zh.png)](https://zaki-zzz.github.io/LanMend/move/?zh&case=both)
 
@@ -40,7 +40,7 @@ LanMend（桌面端与命令行程序名 **`Relay`**，配套免安装单文件�
 ### 1. 单机自测（无需第二台电脑）
 
 1. 下载 [Beta 7 预览包](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.7)（支持 **Windows x64**、**Ubuntu 22.04+ x64**、**macOS arm64**），先核对 `SHA256SUMS.txt`。
-2. 打开 **`Relay`**，右上角切到中文，进入 **单机试跑 → 开始单机试跑**（需预留 256 MiB 临时空间）。
+2. 打开 Beta 7 的 **`Relay`**，右上角切到中文，进入 **单机试跑 → 开始单机试跑**（需预留 256 MiB 临时空间）。
 3. 程序自动生成 64 MiB 临时样本，传至过半时中断重连、重验缓存分块并核对 `复用量 + 新接收量 = 64 MiB`，完成后自动清理（自愿公开反馈：[单机结果](https://github.com/zaki-zzz/LanMend/issues/new?template=local5.yml) · [双机结果](https://github.com/zaki-zzz/LanMend/issues/new?template=trial5.yml) · [无法启动](https://github.com/zaki-zzz/LanMend/issues/new?template=launch5.yml)，请勿附带私密邀请、路径或日志）。
 
 ### 2. 双机局域网传输与续传
@@ -59,22 +59,24 @@ LanMend（桌面端与命令行程序名 **`Relay`**，配套免安装单文件�
 
 需 Go 1.27.5、C 编译器及 Fyne 平台依赖（Ubuntu 22.04 需桌面 OpenGL 与 `libwayland-client0`；macOS 构建见 [`.github/workflows/mac-window.yml`](.github/workflows/mac-window.yml)）：
 
+当前源码使用 **LanMend**，已发布的 Beta 7 仍叫 `Relay`。下表用 `lanmend` 表示当前程序。在当前目录执行时，Linux 用 `./lanmend`，Windows 用 `.\LanMend.exe`。带版本资源的构建、macOS 兼容步骤和旧命令别名见[桌面构建检查](checks/IDENTITY.md)。
+
 ```sh
-go build -o relay .               # 桌面界面 + 命令行
-go build -tags cli -o relay-cli . # 仅命令行
+go build -o lanmend .               # 桌面界面 + 命令行
+go build -tags cli -o lanmend-cli . # 仅命令行
 go test ./...
 ```
 
 | 命令 | 用途 |
 |---|---|
-| `relay send INPUT [LOCAL_IP]` / `relay send-folder DIR [LOCAL_IP]` | 按 4 MiB 分块计算摘要（或打包目录快照），向标准输出打印私密邀请 |
-| `relay receive OUTPUT` / `relay resume OUTPUT` | 从标准输入读取邀请，仅拉取缺失或损坏块，输出含复用量与新收量的 JSON 收据 |
-| `relay plan-from OLD NEW` | 核验新旧两处断点并预估仍需补传的数据量 |
-| `relay resume-from OLD NEW MAX_MiB` | 合并两处断点并按 `MAX_MiB` 硬上限补传 |
-| `relay resume-updated OUTPUT` | 暂停期间可信发送方更新了源文件时，复用未变动的 4 MiB 分块（[VERSIONS.md](checks/VERSIONS.md)） |
-| `relay pause OUTPUT` / `relay cancel OUTPUT` / `relay trial-pause OUTPUT` | 在检查点安全停止并保留已收分块（或让向导样本在 128 MiB 处暂停） |
-| `relay list` / `relay discover` / `relay verify FILE` | 查看本地 SQLite 进度记录、发现局域网 mDNS 地址、计算整文件 SHA-256 |
-| `relay doctor --json [WORKDIR]` / `relay benchmark --json [WORKDIR]` | 检查写盘、硬链接与数据库环境，或单机运行 64 MiB 中断恢复基准测试 |
+| `lanmend send INPUT [LOCAL_IP]` / `lanmend send-folder DIR [LOCAL_IP]` | 按 4 MiB 分块计算摘要（或打包目录快照），向标准输出打印私密邀请 |
+| `lanmend receive OUTPUT` / `lanmend resume OUTPUT` | 从标准输入读取邀请，仅拉取缺失或损坏块，输出含复用量与新收量的 JSON 收据 |
+| `lanmend plan-from OLD NEW` | 核验新旧两处断点并预估仍需补传的数据量 |
+| `lanmend resume-from OLD NEW MAX_MiB` | 合并两处断点并按 `MAX_MiB` 硬上限补传 |
+| `lanmend resume-updated OUTPUT` | 暂停期间可信发送方更新了源文件时，复用未变动的 4 MiB 分块（[VERSIONS.md](checks/VERSIONS.md)） |
+| `lanmend pause OUTPUT` / `lanmend cancel OUTPUT` / `lanmend trial-pause OUTPUT` | 在检查点安全停止并保留已收分块（或让向导样本在 128 MiB 处暂停） |
+| `lanmend list` / `lanmend discover` / `lanmend verify FILE` | 查看本地 SQLite 进度记录、发现局域网 mDNS 地址、计算整文件 SHA-256 |
+| `lanmend doctor --json [WORKDIR]` / `lanmend benchmark --json [WORKDIR]` | 检查写盘、硬链接与数据库环境，或单机运行 64 MiB 中断恢复基准测试 |
 
 ---
 
@@ -86,4 +88,4 @@ go test ./...
   - 路径切换与真实流量计量：[DESTINATIONS.md](checks/DESTINATIONS.md) · 暂停期源文件变更：[CHANGED.md](checks/CHANGED.md) · 与 `rsync` 字节量对照：[BASIS.md](checks/BASIS.md)
 - **试用注意事项**：当前预览包未签名（macOS 未公证），请在双方可信的私网、自己独占的目录中使用非敏感文件副本测试。接收目录需预留至少两份文件加数据库开销的空间；离线修复页包含可推导部分原件内容的恢复数据，保密级别等同原件。
 
-*本项目可执行文件沿用开发名 `Relay`，与其他同名项目无关。开发与测试脚本使用 AI 辅助。*
+*历史发行包沿用开发名 `Relay`。开发与测试脚本使用 AI 辅助。*

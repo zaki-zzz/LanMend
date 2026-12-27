@@ -43,12 +43,14 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$EXPECTED" =~ ^[a-f0-9]{64}$ ]]
-          echo "$EXPECTED  candidate/relay" | sha256sum -c -
-          chmod +x candidate/relay
+          new=candidate/lanmend
+          if [[ ! -f "$new" ]]; then new=candidate/relay; fi
+          echo "$EXPECTED  $new" | sha256sum -c -
+          chmod +x "$new"
           curl -fLsS --retry 3 https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.4/LanMend-linux-amd64.tar.gz -o baseline.tar.gz
           echo "a01edb6fcb0a3224d26dce7d5465a9aee7ed9c4da093edce42761cf350bdedaa  baseline.tar.gz" | sha256sum -c -
           tar xzf baseline.tar.gz relay
-          python3 -B checks/assembly_space.py ./relay candidate/relay | tee space.json
+          python3 -B checks/assembly_space.py ./relay "$new" | tee space.json
       - uses: actions/upload-artifact@v4
         with:
           name: assembly-receipts

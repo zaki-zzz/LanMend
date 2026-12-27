@@ -179,7 +179,7 @@ func runSample(parent context.Context, dir string, phase func(samplePhase)) (res
 
 func diagnostics(ctx context.Context, args []string, w io.Writer) error {
 	if len(args) < 2 || args[1] != "--json" || len(args) > 3 {
-		return fmt.Errorf("usage: relay %s --json [WORKDIR]", args[0])
+		return fmt.Errorf("usage: lanmend %s --json [WORKDIR]", args[0])
 	}
 	dir := ""
 	if len(args) == 3 {

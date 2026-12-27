@@ -75,7 +75,7 @@ func buildWindow(a fyne.App) (fyne.Window, *container.AppTabs) {
 
 func newRelayUI(a fyne.App) *ui {
 	ctx, closeApp := context.WithCancel(context.Background())
-	w := a.NewWindow("Relay")
+	w := a.NewWindow(brand)
 	w.Resize(fyne.NewSize(760, 540))
 	u := &ui{app: a, w: w, life: ctx, zh: a.Preferences().Bool("zh")}
 	u.state.ip = listenIP()
@@ -102,7 +102,7 @@ func (u *ui) render(index int) {
 		container.NewTabItemWithIcon(u.tr("Try locally", "单机试跑"), theme.MediaPlayIcon(), u.rehearsal()),
 	)
 	u.tabs.SelectIndex(index)
-	header := container.NewBorder(nil, nil, nil, u.lang, widget.NewRichTextFromMarkdown("## Relay"))
+	header := container.NewBorder(nil, nil, nil, u.lang, widget.NewRichTextFromMarkdown("## "+brand))
 	caption := note(u.tr("Private network   /   TLS 1.3   /   SHA-256   /   Four workers", "私有网络   /   TLS 1.3   /   SHA-256   /   四路并发"))
 	u.w.SetContent(container.NewPadded(container.NewBorder(container.NewVBox(header, caption), nil, nil, nil, u.tabs)))
 }

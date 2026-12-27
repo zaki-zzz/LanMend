@@ -66,6 +66,46 @@ def compare_lab(archived):
     return dict(small=actual, original=big)
 
 
+def desktop_identity(record):
+    # Replay the field inspection and recovery receipts, without running any binary.
+    old, new = record["executables"]
+    version = record["version"]
+    fields = dict(ProductName="LanMend", ProductVersion=version,
+                  FileVersion=version, OriginalFilename="LanMend.exe")
+    if (new["fields"] != fields or new["name"] != fields["OriginalFilename"]
+            or old["name"] != "Relay.exe" or old["fields"] != dict.fromkeys(fields, "")):
+        raise ValueError("unexpected desktop identity")
+    size = 256 << 20
+    if old["sha256"] == new["sha256"]:
+        raise ValueError("receiver unchanged")
+    hashes = {}
+    totals = {}
+    for key, opt_in in (("default", False), ("updated", True)):
+        run = record[key]
+        if (run["tag"] != "v0.1.0-beta.3" or run["platform"] != "Windows"
+                or run["opt_in"] is not opt_in or run["receiver_sha256"] != new["sha256"]
+                or run["archive_sha256"] != record["default"]["archive_sha256"]
+                or [r["case"] for r in run["rows"]] != ["time", "first", "last"]):
+            raise ValueError("wrong receiver or scenarios")
+        totals[key] = []
+        original = run["rows"][0]["sha256"]
+        for row, offset in zip(run["rows"], (None, 0, size-1)):
+            count = 31 if offset == 0 else 32
+            reuse = count*(4 << 20) if opt_in else (size//2 if offset is None else 0)
+            if (row["offset"] != offset or row["matching_saved_blocks"] != count
+                    or row["reused"] != reuse or row["received"] != size-reuse
+                    or row["sha256"] != hashes.setdefault(offset, row["sha256"])):
+                raise ValueError("recovery mismatch")
+            if offset is not None and (row["restored_sha256"] != original
+                    or row["restored_reused"] != size//2 or row["restored_received"] != size//2):
+                raise ValueError("original checkpoint lost")
+            totals[key].append(reuse)
+    if len(set(hashes.values())) != 3:
+        raise ValueError("expected three distinct samples")
+    return {"missing_fields": [sum(not v for v in r["fields"].values()) for r in (old, new)],
+            "reused_bytes": totals}
+
+
 def replay():
     runs = read("versions-hosted.json")["platforms"]["windows"]["receipts"]
     demo, = [r for r in runs if r.get("opt_in") is True]
@@ -101,7 +141,8 @@ def replay():
         raise ValueError("missing receipts")
     baseline, observed = outputs[f"seeded-{size-1}-partial"]["restore"]
     return dict(baseline=baseline, observed=observed, all_bytes=outputs,
-                cdc_lab=compare_lab(outputs))
+                cdc_lab=compare_lab(outputs),
+                desktop=desktop_identity(read("identity-win.json")))
 
 
 if __name__ == "__main__":

@@ -11,7 +11,9 @@
     "https://github.com/RsyncProject/rsync/blob/master/rsync.1.md",
     "https://www.usenix.org/conference/atc16/technical-sessions/presentation/xia",
     "https://github.com/folbricht/desync",
-    "https://rsync.samba.org/tech_report/"
+    "https://rsync.samba.org/tech_report/",
+    "https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.7",
+    "https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.3"
   ],
   "inputs": {
     "checks/rsync-basis.json": "e12498580ccda9d5e1ed201a003b7e1b6b375314c94ab0f1856b5598156685b7",
@@ -19,7 +21,8 @@
     "checks/versions-hosted.json": "c1c70dfb86ef220359d866b47aed05a78e1dcf4a9f3c2044089d558223fcb06d",
     "checks/cdc-lab/linux-original.json": "f3df4f172788938ab11b944464828d2f808c6235bdb807222744c299227bc42b",
     "checks/cdc-lab/windows.json": "e85dc87fe88f0fc36390a500bd58b0378947e11ff54501c3e6b8c6aaaf28b429",
-    "checks/cdc-lab/basis-windows.json": "1d5826ad4493a7867e9979ea49953a468d7206f882115bb1301531f4f6c08781"
+    "checks/cdc-lab/basis-windows.json": "1d5826ad4493a7867e9979ea49953a468d7206f882115bb1301531f4f6c08781",
+    "checks/identity-win.json": "2ca56428f63ab346f903a356ce793ac5d9ea563f1a7ac6f1961144e2f5674e97"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -189,6 +192,24 @@
           0,
           0,
           0
+        ]
+      }
+    },
+    "desktop": {
+      "missing_fields": [
+        4,
+        0
+      ],
+      "reused_bytes": {
+        "default": [
+          134217728,
+          0,
+          0
+        ],
+        "updated": [
+          134217728,
+          130023424,
+          134217728
         ]
       }
     }

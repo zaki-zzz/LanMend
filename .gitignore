@@ -6,3 +6,5 @@ tmp*/
 *.exe
 __pycache__/
 .mac-build/
+/desktop/
+/lanmend_version_windows_amd64.syso

@@ -337,7 +337,7 @@ func finishOffline(ctx context.Context, path, donor string, save bool, expected 
 
 func offlineCommand(ctx context.Context, args []string, out io.Writer) error {
 	if len(args) < 2 || len(args) > 3 || args[1] == "" || (len(args) == 3 && args[2] == "") {
-		return errors.New("usage: relay check-offline DEST [LOCAL_FILE] | finish-offline DEST [LOCAL_FILE]")
+		return errors.New("usage: lanmend check-offline DEST [LOCAL_FILE] | finish-offline DEST [LOCAL_FILE]")
 	}
 	donor := ""
 	if len(args) == 3 {

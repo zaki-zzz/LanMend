@@ -38,6 +38,9 @@ func checkMoveCheckpoint(t *testing.T, state string) {
 	defer a.Quit()
 	u := newRelayUI(a)
 	defer u.w.Close()
+	if u.w.Title() != "LanMend" {
+		t.Fatalf("unexpected title %q", u.w.Title())
+	}
 	u.w.Show()
 	tap := func(label string) {
 		t.Helper()
