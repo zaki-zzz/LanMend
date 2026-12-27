@@ -14,7 +14,7 @@ jobs:
       matrix:
         os: ${{ fromJSON(inputs.platforms) }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 16
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v6
         with:
@@ -24,9 +24,11 @@ jobs:
           go-version-file: go.mod
       - if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y libgl1-mesa-dev xorg-dev xvfb libwayland-dev libxkbcommon-dev wayland-protocols libegl1-mesa-dev
-      - run: go test -tags cli ./...
+      # Use the desktop build's path mode so cold workers can reuse CGo dependencies.
+      # 测试与打包统一路径设置，避免冷启动时重复编译图形依赖。
+      - run: go test -trimpath -tags cli ./...
       - name: Render all four tabs in English and Chinese
-        run: go test -run "TestLayout|TestSample" .
+        run: go test -trimpath -run "TestLayout|TestSample" .
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
