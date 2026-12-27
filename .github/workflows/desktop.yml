@@ -27,27 +27,33 @@ jobs:
       - run: go test -tags cli ./...
       - name: Render all four tabs in English and Chinese
         run: go test -run "TestLayout|TestSample" .
-      - run: go build -trimpath -o desktop/relay.exe .
-      - if: runner.os == 'Linux'
-        run: RELAY_SMOKE=1 xvfb-run -a ./desktop/relay.exe
-
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Build and check the native package identity
+        id: native
+        run: python -B checks/build_desktop.py
+      - name: Read Windows VERSIONINFO
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./checks/verify_version.ps1 desktop/LanMend.exe
+      - if: runner.os == 'Linux'
+        run: RELAY_SMOKE=1 xvfb-run -a ./desktop/${{ steps.native.outputs.exe }}
+
       - name: Verify restart on loopback
         shell: bash
         run: |
-          ./desktop/relay.exe doctor --json
-          ./desktop/relay.exe benchmark --json
-          python checks/rehearsal.py desktop/relay.exe
-          python checks/assembly.py desktop/relay.exe
-          python restart.py desktop/relay.exe 100:both 100:changed 100:paired 100:flip
+          ./desktop/${{ steps.native.outputs.exe }} doctor --json
+          ./desktop/${{ steps.native.outputs.exe }} benchmark --json
+          python checks/rehearsal.py desktop/${{ steps.native.outputs.exe }}
+          python checks/assembly.py desktop/${{ steps.native.outputs.exe }}
+          python restart.py desktop/${{ steps.native.outputs.exe }} 100:both 100:changed 100:paired 100:flip
       - name: Finish after both processes exit, with and without a local file
         shell: bash
         run: |
           set -euo pipefail
-          python -B checks/assembly.py desktop/relay.exe --offline | tee crash-offline.json
-          python -B checks/finish_offline.py desktop/relay.exe | tee donor-offline.json
+          python -B checks/assembly.py desktop/${{ steps.native.outputs.exe }} --offline | tee crash-offline.json
+          python -B checks/finish_offline.py desktop/${{ steps.native.outputs.exe }} | tee donor-offline.json
       - uses: actions/upload-artifact@v4
         with:
           name: offline-${{ runner.os }}
@@ -59,7 +65,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python -B checks/resume_from.py desktop/relay.exe | tee move.json
+          python -B checks/resume_from.py desktop/${{ steps.native.outputs.exe }} | tee move.json
       - uses: actions/upload-artifact@v4
         with:
           name: resume-from-${{ runner.os }}
@@ -71,8 +77,8 @@ jobs:
         run: |
           set -euo pipefail
           curl -fLsS --retry 3 "https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.3/LanMend-windows-amd64.zip" -o published-beta3
-          python -B checks/version_boundary.py published-beta3 --receiver desktop/relay.exe | tee default.json
-          python -B checks/version_boundary.py published-beta3 --receiver desktop/relay.exe --updated | tee updated.json
+          python -B checks/version_boundary.py published-beta3 --receiver desktop/${{ steps.native.outputs.exe }} | tee default.json
+          python -B checks/version_boundary.py published-beta3 --receiver desktop/${{ steps.native.outputs.exe }} --updated | tee updated.json
       - uses: actions/upload-artifact@v4
         if: runner.os == 'Windows'
         with:
@@ -87,7 +93,7 @@ jobs:
           path: desktop/
       - name: Check the native window on hosted desktops
         if: runner.os == 'macOS'
-        run: python checks/window.py desktop/relay.exe
+        run: python checks/window.py desktop/${{ steps.native.outputs.exe }}
       - name: Install the MSYS2 UCRT64 Mesa package in the hosted runner
         if: runner.os == 'Windows'
         shell: pwsh
@@ -99,11 +105,11 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Path testframe | Out-Null
-          Copy-Item -LiteralPath desktop/relay.exe -Destination testframe/Relay.exe
+          Copy-Item -LiteralPath desktop/${{ steps.native.outputs.exe }} -Destination testframe/LanMend.exe
           $bin = 'C:\msys64\ucrt64\bin'
           Copy-Item -LiteralPath "$bin\opengl32.dll","$bin\libgallium_wgl.dll" -Destination testframe
           $env:GALLIUM_DRIVER = 'llvmpipe'
           $env:LIBGL_ALWAYS_SOFTWARE = '1'
           $python = (Get-Command python.exe).Source
           $env:Path = "$bin;$env:Path"
-          & $python checks/window.py testframe/Relay.exe
+          & $python checks/window.py testframe/LanMend.exe

@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"context"
 	"database/sql"
+	_ "embed"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -14,6 +15,13 @@ import (
 	"path/filepath"
 	"strings"
 )
+
+const brand = "LanMend"
+
+//go:embed VERSION
+var versionText string
+
+const usage = "usage: lanmend send FILE [IP] | send-folder DIR [IP] | receive/resume/resume-updated/trial-pause DEST < invitation | plan-from OLD NEW | resume-from OLD NEW MAX_MiB < invitation | check-offline/finish-offline DEST [LOCAL_FILE] | pause/cancel DEST | list | verify FILE | discover | doctor/benchmark --json [WORKDIR] | --version | --help"
 
 const trialDigest = "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"
 
@@ -178,6 +186,17 @@ func transferWith(ctx context.Context, code, path string, progress func(int64, i
 	return r, e
 }
 func cli(args []string) error {
+	if len(args) == 1 {
+		switch args[0] {
+		case "--version":
+			fmt.Println(brand, strings.TrimSpace(versionText))
+			return nil
+		case "--help", "-h":
+			fmt.Println(brand)
+			fmt.Println(usage)
+			return nil
+		}
+	}
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 	if args[0] == "doctor" || args[0] == "benchmark" {
@@ -211,7 +230,7 @@ func cli(args []string) error {
 		return rows.Err()
 	}
 	if len(args) < 2 {
-		return errors.New("usage: relay send FILE [IP] | send-folder DIR [IP] | receive/resume/resume-updated/trial-pause DEST < invitation | plan-from OLD NEW | resume-from OLD NEW MAX_MiB < invitation | check-offline/finish-offline DEST [LOCAL_FILE] | pause/cancel DEST | list | verify FILE | discover | doctor/benchmark --json [WORKDIR]")
+		return errors.New(usage)
 	}
 	switch args[0] {
 	case "send", "send-folder":

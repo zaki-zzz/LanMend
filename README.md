@@ -8,7 +8,7 @@
 
 [Replay the comparison](SPEC.md) · Python 3.10+ · `python reproduce.py`
 
-LanMend (desktop and CLI binary **`Relay`**, paired with standalone zero-install browser recovery pages) transfers large files or folder snapshots over a private IPv4 LAN — and recovers cleanly from the failure modes where ordinary transfers restart from scratch: **full destination disks, disconnected senders, unlocated mid-file byte cuts, and dual corrupted copies**.
+LanMend (desktop, CLI and standalone browser recovery pages) transfers large files or folder snapshots over a private IPv4 LAN — and recovers cleanly from the failure modes where ordinary transfers restart from scratch: **full destination disks, disconnected senders, unlocated mid-file byte cuts, and dual corrupted copies**.
 
 [![Merging two overlapping checkpoints to reuse 224 MiB of a 256 MiB transfer while enforcing a 31 MiB download cap](move/preview-en.png)](https://zaki-zzz.github.io/LanMend/move/?en&case=both)
 
@@ -40,8 +40,8 @@ Every recovery mechanism has an interactive browser lab you can test right now w
 ### 1. Single-Machine Loopback Self-Test (No Second Computer Needed)
 
 1. Download the [Beta 7 archive](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.7) for **Windows x64**, **Ubuntu 22.04+ x64** (`libwayland-client0` + desktop OpenGL), or **macOS arm64**, and verify `SHA256SUMS.txt`.
-2. Launch **`Relay`** (`Relay.exe` on Windows) and choose **Try locally → Run local test** (requires 256 MiB free temporary space).
-3. Relay generates a disposable 64 MiB sample, interrupts transfer near halfway, reconnects, rehashes cached blocks, and verifies that `reused + newly received = 64 MiB` before cleaning up. (Optional public self-test feedback: [single-machine](https://github.com/zaki-zzz/LanMend/issues/new?template=local5.yml) · [launch issue](https://github.com/zaki-zzz/LanMend/issues/new?template=launch5.yml) — never paste private invitations or logs.)
+2. Launch Beta 7’s **`Relay`** (`Relay.exe` on Windows) and choose **Try locally → Run local test** (requires 256 MiB free temporary space).
+3. The app generates a disposable 64 MiB sample, interrupts transfer near halfway, reconnects, rehashes cached blocks, and verifies that `reused + newly received = 64 MiB` before cleaning up. (Optional public self-test feedback: [single-machine](https://github.com/zaki-zzz/LanMend/issues/new?template=local5.yml) · [launch issue](https://github.com/zaki-zzz/LanMend/issues/new?template=launch5.yml) — never paste private invitations or logs.)
 
 ### 2. Two-Computer LAN Transfer
 
@@ -59,22 +59,24 @@ Use the interactive two-machine walkthrough ([Two-machine trial](https://zaki-zz
 
 Build with Go 1.27.5, a C compiler, and Fyne platform prerequisites (see [`.github/workflows/mac-window.yml`](.github/workflows/mac-window.yml) and [`checks/mac_format.py`](checks/mac_format.py) for macOS):
 
+Source builds use **LanMend**. The published Beta 7 download still uses `Relay`. The table uses `lanmend` on PATH. From a local directory run `./lanmend` on Linux or `.\LanMend.exe` on Windows. See [desktop builds](checks/IDENTITY.md) for version resources, macOS instructions and legacy aliases.
+
 ```sh
-go build -o relay .            # Desktop GUI + CLI
-go build -tags cli -o relay-cli .  # Headless CLI only
+go build -o lanmend .            # Desktop GUI + CLI
+go build -tags cli -o lanmend-cli .  # Headless CLI only
 go test ./...
 ```
 
 | Command | Purpose |
 |---|---|
-| `relay send INPUT [LOCAL_IP]` / `relay send-folder DIR [LOCAL_IP]` | Prehash in 4 MiB blocks (or pack uncompressed folder ZIP) and print private TLS-pinned invitation to `stdout` |
-| `relay receive OUTPUT` / `relay resume OUTPUT` | Read one invitation line from `stdin`, transfer missing/corrupted blocks, emit JSON receipt (`reused` vs. `downloaded` bytes) |
-| `relay plan-from OLD NEW` | Verify cached blocks across two checkpoints and report remaining MiB needed |
-| `relay resume-from OLD NEW MAX_MiB` | Resume into `NEW` reusing verified blocks from `OLD` while enforcing `MAX_MiB` payload ceiling |
-| `relay resume-updated OUTPUT` | Reuse unchanged 4 MiB blocks when a trusted sender modified the source file during a pause ([VERSIONS.md](checks/VERSIONS.md)) |
-| `relay pause OUTPUT` / `relay cancel OUTPUT` / `relay trial-pause DEST` | Stop cleanly at a block checkpoint (or pause guide sample at 128 MiB) while retaining cached chunks |
-| `relay list` / `relay discover` / `relay verify FILE` | Inspect local SQLite checkpoint ledger, view informational mDNS LAN addresses, or compute whole-file SHA-256 |
-| `relay doctor --json [WORKDIR]` / `relay benchmark --json [WORKDIR]` | Verify write/sync, hard-link, and SQLite support, or run an automated 64 MiB interrupt-and-resume benchmark |
+| `lanmend send INPUT [LOCAL_IP]` / `lanmend send-folder DIR [LOCAL_IP]` | Prehash in 4 MiB blocks (or pack uncompressed folder ZIP) and print private TLS-pinned invitation to `stdout` |
+| `lanmend receive OUTPUT` / `lanmend resume OUTPUT` | Read one invitation line from `stdin`, transfer missing/corrupted blocks, emit JSON receipt (`reused` vs. `downloaded` bytes) |
+| `lanmend plan-from OLD NEW` | Verify cached blocks across two checkpoints and report remaining MiB needed |
+| `lanmend resume-from OLD NEW MAX_MiB` | Resume into `NEW` reusing verified blocks from `OLD` while enforcing `MAX_MiB` payload ceiling |
+| `lanmend resume-updated OUTPUT` | Reuse unchanged 4 MiB blocks when a trusted sender modified the source file during a pause ([VERSIONS.md](checks/VERSIONS.md)) |
+| `lanmend pause OUTPUT` / `lanmend cancel OUTPUT` / `lanmend trial-pause DEST` | Stop cleanly at a block checkpoint (or pause guide sample at 128 MiB) while retaining cached chunks |
+| `lanmend list` / `lanmend discover` / `lanmend verify FILE` | Inspect local SQLite checkpoint ledger, view informational mDNS LAN addresses, or compute whole-file SHA-256 |
+| `lanmend doctor --json [WORKDIR]` / `lanmend benchmark --json [WORKDIR]` | Verify write/sync, hard-link, and SQLite support, or run an automated 64 MiB interrupt-and-resume benchmark |
 
 ---
 
@@ -84,7 +86,7 @@ go test ./...
 - **Reproducible engineering benchmarks**:
   - Cross-OS crash recovery (`Ubuntu ↔ Windows`): [INTEROP.md](checks/INTEROP.md) · Linux container pairs: [BRIDGE.md](checks/BRIDGE.md) · Cross-beta upgrades: [UPGRADE.md](checks/UPGRADE.md)
   - Destination path changes & socket byte accounting: [DESTINATIONS.md](checks/DESTINATIONS.md) · Source edits during pause: [CHANGED.md](checks/CHANGED.md) · Comparison with `rsync`: [BASIS.md](checks/BASIS.md)
-  - Local process-kill harness: `python restart.py ./relay 100:paired 100:flip`
+  - Local process-kill harness: `python restart.py ./lanmend 100:paired 100:flip`
 - **Experimental preview constraints**: Release archives are unsigned previews intended for trusted private IPv4 networks and non-sensitive copies in user-owned folders. Allow disk space for two copies plus SQLite/filesystem overhead at the receiving destination (and temporary ZIP space when sending folders; symlinks and special files are rejected). Rescue pages contain parity data derived from the original file and carry the same confidentiality requirements as the file itself.
 
-*Independent open-source software (binary working name `Relay`, unaffiliated with other projects named Relay). Development and test harnesses were AI-assisted.*
+*Independent open-source software (older packages use the name `Relay`). Development and test harnesses were AI-assisted.*

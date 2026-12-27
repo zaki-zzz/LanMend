@@ -25,3 +25,24 @@ The standalone lab preserves the production protocol. Compare 4 MiB same-offset 
 After observing that both methods missed 128 MiB on the repetitive demo, add an exploratory fourth arm. Combine their verified ranges with 4 KiB aligned matches at any offset on that grid. Report the digest budget for a naive full basis index and the number of unique digests. Do not treat this post hoc control as a network speed claim.
 
 看到原演示样本两种方法都缺 128 MiB 后，追加探索性第四组。将按 4 KiB 对齐、可跨位置复用的匹配段加入并集。报告完整索引的摘要字节预算和去重摘要数。该组是事后对照，不声称网络提速。
+
+## Desktop identity · 桌面发行标识
+
+New native builds read VERSION. Windows ships LanMend.exe with file and
+product metadata, Linux ships lanmend, macOS ships LanMend.app with the
+lanmend executable. The window, header, --help and --version identify
+LanMend. Beta 7 archives retain their original names. Leave the Fyne
+application ID, mDNS service, invitation, ledger, lock and chunk formats
+intact. Old scripts can use a local relay alias. No protocol change.
+
+Compare the four Windows string fields ProductName, ProductVersion,
+FileVersion and OriginalFilename on Beta 7 and a fresh candidate. Check the
+actual version resource, CLI and a paused Beta 3 transfer in both recovery
+modes. Record missing fields, executable digests and reused bytes. The
+offline replay checks receipts only. A populated resource does not imply
+a trusted signature, notarization or a test on two physical machines.
+
+新版以 VERSION 为版本源，统一窗口、帮助、版本输出、程序文件及包内标识。
+保留旧应用标识、局域网服务、邀请协议、账本、锁和分块目录。历史包按原名读取。
+对照 Beta 7 与本次 Windows 候选程序的四项版本字段，实测 Beta 3 暂停后的
+两种恢复模式。离线命令复核回执。代码签名、公证和双物理机实验各自单独验收。

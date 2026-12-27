@@ -40,25 +40,26 @@ jobs:
         run: |
           go test -tags cli ./...
           go test -trimpath -modfile=.mac-build/compat.mod -run "TestLayout|TestSample" .
-          go build -modfile=.mac-build/compat.mod -trimpath -o desktop/relay .
-          go version -m desktop/relay | grep 'vcs\.'
+          python3 -B checks/build_desktop.py --mac-compat
+          plutil -lint desktop/LanMend.app/Contents/Info.plist
+          go version -m desktop/LanMend.app/Contents/MacOS/lanmend | grep 'vcs\.'
       - name: Verify native frame capture twice
         run: |
-          python3 checks/window.py desktop/relay
-          python3 checks/window.py desktop/relay
+          python3 checks/window.py desktop/LanMend.app/Contents/MacOS/lanmend
+          python3 checks/window.py desktop/LanMend.app/Contents/MacOS/lanmend
       - name: Verify fresh processes and resume
         run: |
-          ./desktop/relay doctor --json
-          ./desktop/relay benchmark --json
-          python3 checks/rehearsal.py desktop/relay
-          python3 checks/assembly.py desktop/relay
-          python3 restart.py desktop/relay 100:both 100:changed 100:paired 100:flip
+          ./desktop/LanMend.app/Contents/MacOS/lanmend doctor --json
+          ./desktop/LanMend.app/Contents/MacOS/lanmend benchmark --json
+          python3 checks/rehearsal.py desktop/LanMend.app/Contents/MacOS/lanmend
+          python3 checks/assembly.py desktop/LanMend.app/Contents/MacOS/lanmend
+          python3 restart.py desktop/LanMend.app/Contents/MacOS/lanmend 100:both 100:changed 100:paired 100:flip
       - name: Finish after both processes exit, with and without a local file
         shell: bash
         run: |
           set -euo pipefail
-          python3 -B checks/assembly.py desktop/relay --offline | tee crash-offline.json
-          python3 -B checks/finish_offline.py desktop/relay | tee donor-offline.json
+          python3 -B checks/assembly.py desktop/LanMend.app/Contents/MacOS/lanmend --offline | tee crash-offline.json
+          python3 -B checks/finish_offline.py desktop/LanMend.app/Contents/MacOS/lanmend | tee donor-offline.json
       - uses: actions/upload-artifact@v4
         with:
           name: offline-${{ runner.os }}
@@ -70,7 +71,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -B checks/resume_from.py desktop/relay | tee move.json
+          python3 -B checks/resume_from.py desktop/LanMend.app/Contents/MacOS/lanmend | tee move.json
       - uses: actions/upload-artifact@v4
         with:
           name: resume-from-${{ runner.os }}
@@ -82,8 +83,8 @@ jobs:
           set -euo pipefail
           curl -fLsS --retry 3 "https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.3/LanMend-macos-arm64.tar.gz" -o published-beta3
           python3 -B checks/version_boundary.py published-beta3 | tee result.json
-          python3 -B checks/version_boundary.py published-beta3 --receiver desktop/relay | tee default.json
-          python3 -B checks/version_boundary.py published-beta3 --receiver desktop/relay --updated | tee updated.json
+          python3 -B checks/version_boundary.py published-beta3 --receiver desktop/LanMend.app/Contents/MacOS/lanmend | tee default.json
+          python3 -B checks/version_boundary.py published-beta3 --receiver desktop/LanMend.app/Contents/MacOS/lanmend --updated | tee updated.json
       - uses: actions/upload-artifact@v4
         with:
           name: receipt-macos
@@ -99,5 +100,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: mac-arm64-compat
-          path: desktop/relay
+          path: desktop/
           if-no-files-found: error

@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: python -B -m unittest test_evidence
+      - run: python -B -m unittest test_evidence test_desktop_identity
       - name: Check contract and replay
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}

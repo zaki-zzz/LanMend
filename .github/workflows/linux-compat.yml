@@ -33,25 +33,25 @@ jobs:
           test "$(git -c safe.directory="$PWD" rev-parse HEAD)" = "$RELEASE_SOURCE"
           git config --global --add safe.directory "$PWD"
           go test -tags cli ./...
-          go build -trimpath -o desktop/relay .
-          ldd desktop/relay
-          objdump -T desktop/relay | grep -oE 'GLIBC_[0-9.]*' | sort -Vu | tail
+          python3 -B checks/build_desktop.py
+          ldd desktop/lanmend
+          objdump -T desktop/lanmend | grep -oE 'GLIBC_[0-9.]*' | sort -Vu | tail
       - name: Verify the window and restarted transfers in the baseline environment
         run: |
-          xvfb-run -a python3 checks/window.py desktop/relay
-          ./desktop/relay doctor --json
-          ./desktop/relay benchmark --json
-          python3 checks/rehearsal.py desktop/relay
-          python3 checks/assembly.py desktop/relay
-          python3 restart.py desktop/relay 100:both 100:changed 100:paired 100:flip
+          xvfb-run -a python3 checks/window.py desktop/lanmend
+          ./desktop/lanmend doctor --json
+          ./desktop/lanmend benchmark --json
+          python3 checks/rehearsal.py desktop/lanmend
+          python3 checks/assembly.py desktop/lanmend
+          python3 restart.py desktop/lanmend 100:both 100:changed 100:paired 100:flip
           cd desktop
-          sha256sum relay > relay.sha256
+          sha256sum lanmend > lanmend.sha256
       - name: Finish after both processes exit, with and without a local file
         shell: bash
         run: |
           set -euo pipefail
-          python3 -B checks/assembly.py desktop/relay --offline | tee crash-offline.json
-          python3 -B checks/finish_offline.py desktop/relay | tee donor-offline.json
+          python3 -B checks/assembly.py desktop/lanmend --offline | tee crash-offline.json
+          python3 -B checks/finish_offline.py desktop/lanmend | tee donor-offline.json
       - uses: actions/upload-artifact@v4
         with:
           name: offline-${{ runner.os }}
@@ -63,7 +63,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -B checks/resume_from.py desktop/relay | tee move.json
+          python3 -B checks/resume_from.py desktop/lanmend | tee move.json
       - uses: actions/upload-artifact@v4
         with:
           name: resume-from-${{ runner.os }}
@@ -74,8 +74,8 @@ jobs:
         run: |
           set -euo pipefail
           curl -fLsS --retry 3 "https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.3/LanMend-linux-amd64.tar.gz" -o published-beta3
-          python3 -B checks/version_boundary.py published-beta3 --receiver desktop/relay | tee default.json
-          python3 -B checks/version_boundary.py published-beta3 --receiver desktop/relay --updated | tee updated.json
+          python3 -B checks/version_boundary.py published-beta3 --receiver desktop/lanmend | tee default.json
+          python3 -B checks/version_boundary.py published-beta3 --receiver desktop/lanmend --updated | tee updated.json
       - uses: actions/upload-artifact@v4
         with:
           name: candidate-linux
@@ -101,8 +101,8 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y xvfb xauth libgl1 libgl1-mesa-dri libxrandr2 libxxf86vm1 libxi6 libxcursor1 libxinerama1
-          sha256sum -c relay.sha256
-          chmod +x relay
+          sha256sum -c lanmend.sha256
+          chmod +x lanmend
           getconf GNU_LIBC_VERSION
-          ./relay benchmark --json
-          RELAY_SMOKE=1 xvfb-run -a ./relay
+          ./lanmend benchmark --json
+          RELAY_SMOKE=1 xvfb-run -a ./lanmend

@@ -119,7 +119,7 @@ func planFrom(ctx context.Context, db *sql.DB, from, path string, m Manifest, re
 }
 
 func moveReview(args []string, preview func(Receipt) error) (receiveOptions, error) {
-	const usage = "usage: relay plan-from OLD NEW | resume-from OLD NEW MAX_MiB < invitation"
+	const usage = "usage: lanmend plan-from OLD NEW | resume-from OLD NEW MAX_MiB < invitation"
 	plan := args[0] == "plan-from"
 	if (plan && len(args) != 3) || (!plan && len(args) != 4) || args[1] == "" || args[2] == "" {
 		return receiveOptions{}, errors.New(usage)
