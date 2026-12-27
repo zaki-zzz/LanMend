@@ -43,7 +43,10 @@ jobs:
           go-version-file: go.mod
           cache: false
       - name: Build one CLI for both arms
-        run: go build -trimpath -tags cli -o ./lanmend .
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          go build -trimpath -tags cli -o ./lanmend .
       - name: Fill the volume, then test single-file recovery after a process kill
         shell: bash
         run: |

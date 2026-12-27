@@ -44,6 +44,9 @@ jobs:
           python-version: '3.12'
       - run: python -B -m unittest test_field_pair test_compact_restart
       - run: go test -trimpath -tags cli ./...
+      - name: Check concurrent writes on Linux
+        if: runner.os == 'Linux'
+        run: go test -trimpath -race -tags cli -run TestCompact -count=1 .
       - name: Interrupt a real response and reuse the same checkpoint twice
         shell: bash
         run: |
