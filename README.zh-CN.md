@@ -1,5 +1,7 @@
 # LanMend · 局域网断点续传与离线分块修复
 
+[截断一块，再核对两端回执](checks/FIELD.md) · 256 MiB 样本的三轮 Windows 回环实测中，仅靠断点需补传 128–132 MiB，加两份指定残片后只需 16 MiB。
+
 [源码版多来源抢救](checks/SALVAGE.md) · 合并断点与多份本地副本，先看还需接收多少字节。已发布的 Beta 7 暂不含此功能。
 
 [改一个字节，需要补传多少？](checks/cdc-lab/README.md) 九组重建实测，含 FastCDC 反例。

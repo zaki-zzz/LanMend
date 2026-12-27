@@ -163,6 +163,34 @@ def check_salvage(receipts, move):
     return results
 
 
+def field_control(data):
+    """Recompute content saved from two independent reports per local trial."""
+    from checks.field_pair import verify
+    import re
+    runs = set()
+    binaries = set()
+    results = []
+    for case in data["cases"]:
+        sender, receiver, report = (case[k] for k in ("sender", "receiver", "report"))
+        pair = verify(json.dumps(sender).encode(), json.dumps(receiver).encode())
+        if (pair["route"] != "loopback" or pair["saved_bytes"] <= 0 or
+                sender["OS"] != "windows" or receiver["OS"] != "windows" or
+                report["scratch_clean"] is not True or report["schema"] != "lanmend-loopback/1" or
+                not re.fullmatch("[0-9a-f]{64}", report["binary_sha256"]) or
+                type(report["different_volumes"]) is not bool or
+                json.dumps(pair, sort_keys=True) != json.dumps(report["verified"], sort_keys=True)):
+            raise ValueError("field comparison failed")
+        runs.add(sender["Run"])
+        binaries.add(report["binary_sha256"])
+        results.append(dict(different_volumes=report["different_volumes"],
+                            **{k: pair[k] for k in ("checkpoint_bytes", "resume_bytes",
+                               "salvage_bytes", "saved_bytes", "map_bytes", "interrupted_excess_bytes")}))
+    if (len(runs) != len(results) or len(results) != 3 or len(binaries) != 1 or
+            sum(row["different_volumes"] for row in results) != 2):
+        raise ValueError("missing or duplicated field run")
+    return results
+
+
 def replay():
     runs = read("versions-hosted.json")["platforms"]["windows"]["receipts"]
     demo, = [r for r in runs if r.get("opt_in") is True]
@@ -200,6 +228,7 @@ def replay():
     return dict(baseline=baseline, observed=observed, all_bytes=outputs,
                 cdc_lab=compare_lab(outputs),
                 desktop=desktop_identity(read("identity-win.json")),
+                field=field_control(read("field-win.json")),
                 salvage=check_salvage(read("salvage-win.json"), read("salvage-move-win.json")))
 
 

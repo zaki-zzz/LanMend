@@ -86,6 +86,10 @@ func regular(path string) (*os.File, error) {
 	return f, nil
 }
 func offer(ctx context.Context, path, address string, ready func(string)) error {
+	return offerWithMeter(ctx, path, address, ready, nil)
+}
+
+func offerWithMeter(ctx context.Context, path, address string, ready func(string), meter *fieldMeter) error {
 	f, e := regular(path)
 	if e != nil {
 		return e
@@ -128,12 +132,19 @@ func offer(ctx context.Context, path, address string, ready func(string)) error 
 		w.Header().Set("Content-Length", strconv.Itoa(n))
 		w.Write(b[:n])
 	})
+	var authorized http.Handler = mux
+	if meter != nil {
+		if m.Size != fieldSize || m.Sum != trialDigest {
+			return errTrialSource
+		}
+		authorized = meter.wrap(mux)
+	}
 	s := http.Server{ReadTimeout: 15 * time.Second, WriteTimeout: time.Minute, Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Header.Get("Authorization") != "Bearer "+secret {
 			http.NotFound(w, r)
 			return
 		}
-		mux.ServeHTTP(w, r)
+		authorized.ServeHTTP(w, r)
 	})}
 	ctx, cancel := context.WithTimeout(ctx, time.Hour)
 	defer cancel()
@@ -179,6 +190,9 @@ func receiveWith(ctx context.Context, code, path string, progress func(int64, in
 			return nil, e
 		}
 		req.Header.Set("Authorization", "Bearer "+a[2])
+		if phase, ok := ctx.Value(fieldPhaseKey{}).(string); ok {
+			req.Header.Set("X-LanMend-Field", phase)
+		}
 		resp, e := c.Do(req)
 		if e != nil {
 			return nil, e
@@ -208,6 +222,9 @@ func receiveWith(ctx context.Context, code, path string, progress func(int64, in
 	m, e := parseManifest(b)
 	if e != nil {
 		return out, e
+	}
+	if _, field := ctx.Value(fieldPhaseKey{}).(string); field && (m.Size != fieldSize || m.Sum != trialDigest) {
+		return out, errTrialSource
 	}
 	limit := len(m.Blocks)
 	if trial {

@@ -1,5 +1,7 @@
 # LanMend
 
+[Interrupt a 256 MiB transfer and reconcile both ends](checks/FIELD.md) · Three Windows loopback runs needed 128–132 MiB with the checkpoint alone and 16 MiB with two sample fragments.
+
 [Multi-source recovery in source builds](checks/SALVAGE.md) · Combine checkpoints and overlapping local copies. Review missing bytes before receiving. Beta 7 predates this feature.
 
 [One-byte edits and local recovery across offsets](checks/cdc-lab/README.md) · Nine reconstructions including a FastCDC regression.

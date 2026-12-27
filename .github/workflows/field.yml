@@ -1,0 +1,59 @@
+name: Field trial
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/field.yml'
+      - '*.go'
+      - 'go.*'
+      - 'VERSION'
+      - 'checks/field*'
+      - 'test_field_pair.py'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/field.yml'
+      - '*.go'
+      - 'go.*'
+      - 'VERSION'
+      - 'checks/field*'
+      - 'test_field_pair.py'
+permissions:
+  contents: read
+jobs:
+  field:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -B -m unittest test_field_pair
+      - run: go test -trimpath -tags cli ./...
+      - name: Interrupt a real response and reuse the same checkpoint twice
+        shell: bash
+        run: |
+          set -euo pipefail
+          exe=./lanmend
+          if [[ "$RUNNER_OS" == Windows ]]; then exe=./lanmend.exe; fi
+          go build -trimpath -tags cli -o "$exe" .
+          python -I -B checks/field_loopback.py "$exe" --out field-results
+          python -I -B checks/field_pair.py field-results/sender.json field-results/receiver.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: field-${{ runner.os }}
+          if-no-files-found: error
+          path: |
+            field-results/sender.json
+            field-results/receiver.json
+            field-results/report.json
