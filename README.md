@@ -1,5 +1,7 @@
 # LanMend
 
+[One-byte edits and local recovery across offsets](checks/cdc-lab/README.md) · Nine reconstructions including a FastCDC regression.
+
 **Resilient LAN file transfer and offline block recovery for Windows, macOS, and Linux.**
 
 [简体中文](README.zh-CN.md) · [Download Beta 7](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.7) · [Interactive Browser Labs](https://zaki-zzz.github.io/LanMend/move/?en) · [Desktop & CLI Guide](checks/SAVE-ELSEWHERE.md)

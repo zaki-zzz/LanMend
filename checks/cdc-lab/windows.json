@@ -1,0 +1,296 @@
+{
+  "base_revision": "92fd9cee9c2e97a0e6bb4f97af2c5196ef4e72f4",
+  "go_version": "go1.27.5",
+  "os": "windows",
+  "arch": "amd64",
+  "cpu_model": "",
+  "rsync_version": "unavailable",
+  "fastcdc_version": "github.com/jotfs/fastcdc-go v0.2.0 (vendored, unmodified)",
+  "fastcdc_options": {
+    "AverageSize": 262144,
+    "MinSize": 65536,
+    "MaxSize": 1048576,
+    "Normalization": 2,
+    "DisableNormalization": false,
+    "Seed": 0,
+    "BufSize": 2097152
+  },
+  "fixture_seed": 1019,
+  "rows": [
+    {
+      "case": "seeded_shift_insert_full",
+      "source_bytes": 16777217,
+      "basis_bytes": 16777216,
+      "source_sha256": "59f355a0c2756c92b2d44724eeee9472146aa62228a30d3a3a4b91b39892f092",
+      "basis_sha256": "22d2143492711af976c906680f12499510092b8f4c71ef0632f390df143aefef",
+      "results": [
+        {
+          "method": "fixed4MiB",
+          "literal_file_bytes": 16777217,
+          "reused_file_bytes": 0,
+          "source_chunks": 5,
+          "basis_chunks": 4,
+          "cpu_user_system_seconds": 0.0625,
+          "output_sha256": "59f355a0c2756c92b2d44724eeee9472146aa62228a30d3a3a4b91b39892f092"
+        },
+        {
+          "method": "fastcdc",
+          "literal_file_bytes": 371463,
+          "reused_file_bytes": 16405754,
+          "source_chunks": 53,
+          "basis_chunks": 53,
+          "cpu_user_system_seconds": 0.078125,
+          "output_sha256": "59f355a0c2756c92b2d44724eeee9472146aa62228a30d3a3a4b91b39892f092"
+        },
+        {
+          "method": "union",
+          "literal_file_bytes": 371463,
+          "reused_file_bytes": 16405754,
+          "source_chunks": 58,
+          "basis_chunks": 57,
+          "cpu_user_system_seconds": 0.109375,
+          "output_sha256": "59f355a0c2756c92b2d44724eeee9472146aa62228a30d3a3a4b91b39892f092"
+        },
+        {
+          "fine_basis_blocks": 4096,
+          "fine_unique_digests": 4096,
+          "method": "fineUnion",
+          "literal_file_bytes": 371463,
+          "reused_file_bytes": 16405754,
+          "source_chunks": 4155,
+          "basis_chunks": 4153,
+          "cpu_user_system_seconds": 0.1875,
+          "output_sha256": "59f355a0c2756c92b2d44724eeee9472146aa62228a30d3a3a4b91b39892f092"
+        },
+        {
+          "method": "rsync",
+          "literal_file_bytes": 0,
+          "reused_file_bytes": 0,
+          "cpu_user_system_seconds": 0,
+          "output_sha256": "",
+          "error": "unavailable: rsync not installed"
+        }
+      ]
+    },
+    {
+      "case": "repetitive_half_last_edit",
+      "source_bytes": 16777216,
+      "basis_bytes": 8388608,
+      "source_sha256": "5b3ace17dd7fd9e68e78451b1592d6af49f347fbfa9821c9b000a1bee92f372c",
+      "basis_sha256": "73f32e9217b6ac110ec913454cff44b16da04871cdfc81fb2764d8c775d8ad11",
+      "results": [
+        {
+          "method": "fixed4MiB",
+          "literal_file_bytes": 8388608,
+          "reused_file_bytes": 8388608,
+          "source_chunks": 4,
+          "basis_chunks": 2,
+          "cpu_user_system_seconds": 0.0625,
+          "output_sha256": "5b3ace17dd7fd9e68e78451b1592d6af49f347fbfa9821c9b000a1bee92f372c"
+        },
+        {
+          "method": "fastcdc",
+          "literal_file_bytes": 1048576,
+          "reused_file_bytes": 15728640,
+          "source_chunks": 16,
+          "basis_chunks": 8,
+          "cpu_user_system_seconds": 0.09375,
+          "output_sha256": "5b3ace17dd7fd9e68e78451b1592d6af49f347fbfa9821c9b000a1bee92f372c"
+        },
+        {
+          "method": "union",
+          "literal_file_bytes": 1048576,
+          "reused_file_bytes": 15728640,
+          "source_chunks": 20,
+          "basis_chunks": 10,
+          "cpu_user_system_seconds": 0.109375,
+          "output_sha256": "5b3ace17dd7fd9e68e78451b1592d6af49f347fbfa9821c9b000a1bee92f372c"
+        },
+        {
+          "fine_basis_blocks": 2048,
+          "fine_unique_digests": 4,
+          "method": "fineUnion",
+          "literal_file_bytes": 4096,
+          "reused_file_bytes": 16773120,
+          "source_chunks": 4116,
+          "basis_chunks": 2058,
+          "cpu_user_system_seconds": 0.125,
+          "output_sha256": "5b3ace17dd7fd9e68e78451b1592d6af49f347fbfa9821c9b000a1bee92f372c"
+        },
+        {
+          "method": "rsync",
+          "literal_file_bytes": 0,
+          "reused_file_bytes": 0,
+          "cpu_user_system_seconds": 0,
+          "output_sha256": "",
+          "error": "unavailable: rsync not installed"
+        }
+      ]
+    },
+    {
+      "case": "seeded_half_last_edit",
+      "source_bytes": 16777216,
+      "basis_bytes": 8388608,
+      "source_sha256": "9223e4b205d13cf69f9b25f3164611299e9825d8b3f702e2c851f2842f8152e9",
+      "basis_sha256": "8a27639db0c5402ca4005a938cce2ffea616ce90ce3c2ce1c65caf8458dbc306",
+      "results": [
+        {
+          "method": "fixed4MiB",
+          "literal_file_bytes": 8388608,
+          "reused_file_bytes": 8388608,
+          "source_chunks": 4,
+          "basis_chunks": 2,
+          "cpu_user_system_seconds": 0.0625,
+          "output_sha256": "9223e4b205d13cf69f9b25f3164611299e9825d8b3f702e2c851f2842f8152e9"
+        },
+        {
+          "method": "fastcdc",
+          "literal_file_bytes": 8537742,
+          "reused_file_bytes": 8239474,
+          "source_chunks": 53,
+          "basis_chunks": 27,
+          "cpu_user_system_seconds": 0.078125,
+          "output_sha256": "9223e4b205d13cf69f9b25f3164611299e9825d8b3f702e2c851f2842f8152e9"
+        },
+        {
+          "method": "union",
+          "literal_file_bytes": 8388608,
+          "reused_file_bytes": 8388608,
+          "source_chunks": 57,
+          "basis_chunks": 29,
+          "cpu_user_system_seconds": 0.125,
+          "output_sha256": "9223e4b205d13cf69f9b25f3164611299e9825d8b3f702e2c851f2842f8152e9"
+        },
+        {
+          "fine_basis_blocks": 2048,
+          "fine_unique_digests": 2048,
+          "method": "fineUnion",
+          "literal_file_bytes": 8388608,
+          "reused_file_bytes": 8388608,
+          "source_chunks": 4153,
+          "basis_chunks": 2077,
+          "cpu_user_system_seconds": 0.140625,
+          "output_sha256": "9223e4b205d13cf69f9b25f3164611299e9825d8b3f702e2c851f2842f8152e9"
+        },
+        {
+          "method": "rsync",
+          "literal_file_bytes": 0,
+          "reused_file_bytes": 0,
+          "cpu_user_system_seconds": 0,
+          "output_sha256": "",
+          "error": "unavailable: rsync not installed"
+        }
+      ]
+    },
+    {
+      "case": "seeded_unchanged_full",
+      "source_bytes": 16777216,
+      "basis_bytes": 16777216,
+      "source_sha256": "22d2143492711af976c906680f12499510092b8f4c71ef0632f390df143aefef",
+      "basis_sha256": "22d2143492711af976c906680f12499510092b8f4c71ef0632f390df143aefef",
+      "results": [
+        {
+          "method": "fixed4MiB",
+          "literal_file_bytes": 0,
+          "reused_file_bytes": 16777216,
+          "source_chunks": 4,
+          "basis_chunks": 4,
+          "cpu_user_system_seconds": 0.0625,
+          "output_sha256": "22d2143492711af976c906680f12499510092b8f4c71ef0632f390df143aefef"
+        },
+        {
+          "method": "fastcdc",
+          "literal_file_bytes": 0,
+          "reused_file_bytes": 16777216,
+          "source_chunks": 53,
+          "basis_chunks": 53,
+          "cpu_user_system_seconds": 0.09375,
+          "output_sha256": "22d2143492711af976c906680f12499510092b8f4c71ef0632f390df143aefef"
+        },
+        {
+          "method": "union",
+          "literal_file_bytes": 0,
+          "reused_file_bytes": 16777216,
+          "source_chunks": 57,
+          "basis_chunks": 57,
+          "cpu_user_system_seconds": 0.125,
+          "output_sha256": "22d2143492711af976c906680f12499510092b8f4c71ef0632f390df143aefef"
+        },
+        {
+          "fine_basis_blocks": 4096,
+          "fine_unique_digests": 4096,
+          "method": "fineUnion",
+          "literal_file_bytes": 0,
+          "reused_file_bytes": 16777216,
+          "source_chunks": 4153,
+          "basis_chunks": 4153,
+          "cpu_user_system_seconds": 0.1875,
+          "output_sha256": "22d2143492711af976c906680f12499510092b8f4c71ef0632f390df143aefef"
+        },
+        {
+          "method": "rsync",
+          "literal_file_bytes": 0,
+          "reused_file_bytes": 0,
+          "cpu_user_system_seconds": 0,
+          "output_sha256": "",
+          "error": "unavailable: rsync not installed"
+        }
+      ]
+    },
+    {
+      "case": "seeded_corrupt_full",
+      "source_bytes": 16777216,
+      "basis_bytes": 16777216,
+      "source_sha256": "22d2143492711af976c906680f12499510092b8f4c71ef0632f390df143aefef",
+      "basis_sha256": "1a38457e5da5910d55f10ac8c5026b2e3d23c09e0fb0e9e9e61eada5cf54b9c3",
+      "results": [
+        {
+          "method": "fixed4MiB",
+          "literal_file_bytes": 4194304,
+          "reused_file_bytes": 12582912,
+          "source_chunks": 4,
+          "basis_chunks": 4,
+          "cpu_user_system_seconds": 0.078125,
+          "output_sha256": "22d2143492711af976c906680f12499510092b8f4c71ef0632f390df143aefef"
+        },
+        {
+          "method": "fastcdc",
+          "literal_file_bytes": 419804,
+          "reused_file_bytes": 16357412,
+          "source_chunks": 53,
+          "basis_chunks": 53,
+          "cpu_user_system_seconds": 0.09375,
+          "output_sha256": "22d2143492711af976c906680f12499510092b8f4c71ef0632f390df143aefef"
+        },
+        {
+          "method": "union",
+          "literal_file_bytes": 270670,
+          "reused_file_bytes": 16506546,
+          "source_chunks": 57,
+          "basis_chunks": 57,
+          "cpu_user_system_seconds": 0.125,
+          "output_sha256": "22d2143492711af976c906680f12499510092b8f4c71ef0632f390df143aefef"
+        },
+        {
+          "fine_basis_blocks": 4096,
+          "fine_unique_digests": 4096,
+          "method": "fineUnion",
+          "literal_file_bytes": 4096,
+          "reused_file_bytes": 16773120,
+          "source_chunks": 4153,
+          "basis_chunks": 4153,
+          "cpu_user_system_seconds": 0.21875,
+          "output_sha256": "22d2143492711af976c906680f12499510092b8f4c71ef0632f390df143aefef"
+        },
+        {
+          "method": "rsync",
+          "literal_file_bytes": 0,
+          "reused_file_bytes": 0,
+          "cpu_user_system_seconds": 0,
+          "output_sha256": "",
+          "error": "unavailable: rsync not installed"
+        }
+      ]
+    }
+  ]
+}

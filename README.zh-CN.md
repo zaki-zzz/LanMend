@@ -1,5 +1,7 @@
 # LanMend · 局域网断点续传与离线分块修复
 
+[改一个字节，需要补传多少？](checks/cdc-lab/README.md) 九组重建实测，含 FastCDC 反例。
+
 **在原盘空间不足、发送方下线、文件中途缺段或双副本损坏时，算清并补齐真正缺失的数据。**
 
 [English](README.md) · [下载 Beta 7（Windows / Linux / macOS）](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.7) · [在线交互实验](https://zaki-zzz.github.io/LanMend/move/?zh) · [桌面与命令行指南](checks/SAVE-ELSEWHERE.md)

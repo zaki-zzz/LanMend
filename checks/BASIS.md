@@ -1,6 +1,8 @@
 # What does a saved half buy you?
 # 保存了一半，接下来还要传多少？
 
+[Rebuild the same inputs with four chunking strategies · 四种分块策略复测同组输入](cdc-lab/README.md)
+
 [How does zsync use a half-file? · zsync 的半文件复用实测](ZSYNC.md)
 
 [rsync data / 数据](rsync-basis.json) · [LanMend seeded data / 低重复数据](seeded-win.json) · [LanMend demo runs / 演示数据](versions-hosted.json) · [Ubuntu run](https://github.com/zaki-zzz/LanMend/actions/runs/51817051349) · [rsync manual](https://download.samba.org/pub/rsync/rsync.1)
