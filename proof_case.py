@@ -200,6 +200,7 @@ def compact_recovery():
 
 
 def replay():
+    from checks.compact_replay import hosted, scale
     runs = read("versions-hosted.json")["platforms"]["windows"]["receipts"]
     demo, = [r for r in runs if r.get("opt_in") is True]
     seeded = read("seeded-win.json")
@@ -237,6 +238,8 @@ def replay():
                 cdc_lab=compare_lab(outputs),
                 desktop=desktop_identity(read("identity-win.json")),
                 compact=compact_recovery(),
+                compact_hosted=hosted(read("compact-hosted.json")),
+                compact_scale=scale(read("compact-scale.json")),
                 field=field_control(read("field-win.json")),
                 salvage=check_salvage(read("salvage-win.json"), read("salvage-move-win.json")))
 

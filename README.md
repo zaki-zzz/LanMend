@@ -1,6 +1,6 @@
 # LanMend
 
-[Compact receive](checks/COMPACT.md) · Keep a large transfer in one private file, verify every saved block on restart, then publish that same file. Available in source builds.
+[128 MiB into a 132 MiB volume](checks/COMPACT.md) · Ordinary assembly ran out of space. Compact receive survived a forced stop. A separate 10 GiB Windows test recovered 511 of 512 saved blocks after one was damaged.
 
 [Interrupt a 256 MiB transfer and reconcile both ends](checks/FIELD.md) · Three Windows loopback runs needed 128–132 MiB with the checkpoint alone and 16 MiB with two sample fragments.
 
