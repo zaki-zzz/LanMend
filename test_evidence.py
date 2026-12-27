@@ -55,6 +55,6 @@ class EvidenceTests(unittest.TestCase):
             base = git("rev-parse", "HEAD")
             (Path(d)/"feature.py").write_text("x = 42\n")
             git("add", "feature.py")
-            git("commit", "-qm", "feat: undocumented change")
+            git("commit", "-qm", "feat: undocumented change / 单文件断点接收与强退续传")
             with patch("reproduce.ROOT", Path(d)), self.assertRaisesRegex(ValueError, "SPEC.md"):
                 check_diff(base)

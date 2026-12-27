@@ -191,6 +191,14 @@ def field_control(data):
     return results
 
 
+def compact_recovery():
+    from checks.compact_restart import check
+    receipt = read("compact-win.json")
+    if receipt["os"] != "windows":
+        raise ValueError("unexpected compact run")
+    return check(receipt)
+
+
 def replay():
     runs = read("versions-hosted.json")["platforms"]["windows"]["receipts"]
     demo, = [r for r in runs if r.get("opt_in") is True]
@@ -228,6 +236,7 @@ def replay():
     return dict(baseline=baseline, observed=observed, all_bytes=outputs,
                 cdc_lab=compare_lab(outputs),
                 desktop=desktop_identity(read("identity-win.json")),
+                compact=compact_recovery(),
                 field=field_control(read("field-win.json")),
                 salvage=check_salvage(read("salvage-win.json"), read("salvage-move-win.json")))
 

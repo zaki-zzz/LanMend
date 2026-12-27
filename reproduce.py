@@ -21,7 +21,7 @@ def require(ok, reason):
 
 
 def git(*args):
-    return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+    return subprocess.check_output(["git", *args], cwd=ROOT, encoding="utf-8").strip()
 
 
 def verify_record(record, today, promote=False):

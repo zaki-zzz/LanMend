@@ -1,0 +1,30 @@
+{
+  "binary_sha256": "17a71fe3a669edf999b10d530a25cc131413dddef3747e03479e801550d07e7d",
+  "committed": [
+    [
+      2,
+      "561056acc5f5b81a4b30a1d72d07fd68d7610ad48259dc2267857b6bd42f1a9d",
+      "b95e4ae9f4f479ff4fb23e1aebce64f6360a893c57e1dc9b3ed68135ae4d0070"
+    ],
+    [
+      3,
+      "cb2e94436d8a1e5b315c4941c7a66d57493897662ea5e667d99b18d425486dfb",
+      "cb2e94436d8a1e5b315c4941c7a66d57493897662ea5e667d99b18d425486dfb"
+    ]
+  ],
+  "damaged": 2,
+  "fresh_invitation": true,
+  "leftover_blocks": 0,
+  "leftover_files": 0,
+  "os": "windows",
+  "output_sha256": "c3dad87ede0af826742f05e90c2fac413c1f8f8c3322285f16353de3edfacbed",
+  "progress": 8388608,
+  "receipt": {
+    "Received": 130088961,
+    "Reused": 4194304,
+    "Sum": "c3dad87ede0af826742f05e90c2fac413c1f8f8c3322285f16353de3edfacbed"
+  },
+  "schema": "lanmend-compact-restart/1",
+  "size": 134283265,
+  "source_sha256": "c3dad87ede0af826742f05e90c2fac413c1f8f8c3322285f16353de3edfacbed"
+}

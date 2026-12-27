@@ -44,17 +44,22 @@ type windowState struct {
 	from                  string
 	seeds                 []string
 	folder, archive       bool
+	compact               bool
 }
 type ui struct {
-	state             windowState
-	app               fyne.App
-	w                 fyne.Window
-	life              context.Context
-	tabs              *container.AppTabs
-	lang              *widget.Button
-	zh                bool
-	active            int
-	selectDestination func(target, from string)
+	state           windowState
+	app             fyne.App
+	w               fyne.Window
+	life            context.Context
+	tabs            *container.AppTabs
+	lang            *widget.Button
+	zh              bool
+	active          int
+	openDestination func(target, from string, compact bool)
+}
+
+func (u *ui) selectDestination(target, from string) {
+	u.openDestination(target, from, false)
 }
 
 func (u *ui) tr(en, zh string) string {
@@ -127,14 +132,17 @@ func (u *ui) records() fyne.CanvasObject {
 				state = map[string]string{"paused": "已暂停", "interrupted": "上次已中断", "receiving": "接收中", "verified": "已校验", "cancelled": "已取消"}[state]
 			}
 			detail := fmt.Sprintf("%s  ·  %.1f / %.1f MiB", state, float64(record.Done)/(1<<20), float64(record.Total)/(1<<20))
+			if record.Compact {
+				detail += t("  ·  Compact", "  ·  单文件断点")
+			}
 			action := widget.NewButton(t("Resume", "继续"), func() {
-				u.selectDestination(record.Path, "")
+				u.openDestination(record.Path, "", record.Compact)
 			})
 			if record.State == "verified" || record.State == "receiving" {
 				action.Disable()
 			}
 			actions := container.NewHBox(action)
-			if record.State == "paused" || record.State == "interrupted" {
+			if !record.Compact && (record.State == "paused" || record.State == "interrupted") {
 				actions.Add(widget.NewButton(t("Save elsewhere", "换位置续传"), func() {
 					u.selectDestination("", record.Path)
 				}))
@@ -159,6 +167,14 @@ func (u *ui) problem(err error) string {
 	hasConnection := errors.As(err, &connection)
 	hasRequest := errors.As(err, &request)
 	switch {
+	case errors.Is(err, errUseCompact):
+		return t("This checkpoint uses compact storage. Select Compact receive and keep the same path.", "这是单文件断点。请勾选“单文件断点接收”，保留原保存路径。")
+	case errors.Is(err, errUseRegular):
+		return t("This checkpoint uses separate blocks. Clear Compact receive to resume.", "这是普通分块断点。请取消勾选“单文件断点接收”后继续。")
+	case errors.Is(err, errCompactChanged):
+		return t("The compact file is missing, shared or changed. Check your storage or choose a new path.", "单文件断点已丢失、被共享或发生变化。请检查存储设备，或选择新的保存路径。")
+	case errors.Is(err, errCompactVersion):
+		return t("The compact checkpoint belongs to another file. Resume the original file or choose a new path.", "单文件断点与当前文件不符。请继续接收原文件，或选择新的保存路径。")
 	case errors.Is(err, errSeeds):
 		return t("Choose up to eight regular files outside the checkpoint folders, at most 256 GiB combined.", "请选择断点目录外的普通文件，最多八份，合计不超过 256 GiB。")
 	case errors.Is(err, errSeedChanged):
@@ -261,6 +277,25 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 	}
 	trial := widget.NewCheck(t("Trial only: pause the guide sample at 128 MiB", "仅试用：样本接收到 128 MiB 时暂停"), nil)
 	previous := widget.NewCheck(t("Reuse matching blocks from older versions", "复用旧版本中内容相同的分块"), nil)
+	compact := widget.NewCheck(t("Compact receive (one temporary file)", "单文件断点接收（节省磁盘空间）"), nil)
+	copies := widget.NewButton(t("Local copies", "本地副本"), nil)
+	// Keep the checkpoint format explicit when another mode is active.
+	updateModes := func() {
+		if compact.Checked {
+			trial.Disable()
+			previous.Disable()
+			copies.Disable()
+		} else {
+			trial.Enable()
+			previous.Enable()
+			copies.Enable()
+		}
+		if trial.Checked || previous.Checked {
+			compact.Disable()
+		} else {
+			compact.Enable()
+		}
+	}
 	warning := note(t("Trusted senders only. Skipped blocks can reveal which parts you already have.", "仅限可信发送方。对方可通过跳过的分块推测你已有的内容。"))
 	warning.Hide()
 	previous.OnChanged = func(v bool) {
@@ -270,14 +305,15 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 		} else {
 			warning.Hide()
 		}
+		updateModes()
 	}
 	trial.OnChanged = func(v bool) {
 		if v {
 			previous.SetChecked(false)
 		}
+		updateModes()
 	}
 	options := container.NewVBox(trial, previous, warning)
-	copies := widget.NewButton(t("Local copies", "本地副本"), nil)
 	var extra fyne.CanvasObject = container.NewVBox(container.NewGridWithColumns(2, discover, copies), options)
 	if sender {
 		action = t("Start sharing", "开始分享")
@@ -354,9 +390,16 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 		source := note("")
 		source.Wrapping = fyne.TextWrapBreak
 		banner := container.NewBorder(nil, nil, nil, exitMove, source)
-		pathMode = container.NewVBox(mode, banner)
+		pathMode = container.NewVBox(container.NewHBox(mode, compact), banner)
+		compact.Checked = u.state.compact
 		showMode := func() {
 			n := len(u.state.seeds)
+			if n > 0 || u.state.from != "" {
+				compact.Hide()
+			} else {
+				compact.Show()
+			}
+			updateModes()
 			copies.SetText(fmt.Sprintf(t("Local copies (%d)", "本地副本（%d）"), n))
 			if n > 0 {
 				trial.SetChecked(false)
@@ -378,7 +421,11 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 				banner.Hide()
 				mode.Show()
 				options.Show()
-				instructions.SetText(hint)
+				if compact.Checked {
+					instructions.SetText(t("Allow space for the file and metadata. Resume with this path, Compact receive and a fresh invitation.", "请预留文件和元数据所需空间。续传时保留原路径和单文件断点选项，粘贴新邀请。"))
+				} else {
+					instructions.SetText(hint)
+				}
 				start.SetText(action)
 				return
 			}
@@ -389,10 +436,14 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 			banner.Show()
 			start.SetText(t("Review transfer", "核对待传数据量"))
 		}
+		compact.OnChanged = func(v bool) {
+			u.state.compact = v
+			showMode()
+		}
 		copies.OnTapped = func() {
 			u.seedPicker(func(paths []string) { u.state.seeds = paths; showMode() }).Show()
 		}
-		u.selectDestination = func(target, from string) {
+		u.openDestination = func(target, from string, useCompact bool) {
 			if path.Disabled() {
 				return
 			}
@@ -401,6 +452,7 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 			mode.SetChecked(false)
 			trial.SetChecked(false)
 			previous.SetChecked(false)
+			compact.SetChecked(useCompact)
 			path.SetText(target)
 			token.SetText("")
 			status.SetText(t("Ready", "就绪"))
@@ -428,7 +480,7 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 		}
 		ctx, cancel := context.WithCancel(u.life)
 		stop = cancel
-		opts := receiveOptions{trial: !sender && trial.Checked, previous: !sender && previous.Checked}
+		opts := receiveOptions{trial: !sender && trial.Checked, previous: !sender && previous.Checked, compact: !sender && compact.Checked}
 		if !sender && u.state.from != "" {
 			opts = receiveOptions{from: u.state.from, review: u.reviewMove}
 			exitMove.Disable()
@@ -439,10 +491,11 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 				return u.confirmTransfer(ctx, func(respond func(bool)) *dialog.ConfirmDialog { return u.seedDialog(selection, respond) })
 			}}
 		}
-		copies.Disable()
 		previous.SetChecked(false)
-		previous.Disable()
 		trial.SetChecked(false)
+		copies.Disable()
+		compact.Disable()
+		previous.Disable()
 		trial.Disable()
 		start.Disable()
 		pause.Enable()
@@ -500,9 +553,7 @@ func (u *ui) panel(sender bool) fyne.CanvasObject {
 				if u.active == 0 {
 					u.lang.Enable()
 				}
-				trial.Enable()
-				copies.Enable()
-				previous.Enable()
+				updateModes()
 				start.Enable()
 				pause.Disable()
 				pick.Enable()

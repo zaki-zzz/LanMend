@@ -96,3 +96,41 @@ Both add Phases with exactly the keys baseline, cut, resume, salvage. Sender pha
 试跑只使用固定 256 MiB 合成文件。四轮依次为全量对照、文件块传到一半截断、仅用原断点、原断点加两份有交叠的本地副本。截断时保留原始声明长度，触发真实读取失败。并发保存的块数以实际落盘并复验的记录为准。完成场景逐个重新校验成品。报告区分发送端写入的响应正文、接收端已验证内容、分块清单和中断损耗。普通传输兼容性保持不变。
 
 两端仅写新回执。邀请只经标准输入输出传递，禁止放进回执、公开输出与命令行参数。禁止根据私网地址判定双物理机，也不能将受控响应截断称作 Wi-Fi 实测。先在回环完成对照，再单列物理机实测。
+
+## Compact receive v1 · 单文件断点接收
+
+CLI `receive-compact DEST` reads one invitation on stdin. Repeat it with a fresh
+invitation and the same destination to resume. Offer this opt-in in the desktop
+receiver in both languages. Mutually exclusive with the sample pause, older
+version reuse, move, local copies and offline assembly. Keep all existing modes,
+addresses, receipt totals and the sender protocol unchanged. Never silently
+switch between compact and ordinary resume for a live checkpoint of the same
+file. Reserve a compact destination for its original digest while paused.
+Restore that mode from history. Never delete existing checkpoints to save space.
+
+The receiver owns one random private temporary file on the destination volume
+per absolute path and source SHA-256. Use verified writes at final offsets,
+request sparse storage where supported and persist progress only after sync.
+On retry read and rehash saved blocks, including the short last block. A hole
+without a committed block is missing even for all-zero content. Reject a changed
+file identity or extra hard links. Verify length and SHA-256 from disk before
+publishing without overwrite. No second full assembly file. A pause or failed
+write must leave previously committed ranges available. OS allocation and
+metadata overhead vary. No promise of power-loss durability or CoW savings.
+
+On 2026-12-27 we checked [Syncthing temporary files](https://docs.syncthing.net/users/syncing.html)
+and [rsync in-place updates](https://download.samba.org/pub/rsync/rsync.1).
+Both address reuse. Our comparison changes only this receiver's staging mode on
+the same bytes. Compare ordinary and compact with identical 128 MiB content over
+loopback, isolated 132 MiB tmpfs, ledger elsewhere. Require actual ENOSPC on
+ordinary assembly and a verified compact recovery after a process stop.
+Separate the volume limit from observed allocation. Retain a local interruption
+and corruption check across platforms. No network speed or physical LAN claim.
+
+命令 `receive-compact DEST` 从标准输入读取邀请。中断后用相同目标和新邀请再次选择
+单文件模式。桌面中英双语可选。与旧版复用、试用暂停、迁移、副本和离线拼装分开。
+原模式及发送端协议不变。按目标路径和源文件摘要记录临时文件身份，按偏移写入，
+同步成功再登记。重开时复核每个已登记块，不能把未写入的零洞计作复用。拒绝替换文件
+及多重硬链接。读盘检验总长和摘要后才能发布，绝不覆盖目标或删除旧版断点。
+比较同一 128 MiB 文件在 132 MiB 独立内存盘上的普通拼装与单文件续传，另测强退和
+损坏。空间限额、实际分配量和网络载荷分别记录。保留元数据余量，不承诺断电恢复。
