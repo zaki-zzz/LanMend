@@ -1,20 +1,20 @@
 # LanMend · 局域网断点续传与离线分块修复
 
+[English](README.md) · [下载 Beta 8（Windows / Linux / macOS）](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.8) · [一键自检](#1-在一台电脑上试用-beta-8) · [在线交互实验](https://zaki-zzz.github.io/LanMend/move/?zh) · [桌面与命令行指南](checks/SAVE-ELSEWHERE.md)
+
 [128 MiB 文件，目标盘只剩 132 MiB](checks/COMPACT.md) · 普通模式拼装失败，单文件模式强退后恢复成功。另一次 Windows 10 GiB 测试中，改坏一块后仍复用 511 个完好块。
 
 [截断一块，再核对两端回执](checks/FIELD.md) · 256 MiB 样本的三轮 Windows 回环实测中，仅靠断点需补传 128–132 MiB，加两份指定残片后只需 16 MiB。
 
-[源码版多来源抢救](checks/SALVAGE.md) · 合并断点与多份本地副本，先看还需接收多少字节。已发布的 Beta 7 暂不含此功能。
+[Beta 8 多来源抢救](checks/SALVAGE.md) · 合并断点与多份本地副本，先看还需接收多少字节。
 
 [改一个字节，需要补传多少？](checks/cdc-lab/README.md) 九组重建实测，含 FastCDC 反例。
 
 **在原盘空间不足、发送方下线、文件中途缺段或双副本损坏时，算清并补齐真正缺失的数据。**
 
-[English](README.md) · [下载 Beta 7（Windows / Linux / macOS）](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.7) · [在线交互实验](https://zaki-zzz.github.io/LanMend/move/?zh) · [桌面与命令行指南](checks/SAVE-ELSEWHERE.md)
-
 [一键复算对照结果](SPEC.md) · Python 3.10+ · `python reproduce.py`
 
-LanMend（桌面程序、命令行和免安装浏览器修复页）用于在可信 IPv4 局域网传输大文件或文件夹快照，专门解决普通传输工具只能“推倒重传”的四类棘手现场：**原分区快满了要换盘续传、发送方中途离线、下载包缺了一截、两份副本各自坏了不同位置**。
+LanMend 用于在可信 IPv4 局域网传输大文件或文件夹快照。桌面程序、命令行和独立浏览器修复页分别支持**换盘续传、发送方离线后的本地补齐、缺段修复和双副本修复**。
 
 [![合并两处重叠断点复用 224 MiB，并用 31 MiB 上限拦截超额补传](move/preview-zh.png)](https://zaki-zzz.github.io/LanMend/move/?zh&case=both)
 
@@ -22,13 +22,13 @@ LanMend（桌面程序、命令行和免安装浏览器修复页）用于在可�
 
 - **原盘满了，换个文件夹接着传**：保留原位置断点不动，指定新盘路径并粘贴新邀请。程序先在本地核验两处已有的 4 MiB 分块，明确算出还差多少数据，设好下载上限确认后才请求文件块（[SAVE-ELSEWHERE.md](checks/SAVE-ELSEWHERE.md)）。
 - **发送方已经退出，照样离线补齐**：在 `历史 → 刷新 → 离线补齐` 中合并本机断点与另一份本地残缺/倒序副本，凑齐全部块即通过整份 SHA-256 校验保存（[OFFLINE-FINISH.md](checks/OFFLINE-FINISH.md#zh)）。
-- **体积不到原包 1% 的单页离线修复器与百字节差分补片**：可随公开发布包附带一张单文件 HTML 修复页，断网状态下无需知道缺失起点即可补回任意一处 **≤ 96 KiB** 的连续缺段（[GAP.md](checks/GAP.md#zh)、[RESCUE.md](checks/RESCUE.md#publish)）；或者合用两份各坏几处的 12 MiB 副本，仅靠 **117 字节**补片还原整份原件（[OFFLINE.md](checks/OFFLINE.md)）。
+- **体积不到原包 1% 的单页离线修复器与百字节差分补片**：可随公开发布包附带一张单文件 HTML 修复页，断网状态下无需知道缺失起点即可补回一处 **≤ 96 KiB** 的连续缺段（[GAP.md](checks/GAP.md#zh)、[RESCUE.md](checks/RESCUE.md#publish)）；或者合用两份各坏几处的 12 MiB 副本，仅靠 **117 字节**补片还原整份原件（[OFFLINE.md](checks/OFFLINE.md)）。
 
 ---
 
 ## 免安装浏览器交互实验（断网可用）
 
-无需安装客户端或准备私人文件，点击即可在浏览器中亲手验证每一项恢复机制：
+用一台电脑和示例数据即可在浏览器中试验以下恢复方法。
 
 | 故障场景 | 在线交互实验 | 实测对照与复现方法 |
 |---|---|---|
@@ -41,17 +41,33 @@ LanMend（桌面程序、命令行和免安装浏览器修复页）用于在可�
 
 ---
 
-## 30 秒上手（桌面端与命令行）
+## 快速上手（桌面端与命令行）
 
-### 1. 单机自测（无需第二台电脑）
+### 1. 在一台电脑上试用 Beta 8
 
-1. 下载 [Beta 7 预览包](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.7)（支持 **Windows x64**、**Ubuntu 22.04+ x64**、**macOS arm64**），先核对 `SHA256SUMS.txt`。
-2. 打开 Beta 7 的 **`Relay`**，右上角切到中文，进入 **单机试跑 → 开始单机试跑**（需预留 256 MiB 临时空间）。
-3. 程序自动生成 64 MiB 临时样本，传至过半时中断重连、重验缓存分块并核对 `复用量 + 新接收量 = 64 MiB`，完成后自动清理（自愿公开反馈：[单机结果](https://github.com/zaki-zzz/LanMend/issues/new?template=local5.yml) · [双机结果](https://github.com/zaki-zzz/LanMend/issues/new?template=trial5.yml) · [无法启动](https://github.com/zaki-zzz/LanMend/issues/new?template=launch5.yml)，请勿附带私密邀请、路径或日志）。
+[Windows x64](https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.8/LanMend-windows-amd64.zip) · [Ubuntu 22.04 x64](https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.8/LanMend-linux-amd64.tar.gz) · [macOS arm64](https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.8/LanMend-macos-arm64.tar.gz)
+
+用 [`SHA256SUMS.txt`](https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.8/SHA256SUMS.txt) 核对压缩包 SHA-256，把整个压缩包解压到新的私有目录。包根目录包含 `START.md`、`Run-local.py`、`BUILD.json` 和 `checks/`。Linux 桌面版需安装 OpenGL 和 `libwayland-client0`。
+
+Windows 程序未签名。macOS 应用没有 Developer ID 签名，也未公证。如果系统拦截启动，请停止试用并保留系统防护。
+
+**三平台一键自检。** 在包根目录打开终端，使用带 SQLite 的 Python 3.10+。主目录所在的本地文件系统需支持硬链接并预留 2 GiB。若没有 `python` 命令，Windows 可改用 `py -3`，Linux 和 macOS 可改用 `python3`。
+
+```sh
+python -I -B Run-local.py
+```
+
+第一项中断 256 MiB 样本传输，对比仅用断点与额外加入两份本地副本时的补传量。第二项停止单文件接收进程，改动已保存数据中的一位，恢复后核对成品 SHA-256。两项都走本机回环。成功时显示 `PASS 2/2`，回执保存在主目录下新建的 `LanMend-Trials/run-…` 目录。
+
+**无需 Python 的桌面自测。** Windows 打开 `LanMend.exe`，Linux 打开 `lanmend`，macOS 打开 `LanMend.app`。切换到中文，进入 **单机试跑 → 开始单机试跑**，预留 256 MiB 临时空间。程序会中断并恢复另一份 64 MiB 样本，复用量与新接收量之和应为 64 MiB。
 
 ### 2. 双机局域网传输与续传
 
-可配合交互式双机向导操作（[双机向导](https://zaki-zzz.github.io/LanMend/trial/?zh) · [发送端步骤](https://zaki-zzz.github.io/LanMend/trial/?zh#sender) · [接收端步骤](https://zaki-zzz.github.io/LanMend/trial/?zh#receiver) · [第五版快测](https://zaki-zzz.github.io/LanMend/trial/?zh&quick) · [换目录实测步骤](https://zaki-zzz.github.io/LanMend/move/?zh&case=clean#walk) · [TESTING.md](TESTING.md)）：
+**双机自测。** 在可信私网的两台实体电脑上分别解压 Beta 8。按包内 `START.md` 的双机步骤运行 `field-send` 和 `field-receive`，私下传递邀请，再用 `checks/field_pair.py` 离线核对 `sender.json` 与 `receiver.json`。[测试方案](checks/FIELD.md#局域网双机操作)会提前截断 HTTP 响应，网络保持连接。
+
+[反馈 Beta 8 测试结果](https://github.com/zaki-zzz/LanMend/issues/new?template=recovery8.yml)。五个选择题，无法启动也能反馈。账号和选项将公开，请勿上传邀请或原始回执。
+
+早期版本的桌面操作示例（[双机向导](https://zaki-zzz.github.io/LanMend/trial/?zh) · [发送端步骤](https://zaki-zzz.github.io/LanMend/trial/?zh#sender) · [接收端步骤](https://zaki-zzz.github.io/LanMend/trial/?zh#receiver) · [第五版快测](https://zaki-zzz.github.io/LanMend/trial/?zh&quick) · [换目录实测步骤](https://zaki-zzz.github.io/LanMend/move/?zh&case=clean#walk) · [TESTING.md](TESTING.md)）。
 
 - **发送端**：选定文件（或最大 256 GiB 的文件夹无压缩 ZIP 快照）与本机局域网 IP，开始分享并将私密邀请发给接收方（固定临时 TLS 证书，运行期间最长 1 小时有效）。
 - **接收与恢复**：
@@ -65,7 +81,7 @@ LanMend（桌面程序、命令行和免安装浏览器修复页）用于在可�
 
 需 Go 1.27.5、C 编译器及 Fyne 平台依赖（Ubuntu 22.04 需桌面 OpenGL 与 `libwayland-client0`；macOS 构建见 [`.github/workflows/mac-window.yml`](.github/workflows/mac-window.yml)）：
 
-当前源码使用 **LanMend**，已发布的 Beta 7 仍叫 `Relay`。下表用 `lanmend` 表示当前程序。在当前目录执行时，Linux 用 `./lanmend`，Windows 用 `.\LanMend.exe`。带版本资源的构建、macOS 兼容步骤和旧命令别名见[桌面构建检查](checks/IDENTITY.md)。
+Beta 8 使用 **LanMend**，`--version` 显示 `LanMend 0.1.0-beta.8`。Beta 7 使用 `Relay`。下表假定 `lanmend` 已加入 PATH。在 Beta 8 解压目录中，Windows 用 `.\LanMend.exe`，Linux 用 `./lanmend`，macOS 用 `./LanMend.app/Contents/MacOS/lanmend`。版本资源和旧命令别名见[桌面构建检查](checks/IDENTITY.md)。
 
 ```sh
 go build -o lanmend .               # 桌面界面 + 命令行
@@ -92,6 +108,6 @@ go test ./...
 - **可复现实验记录**：
   - 跨系统强制中断（`Ubuntu ↔ Windows`）：[INTEROP.md](checks/INTEROP.md) · 双容器恢复：[BRIDGE.md](checks/BRIDGE.md) · 跨版本升级：[UPGRADE.md](checks/UPGRADE.md)
   - 路径切换与真实流量计量：[DESTINATIONS.md](checks/DESTINATIONS.md) · 暂停期源文件变更：[CHANGED.md](checks/CHANGED.md) · 与 `rsync` 字节量对照：[BASIS.md](checks/BASIS.md)
-- **试用注意事项**：当前预览包未签名（macOS 未公证），请在双方可信的私网、自己独占的目录中使用非敏感文件副本测试。接收目录需预留至少两份文件加数据库开销的空间；离线修复页包含可推导部分原件内容的恢复数据，保密级别等同原件。
+- **试用注意事项**：请在双方可信的私网、自己独占的目录中使用非敏感文件副本测试。普通接收预留两份文件的空间，[单文件接收](checks/COMPACT.md)预留一份。元数据和已有断点另占空间。需要换盘或加入本地副本时请选择普通接收。发送文件夹还需在发送端预留临时 ZIP 空间。程序拒绝符号链接和特殊文件。离线修复页包含可推导部分原件内容的恢复数据，保密级别等同原件。
 
 *历史发行包沿用开发名 `Relay`。开发与测试脚本使用 AI 辅助。*

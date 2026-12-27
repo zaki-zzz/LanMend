@@ -1,34 +1,34 @@
 # LanMend
 
+[简体中文](README.zh-CN.md) · [Download Beta 8](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.8) · [Run both checks](#1-test-beta-8-on-one-computer) · [Interactive Browser Labs](https://zaki-zzz.github.io/LanMend/move/?en) · [Desktop & CLI Guide](checks/SAVE-ELSEWHERE.md)
+
 [128 MiB into a 132 MiB volume](checks/COMPACT.md) · Ordinary assembly ran out of space. Compact receive survived a forced stop. A separate 10 GiB Windows test recovered 511 of 512 saved blocks after one was damaged.
 
 [Interrupt a 256 MiB transfer and reconcile both ends](checks/FIELD.md) · Three Windows loopback runs needed 128–132 MiB with the checkpoint alone and 16 MiB with two sample fragments.
 
-[Multi-source recovery in source builds](checks/SALVAGE.md) · Combine checkpoints and overlapping local copies. Review missing bytes before receiving. Beta 7 predates this feature.
+[Multi-source recovery in Beta 8](checks/SALVAGE.md) · Combine checkpoints and overlapping local copies. Review missing bytes before receiving.
 
 [One-byte edits and local recovery across offsets](checks/cdc-lab/README.md) · Nine reconstructions including a FastCDC regression.
 
 **Resilient LAN file transfer and offline block recovery for Windows, macOS, and Linux.**
 
-[简体中文](README.zh-CN.md) · [Download Beta 7](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.7) · [Interactive Browser Labs](https://zaki-zzz.github.io/LanMend/move/?en) · [Desktop & CLI Guide](checks/SAVE-ELSEWHERE.md)
-
 [Replay the comparison](SPEC.md) · Python 3.10+ · `python reproduce.py`
 
-LanMend (desktop, CLI and standalone browser recovery pages) transfers large files or folder snapshots over a private IPv4 LAN — and recovers cleanly from the failure modes where ordinary transfers restart from scratch: **full destination disks, disconnected senders, unlocated mid-file byte cuts, and dual corrupted copies**.
+LanMend transfers large files or folder snapshots over a private IPv4 LAN. The desktop app, CLI and standalone browser tools can help with **full destination disks, disconnected senders, unlocated mid-file cuts and two damaged copies**.
 
 [![Merging two overlapping checkpoints to reuse 224 MiB of a 256 MiB transfer while enforcing a 31 MiB download cap](move/preview-en.png)](https://zaki-zzz.github.io/LanMend/move/?en&case=both)
 
 ## Why LanMend
 
-- **Move destinations mid-transfer without re-downloading**: Disk almost full? Leave the partial download in place, pick a new drive, and merge verified 4 MiB blocks from both locations with a hard download cap before requesting a single block ([SAVE-ELSEWHERE.md](checks/SAVE-ELSEWHERE.md)).
+- **Reuse verified blocks after switching drives**: Disk almost full? Leave the partial download in place, pick a new drive, and merge verified 4 MiB blocks from both locations with a hard download cap before requesting a single block ([SAVE-ELSEWHERE.md](checks/SAVE-ELSEWHERE.md)).
 - **Finish after the sender leaves**: Combine an interrupted local checkpoint with another partial or reverse-order local copy to assemble and SHA-256-verify the complete file offline ([OFFLINE-FINISH.md](checks/OFFLINE-FINISH.md)).
-- **Standalone `<1%` HTML rescue & differential patches**: Bundle a single-file HTML rescue page alongside public releases to repair any single missing stretch up to **96 KiB** offline without knowing the cut offset ([GAP.md](checks/GAP.md), [RESCUE.md](checks/RESCUE.md)), or combine two differently damaged 12 MiB copies using a **117-byte** patch ([OFFLINE.md](checks/OFFLINE.md)).
+- **Standalone `<1%` HTML rescue & differential patches**: Bundle a single-file HTML rescue page alongside public releases to repair a single missing stretch up to **96 KiB** offline without knowing the cut offset ([GAP.md](checks/GAP.md), [RESCUE.md](checks/RESCUE.md)), or combine two differently damaged 12 MiB copies using a **117-byte** patch ([OFFLINE.md](checks/OFFLINE.md)).
 
 ---
 
 ## Try It in Your Browser (Zero Install, Offline-Capable)
 
-Every recovery mechanism has an interactive browser lab you can test right now without personal files or a second machine:
+Try these recovery examples in your browser with sample data and one computer.
 
 | Scenario | Interactive Demo | Measured Result & Reproducible Protocol |
 |---|---|---|
@@ -43,15 +43,31 @@ Every recovery mechanism has an interactive browser lab you can test right now w
 
 ## Quickstart (Desktop & CLI)
 
-### 1. Single-Machine Loopback Self-Test (No Second Computer Needed)
+### 1. Test Beta 8 on one computer
 
-1. Download the [Beta 7 archive](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.7) for **Windows x64**, **Ubuntu 22.04+ x64** (`libwayland-client0` + desktop OpenGL), or **macOS arm64**, and verify `SHA256SUMS.txt`.
-2. Launch Beta 7’s **`Relay`** (`Relay.exe` on Windows) and choose **Try locally → Run local test** (requires 256 MiB free temporary space).
-3. The app generates a disposable 64 MiB sample, interrupts transfer near halfway, reconnects, rehashes cached blocks, and verifies that `reused + newly received = 64 MiB` before cleaning up. (Optional public self-test feedback: [single-machine](https://github.com/zaki-zzz/LanMend/issues/new?template=local5.yml) · [launch issue](https://github.com/zaki-zzz/LanMend/issues/new?template=launch5.yml) — never paste private invitations or logs.)
+[Windows x64](https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.8/LanMend-windows-amd64.zip) · [Ubuntu 22.04 x64](https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.8/LanMend-linux-amd64.tar.gz) · [macOS arm64](https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.8/LanMend-macos-arm64.tar.gz)
+
+Compare the archive’s SHA-256 with [`SHA256SUMS.txt`](https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.8/SHA256SUMS.txt). Extract the entire archive into a new private folder. The package root contains `START.md`, `Run-local.py`, `BUILD.json` and `checks/`. The Linux desktop build needs OpenGL and `libwayland-client0`.
+
+The Windows executable is unsigned. The macOS app has no Developer ID signature or notarization. If the OS blocks launch, stop and leave its protections enabled.
+
+**Two automated checks on all three platforms.** Open a terminal in the package root. Use Python 3.10+ with SQLite. Reserve 2 GiB on a local home volume that supports hard links. If needed, replace `python` with `py -3` on Windows or `python3` on Linux and macOS.
+
+```sh
+python -I -B Run-local.py
+```
+
+The first check interrupts a 256 MiB sample transfer and compares recovery with and without two local copies. The second stops the compact receiver, flips one saved bit, resumes and checks the final SHA-256. Both run on loopback. Look for `PASS 2/2` and the new `LanMend-Trials/run-…` folder under your home directory.
+
+**Desktop test without Python.** Open `LanMend.exe` on Windows, `lanmend` on Linux or `LanMend.app` on macOS. Choose **Try locally → Run local test** with 256 MiB free in temporary storage. The app interrupts and resumes a separate 64 MiB sample. Reused and newly received bytes should total 64 MiB.
 
 ### 2. Two-Computer LAN Transfer
 
-Use the interactive two-machine walkthrough ([Two-machine trial](https://zaki-zzz.github.io/LanMend/trial/) · [Sender steps](https://zaki-zzz.github.io/LanMend/trial/?en#sender) · [Receiver steps](https://zaki-zzz.github.io/LanMend/trial/?en#receiver) · [Beta 5 quick trial](https://zaki-zzz.github.io/LanMend/trial/?en&quick) · [Change-folder walkthrough](https://zaki-zzz.github.io/LanMend/move/?en&case=clean#walk) · [TESTING.md](TESTING.md)):
+**Test with two physical computers.** Use Beta 8 on both ends of a trusted private LAN. Follow the two-computer steps in the bundled `START.md`. Run `field-send` and `field-receive`, keep the invitation private and reconcile `sender.json` with `receiver.json` using `checks/field_pair.py`. The [test protocol](checks/FIELD.md#two-operators-on-a-trusted-private-lan) cuts an HTTP response while the network stays up.
+
+[Report a Beta 8 result](https://github.com/zaki-zzz/LanMend/issues/new?template=recovery8.yml). Five selections, including failed starts. Your GitHub account and choices will be public. Keep invitations and raw reports private.
+
+Earlier desktop walkthroughs ([Two-machine trial](https://zaki-zzz.github.io/LanMend/trial/) · [Sender steps](https://zaki-zzz.github.io/LanMend/trial/?en#sender) · [Receiver steps](https://zaki-zzz.github.io/LanMend/trial/?en#receiver) · [Beta 5 quick trial](https://zaki-zzz.github.io/LanMend/trial/?en&quick) · [Change-folder walkthrough](https://zaki-zzz.github.io/LanMend/move/?en&case=clean#walk) · [TESTING.md](TESTING.md)).
 
 - **Send**: Select a file (or folder snapshot up to 256 GiB) and your LAN IPv4 address, click **Start sharing**, and send the bearer invitation privately to the recipient (valid while running, up to 1 hour; pins the ephemeral TLS certificate).
 - **Receive / Resume**: Select a destination folder, paste the invitation, and start. If interrupted:
@@ -65,7 +81,7 @@ Use the interactive two-machine walkthrough ([Two-machine trial](https://zaki-zz
 
 Build with Go 1.27.5, a C compiler, and Fyne platform prerequisites (see [`.github/workflows/mac-window.yml`](.github/workflows/mac-window.yml) and [`checks/mac_format.py`](checks/mac_format.py) for macOS):
 
-Source builds use **LanMend**. The published Beta 7 download still uses `Relay`. The table uses `lanmend` on PATH. From a local directory run `./lanmend` on Linux or `.\LanMend.exe` on Windows. See [desktop builds](checks/IDENTITY.md) for version resources, macOS instructions and legacy aliases.
+Beta 8 uses **LanMend** (`--version` prints `LanMend 0.1.0-beta.8`). Beta 7 used `Relay`. The table assumes `lanmend` is on PATH. In the Beta 8 package directory, use `.\LanMend.exe` on Windows, `./lanmend` on Linux or `./LanMend.app/Contents/MacOS/lanmend` on macOS. See [desktop builds](checks/IDENTITY.md) for version resources and legacy aliases.
 
 ```sh
 go build -o lanmend .            # Desktop GUI + CLI
@@ -93,6 +109,6 @@ go test ./...
   - Cross-OS crash recovery (`Ubuntu ↔ Windows`): [INTEROP.md](checks/INTEROP.md) · Linux container pairs: [BRIDGE.md](checks/BRIDGE.md) · Cross-beta upgrades: [UPGRADE.md](checks/UPGRADE.md)
   - Destination path changes & socket byte accounting: [DESTINATIONS.md](checks/DESTINATIONS.md) · Source edits during pause: [CHANGED.md](checks/CHANGED.md) · Comparison with `rsync`: [BASIS.md](checks/BASIS.md)
   - Local process-kill harness: `python restart.py ./lanmend 100:paired 100:flip`
-- **Experimental preview constraints**: Release archives are unsigned previews intended for trusted private IPv4 networks and non-sensitive copies in user-owned folders. Allow disk space for two copies plus SQLite/filesystem overhead at the receiving destination (and temporary ZIP space when sending folders; symlinks and special files are rejected). Rescue pages contain parity data derived from the original file and carry the same confidentiality requirements as the file itself.
+- **Experimental preview constraints**: Use the preview on trusted private IPv4 networks with non-sensitive copies in user-owned folders. Budget space for two copies in ordinary mode or one in [compact mode](checks/COMPACT.md), plus metadata and any existing checkpoints. Use ordinary mode to move a checkpoint or add local copies. Folder snapshots also need temporary ZIP space on the sender. Symlinks and special files are rejected. Rescue pages contain parity data derived from the original file and carry the same confidentiality requirements as the file itself.
 
 *Independent open-source software (older packages use the name `Relay`). Development and test harnesses were AI-assisted.*

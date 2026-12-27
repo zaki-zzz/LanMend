@@ -1,0 +1,70 @@
+name: "Beta 8 recovery trial · 第八版恢复测试"
+description: "Report one local or two-computer trial, including failures. 本机或双机均可，欢迎反馈未完成的步骤。"
+title: "[Recovery] v0.1.0-beta.8"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Your GitHub account and answers are public. Keep the default title. Choose one response per run. For a two-computer trial only the receiver should report.
+        Keep invitations, receipts, screenshots, addresses and paths private. Select “unknown” when no count was produced.
+
+        账号和选项会公开，请保留原标题。同一轮只填一次，双机仅由接收方填写。请勿附邀请、原始回执、截图、地址或路径。
+        如无结果，选择“未知”。[Beta 8](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.8)
+  - type: dropdown
+    id: method
+    attributes:
+      label: "Test / 操作"
+      options:
+        - "Could not open the package / 无法打开下载包"
+        - "Desktop sample / 桌面示例"
+        - "Run-local.py / 本机两项自检"
+        - "field-send and field-receive / 双端命令"
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: "Receiving system / 接收端系统"
+      options: ["Windows x64", "macOS arm64", "Linux x64", "Other or unknown / 其他或未知"]
+    validations:
+      required: true
+  - type: dropdown
+    id: setup
+    attributes:
+      label: "Physical setup / 实际环境"
+      description: "A private IP or a matched receipt cannot establish two physical hosts. 私网 IP 或配对成功不足以证明双机。"
+      options:
+        - "One computer, including virtual machines / 单机，含虚拟机"
+        - "Two physical computers, Wi-Fi involved / 双实体机，含无线连接"
+        - "Two physical computers, Ethernet only / 双实体机，全程有线"
+        - "Other or unknown / 其他或未知"
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: "Furthest outcome / 最后一步"
+      options:
+        - "Startup blocked by the OS / 系统拦截"
+        - "Other startup or setup failure / 其他启动或环境问题"
+        - "Interrupted or failed during transfer / 传输中停止或失败"
+        - "Could not verify receipts / 回执未通过"
+        - "Local compact check failed / 单文件自检失败"
+        - "Desktop sample passed / 桌面示例通过"
+        - "Run-local.py printed PASS 2/2 / 本机两项自检通过"
+        - "field_pair.py accepted both receipts / 双端回执配对通过"
+    validations:
+      required: true
+  - type: dropdown
+    id: saved
+    attributes:
+      label: "File bytes saved / 少传的文件字节"
+      description: "Use saved_bytes or the printed count. Exclude protocol overhead. 仅看 saved_bytes 或自检所示的少传字节。"
+      options:
+        - "Unknown or inapplicable / 未知或不适用"
+        - "0 or less / 无节省"
+        - "1–67108863 B"
+        - "67108864–134217727 B"
+        - "134217728 B or more / 及以上"
+    validations:
+      required: true
