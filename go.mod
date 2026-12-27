@@ -2,9 +2,12 @@ module starlab/relay
 
 go 1.27.5
 
+replace github.com/jotfs/fastcdc-go => ./checks/cdc-lab/third_party/fastcdc
+
 require (
 	fyne.io/fyne/v2 v2.8.5
 	github.com/grandcat/zeroconf v1.0.0
+	github.com/jotfs/fastcdc-go v0.2.0
 	github.com/mattn/go-sqlite3 v1.14.55
 )
 

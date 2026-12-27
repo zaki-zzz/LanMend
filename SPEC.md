@@ -46,3 +46,36 @@ a trusted signature, notarization or a test on two physical machines.
 保留旧应用标识、局域网服务、邀请协议、账本、锁和分块目录。历史包按原名读取。
 对照 Beta 7 与本次 Windows 候选程序的四项版本字段，实测 Beta 3 暂停后的
 两种恢复模式。离线命令复核回执。代码签名、公证和双物理机实验各自单独验收。
+
+## Multi-source recovery v1 · 多来源恢复
+
+Keep the existing invitation, manifest, ordinary 4 MiB transfer, checkpoint and
+offline formats. Add opt-in plan-salvage DEST [--from OLD] SEED... and
+salvage DEST SHA256 MAX_BYTES [--from OLD] SEED... with the invitation on
+stdin. The desktop must offer the same file selection and a cancellable
+quote before payload. Read up to eight explicit regular files (up to 256
+GiB total) and only registered checkpoints. Do not send local paths or
+file digests. Treat the sender as trusted because skipped data reveals
+matches. Keep ordinary transfers compatible with old clients.
+
+Use the pinned FastCDC implementation with 64/256/1024 KiB min/target/max,
+normalization 2, reset at each 4 MiB block. Only for missing whole blocks,
+fetch a bounded length and SHA-256 map over the pinned channel. The sender
+returns selected chunks in increasing order for a nonempty 64-bit mask.
+Validate the full layout, chunks, blocks and final file. Count checkpoint,
+per-file and received content bytes without overlap. Report map bytes
+separately from payload. Reject changed inputs, stale expected digest,
+unsupported maps and over-budget requests without extra fallback payload.
+Planning must not create a transfer job, checkpoint or output. Keep
+verified checkpoint blocks after interruption. Prior copies remain intact.
+
+Compare normal receive and salvage on identical shifted and damaged
+fixtures over real local TLS connections. Test overlapping copies, stale
+donors and approval refusal. Reconcile planned vs received bytes, receiver
+SHA-256 and the archived control. Report regressions and limitations.
+
+保留现有邀请、清单、普通传输、断点和离线格式。仅在用户选择后启用多来源抢救，
+可合并原路径与目标断点，最多选八份副本，合计不超过 256 GiB。仅给可信发送方使用，
+跳过哪些数据会暴露匹配情况。接收前显示逐来源复用量和还需传输的文件字节数，
+分块清单另计。预览不创建任务、断点或成品。超出预算、摘要变化、来源失效时停止，
+不自动扩大下载。用真实回环对照普通传输，核对分块、成品、回执及原件完整性。

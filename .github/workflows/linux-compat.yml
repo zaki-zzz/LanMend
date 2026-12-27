@@ -33,6 +33,7 @@ jobs:
           test "$(git -c safe.directory="$PWD" rev-parse HEAD)" = "$RELEASE_SOURCE"
           git config --global --add safe.directory "$PWD"
           go test -tags cli ./...
+          go test -race -tags cli -run '^TestSeed' .
           python3 -B checks/build_desktop.py
           ldd desktop/lanmend
           objdump -T desktop/lanmend | grep -oE 'GLIBC_[0-9.]*' | sort -Vu | tail
@@ -46,6 +47,19 @@ jobs:
           python3 restart.py desktop/lanmend 100:both 100:changed 100:paired 100:flip
           cd desktop
           sha256sum lanmend > lanmend.sha256
+      - name: Exercise multi-source recovery and payload refusal
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B checks/salvage.py desktop/lanmend | tee salvage.json
+          python3 -B checks/salvage_move.py desktop/lanmend | tee move-seeds.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recovery-${{ runner.os }}
+          path: |
+            salvage.json
+            move-seeds.json
+          if-no-files-found: error
       - name: Finish after both processes exit, with and without a local file
         shell: bash
         run: |

@@ -21,7 +21,7 @@ const brand = "LanMend"
 //go:embed VERSION
 var versionText string
 
-const usage = "usage: lanmend send FILE [IP] | send-folder DIR [IP] | receive/resume/resume-updated/trial-pause DEST < invitation | plan-from OLD NEW | resume-from OLD NEW MAX_MiB < invitation | check-offline/finish-offline DEST [LOCAL_FILE] | pause/cancel DEST | list | verify FILE | discover | doctor/benchmark --json [WORKDIR] | --version | --help"
+const usage = "usage: lanmend send FILE [IP] | send-folder DIR [IP] | receive/resume/resume-updated/trial-pause DEST < invitation | plan-salvage DEST [--from OLD] SEED... | salvage DEST SHA256 MAX_BYTES [--from OLD] SEED... | plan-from OLD NEW | resume-from OLD NEW MAX_MiB < invitation | check-offline/finish-offline DEST [LOCAL_FILE] | pause/cancel DEST | list | verify FILE | discover | doctor/benchmark --json [WORKDIR] | --version | --help"
 
 const trialDigest = "47b7e72e1dcc958d4c92fc644c7518abe064b2c468a140a01af688792f44eda5"
 
@@ -148,7 +148,10 @@ func transferWith(ctx context.Context, code, path string, progress func(int64, i
 		started = err == nil
 		return err
 	}
-	if opts.from != "" {
+	if opts.from != "" || opts.seeds != nil {
+		if opts.review == nil || opts.previous || opts.trial {
+			return Receipt{}, errSeeds
+		}
 		review := opts.review
 		opts.review = func(c context.Context, q Receipt) error {
 			if err := review(c, q); err != nil {
@@ -247,6 +250,8 @@ func cli(args []string) error {
 			return nil
 		}
 		return e
+	case "plan-salvage", "salvage":
+		return salvageCommand(ctx, args, os.Stdin, os.Stdout)
 	case "plan-from", "resume-from":
 		printReceipt := func(q Receipt) error { return json.NewEncoder(os.Stdout).Encode(q) }
 		opts, err := moveReview(args, printReceipt)
