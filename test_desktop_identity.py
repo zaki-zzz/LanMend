@@ -31,6 +31,20 @@ class DesktopIdentity(unittest.TestCase):
             with self.assertRaises(ValueError):
                 resource(version)
 
+    def test_desktop_artifact_follows_native_frame_checks(self):
+        # A successful loopback transfer can still leave a Mac with no window.
+        # 命令行传输成功也可能打不开窗口，桌面包必须通过窗口检查。
+        workflow = Path(".github/workflows/desktop.yml").read_text(encoding="utf8")
+        release = workflow.index("name: desktop-${{ matrix.os }}")
+        before = workflow[:release]
+        prep = before.index("checks/mac_format.py")
+        layout = before.index("-modfile=.mac-build/compat.mod", prep)
+        build = before.index("checks/build_desktop.py", layout)
+        self.assertIn("--mac-compat", before[layout:build])
+        self.assertEqual(before[build:].count("checks/window.py desktop/"), 2)
+        self.assertIn("checks/window.py testframe/LanMend.exe", before[build:])
+        self.assertIn("RELAY_SMOKE=1 xvfb-run", before[build:])
+
     def test_would_reject_a_rename_without_resources(self):
         self.assertEqual(desktop_identity(self.proof)["missing_fields"], [4, 0])
         self.proof["executables"][1]["fields"]["OriginalFilename"] = "Relay.exe"
