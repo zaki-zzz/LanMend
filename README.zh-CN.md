@@ -1,6 +1,19 @@
-# LanMend · 局域网断点续传与离线分块修复
+# LanMend
 
-[English](README.md) · [下载 Beta 8（Windows / Linux / macOS）](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.8) · [一键自检](#1-在一台电脑上试用-beta-8) · [在线交互实验](https://zaki-zzz.github.io/LanMend/move/?zh) · [桌面与命令行指南](checks/SAVE-ELSEWHERE.md)
+**局域网传到一半，硬盘满了？换个盘接着传。** LanMend 核对两块盘上已有的文件块，只补传缺的部分。
+
+**[试算还要传多少](https://zaki-zzz.github.io/LanMend/move/?zh&case=both)** · [下载 Beta 8（Windows / Linux / macOS）](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.8) · [English](README.md)
+
+浏览器示例中，两个目录的重叠块只算一次，256 MiB 中已凑齐 **224 MiB**。还差 **32 MiB**，比上限多 1 MiB。把上限调到 32 MiB，看看判断如何变化。演示只做计算，不传文件。
+
+[![合并两处重叠断点复用 224 MiB，并用 31 MiB 上限拦截超额补传](move/preview-zh.png)](https://zaki-zzz.github.io/LanMend/move/?zh&case=both)
+
+[一键自检](#1-在一台电脑上试用-beta-8) · [桌面与命令行指南](checks/SAVE-ELSEWHERE.md) · [在线交互实验](https://zaki-zzz.github.io/LanMend/move/?zh)
+
+[一键复算对照结果](SPEC.md) · Python 3.10+ · `python reproduce.py`
+
+<details>
+<summary>恢复实测与适用范围</summary>
 
 [128 MiB 文件，目标盘只剩 132 MiB](checks/COMPACT.md) · 普通模式拼装失败，单文件模式强退后恢复成功。另一次 Windows 10 GiB 测试中，改坏一块后仍复用 511 个完好块。
 
@@ -10,13 +23,7 @@
 
 [改一个字节，需要补传多少？](checks/cdc-lab/README.md) 九组重建实测，含 FastCDC 反例。
 
-**在原盘空间不足、发送方下线、文件中途缺段或双副本损坏时，算清并补齐真正缺失的数据。**
-
-[一键复算对照结果](SPEC.md) · Python 3.10+ · `python reproduce.py`
-
-LanMend 用于在可信 IPv4 局域网传输大文件或文件夹快照。桌面程序、命令行和独立浏览器修复页分别支持**换盘续传、发送方离线后的本地补齐、缺段修复和双副本修复**。
-
-[![合并两处重叠断点复用 224 MiB，并用 31 MiB 上限拦截超额补传](move/preview-zh.png)](https://zaki-zzz.github.io/LanMend/move/?zh&case=both)
+</details>
 
 ## 核心能力
 
