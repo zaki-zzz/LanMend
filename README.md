@@ -1,6 +1,19 @@
 # LanMend
 
-[简体中文](README.zh-CN.md) · [Download Beta 8](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.8) · [Run both checks](#1-test-beta-8-on-one-computer) · [Interactive Browser Labs](https://zaki-zzz.github.io/LanMend/move/?en) · [Desktop & CLI Guide](checks/SAVE-ELSEWHERE.md)
+**Resume a LAN transfer across drives.** LanMend checks the blocks you already have and requests only the missing ones.
+
+**[Try the recovery demo](https://zaki-zzz.github.io/LanMend/move/?en&case=both)** · [Download Beta 8](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.8) · [简体中文](README.zh-CN.md)
+
+The browser demo uses a 256 MiB example. Two folders cover **224 MiB** after overlaps are counted once. The remaining **32 MiB** exceed the 31 MiB limit. Select **Set exact limit** to see the decision change. The demo only calculates sizes.
+
+[![Merging two overlapping checkpoints to reuse 224 MiB of a 256 MiB transfer while enforcing a 31 MiB download cap](move/preview-en.png)](https://zaki-zzz.github.io/LanMend/move/?en&case=both)
+
+[Run both checks](#1-test-beta-8-on-one-computer) · [Desktop & CLI Guide](checks/SAVE-ELSEWHERE.md) · [Interactive Browser Labs](https://zaki-zzz.github.io/LanMend/move/?en)
+
+[Replay the comparison](SPEC.md) · Python 3.10+ · `python reproduce.py`
+
+<details>
+<summary>Recovery tests and limitations</summary>
 
 [128 MiB into a 132 MiB volume](checks/COMPACT.md) · Ordinary assembly ran out of space. Compact receive survived a forced stop. A separate 10 GiB Windows test recovered 511 of 512 saved blocks after one was damaged.
 
@@ -10,13 +23,7 @@
 
 [One-byte edits and local recovery across offsets](checks/cdc-lab/README.md) · Nine reconstructions including a FastCDC regression.
 
-**Resilient LAN file transfer and offline block recovery for Windows, macOS, and Linux.**
-
-[Replay the comparison](SPEC.md) · Python 3.10+ · `python reproduce.py`
-
-LanMend transfers large files or folder snapshots over a private IPv4 LAN. The desktop app, CLI and standalone browser tools can help with **full destination disks, disconnected senders, unlocated mid-file cuts and two damaged copies**.
-
-[![Merging two overlapping checkpoints to reuse 224 MiB of a 256 MiB transfer while enforcing a 31 MiB download cap](move/preview-en.png)](https://zaki-zzz.github.io/LanMend/move/?en&case=both)
+</details>
 
 ## Why LanMend
 
