@@ -5,7 +5,7 @@
   "baseline": "LanMend fine CLI at 641747c, one source alignment per chunk",
   "method": "Join complete pages from verified alignments within that chunk",
   "unit": "File payload bytes with two complementary copies in A,B order",
-  "limits": "Windows loopback. No file payload with complementary damage. Each scan still needs 1180 map bytes. Shared one-page damage still needs 4096 file bytes. Identical damage still needs 16384. Excludes local reads, donor transport, TLS and headers. No speed or physical-network claim.",
+  "limits": "Same synthetic file on Windows, Linux and Intel macOS loopback. Each scan needs 1180 map bytes. zsync ties the joined payload on all three patterns. With four shared bad pages, rsync at 1024-byte blocks reports 4096 literals against 16384 file bytes in joined mode. Excludes local reads, donor transport, TLS and headers. No speed or physical-network claim.",
   "sources": [
     "https://download.samba.org/pub/rsync/rsync.1",
     "https://github.com/RsyncProject/rsync/blob/master/rsync.1.md",
@@ -27,7 +27,8 @@
     "https://github.com/RsyncProject/rsync/blob/v3.2.7/generator.c#L666-L685",
     "https://manpages.debian.org/bookworm/zsync/zsync.1.en.html",
     "https://download.samba.org/pub/rsync/rsync.1.html",
-    "https://github.com/zaki-zzz/LanMend/tree/641747c5d3c2af4045509b36ec48338f82a2cd7f"
+    "https://github.com/zaki-zzz/LanMend/tree/641747c5d3c2af4045509b36ec48338f82a2cd7f",
+    "https://github.com/zaki-zzz/LanMend/actions/runs/52492167614"
   ],
   "inputs": {
     "checks/rsync-basis.json": "e12498580ccda9d5e1ed201a003b7e1b6b375314c94ab0f1856b5598156685b7",
@@ -87,7 +88,9 @@
     "checks/join_report.py": "83082adb10e218a7b59873a868c4feccabbb84d6d90f8e9515e04145208d5ca4",
     "checks/join_rsync.py": "a36c9884d188ab70b5fba33ab042a6591da16c5ca036201100cfec38171a328b",
     "checks/join_zsync.py": "1fc05ec572cb3f4207d1ef501d895125638612882f7eeeb524b5795dc7cb5102",
-    "checks/join-win.json": "a45df3ccdc84f4590e3d4fec5f2eb783a44281d77b5859b8d40d0aa278c3149a"
+    "checks/join-win.json": "a45df3ccdc84f4590e3d4fec5f2eb783a44281d77b5859b8d40d0aa278c3149a",
+    "checks/donor_comparison.py": "102a5ca4278967e40f1567882d52de6d5ac6b2e7af58d472aa2bca9f2ece9a43",
+    "checks/donor-hosted.json": "3758d8a8e04199b2e8537ef216f01093d30a2a7d26d6b5da16b70218393fe590"
   },
   "checked": "2026-12-29",
   "expected": {
@@ -538,6 +541,47 @@
           16384,
           4096
         ]
+      }
+    },
+    "joined_hosts": {
+      "hosts": [
+        "darwin",
+        "linux",
+        "windows"
+      ],
+      "map_per_scan": 1180,
+      "local_zsync_control": 6354,
+      "payload": {
+        "complementary": {
+          "old": 16384,
+          "joined": 0,
+          "zsync": 0,
+          "rsync": {
+            "default": 8192,
+            "1024": 4096,
+            "4096": 16384
+          }
+        },
+        "identical": {
+          "old": 16384,
+          "joined": 16384,
+          "zsync": 16384,
+          "rsync": {
+            "default": 8192,
+            "1024": 4096,
+            "4096": 16384
+          }
+        },
+        "shared": {
+          "old": 16384,
+          "joined": 4096,
+          "zsync": 4096,
+          "rsync": {
+            "default": 8192,
+            "1024": 4096,
+            "4096": 16384
+          }
+        }
       }
     }
   },

@@ -68,6 +68,44 @@ matching neighbour is available, usable pages can go undiscovered.
 The same map budget can require more local reads. No speed, Wi-Fi or
 physical two-machine result follows from the table.
 
+## Same input, two other tools
+
+On 29 December 2026 the [hosted trial](https://github.com/zaki-zzz/LanMend/actions/runs/52492167614)
+ran the old and new CLI on Linux, Windows and Intel macOS. Each host
+reported the same file bytes in both donor orders. That gives 36 CLI
+measurements covering **one** synthetic target. Linux also ran six zsync and
+eighteen rsync controls. All output digests matched the target.
+
+| Bad pages in common | Old | Joined | zsync 4 KiB | rsync default | rsync 1 KiB | rsync 4 KiB |
+|---|---:|---:|---:|---:|---:|---:|
+| 0 | 16,384 | 0 | 0 | 8,192 | 4,096 | 16,384 |
+| 1 | 16,384 | 4,096 | 4,096 | 8,192 | 4,096 | 16,384 |
+| 4 | 16,384 | 16,384 | 16,384 | 8,192 | 4,096 | 16,384 |
+
+All columns count file bytes. LanMend reports received data, zsync
+0.6.2-5build1 counts loopback HTTP bodies and rsync 3.2.7 reports
+literals. The patterns explain the crossover. Where one donor can
+supply every page missing from the other, both multi-input methods
+tie at zero. When both lack the same four pages, narrower rsync blocks
+isolate the four one-byte changes for a quarter of the file payload.
+Both rsync alternate paths were supplied in every run.
+
+For each CLI mode the map cost was 1,180 bytes at preview and again at
+execution. A local 6,354-byte control file was supplied to zsync. These
+inputs serve different functions. We did not count all traffic.
+
+~~~sh
+python -IB checks/donor_comparison.py
+~~~
+
+This offline command regenerates the fixture, checks the three canonical
+CLI receipt hashes and compares the [archived Linux readings](donor-hosted.json)
+with the table, including reversed inputs. It checks recorded results.
+To run fresh transfers use the trial commands on this page. If you saved
+the original Actions artifacts, place each unchanged ZIP at
+`<dir>/{darwin,windows,linux}/origin.zip` and add `--archives <dir>` to
+also check each ZIP digest and the exact bytes of all five receipts.
+
 ## Closest controls, checked 29 December 2026
 
 [zsync](https://manpages.debian.org/bookworm/zsync/zsync.1.en.html)
@@ -106,3 +144,18 @@ python -IB checks/join_zsync.py --out zsync-results.json
 搜索范围以外的完好数据可能无法复用。额外读盘、取回副本、协议流量和
 真实双机速度均不在上表范围内。zsync 已有多输入复用，本项实测比较的是
 LanMend 新旧版本在同一组数据上的变化。
+
+### 换成 zsync 或 rsync，结果如何？
+
+[云端实测](https://github.com/zaki-zzz/LanMend/actions/runs/52492167614)对同一个
+4 MiB 合成目标，在 Linux、Windows、Intel Mac 上分别运行新旧版，交换副本顺序，
+共 36 次 CLI 测量。三个系统的补传量一致。[对照表](#same-input-two-other-tools)
+另列 Linux 上 6 次 zsync、18 次 rsync 实测。所有成品的摘要都与原件一致。
+
+两份副本的坏页越少重叠，按页合并的收益越大。三组里 zsync 与新版正文补传量
+都相同。两份副本恰好坏在同四页时，改用 1 KiB 块的 rsync 只需补 4,096 字节，
+新版需要 16,384 字节。每页只有一个字节变化，缩小块长能减少连带重传。
+
+在仓库根目录运行 `python -IB checks/donor_comparison.py` 即可离线核对三平台回执
+摘要和两组 Linux 对照。zsync 使用的本地控制文件为 6,354 字节，与 LanMend
+每次扫描的 1,180 字节清单用途不同。两者均不能代表整次传输的总流量。
