@@ -61,11 +61,12 @@
     "checks/cdc-lab/third_party/fastcdc/lanmend_cut.go": "853375baab2f2b8695e9bc67ce36186b219496a2b9f2a90a93f6eeea5ff97905",
     "salvage.go": "a104d74ba0e54e612bbe77513b9621dbb4c9df67da4018ec58d98cfa3794bf37",
     "salvage_wire.go": "b3ebdedf0bfffd79e6f6de294910020da5868af63ba7f725b5f9aa3149d3ce69",
-    ".github/workflows/orphan.yml": "c9c6aefb6f75ea68a1686afc18630224ebb0491532f198c3e7178c646d09b77a",
+    ".github/workflows/orphan.yml": "f8872983dd23d6c63db36b5bc3257089eebd2013d6fb0e894dae9e845c978d02",
     "checks/orphan-reference.json": "321d9032b47c6e4344d8a2011be2ea85527855e839558fcea2c2bfadba5014e1",
     "checks/orphan_trial.py": "9d651518875ea9019d386b1f086ddf23130b3168c294b6a19e24a65903521947",
     "checks/orphan-hosted.json": "0f415a9f8a318ff1ba56a2828ea460752f9f523ca22434d6668bf47cd3ade9da",
-    "checks/handoff_report.py": "63d8fc2ef1b23e834de45b76da5f10d885caa4ba2849a25845889f9ab97dbb45"
+    "checks/handoff_report.py": "63d8fc2ef1b23e834de45b76da5f10d885caa4ba2849a25845889f9ab97dbb45",
+    ".github/workflows/field.yml": "188e0bc66877f5d24e960367835f64ce6f75e06214928799d9abd49bd0431314"
   },
   "checked": "2026-12-27",
   "expected": {

@@ -226,3 +226,12 @@ observations offline. The reported byte counts exclude moving the donor.
 
 归档校验要求同一来源与副本、三种接收系统、Linux 增量对照，每个系统两轮使用
 同一程序。离线命令重建换位摘要并核对回执，传输量不含搬运副本的成本。
+
+Runner coverage (2026-12-29). Keep the archived macOS arm64 receipts tied
+to their original revision. After two [unassigned arm64 jobs](https://github.com/zaki-zzz/LanMend/actions/runs/52442497089),
+use a [standard Intel Mac](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
+for automatic field and handoff checks. Manual dispatch retains macOS arm64.
+Only the runner changes. Both lanes must execute all controls.
+
+原始 macOS ARM 回执保留并绑定原版本。自动检查使用标准 Intel Mac，手动触发
+保留 ARM。两种架构执行相同控制组，未获分配机器的任务不计入通过次数。

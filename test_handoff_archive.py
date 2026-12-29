@@ -9,6 +9,20 @@ HERE = Path(__file__).parent / "checks"
 
 
 class HandoffTests(unittest.TestCase):
+    def test_both_mac_architectures_run_the_same_checks(self):
+        workflows = HERE.parent / ".github/workflows"
+        runner = "github.event_name == 'workflow_dispatch' && 'macos-latest' || 'macos-26-intel'"
+        for filename, scripts in (
+            ("orphan.yml", ["orphan_receive.py", "orphan_replay.py", "orphan_trial.py"]),
+            ("field.yml", ["compact_restart.py", "field_loopback.py", "field_pair.py"]),
+        ):
+            workflow = (workflows / filename).read_text(encoding="utf-8")
+            self.assertIn(runner, workflow)
+            self.assertIn("runs-on: ${{ matrix.os }}", workflow)
+            self.assertNotIn("continue-on-error", workflow)
+            for name in scripts:
+                self.assertIn("checks/" + name, workflow)
+
     @classmethod
     def setUpClass(cls):
         cls.data = read(HERE / "orphan-hosted.json")

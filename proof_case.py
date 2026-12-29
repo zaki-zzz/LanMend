@@ -200,9 +200,16 @@ def compact_recovery():
 
 
 def replay():
+    # This archive pins the original macOS job. A later CI runner change
+    # must not relabel its measurements or replace its recorded checks.
     from checks.handoff_report import report as handoff
     from checks.compact_replay import hosted, scale
     from checks.orphan_replay import verify as orphan, read as read_record, reference
+    fixed = reference(read_record(Path("checks/orphan-reference.json")))
+    matrix = handoff()
+    if (matrix["fixed_payload"], matrix["swapped_payload"], matrix["fixed_rsync_literal"]) != (
+            fixed["received"], fixed["received"], fixed["rsync_literal"]):
+        raise ValueError("archived fixed-donor comparison changed across runners")
     local = read_record(Path("checks/orphan-win.json"))
     if set(local) != {"origin", "windows"} or local["origin"]["os"] != "windows" or (
             local["origin"]["binary_sha256"] != local["windows"]["binary_sha256"]):
@@ -247,8 +254,8 @@ def replay():
                 compact_hosted=hosted(read("compact-hosted.json")),
                 compact_scale=scale(read("compact-scale.json")),
                 orphan_windows=orphan(local["origin"], {"windows": local["windows"]}),
-                orphan_reference=reference(read_record(Path("checks/orphan-reference.json"))),
-                orphan_hosted=handoff(),
+                orphan_reference=fixed,
+                orphan_hosted=matrix,
                 field=field_control(read("field-win.json")),
                 salvage=check_salvage(read("salvage-win.json"), read("salvage-move-win.json")))
 
