@@ -111,24 +111,24 @@ def offer(exe, src, env):
             sender.wait(timeout=10)
 
 
-def stop_after_progress(receiver):
+def stop_after_progress(receiver, threshold=2 * BLOCK):
     for line in receiver.stderr:
         fields = line.split()
         if len(fields) == 2 and fields[0].isdigit() and fields[1] == str(SIZE).encode():
             done = int(fields[0])
-            if done >= 2 * BLOCK:
+            if done >= threshold:
                 receiver.kill()
                 return done
     raise ValueError("no receiver progress before exit")
 
 
-def interrupt(cmd, invitation, env):
+def interrupt(cmd, invitation, env, threshold=2 * BLOCK):
     with sp.Popen(cmd, env=env, stdin=sp.PIPE, stdout=sp.DEVNULL,
                   stderr=sp.PIPE) as receiver, ThreadPoolExecutor(1) as pool:
         try:
             receiver.stdin.write(invitation)
             receiver.stdin.close()
-            progress = pool.submit(stop_after_progress, receiver).result(timeout=60)
+            progress = pool.submit(stop_after_progress, receiver, threshold).result(timeout=60)
             require(receiver.wait(timeout=10) != 0, "receiver finished before interruption")
             return progress
         finally:

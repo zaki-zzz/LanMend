@@ -162,3 +162,37 @@ Linux 限额对照使用同一程序、同一份数据及容量。三平台强�
 终止本次测试的接收进程。改坏一段后用新邀请续传，核对登记区间、成品内容及文件身份。
 强退和完成时分别读取 NTFS 分配量，未测峰值。快速复算仅复核账目与存档摘要。
 重新生成整份样本、启动传输需单独执行。所有网络试验均为单机回环。
+
+## Orphan handoff v1 · 丢失账本后的跨系统救援
+
+Prior work checked 2026-12-29. [rsync](https://download.samba.org/pub/rsync/rsync.1)
+can use an alternate basis and [desync](https://github.com/folbricht/desync)
+already supports seeds. Test an existing LanMend path. Can a copy of a stopped
+compact file serve as the sole donor on a clean OS after a bit flip, without
+its SQLite ledger, original path, invitation or machine identity?
+
+Use the first 32 full blocks and a 65,537-byte tail of the Windows scale
+generator (134,283,265 bytes). Kill only the isolated compact receiver at
+32 MiB reported progress or later. Copy the stopped stage exactly and flip
+bit 7 of the first byte of the lowest committed 4 MiB block in the copy.
+Preserve all bytes, including any unregistered writes. Record committed
+indices separately from intact blocks. Never use those indices to repair.
+Transfer only the synthetic donor and a public measurement record via
+[job artifacts](https://docs.github.com/en/actions/tutorials/store-and-share-data).
+
+Compare ordinary receive into an empty directory and salvage with only
+this donor in separate fresh profiles. Require SHA-256 readback, unchanged
+donor, no checkpoint credit, refusal one byte below the quote, exact-cap
+success and a zero-filled negative control. Count file content, chunk map
+bodies per scan and the separate donor copy size. On Linux measure rsync
+literal and matched bytes with the same donor, forcing delta computation
+and bypassing size/time shortcuts. Retain unfavorable results. No protocol
+or ledger changes. Each transfer runs on loopback. No physical LAN, total
+traffic, time or storage advantage follows. Fast replay checks the receipts
+and fixture, while live runs require the source build and scratch space.
+
+仅用合成数据。接收进度达到 32 MiB 后强退测试进程，复制单文件断点并翻转副本中
+首个已登记完整块的一位。保留未登记写入，分开核算账本和实际完整块。各系统在独立
+空环境中对照全量接收、仅凭副本抢救和全零副本。低一字节须拒绝，恰好够用须成功。
+校验成品及副本摘要，Linux 同时对比 rsync 增量模式。搬运副本、文件内容、分块清单
+分别计量。系统间通过作业附件交接，每次传输均为本机回环，不代表双物理机或无线断流。

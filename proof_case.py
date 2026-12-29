@@ -201,6 +201,11 @@ def compact_recovery():
 
 def replay():
     from checks.compact_replay import hosted, scale
+    from checks.orphan_replay import verify as orphan, read as read_record
+    local = read_record(Path("checks/orphan-win.json"))
+    if set(local) != {"origin", "windows"} or local["origin"]["os"] != "windows" or (
+            local["origin"]["binary_sha256"] != local["windows"]["binary_sha256"]):
+        raise ValueError("local orphan provenance")
     runs = read("versions-hosted.json")["platforms"]["windows"]["receipts"]
     demo, = [r for r in runs if r.get("opt_in") is True]
     seeded = read("seeded-win.json")
@@ -240,6 +245,7 @@ def replay():
                 compact=compact_recovery(),
                 compact_hosted=hosted(read("compact-hosted.json")),
                 compact_scale=scale(read("compact-scale.json")),
+                orphan_windows=orphan(local["origin"], {"windows": local["windows"]}),
                 field=field_control(read("field-win.json")),
                 salvage=check_salvage(read("salvage-win.json"), read("salvage-move-win.json")))
 
