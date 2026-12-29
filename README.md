@@ -12,7 +12,7 @@ The browser demo uses a 256 MiB example. Two folders cover **224 MiB** after ove
 
 [Replay the comparison](SPEC.md) · Python 3.10+ · `python reproduce.py`
 
-**[One bad byte in a stopped transfer](checks/PAGES.md)** · The optional CLI fetched 4,096 bytes for the damaged chunk instead of 301,300. It still needed the absent suffix. See the map costs and the all-zero control. Build both peers from source.
+**[One bad byte in a stopped transfer](checks/PAGES.md)** · The optional CLI fetched 4,096 bytes for the damaged chunk instead of 301,300. It still needed the absent suffix. See the map costs and the all-zero control. Build both peers from source. [See the three-OS replay and why rsync ties at 4 KiB](checks/REFINEMENT.md).
 
 **[Lost the task database?](checks/HANDOFF.md)** Linux, Windows and macOS each recovered 33,253,132 bytes from the same damaged copy. Replay all five cases offline with `python -I -B checks/handoff_report.py`. The comparison includes an rsync win.
 

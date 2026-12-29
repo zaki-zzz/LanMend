@@ -36,6 +36,8 @@ $invite | ./LanMend.exe salvage-fine $dest $plan.Sum $plan.Received $copy
 
 Keep the sender running. The [ordinary command's](SALVAGE.md#cli--命令行) rules apply to additional copies and existing registered checkpoints. The pattern of skipped requests can disclose matches to the sender. If the peer lacks page support, a requested page map fails. Obtain a separate ordinary quote to use the older mode. No automatic upgrade of the file budget occurs.
 
+[Three operating systems and six Linux rsync measurements](REFINEMENT.md) · [三系统回执与六组 rsync 实测](REFINEMENT.md#中文说明)
+
 ## What we measured
 
 Each row uses the same 134,283,265-byte target, a fresh Windows profile for each invocation, and a real TLS connection over loopback. Swapping moves whole blocks 1 and 2. The damaged first block stays in place.

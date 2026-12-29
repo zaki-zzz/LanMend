@@ -5,7 +5,7 @@
   "baseline": "Ordinary FastCDC recovery",
   "method": "Opt-in 4096-byte page recovery",
   "unit": "Received file payload bytes",
-  "limits": "Windows loopback. Maps cost 13140 vs 15508 bytes per scan. No improvement on a zero copy. Excludes donor transport, headers and TLS. No general advantage over rsync. See checks/PAGES.md for controls and checks/BASIS.md for the older file-return comparison.",
+  "limits": "Windows loopback. Maps cost 13140 vs 15508 bytes per scan. No improvement on a zero copy. Excludes donor transport, headers and TLS. No general advantage over rsync. See checks/PAGES.md for controls and checks/BASIS.md for the older file-return comparison. Same donor on three hosted OSes. Linux rsync at 4 KiB ties and at 1 KiB uses 3072 fewer literal bytes. Other LanMend page sizes are modeled.",
   "sources": [
     "https://download.samba.org/pub/rsync/rsync.1",
     "https://github.com/RsyncProject/rsync/blob/master/rsync.1.md",
@@ -23,7 +23,8 @@
     "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getcompressedfilesizew",
     "https://www.usenix.org/legacy/events/fast05/tech/full_papers/jain/jain_html/index.html",
     "https://research.engineering.nyu.edu/~suel/papers/sync.pdf",
-    "https://github.com/RsyncProject/rsync/blob/v3.2.7/generator.c"
+    "https://github.com/RsyncProject/rsync/blob/v3.2.7/generator.c",
+    "https://github.com/RsyncProject/rsync/blob/v3.2.7/generator.c#L666-L685"
   ],
   "inputs": {
     "checks/rsync-basis.json": "e12498580ccda9d5e1ed201a003b7e1b6b375314c94ab0f1856b5598156685b7",
@@ -76,7 +77,9 @@
     "checks/pages-win.json": "341ce99d6fb2293bc45fc5cc59608dfc4f529f528efac26a2b75a006f3aa0059",
     "checks/page_trial.py": "5922228e6687c3e6ab5e96d7e84ce1b054c956970026344324795931c4f072cb",
     "checks/page_report.py": "2e1ced35cdcb8266303369727198a8ffab586409bdb10743f702e92912075830",
-    "checks/page_rsync.py": "81f0e42aea26fd5f674320e3c76c5ace165dcfca2864d6e821849f30be6d928b"
+    "checks/page_rsync.py": "81f0e42aea26fd5f674320e3c76c5ace165dcfca2864d6e821849f30be6d928b",
+    "checks/refinement-hosted.json": "782202ddbfe042c6b337582503369e290e29b2af275a9d0ad9472f74d901ea78",
+    "checks/refinement.py": "07bd7340e7f00e793538a3e28b66c576dc1b5bc576ee7972d1df9cee5edfc477"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -446,6 +449,59 @@
       "fine_map": 15508,
       "empty_copy": 134283265,
       "prior_default_rsync_literal": 100747585
+    },
+    "paired_blocks": {
+      "hosts": [
+        "darwin",
+        "linux",
+        "windows"
+      ],
+      "rsync": {
+        "fixed": {
+          "1024": {
+            "measured": 100729857,
+            "predicted": 100729857,
+            "residual": 0
+          },
+          "4096": {
+            "measured": 100732929,
+            "predicted": 100732929,
+            "residual": 0
+          },
+          "default": {
+            "measured": 100747585,
+            "predicted": 100747585,
+            "residual": 0
+          }
+        },
+        "swapped": {
+          "1024": {
+            "measured": 100729857,
+            "predicted": 100729857,
+            "residual": 0
+          },
+          "4096": {
+            "measured": 100732929,
+            "predicted": 100732929,
+            "residual": 0
+          },
+          "default": {
+            "measured": 100782337,
+            "predicted": 100782337,
+            "residual": 0
+          }
+        }
+      },
+      "model": {
+        "512": 38208,
+        "1024": 19904,
+        "2048": 11520,
+        "4096": 8832,
+        "8192": 10560,
+        "16384": 17600,
+        "32768": 33408,
+        "65536": 65856
+      }
     }
   }
 }
