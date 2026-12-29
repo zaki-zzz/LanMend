@@ -203,6 +203,7 @@ def replay():
     # This archive pins the original macOS job. A later CI runner change
     # must not relabel its measurements or replace its recorded checks.
     from checks.handoff_report import report as handoff
+    from checks.page_report import report as page_trial
     from checks.compact_replay import hosted, scale
     from checks.orphan_replay import verify as orphan, read as read_record, reference
     fixed = reference(read_record(Path("checks/orphan-reference.json")))
@@ -247,7 +248,9 @@ def replay():
     if len(outputs) != 8:
         raise ValueError("missing receipts")
     baseline, observed = outputs[f"seeded-{size-1}-partial"]["restore"]
-    return dict(baseline=baseline, observed=observed, all_bytes=outputs,
+    pages = page_trial()
+    return dict(baseline=pages["ordinary"], observed=pages["fine"], all_bytes=outputs,
+                basis_return=dict(baseline=baseline, observed=observed),
                 cdc_lab=compare_lab(outputs),
                 desktop=desktop_identity(read("identity-win.json")),
                 compact=compact_recovery(),
@@ -256,6 +259,7 @@ def replay():
                 orphan_windows=orphan(local["origin"], {"windows": local["windows"]}),
                 orphan_reference=fixed,
                 orphan_hosted=matrix,
+                page_recovery=pages,
                 field=field_control(read("field-win.json")),
                 salvage=check_salvage(read("salvage-win.json"), read("salvage-move-win.json")))
 
