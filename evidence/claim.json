@@ -63,7 +63,9 @@
     "salvage_wire.go": "b3ebdedf0bfffd79e6f6de294910020da5868af63ba7f725b5f9aa3149d3ce69",
     ".github/workflows/orphan.yml": "c9c6aefb6f75ea68a1686afc18630224ebb0491532f198c3e7178c646d09b77a",
     "checks/orphan-reference.json": "321d9032b47c6e4344d8a2011be2ea85527855e839558fcea2c2bfadba5014e1",
-    "checks/orphan_trial.py": "9d651518875ea9019d386b1f086ddf23130b3168c294b6a19e24a65903521947"
+    "checks/orphan_trial.py": "9d651518875ea9019d386b1f086ddf23130b3168c294b6a19e24a65903521947",
+    "checks/orphan-hosted.json": "0f415a9f8a318ff1ba56a2828ea460752f9f523ca22434d6668bf47cd3ade9da",
+    "checks/handoff_report.py": "63d8fc2ef1b23e834de45b76da5f10d885caa4ba2849a25845889f9ab97dbb45"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -401,6 +403,22 @@
       "map_bytes": 13140,
       "zero_map_bytes": 16704,
       "rsync_literal": 100747585
+    },
+    "orphan_hosted": {
+      "handoff": {
+        "registered": 33554432,
+        "intact_after_flip": 29360128,
+        "subblock_reuse": 3893004,
+        "reused": 33253132,
+        "received": 101030133,
+        "map_bytes": 13140,
+        "zero_map_bytes": 16704,
+        "rsync_literal": 100747585
+      },
+      "fixed_payload": 101030133,
+      "swapped_payload": 101030133,
+      "aligned_miss": 8388608,
+      "fixed_rsync_literal": 100747585
     }
   }
 }

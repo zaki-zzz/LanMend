@@ -216,3 +216,13 @@ offset. It does not establish a unique path for repeated chunks.
 
 固定实测另造一份副本，交换编号 1 和 2 的两个完整块。核对换位前后内容。
 同位置比较会漏计 8 MiB。实测预览、接收量和成品摘要须与原顺序相同。
+
+For the hosted archive require one Linux origin, a shared donor digest,
+three recipient OS records and the same receiver binary in both trials on
+each OS. Require the Linux rsync control for the fresh interruption. Replay
+the fixed donor and rebuild the swapped file digest independently. The
+focused command is `python -I -B checks/handoff_report.py`. It checks stored
+observations offline. The reported byte counts exclude moving the donor.
+
+归档校验要求同一来源与副本、三种接收系统、Linux 增量对照，每个系统两轮使用
+同一程序。离线命令重建换位摘要并核对回执，传输量不含搬运副本的成本。

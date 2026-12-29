@@ -200,6 +200,7 @@ def compact_recovery():
 
 
 def replay():
+    from checks.handoff_report import report as handoff
     from checks.compact_replay import hosted, scale
     from checks.orphan_replay import verify as orphan, read as read_record, reference
     local = read_record(Path("checks/orphan-win.json"))
@@ -247,6 +248,7 @@ def replay():
                 compact_scale=scale(read("compact-scale.json")),
                 orphan_windows=orphan(local["origin"], {"windows": local["windows"]}),
                 orphan_reference=reference(read_record(Path("checks/orphan-reference.json"))),
+                orphan_hosted=handoff(),
                 field=field_control(read("field-win.json")),
                 salvage=check_salvage(read("salvage-win.json"), read("salvage-move-win.json")))
 
