@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: python -B -m unittest test_evidence test_desktop_identity test_compact_restart test_compact_replay test_orphan_replay test_orphan_rsync test_handoff_archive test_page_report test_page_rsync test_refinement test_join_report test_join_rsync test_join_trial
+      - run: python -B -m unittest test_evidence test_desktop_identity test_compact_restart test_compact_replay test_orphan_replay test_orphan_rsync test_handoff_archive test_page_report test_page_rsync test_refinement test_join_report test_join_rsync test_join_trial test_donor_comparison
       - name: Check contract and replay
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}

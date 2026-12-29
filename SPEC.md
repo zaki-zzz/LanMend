@@ -347,3 +347,22 @@ infer traffic totals or general performance from these content counts.
 
 Windows 试跑后追加 Linux 对照。rsync 和 zsync 都可用两份副本，互换
 顺序。zsync 单列本地控制文件大小与正文传输量。保留持平和落后结果。
+
+## Hosted two-copy comparison · 云端双副本对照
+
+The archived control uses revision 8556500 of the 4 MiB trial. Rebuild
+the canonical JSON of both CLI runs per host (Linux, Windows, Darwin),
+including both donor orders, caps and final digests. Tie each to the
+recorded binary fingerprints and the SHA-256 of joined.json. Keep the
+artifact IDs and ZIP hashes so a downloaded copy can be checked.
+
+On Linux compare rsync literal data (both --copy-dest paths, three
+block settings), zsync response payload (both -i files) and LanMend
+file bytes. Pin donor order and output digest for each trial. Report
+map bytes per scan and the size of the local zsync control separately.
+These are different side inputs. Do not add either to the payload and
+call it total traffic. The three hosts repeat one deterministic input.
+
+固定同一目标、双副本摘要与顺序，重建三平台新旧版回执并核对摘要。
+Linux 同时核对 rsync 三种块长的新传字节、zsync 返回的正文和成品摘要。
+分块清单与本地控制文件单列。三平台使用同一份数据，不增加独立样本数。
