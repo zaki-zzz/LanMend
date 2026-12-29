@@ -31,6 +31,15 @@ the sender, so use a trusted peer.
 旧断点单独占空间。换源文件请另选目标。需要本地副本、换盘或离线补齐时，从一开始
 选择普通模式。跳过的请求会让对方知道哪些内容已匹配，请只连接可信发送方。
 
+### Lost the task database? · 任务数据库丢了？
+
+If you still have the stopped receiver's working file, keep the original
+untouched. A [separate copy can act as a donor](HANDOFF.md) in a new
+ordinary recovery with a trusted sender. This takes extra disk space.
+
+若仍有已停止接收的临时文件，保留原件不动。可在普通模式下把[另一份拷贝用作本地副本](HANDOFF.md)，
+与可信发送端重新连接。请预留额外空间。
+
 ## Check the result · 验证结果
 
 With Go, CGO, a C compiler and Python 3.10+, from the repository root

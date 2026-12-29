@@ -5,7 +5,7 @@
   "baseline": "rsync 3.2.7 --partial-dir after successful edit",
   "method": "LanMend opt-in retained checkpoint",
   "unit": "New file payload bytes on return",
-  "limits": "Archived single observations. --copy-dest also retains a basis. Repeated last-byte edit favors rsync 775552 vs 134217728. No protocol, speed or two-device claim. Field receipts separately compare checkpoint-only and two-copy recovery after response truncation on Windows loopback. The compact check separately replays a single Windows loopback restart with one damaged committed block. Quota tests use a separate Linux volume. Replaying the two Linux quota comparisons and the Windows 10 GiB case checks recorded measurements. The Windows trial includes an extra 65,537 bytes and two point-in-time allocation readings.",
+  "limits": "Archived single observations. --copy-dest also retains a basis. Repeated last-byte edit favors rsync 775552 vs 134217728. No protocol, speed or two-device claim. Field receipts separately compare checkpoint-only and two-copy recovery after response truncation on Windows loopback. The compact check separately replays a single Windows loopback restart with one damaged committed block. Quota tests use a separate Linux volume. Replaying the two Linux quota comparisons and the Windows 10 GiB case checks recorded measurements. The Windows trial includes an extra 65,537 bytes and two point-in-time allocation readings. Orphan handoff measures file payload on fresh local profiles with a synthetic damaged stage available separately. Copying the donor can cost its full logical size.",
   "sources": [
     "https://download.samba.org/pub/rsync/rsync.1",
     "https://github.com/RsyncProject/rsync/blob/master/rsync.1.md",
@@ -40,7 +40,7 @@
     "checks/field_pair.py": "26c144fcfdbba7573a06bda7aa723be55b82bc42c83bb93fcb051dfa3d3b92fd",
     "checks/field-win.json": "2f88fbe19561653cc304b5a8abcfb5ed61413ac345a31481e232c806b8fdc579",
     "checks/compact-win.json": "17a85e864a055dc5ac97d50b9759ba235a44b7e863dbaddbae4440a38699e639",
-    "checks/compact_restart.py": "4cc4dc126fd3a1dc9845806abdc77f656a086ff8254ecdcb26f8291d6ca007b7",
+    "checks/compact_restart.py": "a7fdd36df8484d2e85481768d71fcc1c10347d02f50df2620fe4d9da90dc40f5",
     "checks/compact_space.py": "fa60e540cbeb9a362c5dcac920240846d58f7bc52ca6e10dba86eb9d8c08803c",
     "compact.go": "cbbeff4fd9b58becf2827a87507898d2d77fbd70fa9b5a7992e22352c33be28e",
     "desktop.go": "54d0b7d73e590353d7bda15de020dbf99afac9b81ad977f836d303da9b3a94d7",
@@ -51,7 +51,22 @@
     "checks/compact-scale.json": "6a9ab10c6c19241bec9ee0be719ddc783cff1c87f67b828194d02ad2219f6f20",
     "checks/compact-hosted.json": "a03efd27372d965161cafb9c53ce1c29f3f575b691284ed1f32ecb7bacb66e8f",
     "checks/compact_replay.py": "93e1f4abb5796c6ddbecdaa6b5c7fa14bc5cc745cf55cbf20afec2381b3894f5",
-    "checks/compact_10g.py": "875ad33181c6f87ea1dff9e2e632d119b9a90fb97e35aa9a0f8e5992624f42ba"
+    "checks/compact_10g.py": "875ad33181c6f87ea1dff9e2e632d119b9a90fb97e35aa9a0f8e5992624f42ba",
+    "checks/orphan_fixture.py": "40ab29f8e95adfd3b0e956c4f4794eac624a96e72d3203b1566ef17aa4d8bf56",
+    "checks/orphan_receive.py": "9fbe75ce01a3452c85abbb606fb6aa15a92acf96e857107ae3cb0be6d966b167",
+    "checks/orphan_rsync.py": "94313c3e49f0593da5816deeb9e926bbd2ea375458a660b229780d0649977076",
+    "checks/orphan_replay.py": "ebb360f3af9e9753cac1c755a0dc93984ec6e49535cc4e81acf462692c7fc5ac",
+    "checks/orphan-win.json": "6a9b13d53ed1bb7b8441e7dd2b0ab7a38fb72f73a98685b97e6a2fee6db5e10f",
+    "checks/cdc-lab/third_party/fastcdc/fastcdc.go": "4727464ca84b4fad6f2f8fddfd5d6391b41c8743e78ff5656ff6367ece967e56",
+    "checks/cdc-lab/third_party/fastcdc/lanmend_cut.go": "853375baab2f2b8695e9bc67ce36186b219496a2b9f2a90a93f6eeea5ff97905",
+    "salvage.go": "a104d74ba0e54e612bbe77513b9621dbb4c9df67da4018ec58d98cfa3794bf37",
+    "salvage_wire.go": "b3ebdedf0bfffd79e6f6de294910020da5868af63ba7f725b5f9aa3149d3ce69",
+    ".github/workflows/orphan.yml": "f8872983dd23d6c63db36b5bc3257089eebd2013d6fb0e894dae9e845c978d02",
+    "checks/orphan-reference.json": "321d9032b47c6e4344d8a2011be2ea85527855e839558fcea2c2bfadba5014e1",
+    "checks/orphan_trial.py": "9d651518875ea9019d386b1f086ddf23130b3168c294b6a19e24a65903521947",
+    "checks/orphan-hosted.json": "0f415a9f8a318ff1ba56a2828ea460752f9f523ca22434d6668bf47cd3ade9da",
+    "checks/handoff_report.py": "63d8fc2ef1b23e834de45b76da5f10d885caa4ba2849a25845889f9ab97dbb45",
+    ".github/workflows/field.yml": "188e0bc66877f5d24e960367835f64ce6f75e06214928799d9abd49bd0431314"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -370,6 +385,41 @@
       "fetched": 8594194433,
       "at_stop": 2151677952,
       "at_finish": 10737483777
+    },
+    "orphan_windows": {
+      "registered": 33554432,
+      "intact_after_flip": 33554432,
+      "subblock_reuse": 3893004,
+      "reused": 37447436,
+      "received": 96835829,
+      "map_bytes": 12636,
+      "zero_map_bytes": 16704
+    },
+    "orphan_reference": {
+      "registered": 33554432,
+      "intact_after_flip": 29360128,
+      "subblock_reuse": 3893004,
+      "reused": 33253132,
+      "received": 101030133,
+      "map_bytes": 13140,
+      "zero_map_bytes": 16704,
+      "rsync_literal": 100747585
+    },
+    "orphan_hosted": {
+      "handoff": {
+        "registered": 33554432,
+        "intact_after_flip": 29360128,
+        "subblock_reuse": 3893004,
+        "reused": 33253132,
+        "received": 101030133,
+        "map_bytes": 13140,
+        "zero_map_bytes": 16704,
+        "rsync_literal": 100747585
+      },
+      "fixed_payload": 101030133,
+      "swapped_payload": 101030133,
+      "aligned_miss": 8388608,
+      "fixed_rsync_literal": 100747585
     }
   }
 }

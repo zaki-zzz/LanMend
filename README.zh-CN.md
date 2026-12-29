@@ -12,6 +12,8 @@
 
 [一键复算对照结果](SPEC.md) · Python 3.10+ · `python reproduce.py`
 
+**[只剩临时文件，任务数据库丢了怎么办？](checks/HANDOFF.md#丢失任务数据库后如何抢救临时文件)** Linux、Windows 和 macOS 从同一份受损副本各找回 33,253,132 字节。运行 `python -I -B checks/handoff_report.py` 离线复算五组结果，也能看到 rsync 少传了多少。
+
 <details>
 <summary>恢复实测与适用范围</summary>
 

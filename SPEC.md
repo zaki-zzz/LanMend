@@ -162,3 +162,76 @@ Linux 限额对照使用同一程序、同一份数据及容量。三平台强�
 终止本次测试的接收进程。改坏一段后用新邀请续传，核对登记区间、成品内容及文件身份。
 强退和完成时分别读取 NTFS 分配量，未测峰值。快速复算仅复核账目与存档摘要。
 重新生成整份样本、启动传输需单独执行。所有网络试验均为单机回环。
+
+## Orphan handoff v1 · 丢失账本后的跨系统救援
+
+Prior work checked 2026-12-29. [rsync](https://download.samba.org/pub/rsync/rsync.1)
+can use an alternate basis and [desync](https://github.com/folbricht/desync)
+already supports seeds. Test an existing LanMend path. Can a copy of a stopped
+compact file serve as the sole donor on a clean OS after a bit flip, without
+its SQLite ledger, original path, invitation or machine identity?
+
+Use the first 32 full blocks and a 65,537-byte tail of the Windows scale
+generator (134,283,265 bytes). Kill only the isolated compact receiver at
+32 MiB reported progress or later. Copy the stopped stage exactly and flip
+bit 7 of the first byte of the lowest committed 4 MiB block in the copy.
+Preserve all bytes, including any unregistered writes. Record committed
+indices separately from intact blocks. Never use those indices to repair.
+Transfer only the synthetic donor and a public measurement record via
+[job artifacts](https://docs.github.com/en/actions/tutorials/store-and-share-data).
+
+Compare ordinary receive into an empty directory and salvage with only
+this donor in separate fresh profiles. Require SHA-256 readback, unchanged
+donor, no checkpoint credit, refusal one byte below the quote, exact-cap
+success and a zero-filled negative control. Count file content, chunk map
+bodies per scan and the separate donor copy size. On Linux measure rsync
+literal and matched bytes with the same donor, forcing delta computation
+and bypassing size/time shortcuts. Retain unfavorable results. No protocol
+or ledger changes. Each transfer runs on loopback. No physical LAN, total
+traffic, time or storage advantage follows. Fast replay checks the receipts
+and fixture, while live runs require the source build and scratch space.
+
+仅用合成数据。接收进度达到 32 MiB 后强退测试进程，复制单文件断点并翻转副本中
+首个已登记完整块的一位。保留未登记写入，分开核算账本和实际完整块。各系统在独立
+空环境中对照全量接收、仅凭副本抢救和全零副本。低一字节须拒绝，恰好够用须成功。
+校验成品及副本摘要，Linux 同时对比 rsync 增量模式。搬运副本、文件内容、分块清单
+分别计量。系统间通过作业附件交接，每次传输均为本机回环，不代表双物理机或无线断流。
+
+Freeze the successful Linux observation from [the first trial](https://github.com/zaki-zzz/LanMend/actions/runs/52441090143)
+as a second control. The macOS wrapper exited before verification. For this
+fixed case regenerate the exact donor from the recorded block prefixes, verify
+its digest, then repeat the live receive with `python -I -B checks/orphan_trial.py EXE`.
+Do not pool regenerated donors with handoffs of a freshly interrupted file.
+The offline aligned-byte check applies only to these fixtures.
+
+另保留首轮成功的 Linux 回执。该轮 macOS 在复算前因脚本兼容性中止。固定对照从
+记录重建并验明副本，再启动真实收发。重建样本和新强退交接分开记录，同位置核算
+仅适用于这些样本。
+
+In the fixed live replay also swap full blocks 1 and 2 (zero-based) in a
+second synthetic copy. Check both moved ranges against the original target.
+An aligned comparison misses 8 MiB. Require the same quote, actual payload
+and output hash across both orders. This tests lookup away from the original
+offset. It does not establish a unique path for repeated chunks.
+
+固定实测另造一份副本，交换编号 1 和 2 的两个完整块。核对换位前后内容。
+同位置比较会漏计 8 MiB。实测预览、接收量和成品摘要须与原顺序相同。
+
+For the hosted archive require one Linux origin, a shared donor digest,
+three recipient OS records and the same receiver binary in both trials on
+each OS. Require the Linux rsync control for the fresh interruption. Replay
+the fixed donor and rebuild the swapped file digest independently. The
+focused command is `python -I -B checks/handoff_report.py`. It checks stored
+observations offline. The reported byte counts exclude moving the donor.
+
+归档校验要求同一来源与副本、三种接收系统、Linux 增量对照，每个系统两轮使用
+同一程序。离线命令重建换位摘要并核对回执，传输量不含搬运副本的成本。
+
+Runner coverage (2026-12-29). Keep the archived macOS arm64 receipts tied
+to their original revision. After two [unassigned arm64 jobs](https://github.com/zaki-zzz/LanMend/actions/runs/52442497089),
+use a [standard Intel Mac](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
+for automatic field and handoff checks. Manual dispatch retains macOS arm64.
+Only the runner changes. Both lanes must execute all controls.
+
+原始 macOS ARM 回执保留并绑定原版本。自动检查使用标准 Intel Mac，手动触发
+保留 ARM。两种架构执行相同控制组，未获分配机器的任务不计入通过次数。

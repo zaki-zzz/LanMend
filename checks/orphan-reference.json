@@ -1,0 +1,126 @@
+{
+  "run": 52441090143,
+  "revision": "2c560a35211e9e531630891278095be87dbd1ee9",
+  "archives": {
+    "linux": {
+      "id": 18111042962,
+      "sha256": "e70b06f3541e287f2c62603a00a3235d2bb081a5d87257aeb8a9857416513512"
+    }
+  },
+  "receivers": {
+    "linux": {
+      "actual": {
+        "Received": 101030133,
+        "Reused": 33253132,
+        "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+      },
+      "after_sha256": "931e3f599bf14047df16ba3dd46d2e375b5d2215003e160a3a234e82a61570c0",
+      "binary_sha256": "295b501c93454967b01fcb4dabb10d74f769219bb75a6f52c81c86b3f0ff6f12",
+      "control": {
+        "Received": 134283265,
+        "Reused": 0,
+        "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+      },
+      "control_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094",
+      "donor_sha256": "931e3f599bf14047df16ba3dd46d2e375b5d2215003e160a3a234e82a61570c0",
+      "os": "linux",
+      "output_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094",
+      "plan": {
+        "Checkpoint": 0,
+        "Copies": [
+          33253132
+        ],
+        "MapBytes": 13140,
+        "Received": 101030133,
+        "Reused": 33253132,
+        "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+      },
+      "refused": true,
+      "schema": "lanmend-orphan-receive/1",
+      "short_cap": 101030132,
+      "source_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094",
+      "zero_actual": {
+        "Received": 134283265,
+        "Reused": 0,
+        "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+      },
+      "zero_plan": {
+        "Checkpoint": 0,
+        "Copies": [
+          0
+        ],
+        "MapBytes": 16704,
+        "Received": 134283265,
+        "Reused": 0,
+        "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+      },
+      "zero_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+    }
+  },
+  "origin": {
+    "binary_sha256": "2d3e838c63786c0b6c13e5b08cb7b669272089eb76c0b27b4d26e93e2d9d4fb7",
+    "committed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "damaged": 0,
+    "donor_sha256": "931e3f599bf14047df16ba3dd46d2e375b5d2215003e160a3a234e82a61570c0",
+    "os": "linux",
+    "prefixes": [
+      4194304,
+      4194304,
+      4194304,
+      4194304,
+      4194304,
+      4194304,
+      4194304,
+      4194304,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "progress": 33554432,
+    "schema": "lanmend-orphan-origin/1",
+    "size": 134283265,
+    "source_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094",
+    "stage_sha256": "80058c383daabbdb19b9700063f9b07e7f44d84376a21edb5bf642125935213e"
+  },
+  "rsync": {
+    "after_sha256": "931e3f599bf14047df16ba3dd46d2e375b5d2215003e160a3a234e82a61570c0",
+    "donor_sha256": "931e3f599bf14047df16ba3dd46d2e375b5d2215003e160a3a234e82a61570c0",
+    "literal": 100747585,
+    "matched": 33535680,
+    "output_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094",
+    "schema": "lanmend-orphan-rsync/1",
+    "source_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094",
+    "version": "3.2.7"
+  }
+}

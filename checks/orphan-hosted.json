@@ -1,0 +1,442 @@
+{
+  "run": 52441972170,
+  "revision": "6c22113b8afb29f9f625964635eaba8445eba404",
+  "archives": {
+    "linux": {
+      "id": 18111966185,
+      "sha256": "d0d3e3dc2a2f9bee843c0e9ceeca1f0337c6857beef9f7705b2a0939bd9ffd6a"
+    },
+    "windows": {
+      "id": 18112140613,
+      "sha256": "4eb96f17360d109d6b2ec90df2ecb8de64fc476905d9d8eddc8007c0f9a70779"
+    },
+    "darwin": {
+      "id": 18111247101,
+      "sha256": "74a672c132af6c075b8138d847bec973dd2f60ded74a84ad0533abc4385eae8b"
+    }
+  },
+  "receivers": {
+    "linux": {
+      "actual": {
+        "Received": 101030133,
+        "Reused": 33253132,
+        "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+      },
+      "after_sha256": "931e3f599bf14047df16ba3dd46d2e375b5d2215003e160a3a234e82a61570c0",
+      "binary_sha256": "65c5534cf4fb1a031309e3c8962ecdf4f9f84d9c5784538c708e8afe9f9ba270",
+      "control": {
+        "Received": 134283265,
+        "Reused": 0,
+        "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+      },
+      "control_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094",
+      "donor_sha256": "931e3f599bf14047df16ba3dd46d2e375b5d2215003e160a3a234e82a61570c0",
+      "os": "linux",
+      "output_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094",
+      "plan": {
+        "Checkpoint": 0,
+        "Copies": [
+          33253132
+        ],
+        "MapBytes": 13140,
+        "Received": 101030133,
+        "Reused": 33253132,
+        "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+      },
+      "refused": true,
+      "schema": "lanmend-orphan-receive/1",
+      "short_cap": 101030132,
+      "source_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094",
+      "zero_actual": {
+        "Received": 134283265,
+        "Reused": 0,
+        "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+      },
+      "zero_plan": {
+        "Checkpoint": 0,
+        "Copies": [
+          0
+        ],
+        "MapBytes": 16704,
+        "Received": 134283265,
+        "Reused": 0,
+        "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+      },
+      "zero_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+    },
+    "windows": {
+      "actual": {
+        "Received": 101030133,
+        "Reused": 33253132,
+        "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+      },
+      "after_sha256": "931e3f599bf14047df16ba3dd46d2e375b5d2215003e160a3a234e82a61570c0",
+      "binary_sha256": "b3fd7df24cb8e24da281bdfadcc23efa3a88d5fb665906e2af0393c52b512f5a",
+      "control": {
+        "Received": 134283265,
+        "Reused": 0,
+        "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+      },
+      "control_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094",
+      "donor_sha256": "931e3f599bf14047df16ba3dd46d2e375b5d2215003e160a3a234e82a61570c0",
+      "os": "windows",
+      "output_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094",
+      "plan": {
+        "Checkpoint": 0,
+        "Copies": [
+          33253132
+        ],
+        "MapBytes": 13140,
+        "Received": 101030133,
+        "Reused": 33253132,
+        "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+      },
+      "refused": true,
+      "schema": "lanmend-orphan-receive/1",
+      "short_cap": 101030132,
+      "source_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094",
+      "zero_actual": {
+        "Received": 134283265,
+        "Reused": 0,
+        "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+      },
+      "zero_plan": {
+        "Checkpoint": 0,
+        "Copies": [
+          0
+        ],
+        "MapBytes": 16704,
+        "Received": 134283265,
+        "Reused": 0,
+        "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+      },
+      "zero_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+    },
+    "darwin": {
+      "actual": {
+        "Received": 101030133,
+        "Reused": 33253132,
+        "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+      },
+      "after_sha256": "931e3f599bf14047df16ba3dd46d2e375b5d2215003e160a3a234e82a61570c0",
+      "binary_sha256": "3e08043e6a9281fc3f6a46a365ffdc7302ef77978cf93ab933f5c2c8e94fdee6",
+      "control": {
+        "Received": 134283265,
+        "Reused": 0,
+        "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+      },
+      "control_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094",
+      "donor_sha256": "931e3f599bf14047df16ba3dd46d2e375b5d2215003e160a3a234e82a61570c0",
+      "os": "darwin",
+      "output_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094",
+      "plan": {
+        "Checkpoint": 0,
+        "Copies": [
+          33253132
+        ],
+        "MapBytes": 13140,
+        "Received": 101030133,
+        "Reused": 33253132,
+        "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+      },
+      "refused": true,
+      "schema": "lanmend-orphan-receive/1",
+      "short_cap": 101030132,
+      "source_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094",
+      "zero_actual": {
+        "Received": 134283265,
+        "Reused": 0,
+        "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+      },
+      "zero_plan": {
+        "Checkpoint": 0,
+        "Copies": [
+          0
+        ],
+        "MapBytes": 16704,
+        "Received": 134283265,
+        "Reused": 0,
+        "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+      },
+      "zero_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+    }
+  },
+  "origin": {
+    "binary_sha256": "02091576f9560022b3c657d2b523d698e64af210ed86e4532232481b6cc44a42",
+    "committed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "damaged": 0,
+    "donor_sha256": "931e3f599bf14047df16ba3dd46d2e375b5d2215003e160a3a234e82a61570c0",
+    "os": "linux",
+    "prefixes": [
+      4194304,
+      4194304,
+      4194304,
+      4194304,
+      4194304,
+      4194304,
+      4194304,
+      4194304,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "progress": 33554432,
+    "schema": "lanmend-orphan-origin/1",
+    "size": 134283265,
+    "source_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094",
+    "stage_sha256": "80058c383daabbdb19b9700063f9b07e7f44d84376a21edb5bf642125935213e"
+  },
+  "rsync": {
+    "after_sha256": "931e3f599bf14047df16ba3dd46d2e375b5d2215003e160a3a234e82a61570c0",
+    "donor_sha256": "931e3f599bf14047df16ba3dd46d2e375b5d2215003e160a3a234e82a61570c0",
+    "literal": 100747585,
+    "matched": 33535680,
+    "output_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094",
+    "schema": "lanmend-orphan-rsync/1",
+    "source_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094",
+    "version": "3.2.7"
+  },
+  "fixed": {
+    "linux": {
+      "receiver": {
+        "actual": {
+          "Received": 101030133,
+          "Reused": 33253132,
+          "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+        },
+        "after_sha256": "931e3f599bf14047df16ba3dd46d2e375b5d2215003e160a3a234e82a61570c0",
+        "binary_sha256": "65c5534cf4fb1a031309e3c8962ecdf4f9f84d9c5784538c708e8afe9f9ba270",
+        "control": {
+          "Received": 134283265,
+          "Reused": 0,
+          "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+        },
+        "control_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094",
+        "donor_sha256": "931e3f599bf14047df16ba3dd46d2e375b5d2215003e160a3a234e82a61570c0",
+        "os": "linux",
+        "output_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094",
+        "plan": {
+          "Checkpoint": 0,
+          "Copies": [
+            33253132
+          ],
+          "MapBytes": 13140,
+          "Received": 101030133,
+          "Reused": 33253132,
+          "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+        },
+        "refused": true,
+        "schema": "lanmend-orphan-receive/1",
+        "short_cap": 101030132,
+        "source_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094",
+        "zero_actual": {
+          "Received": 134283265,
+          "Reused": 0,
+          "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+        },
+        "zero_plan": {
+          "Checkpoint": 0,
+          "Copies": [
+            0
+          ],
+          "MapBytes": 16704,
+          "Received": 134283265,
+          "Reused": 0,
+          "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+        },
+        "zero_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+      },
+      "swapped": {
+        "actual": {
+          "Received": 101030133,
+          "Reused": 33253132,
+          "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+        },
+        "aligned_miss": 8388608,
+        "donor_sha256": "b120bfd72c61b66f70d38131c1a237d5327e4174bd7ad64df61d3e8298f6e54a",
+        "output_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094",
+        "plan": {
+          "Checkpoint": 0,
+          "Copies": [
+            33253132
+          ],
+          "MapBytes": 13140,
+          "Received": 101030133,
+          "Reused": 33253132,
+          "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+        }
+      }
+    },
+    "windows": {
+      "receiver": {
+        "actual": {
+          "Received": 101030133,
+          "Reused": 33253132,
+          "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+        },
+        "after_sha256": "931e3f599bf14047df16ba3dd46d2e375b5d2215003e160a3a234e82a61570c0",
+        "binary_sha256": "b3fd7df24cb8e24da281bdfadcc23efa3a88d5fb665906e2af0393c52b512f5a",
+        "control": {
+          "Received": 134283265,
+          "Reused": 0,
+          "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+        },
+        "control_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094",
+        "donor_sha256": "931e3f599bf14047df16ba3dd46d2e375b5d2215003e160a3a234e82a61570c0",
+        "os": "windows",
+        "output_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094",
+        "plan": {
+          "Checkpoint": 0,
+          "Copies": [
+            33253132
+          ],
+          "MapBytes": 13140,
+          "Received": 101030133,
+          "Reused": 33253132,
+          "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+        },
+        "refused": true,
+        "schema": "lanmend-orphan-receive/1",
+        "short_cap": 101030132,
+        "source_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094",
+        "zero_actual": {
+          "Received": 134283265,
+          "Reused": 0,
+          "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+        },
+        "zero_plan": {
+          "Checkpoint": 0,
+          "Copies": [
+            0
+          ],
+          "MapBytes": 16704,
+          "Received": 134283265,
+          "Reused": 0,
+          "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+        },
+        "zero_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+      },
+      "swapped": {
+        "actual": {
+          "Received": 101030133,
+          "Reused": 33253132,
+          "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+        },
+        "aligned_miss": 8388608,
+        "donor_sha256": "b120bfd72c61b66f70d38131c1a237d5327e4174bd7ad64df61d3e8298f6e54a",
+        "output_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094",
+        "plan": {
+          "Checkpoint": 0,
+          "Copies": [
+            33253132
+          ],
+          "MapBytes": 13140,
+          "Received": 101030133,
+          "Reused": 33253132,
+          "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+        }
+      }
+    },
+    "darwin": {
+      "receiver": {
+        "actual": {
+          "Received": 101030133,
+          "Reused": 33253132,
+          "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+        },
+        "after_sha256": "931e3f599bf14047df16ba3dd46d2e375b5d2215003e160a3a234e82a61570c0",
+        "binary_sha256": "3e08043e6a9281fc3f6a46a365ffdc7302ef77978cf93ab933f5c2c8e94fdee6",
+        "control": {
+          "Received": 134283265,
+          "Reused": 0,
+          "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+        },
+        "control_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094",
+        "donor_sha256": "931e3f599bf14047df16ba3dd46d2e375b5d2215003e160a3a234e82a61570c0",
+        "os": "darwin",
+        "output_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094",
+        "plan": {
+          "Checkpoint": 0,
+          "Copies": [
+            33253132
+          ],
+          "MapBytes": 13140,
+          "Received": 101030133,
+          "Reused": 33253132,
+          "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+        },
+        "refused": true,
+        "schema": "lanmend-orphan-receive/1",
+        "short_cap": 101030132,
+        "source_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094",
+        "zero_actual": {
+          "Received": 134283265,
+          "Reused": 0,
+          "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+        },
+        "zero_plan": {
+          "Checkpoint": 0,
+          "Copies": [
+            0
+          ],
+          "MapBytes": 16704,
+          "Received": 134283265,
+          "Reused": 0,
+          "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+        },
+        "zero_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+      },
+      "swapped": {
+        "actual": {
+          "Received": 101030133,
+          "Reused": 33253132,
+          "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+        },
+        "aligned_miss": 8388608,
+        "donor_sha256": "b120bfd72c61b66f70d38131c1a237d5327e4174bd7ad64df61d3e8298f6e54a",
+        "output_sha256": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094",
+        "plan": {
+          "Checkpoint": 0,
+          "Copies": [
+            33253132
+          ],
+          "MapBytes": 13140,
+          "Received": 101030133,
+          "Reused": 33253132,
+          "Sum": "438c1085c2399bcd023cc2480b6574077b3b2b829696191d798c502b24204094"
+        }
+      }
+    }
+  }
+}
