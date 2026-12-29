@@ -12,6 +12,8 @@
 
 [一键复算对照结果](SPEC.md) · Python 3.10+ · `python reproduce.py`
 
+**[断点里只坏了一个字节](checks/PAGES.md#中文说明)** · 在同一份副本上，命令行细分模式把损坏片段的下载量从 301,300 字节降到 4,096 字节。缺失尾部仍须下载，清单另计。两端均需从源码构建。
+
 **[只剩临时文件，任务数据库丢了怎么办？](checks/HANDOFF.md#丢失任务数据库后如何抢救临时文件)** Linux、Windows 和 macOS 从同一份受损副本各找回 33,253,132 字节。运行 `python -I -B checks/handoff_report.py` 离线复算五组结果，也能看到 rsync 少传了多少。
 
 <details>

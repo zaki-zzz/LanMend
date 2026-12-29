@@ -1,11 +1,11 @@
 {
-  "scope": "Restore original seeded 256 MiB file after last-byte edit with 128 MiB retained prefix.",
-  "overlap": "rsync already reuses partial files and retained alternate destinations.",
-  "difference": "Compare one specific automatic basis lifecycle. Include copy-dest plus all edit and restore receipts.",
-  "baseline": "rsync 3.2.7 --partial-dir after successful edit",
-  "method": "LanMend opt-in retained checkpoint",
-  "unit": "New file payload bytes on return",
-  "limits": "Archived single observations. --copy-dest also retains a basis. Repeated last-byte edit favors rsync 775552 vs 134217728. No protocol, speed or two-device claim. Field receipts separately compare checkpoint-only and two-copy recovery after response truncation on Windows loopback. The compact check separately replays a single Windows loopback restart with one damaged committed block. Quota tests use a separate Linux volume. Replaying the two Linux quota comparisons and the Windows 10 GiB case checks recorded measurements. The Windows trial includes an extra 65,537 bytes and two point-in-time allocation readings. Orphan handoff measures file payload on fresh local profiles with a synthetic damaged stage available separately. Copying the donor can cost its full logical size.",
+  "scope": "One changed byte in a stopped 32 MiB prefix of a 134,283,265-byte file. Same Windows donor, same binary, fresh profiles.",
+  "overlap": "TAPER already subdivides unmatched regions. rsync already supports configurable block sizes.",
+  "difference": "Limit page maps to two missing chunks per mixed block. Quote a hard file payload cap with no task ledger. Check the cap and swapped and zero controls.",
+  "baseline": "Ordinary FastCDC recovery",
+  "method": "Opt-in 4096-byte page recovery",
+  "unit": "Received file payload bytes",
+  "limits": "Windows loopback. Maps cost 13140 vs 15508 bytes per scan. No improvement on a zero copy. Excludes donor transport, headers and TLS. No general advantage over rsync. See checks/PAGES.md for controls and checks/BASIS.md for the older file-return comparison.",
   "sources": [
     "https://download.samba.org/pub/rsync/rsync.1",
     "https://github.com/RsyncProject/rsync/blob/master/rsync.1.md",
@@ -20,7 +20,10 @@
     "https://software.es.net/iperf/invoking.html",
     "https://docs.syncthing.net/users/syncing.html",
     "https://learn.microsoft.com/en-us/windows/win32/fileio/sparse-file-operations",
-    "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getcompressedfilesizew"
+    "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getcompressedfilesizew",
+    "https://www.usenix.org/legacy/events/fast05/tech/full_papers/jain/jain_html/index.html",
+    "https://research.engineering.nyu.edu/~suel/papers/sync.pdf",
+    "https://github.com/RsyncProject/rsync/blob/v3.2.7/generator.c"
   ],
   "inputs": {
     "checks/rsync-basis.json": "e12498580ccda9d5e1ed201a003b7e1b6b375314c94ab0f1856b5598156685b7",
@@ -35,7 +38,7 @@
     "field.go": "649a047775f8f92c35b380210219b3b4c1fdd97e29e29b7e69ed33b6782affa8",
     "field_meter.go": "b75c762ec5239182370f81603505107f9365e7c2072acd9bb29b7aee71750cf0",
     "engine.go": "081e20850e524fafadb6d6225800fdfc5f7f6d0da5f30f8dda78a08adf7f976d",
-    "main.go": "f068b4d5cca6981303adb61c984ab6f3dc284e53989b0d746a21a87ef25a8c32",
+    "main.go": "142ff0c795ba2ea3b500df8ce6bfe305f649b1f47eb6eef620c0e239915361e6",
     "checks/field_loopback.py": "9a7c8114edaf104a7192669fd997029a521b55eb4b0f037e9eaa46ec5cace2ed",
     "checks/field_pair.py": "26c144fcfdbba7573a06bda7aa723be55b82bc42c83bb93fcb051dfa3d3b92fd",
     "checks/field-win.json": "2f88fbe19561653cc304b5a8abcfb5ed61413ac345a31481e232c806b8fdc579",
@@ -59,14 +62,21 @@
     "checks/orphan-win.json": "6a9b13d53ed1bb7b8441e7dd2b0ab7a38fb72f73a98685b97e6a2fee6db5e10f",
     "checks/cdc-lab/third_party/fastcdc/fastcdc.go": "4727464ca84b4fad6f2f8fddfd5d6391b41c8743e78ff5656ff6367ece967e56",
     "checks/cdc-lab/third_party/fastcdc/lanmend_cut.go": "853375baab2f2b8695e9bc67ce36186b219496a2b9f2a90a93f6eeea5ff97905",
-    "salvage.go": "a104d74ba0e54e612bbe77513b9621dbb4c9df67da4018ec58d98cfa3794bf37",
-    "salvage_wire.go": "b3ebdedf0bfffd79e6f6de294910020da5868af63ba7f725b5f9aa3149d3ce69",
-    ".github/workflows/orphan.yml": "f8872983dd23d6c63db36b5bc3257089eebd2013d6fb0e894dae9e845c978d02",
+    "salvage.go": "b4c0ea1ba59b335dde4d9bfe87172a13f02d6b75eb245981f44a9f3ef727fc85",
+    "salvage_wire.go": "7dd5315541c467024965cb732f0ef058270de86070a9152ca3affb4d4ff46612",
+    ".github/workflows/orphan.yml": "f0172c499eb5270c9d4082afd57072747b64e59869383d954adba8d6f15efa91",
     "checks/orphan-reference.json": "321d9032b47c6e4344d8a2011be2ea85527855e839558fcea2c2bfadba5014e1",
     "checks/orphan_trial.py": "9d651518875ea9019d386b1f086ddf23130b3168c294b6a19e24a65903521947",
     "checks/orphan-hosted.json": "0f415a9f8a318ff1ba56a2828ea460752f9f523ca22434d6668bf47cd3ade9da",
     "checks/handoff_report.py": "63d8fc2ef1b23e834de45b76da5f10d885caa4ba2849a25845889f9ab97dbb45",
-    ".github/workflows/field.yml": "188e0bc66877f5d24e960367835f64ce6f75e06214928799d9abd49bd0431314"
+    ".github/workflows/field.yml": "188e0bc66877f5d24e960367835f64ce6f75e06214928799d9abd49bd0431314",
+    "salvage_cli.go": "36dcd822b005ad852609f05b40ec53ffb782c362763d393d07b47d4812ae618a",
+    "salvage_pages.go": "c5029e4c032bcda25a720cce52ba4d04acb7b188392c19def3f06f5b50ab1b8c",
+    "salvage_pages_wire.go": "3516bab192735cd457e62d7936f5c82ee6bddf27f1737356d9557fe548172478",
+    "checks/pages-win.json": "341ce99d6fb2293bc45fc5cc59608dfc4f529f528efac26a2b75a006f3aa0059",
+    "checks/page_trial.py": "5922228e6687c3e6ab5e96d7e84ce1b054c956970026344324795931c4f072cb",
+    "checks/page_report.py": "2e1ced35cdcb8266303369727198a8ffab586409bdb10743f702e92912075830",
+    "checks/page_rsync.py": "81f0e42aea26fd5f674320e3c76c5ace165dcfca2864d6e821849f30be6d928b"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -152,8 +162,8 @@
         ]
       }
     },
-    "baseline": 268435456,
-    "observed": 134217728,
+    "baseline": 101030133,
+    "observed": 100732929,
     "cdc_lab": {
       "original": {
         "demo-0-partial": {
@@ -420,6 +430,22 @@
       "swapped_payload": 101030133,
       "aligned_miss": 8388608,
       "fixed_rsync_literal": 100747585
+    },
+    "basis_return": {
+      "baseline": 268435456,
+      "observed": 134217728
+    },
+    "page_recovery": {
+      "ordinary": 101030133,
+      "fine": 100732929,
+      "damaged_chunk": 301300,
+      "damaged_page": 4096,
+      "saved_payload": 297204,
+      "extra_map_per_scan": 2368,
+      "ordinary_map": 13140,
+      "fine_map": 15508,
+      "empty_copy": 134283265,
+      "prior_default_rsync_literal": 100747585
     }
   }
 }

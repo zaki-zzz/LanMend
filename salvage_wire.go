@@ -81,6 +81,7 @@ func decodeMap(raw []byte, n int) ([]seedKey, error) {
 // Both routes live behind the invitation check and use only block indices.
 // Never accept a filesystem path, an arbitrary offset or a chunk size.
 func mountSalvage(mux *http.ServeMux, f *os.File, m Manifest) {
+	mountSalvagePages(mux, f, m)
 	serve := func(w http.ResponseWriter, r *http.Request) {
 		i, err := strconv.Atoi(r.PathValue("i"))
 		if err != nil || i < 0 || i >= len(m.Blocks) {

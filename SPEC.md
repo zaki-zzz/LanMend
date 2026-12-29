@@ -235,3 +235,53 @@ Only the runner changes. Both lanes must execute all controls.
 
 原始 macOS ARM 回执保留并绑定原版本。自动检查使用标准 Intel Mac，手动触发
 保留 ARM。两种架构执行相同控制组，未获分配机器的任务不计入通过次数。
+
+## Sparse page recovery · 局部损坏的细分抢救
+
+On branch feature/sparse-page-recovery, add opt-in CLI commands
+`plan-salvage-fine` and `salvage-fine` with the same arguments, receipt,
+stdin invitation and file-byte approval as their ordinary counterparts.
+Leave ordinary salvage, compact, desktop, discovery and ledger formats intact.
+Use the existing trusted channel. Skipped requests can reveal matches.
+
+Only refine missing FastCDC chunks in mixed blocks. Try at most two
+missing chunks per 4 MiB block and at most two local alignments inferred
+from matching chunks. Verify 4096-byte pages relative to the chunk start,
+including a short final page. A map contains only consecutive SHA-256 digests.
+Use GET /salvage/v2/pages/{i}/{j} and /salvage/v2/data/{i}/{j}/{bits}
+for block and chunk indices and a nonempty selection, increasing page order.
+Encode selections as hex of exactly ceil(page count / 8) bytes, low bit
+first within each byte, unused bits zero. No arbitrary file offsets.
+Bound each map to 8192 bytes and each payload to 1 MiB. Include every
+successful map body in MapBytes per scan. Recheck local data before use,
+every reconstructed chunk and the final file. A failed refinement request,
+changed input or insufficient budget never expands the reviewed payload.
+
+Compare both modes on the exact orphan-reference.json donor, a moved
+block case and a zero copy over real loopback. Require lower file payload
+on the damaged donor, rejection at one byte below it, exact-budget success
+and unchanged donor and output digests. Report both planning scans,
+the separate rsync literal reference and cases with no gain. No total
+traffic or latency claim. Run Go tests, the focused live trial and a clean
+`python reproduce.py` under 180 seconds for the offline numeric evidence.
+
+仅 CLI 主动选择细分模式。沿用邀请、审批和回执，在部分可复用的块中最多核对
+两个缺失片段，每段最多试两个已有对齐位置。页以片段起点为准，末页按实长。
+清单按次单列，失败不扩大下载。对照固定损坏副本、移位与全零副本，少一字节
+拒绝，刚好够用须成功，核实成品和原件摘要。仅测文件正文与清单，保留无收益项。
+
+After the first Windows measurement, add a Linux sensitivity control.
+Independently regenerate the exact fixed and swapped donors and use
+rsync --copy-dest with a fresh destination, forced delta, identical names
+and block size default, 4096, or 1024. Retain all literal counts even
+when a smaller block matches or improves on the CLI result.
+
+Windows 初测后追加 Linux 粒度对照。沿用固定副本和换位副本，rsync 使用同名
+副本、独立空目标和强制增量，比较默认块长、4096 和 1024 字节。保留全部结果。
+
+The top-level replay compares the Windows fixed donor with and without
+page refinement. Keep the older return-to-original comparison in
+`basis_return` and retain all historical receipts.
+
+首行对照 Windows 固定副本的普通和细分抢救。原件恢复对照移至 basis_return，
+保留所有历史回执。

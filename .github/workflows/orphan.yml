@@ -6,6 +6,8 @@ on:
       - '.github/workflows/orphan.yml'
       - 'checks/orphan*.py'
       - 'test_orphan*.py'
+      - 'checks/page*.py'
+      - 'test_page*.py'
       - 'checks/compact_restart.py'
       - 'checks/cdc-lab/third_party/fastcdc/**'
       - '*.go'
@@ -77,6 +79,13 @@ jobs:
           fi
           "${replay[@]}"
           python -I -B checks/orphan_trial.py "$exe" --out fixed.json
+          go test -tags cli -count=1 -run '^TestFine|^TestSalvagePagesWire' .
+          python -I -B checks/page_trial.py "$exe" --out pages.json
+          python -I -B checks/page_report.py pages.json --host "$RUNNER_OS"
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            python -B -m unittest test_page_rsync
+            python -I -B checks/page_rsync.py --out page-rsync.json
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: orphan-results-${{ runner.os }}
@@ -85,4 +94,6 @@ jobs:
             receiver.json
             fixed.json
             rsync.json
+            pages.json
+            page-rsync.json
           if-no-files-found: error

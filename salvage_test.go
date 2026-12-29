@@ -71,10 +71,10 @@ func testSeedServer(t *testing.T, dir string, source []byte) *seedServer {
 			return
 		}
 		switch {
-		case strings.HasPrefix(r.URL.Path, salvageRoute+"data/"):
+		case strings.HasPrefix(r.URL.Path, salvageRoute+"data/"), strings.HasPrefix(r.URL.Path, salvagePagesRoute+"data/"):
 			s.requests.Add(1)
 			w = seedMeter{w, &s.payload}
-		case strings.HasPrefix(r.URL.Path, salvageRoute+"map/"):
+		case strings.HasPrefix(r.URL.Path, salvageRoute+"map/"), strings.HasPrefix(r.URL.Path, salvagePagesRoute+"pages/"):
 			w = seedMeter{w, &s.maps}
 		case r.URL.Path != "/manifest":
 			t.Errorf("unexpected route: %s", r.URL.Path)

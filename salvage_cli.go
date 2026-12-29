@@ -11,11 +11,12 @@ import (
 )
 
 func salvageCommand(ctx context.Context, args []string, in io.Reader, out io.Writer) error {
-	const help = "usage: lanmend plan-salvage DEST [--from OLD] SEED... | salvage DEST SHA256 MAX_BYTES [--from OLD] SEED..."
+	const help = "usage: lanmend plan-salvage[-fine] DEST [--from OLD] SEED... | salvage[-fine] DEST SHA256 MAX_BYTES [--from OLD] SEED..."
 	if len(args) < 3 || args[1] == "" {
 		return errors.New(help)
 	}
-	preview := args[0] == "plan-salvage"
+	preview := args[0] == "plan-salvage" || args[0] == "plan-salvage-fine"
+	fine := args[0] == "plan-salvage-fine" || args[0] == "salvage-fine"
 	tail := args[2:]
 	var expected string
 	var budget int64
@@ -43,7 +44,7 @@ func salvageCommand(ctx context.Context, args []string, in io.Reader, out io.Wri
 	if len(tail) > maxSeeds {
 		return errSeeds
 	}
-	opts.seeds = &seedSelection{paths: tail}
+	opts.seeds = &seedSelection{paths: tail, fine: fine}
 	print := json.NewEncoder(out).Encode
 	opts.review = func(_ context.Context, q Receipt) error {
 		if preview {

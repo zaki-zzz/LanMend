@@ -27,6 +27,7 @@ type seedQuote struct {
 type seedSelection struct {
 	paths []string
 	quote seedQuote
+	fine  bool
 }
 
 type seedRef struct {
@@ -40,8 +41,9 @@ type seedPart struct {
 }
 
 type seedPlan struct {
-	files  []*os.File
-	blocks [][]seedPart // nil entry reserves a verified checkpoint
+	files   []*os.File
+	blocks  [][]seedPart              // nil entry reserves a verified checkpoint
+	patches map[int]map[int]pagePatch // block then FastCDC chunk
 }
 
 type readPeer func(string, int64) ([]byte, error)
@@ -204,11 +206,19 @@ func (p *seedPlan) prepare(ctx context.Context, db *sql.DB, path string, m Manif
 				return err
 			}
 			p.blocks[i] = p.locate(keys, index, buf)
+			if opts.seeds.fine {
+				if err := p.refine(ctx, i, &q, get, buf); err != nil {
+					return err
+				}
+			}
 		}
 		tail := p.blocks[i][len(p.blocks[i])-1]
 		continuation = seedRef{tail.file, tail.at + int64(tail.length)}
-		for _, part := range p.blocks[i] {
-			if part.file == 0 {
+		for j, part := range p.blocks[i] {
+			if patch, ok := p.patches[i][j]; ok {
+				q.Received += int64(patch.missing)
+				q.Copies[patch.file-1] += int64(part.length - patch.missing)
+			} else if part.file == 0 {
 				q.Received += int64(part.length)
 			} else {
 				q.Copies[part.file-1] += int64(part.length)
@@ -231,27 +241,48 @@ func (p *seedPlan) load(ctx context.Context, i int, get readPeer) ([]byte, int64
 		return nil, 0, errCacheChanged
 	}
 	var mask uint64
-	var size, missing int
+	var size, missing, pageBytes int
+	patches := p.patches[i]
 	for j, part := range parts {
 		size += part.length
-		if part.file == 0 {
+		if patch, ok := patches[j]; ok {
+			pageBytes += patch.missing
+		} else if part.file == 0 {
 			mask |= uint64(1) << j
 			missing += part.length
 		}
 	}
 	out := make([]byte, size)
 	pos := 0
-	for _, part := range parts {
+	for j, part := range parts {
 		if err := ctx.Err(); err != nil {
 			return nil, 0, err
 		}
-		if part.file != 0 {
+		if patch, ok := patches[j]; ok {
+			if err := patch.stage(p.files, out[pos:pos+part.length]); err != nil {
+				return nil, 0, err
+			}
+		} else if part.file != 0 {
 			b := out[pos : pos+part.length]
 			if _, err := p.files[part.file-1].ReadAt(b, part.at); err != nil || sha256.Sum256(b) != part.sum {
 				return nil, 0, errSeedChanged
 			}
 		}
 		pos += part.length
+	}
+	if len(patches) != 0 {
+		pos = 0
+		for j, part := range parts {
+			if patch, ok := patches[j]; ok {
+				if err := ctx.Err(); err != nil {
+					return nil, 0, err
+				}
+				if err := patch.complete(i, j, part.sum, out[pos:pos+part.length], get); err != nil {
+					return nil, 0, err
+				}
+			}
+			pos += part.length
+		}
 	}
 	if mask != 0 {
 		data, err := get(salvageRoute+"data/"+strconv.Itoa(i)+"/"+strconv.FormatUint(mask, 16), int64(missing))
@@ -262,8 +293,8 @@ func (p *seedPlan) load(ctx context.Context, i int, get readPeer) ([]byte, int64
 			return nil, 0, errSeedMap
 		}
 		pos = 0
-		for _, part := range parts {
-			if part.file == 0 {
+		for j, part := range parts {
+			if part.file == 0 && mask&(uint64(1)<<j) != 0 {
 				if sha256.Sum256(data[:part.length]) != part.sum {
 					return nil, 0, errSeedMap
 				}
@@ -273,5 +304,5 @@ func (p *seedPlan) load(ctx context.Context, i int, get readPeer) ([]byte, int64
 			pos += part.length
 		}
 	}
-	return out, int64(size - missing), nil
+	return out, int64(size - missing - pageBytes), nil
 }
