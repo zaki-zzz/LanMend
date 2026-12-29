@@ -7,6 +7,8 @@ on:
       - 'checks/orphan*.py'
       - 'test_orphan*.py'
       - 'checks/page*.py'
+      - 'checks/join*.py'
+      - 'test_join*.py'
       - 'test_page*.py'
       - 'checks/compact_restart.py'
       - 'checks/cdc-lab/third_party/fastcdc/**'
@@ -58,6 +60,12 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Check out the fine-mode control
+        uses: actions/checkout@v6
+        with:
+          ref: 641747c5d3c2af4045509b36ec48338f82a2cd7f
+          path: previous
+          persist-credentials: false
       - uses: actions/download-artifact@v5
         with:
           name: orphan-seed
@@ -79,11 +87,18 @@ jobs:
           fi
           "${replay[@]}"
           python -I -B checks/orphan_trial.py "$exe" --out fixed.json
-          go test -tags cli -count=1 -run '^TestFine|^TestSalvagePagesWire' .
+          (cd previous && go build -trimpath -tags cli -o "$exe" .)
+          python -I -B checks/join_trial.py "previous/$exe" "$exe" --out joined.json
+          python -I -B checks/join_report.py joined.json
+          go test -tags cli -count=1 -run '^TestJoin|^TestFine|^TestSalvagePagesWire' .
           python -I -B checks/page_trial.py "$exe" --out pages.json
           python -I -B checks/page_report.py pages.json --host "$RUNNER_OS"
           if [[ "$RUNNER_OS" == Linux ]]; then
-            python -B -m unittest test_page_rsync
+            python -B -m unittest test_page_rsync test_join_rsync
+            python -I -B checks/join_rsync.py --out join-rsync.json
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends zsync
+            python -I -B checks/join_zsync.py --out join-zsync.json
             python -I -B checks/page_rsync.py --out page-rsync.json
           fi
       - uses: actions/upload-artifact@v4
@@ -96,4 +111,7 @@ jobs:
             rsync.json
             pages.json
             page-rsync.json
+            joined.json
+            join-rsync.json
+            join-zsync.json
           if-no-files-found: error

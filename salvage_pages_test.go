@@ -199,7 +199,7 @@ func TestFineSecondAnchorAndNoBenefit(t *testing.T) {
 	if err := p.refine(context.Background(), 0, &seedQuote{}, get, make([]byte, len(b))); err != nil {
 		t.Fatal(err)
 	}
-	if patch := p.patches[0][1]; patch.file != 2 || patch.missing != salvagePageSize {
+	if patch := p.patches[0][1]; len(patch.refs) != 1 || patch.refs[0].file != 2 || patch.missing != salvagePageSize {
 		t.Fatal(patch)
 	}
 	p.patches = nil

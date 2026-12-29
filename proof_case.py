@@ -250,7 +250,10 @@ def replay():
         raise ValueError("missing receipts")
     baseline, observed = outputs[f"seeded-{size-1}-partial"]["restore"]
     pages = page_trial()
-    return dict(baseline=pages["ordinary"], observed=pages["fine"], all_bytes=outputs,
+    from checks.join_report import verify as verify_join
+    join = verify_join(read("join-win.json"))
+    old, new = join["bytes_by_case"]["complementary_ab"]
+    return dict(baseline=old, observed=new, joined_pages=join, all_bytes=outputs,
                 basis_return=dict(baseline=baseline, observed=observed),
                 cdc_lab=compare_lab(outputs),
                 desktop=desktop_identity(read("identity-win.json")),

@@ -1,11 +1,11 @@
 {
-  "scope": "One changed byte in a stopped 32 MiB prefix of a 134,283,265-byte file. Same Windows donor, same binary, fresh profiles.",
-  "overlap": "TAPER already subdivides unmatched regions. rsync already supports configurable block sizes.",
-  "difference": "Limit page maps to two missing chunks per mixed block. Quote a hard file payload cap with no task ledger. Check the cap and swapped and zero controls.",
-  "baseline": "Ordinary FastCDC recovery",
-  "method": "Opt-in 4096-byte page recovery",
-  "unit": "Received file payload bytes",
-  "limits": "Windows loopback. Maps cost 13140 vs 15508 bytes per scan. No improvement on a zero copy. Excludes donor transport, headers and TLS. No general advantage over rsync. See checks/PAGES.md for controls and checks/BASIS.md for the older file-return comparison. Same donor on three hosted OSes. Linux rsync at 4 KiB ties and at 1 KiB uses 3072 fewer literal bytes. Other LanMend page sizes are modeled.",
+  "scope": "One 4 MiB transfer with two complementary damaged local copies. How many file bytes must the sender supply?",
+  "overlap": "zsync can use several inputs. rsync can pick one alternate basis. Syncthing and desync reuse blocks.",
+  "difference": "Within an already mapped FastCDC chunk, combine individually verified 4 KiB pages from bounded local alignments. Keep the file cap and attribute each page once.",
+  "baseline": "LanMend fine CLI at 641747c, one source alignment per chunk",
+  "method": "Join complete pages from verified alignments within that chunk",
+  "unit": "File payload bytes with two complementary copies in A,B order",
+  "limits": "Windows loopback. No file payload with complementary damage. Each scan still needs 1180 map bytes. Shared one-page damage still needs 4096 file bytes. Identical damage still needs 16384. Excludes local reads, donor transport, TLS and headers. No speed or physical-network claim.",
   "sources": [
     "https://download.samba.org/pub/rsync/rsync.1",
     "https://github.com/RsyncProject/rsync/blob/master/rsync.1.md",
@@ -24,7 +24,10 @@
     "https://www.usenix.org/legacy/events/fast05/tech/full_papers/jain/jain_html/index.html",
     "https://research.engineering.nyu.edu/~suel/papers/sync.pdf",
     "https://github.com/RsyncProject/rsync/blob/v3.2.7/generator.c",
-    "https://github.com/RsyncProject/rsync/blob/v3.2.7/generator.c#L666-L685"
+    "https://github.com/RsyncProject/rsync/blob/v3.2.7/generator.c#L666-L685",
+    "https://manpages.debian.org/bookworm/zsync/zsync.1.en.html",
+    "https://download.samba.org/pub/rsync/rsync.1.html",
+    "https://github.com/zaki-zzz/LanMend/tree/641747c5d3c2af4045509b36ec48338f82a2cd7f"
   ],
   "inputs": {
     "checks/rsync-basis.json": "e12498580ccda9d5e1ed201a003b7e1b6b375314c94ab0f1856b5598156685b7",
@@ -63,25 +66,30 @@
     "checks/orphan-win.json": "6a9b13d53ed1bb7b8441e7dd2b0ab7a38fb72f73a98685b97e6a2fee6db5e10f",
     "checks/cdc-lab/third_party/fastcdc/fastcdc.go": "4727464ca84b4fad6f2f8fddfd5d6391b41c8743e78ff5656ff6367ece967e56",
     "checks/cdc-lab/third_party/fastcdc/lanmend_cut.go": "853375baab2f2b8695e9bc67ce36186b219496a2b9f2a90a93f6eeea5ff97905",
-    "salvage.go": "b4c0ea1ba59b335dde4d9bfe87172a13f02d6b75eb245981f44a9f3ef727fc85",
+    "salvage.go": "62886359477176a6cc43d7dca8914c339938a089d1c9d49bd9a2e4d450b84c02",
     "salvage_wire.go": "7dd5315541c467024965cb732f0ef058270de86070a9152ca3affb4d4ff46612",
-    ".github/workflows/orphan.yml": "f0172c499eb5270c9d4082afd57072747b64e59869383d954adba8d6f15efa91",
+    ".github/workflows/orphan.yml": "47b06012005ad9868b9746b6ba6b5587bf82e1d887b6f38d37e8e92fdfd2b3cf",
     "checks/orphan-reference.json": "321d9032b47c6e4344d8a2011be2ea85527855e839558fcea2c2bfadba5014e1",
     "checks/orphan_trial.py": "9d651518875ea9019d386b1f086ddf23130b3168c294b6a19e24a65903521947",
     "checks/orphan-hosted.json": "0f415a9f8a318ff1ba56a2828ea460752f9f523ca22434d6668bf47cd3ade9da",
     "checks/handoff_report.py": "63d8fc2ef1b23e834de45b76da5f10d885caa4ba2849a25845889f9ab97dbb45",
     ".github/workflows/field.yml": "188e0bc66877f5d24e960367835f64ce6f75e06214928799d9abd49bd0431314",
     "salvage_cli.go": "36dcd822b005ad852609f05b40ec53ffb782c362763d393d07b47d4812ae618a",
-    "salvage_pages.go": "c5029e4c032bcda25a720cce52ba4d04acb7b188392c19def3f06f5b50ab1b8c",
+    "salvage_pages.go": "ac36fe7d4f00a9e7a00b94b73cd4daf69f245428bd91f50b2ab2f6773da1f623",
     "salvage_pages_wire.go": "3516bab192735cd457e62d7936f5c82ee6bddf27f1737356d9557fe548172478",
     "checks/pages-win.json": "341ce99d6fb2293bc45fc5cc59608dfc4f529f528efac26a2b75a006f3aa0059",
     "checks/page_trial.py": "5922228e6687c3e6ab5e96d7e84ce1b054c956970026344324795931c4f072cb",
     "checks/page_report.py": "2e1ced35cdcb8266303369727198a8ffab586409bdb10743f702e92912075830",
     "checks/page_rsync.py": "81f0e42aea26fd5f674320e3c76c5ace165dcfca2864d6e821849f30be6d928b",
     "checks/refinement-hosted.json": "782202ddbfe042c6b337582503369e290e29b2af275a9d0ad9472f74d901ea78",
-    "checks/refinement.py": "07bd7340e7f00e793538a3e28b66c576dc1b5bc576ee7972d1df9cee5edfc477"
+    "checks/refinement.py": "07bd7340e7f00e793538a3e28b66c576dc1b5bc576ee7972d1df9cee5edfc477",
+    "checks/join_trial.py": "b3092fcd2ace6483de06646639f8fde19a97ecea5c656d22b9b48dfef04e7259",
+    "checks/join_report.py": "83082adb10e218a7b59873a868c4feccabbb84d6d90f8e9515e04145208d5ca4",
+    "checks/join_rsync.py": "a36c9884d188ab70b5fba33ab042a6591da16c5ca036201100cfec38171a328b",
+    "checks/join_zsync.py": "1fc05ec572cb3f4207d1ef501d895125638612882f7eeeb524b5795dc7cb5102",
+    "checks/join-win.json": "a45df3ccdc84f4590e3d4fec5f2eb783a44281d77b5859b8d40d0aa278c3149a"
   },
-  "checked": "2026-12-27",
+  "checked": "2026-12-29",
   "expected": {
     "all_bytes": {
       "demo-0-copy": {
@@ -165,8 +173,8 @@
         ]
       }
     },
-    "baseline": 101030133,
-    "observed": 100732929,
+    "baseline": 16384,
+    "observed": 0,
     "cdc_lab": {
       "original": {
         "demo-0-partial": {
@@ -502,6 +510,48 @@
         "32768": 33408,
         "65536": 65856
       }
+    },
+    "joined_pages": {
+      "maps": 1180,
+      "bytes_by_case": {
+        "complementary_ab": [
+          16384,
+          0
+        ],
+        "complementary_ba": [
+          16384,
+          0
+        ],
+        "identical_ab": [
+          16384,
+          16384
+        ],
+        "identical_ba": [
+          16384,
+          16384
+        ],
+        "shared_ab": [
+          16384,
+          4096
+        ],
+        "shared_ba": [
+          16384,
+          4096
+        ]
+      }
     }
+  },
+  "single_alignment": {
+    "scope": "One changed byte in a stopped 32 MiB prefix of a 134,283,265-byte file. Same Windows donor, same binary, fresh profiles.",
+    "overlap": "TAPER already subdivides unmatched regions. rsync already supports configurable block sizes.",
+    "difference": "Limit page maps to two missing chunks per mixed block. Quote a hard file payload cap with no task ledger. Check the cap and swapped and zero controls.",
+    "baseline": "Ordinary FastCDC recovery",
+    "method": "Opt-in 4096-byte page recovery",
+    "unit": "Received file payload bytes",
+    "limits": "Windows loopback. Maps cost 13140 vs 15508 bytes per scan. No improvement on a zero copy. Excludes donor transport, headers and TLS. No general advantage over rsync. See checks/PAGES.md for controls and checks/BASIS.md for the older file-return comparison. Same donor on three hosted OSes. Linux rsync at 4 KiB ties and at 1 KiB uses 3072 fewer literal bytes. Other LanMend page sizes are modeled.",
+    "values": [
+      101030133,
+      100732929
+    ]
   }
 }
