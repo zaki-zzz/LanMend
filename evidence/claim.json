@@ -55,13 +55,15 @@
     "checks/orphan_fixture.py": "40ab29f8e95adfd3b0e956c4f4794eac624a96e72d3203b1566ef17aa4d8bf56",
     "checks/orphan_receive.py": "9fbe75ce01a3452c85abbb606fb6aa15a92acf96e857107ae3cb0be6d966b167",
     "checks/orphan_rsync.py": "94313c3e49f0593da5816deeb9e926bbd2ea375458a660b229780d0649977076",
-    "checks/orphan_replay.py": "7e5c028c07c2bac1e8e7eab0d1e49c647e3b2f19b5c6699d47e9b29ece52c050",
+    "checks/orphan_replay.py": "ebb360f3af9e9753cac1c755a0dc93984ec6e49535cc4e81acf462692c7fc5ac",
     "checks/orphan-win.json": "6a9b13d53ed1bb7b8441e7dd2b0ab7a38fb72f73a98685b97e6a2fee6db5e10f",
     "checks/cdc-lab/third_party/fastcdc/fastcdc.go": "4727464ca84b4fad6f2f8fddfd5d6391b41c8743e78ff5656ff6367ece967e56",
     "checks/cdc-lab/third_party/fastcdc/lanmend_cut.go": "853375baab2f2b8695e9bc67ce36186b219496a2b9f2a90a93f6eeea5ff97905",
     "salvage.go": "a104d74ba0e54e612bbe77513b9621dbb4c9df67da4018ec58d98cfa3794bf37",
     "salvage_wire.go": "b3ebdedf0bfffd79e6f6de294910020da5868af63ba7f725b5f9aa3149d3ce69",
-    ".github/workflows/orphan.yml": "d047ba38515cef99f90c701f7eca63f84ddd61f9e634db95906b01c05d35da18"
+    ".github/workflows/orphan.yml": "c9c6aefb6f75ea68a1686afc18630224ebb0491532f198c3e7178c646d09b77a",
+    "checks/orphan-reference.json": "321d9032b47c6e4344d8a2011be2ea85527855e839558fcea2c2bfadba5014e1",
+    "checks/orphan_trial.py": "9d651518875ea9019d386b1f086ddf23130b3168c294b6a19e24a65903521947"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -389,6 +391,16 @@
       "received": 96835829,
       "map_bytes": 12636,
       "zero_map_bytes": 16704
+    },
+    "orphan_reference": {
+      "registered": 33554432,
+      "intact_after_flip": 29360128,
+      "subblock_reuse": 3893004,
+      "reused": 33253132,
+      "received": 101030133,
+      "map_bytes": 13140,
+      "zero_map_bytes": 16704,
+      "rsync_literal": 100747585
     }
   }
 }

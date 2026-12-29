@@ -59,6 +59,28 @@ class OrphanReplayTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             replay.verify(self.o, {})
 
+    def test_archived_rsync_and_seed_must_agree(self):
+        row = replay.read(Path(__file__).parent / "checks/orphan-reference.json")
+        totals = replay.reference(row)
+        self.assertEqual(totals["received"] - totals["rsync_literal"], 282548)
+        for change in ({"run": 1}, {"origin": self.o}, {"rsync": None}, {"archives": {}},
+                       {"rsync": dict(row["rsync"], matched=row["rsync"]["matched"]+1)},
+                       {"rsync": dict(row["rsync"], after_sha256="0"*64)}):
+            with self.subTest(field=next(iter(change))), self.assertRaises(ValueError):
+                replay.reference(dict(row, **change))
+
+    def test_short_writes_and_order(self):
+        data = [0] * 33
+        for i in range(1, 9):
+            data[i] = replay.BLOCK
+        data[0] = 65536
+        data[32] = replay.TAIL
+        before, after, whole, partial, maps, _ = replay.reconstruct(tuple(data), 1)
+        self.assertNotEqual(before, after)
+        self.assertEqual(whole, 7 * replay.BLOCK + replay.TAIL)
+        self.assertLess(partial, replay.BLOCK)
+        self.assertGreater(maps, 0)
+
     def test_cut_lengths_at_boundaries(self):
         for length in (1, 65536, 65537, 1 << 20, (1 << 20) + 1):
             ends = list(replay.cuts(bytes(length), [1]*256))

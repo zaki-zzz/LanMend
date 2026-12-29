@@ -196,3 +196,23 @@ and fixture, while live runs require the source build and scratch space.
 空环境中对照全量接收、仅凭副本抢救和全零副本。低一字节须拒绝，恰好够用须成功。
 校验成品及副本摘要，Linux 同时对比 rsync 增量模式。搬运副本、文件内容、分块清单
 分别计量。系统间通过作业附件交接，每次传输均为本机回环，不代表双物理机或无线断流。
+
+Freeze the successful Linux observation from [the first trial](https://github.com/zaki-zzz/LanMend/actions/runs/52441090143)
+as a second control. The macOS wrapper exited before verification. For this
+fixed case regenerate the exact donor from the recorded block prefixes, verify
+its digest, then repeat the live receive with `python -I -B checks/orphan_trial.py EXE`.
+Do not pool regenerated donors with handoffs of a freshly interrupted file.
+The offline aligned-byte check applies only to these fixtures.
+
+另保留首轮成功的 Linux 回执。该轮 macOS 在复算前因脚本兼容性中止。固定对照从
+记录重建并验明副本，再启动真实收发。重建样本和新强退交接分开记录，同位置核算
+仅适用于这些样本。
+
+In the fixed live replay also swap full blocks 1 and 2 (zero-based) in a
+second synthetic copy. Check both moved ranges against the original target.
+An aligned comparison misses 8 MiB. Require the same quote, actual payload
+and output hash across both orders. This tests lookup away from the original
+offset. It does not establish a unique path for repeated chunks.
+
+固定实测另造一份副本，交换编号 1 和 2 的两个完整块。核对换位前后内容。
+同位置比较会漏计 8 MiB。实测预览、接收量和成品摘要须与原顺序相同。

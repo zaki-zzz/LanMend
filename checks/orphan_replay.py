@@ -148,6 +148,25 @@ def verify(o, receivers, rsync=None):
     return counts
 
 
+def capture(record, run, revision, hosts):
+    need(type(record) is dict and set(record) == {
+        "run", "revision", "archives", "receivers", "origin", "rsync"
+    } and record["run"] == run and type(record["run"]) is int and
+        record["revision"] == revision and record["origin"]["os"] == "linux", "run identity")
+    jars = record["archives"]
+    need(set(jars) == set(record["receivers"]) == set(hosts) and all(
+        set(a) == {"id", "sha256"} and type(a["id"]) is int and a["id"] > 0 and
+        digest(a["sha256"]) for a in jars.values()), "archive identity")
+    for key in ("id", "sha256"):
+        need(len({a[key] for a in jars.values()}) == len(hosts), "repeated archive")
+    need(type(record["rsync"]) is dict, "missing rsync control")
+    return verify(record["origin"], record["receivers"], record["rsync"])
+
+
+def reference(record):
+    return capture(record, 52441090143, "2c560a35211e9e531630891278095be87dbd1ee9", ["linux"])
+
+
 def unique(pairs):
     need(len(pairs) == len(dict(pairs)), "duplicate JSON key")
     return dict(pairs)

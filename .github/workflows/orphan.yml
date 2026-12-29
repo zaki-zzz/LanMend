@@ -65,19 +65,21 @@ jobs:
           if [[ "$RUNNER_OS" == Windows ]]; then exe=./lanmend.exe; fi
           go build -trimpath -tags cli -o "$exe" .
           python -I -B checks/orphan_receive.py "$exe" input --out receiver.json
-          extra=()
+          replay=(python -I -B checks/orphan_replay.py input/origin.json receiver.json --host "$RUNNER_OS")
           if [[ "$RUNNER_OS" == Linux ]]; then
             rsync --version
             python -B -m unittest test_orphan_rsync
             python -I -B checks/orphan_rsync.py input --out rsync.json
-            extra=(--rsync rsync.json)
+            replay+=(--rsync rsync.json)
           fi
-          python -I -B checks/orphan_replay.py input/origin.json receiver.json --host "$RUNNER_OS" "${extra[@]}"
+          "${replay[@]}"
+          python -I -B checks/orphan_trial.py "$exe" --out fixed.json
       - uses: actions/upload-artifact@v4
         with:
           name: orphan-results-${{ runner.os }}
           path: |
             input/origin.json
             receiver.json
+            fixed.json
             rsync.json
           if-no-files-found: error
