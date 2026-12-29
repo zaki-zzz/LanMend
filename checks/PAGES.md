@@ -54,11 +54,13 @@ The earlier [Linux rsync trial](HANDOFF.md) required 100,747,585 literal bytes w
 
 ## When it helps
 
-Only blocks with at least one matching chunk can supply an alignment. Try at most the first two unmatched chunks larger than a page per block. Test the nearest verified chunk on each side, keeping the single donor alignment that saves the most bytes. A short final page is charged at its actual length. Keep the reviewed mask fixed. Verify retained bytes before fetching missing pages, then verify the resulting chunk, block and file. On a changed retained page the operation stops. A fully unrelated block gets no page map. An unhelpful alignment can cost map bytes without saving payload.
+Only blocks with at least one matching chunk can supply an alignment. Try at most the first two unmatched chunks larger than a page per block. The measured build selected one alignment per chunk. Current source can [combine pages from several local copies](JOIN.md). A short final page is charged at its actual length. Keep the reviewed mask fixed. Verify retained bytes before fetching missing pages, then verify the resulting chunk, block and file. On a changed retained page the operation stops. A fully unrelated block gets no page map. An unhelpful alignment can cost map bytes without saving payload.
 
 [FastCDC](https://www.usenix.org/conference/atc16/technical-sessions/presentation/xia), [Suel et al.](https://research.engineering.nyu.edu/~suel/papers/sync.pdf) and [TAPER](https://www.usenix.org/legacy/events/fast05/tech/full_papers/jain/jain_html/index.html) cover content-defined boundaries, adjacent matches and fine subdivision of unmatched content. [rsync](https://download.samba.org/pub/rsync/rsync.1) supports configurable block lengths. We tested the combination of a bounded refinement scan, a local copy after ledger loss and a file-byte ceiling. Source review on 29 December 2026.
 
 ## 中文说明
+
+本页为单副本实验。当前源码也支持[多副本按页互补](JOIN.md#中文)。
 
 在同一份中断副本上，普通抢救需要重传 301,300 字节的损坏片段。新命令仅补其中一页，实际下载 4,096 字节。文件尾部缺失的 100,728,833 字节仍需传输。合计少传 297,204 字节正文，每次扫描多 2,368 字节清单。预览和成功接收各扫描一次。交换第 1、2 号完整块后结果相同，全零副本没有收益。
 

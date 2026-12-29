@@ -217,7 +217,7 @@ func (p *seedPlan) prepare(ctx context.Context, db *sql.DB, path string, m Manif
 		for j, part := range p.blocks[i] {
 			if patch, ok := p.patches[i][j]; ok {
 				q.Received += int64(patch.missing)
-				q.Copies[patch.file-1] += int64(part.length - patch.missing)
+				patch.credit(q.Copies, part.length)
 			} else if part.file == 0 {
 				q.Received += int64(part.length)
 			} else {

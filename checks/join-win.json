@@ -1,0 +1,362 @@
+{
+  "new": {
+    "binary_sha256": "6f40442244fa1967e82a12510467c94b2c4b4cc3624c71871cb80bdc6211fb91",
+    "cases": {
+      "complementary_ab": {
+        "actual": {
+          "Received": 0,
+          "Reused": 4194304,
+          "Sum": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be"
+        },
+        "after": [
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4",
+          "874c047a1de06ac4fd7cbab67653c856ee8b38303b4602b90fad4d82176495e9"
+        ],
+        "donors": [
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4",
+          "874c047a1de06ac4fd7cbab67653c856ee8b38303b4602b90fad4d82176495e9"
+        ],
+        "limit": 0,
+        "output_sha256": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be",
+        "plan": {
+          "Checkpoint": 0,
+          "Copies": [
+            4177920,
+            16384
+          ],
+          "MapBytes": 1180,
+          "Received": 0,
+          "Reused": 4194304,
+          "Sum": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be"
+        },
+        "refused_cap": null
+      },
+      "complementary_ba": {
+        "actual": {
+          "Received": 0,
+          "Reused": 4194304,
+          "Sum": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be"
+        },
+        "after": [
+          "874c047a1de06ac4fd7cbab67653c856ee8b38303b4602b90fad4d82176495e9",
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4"
+        ],
+        "donors": [
+          "874c047a1de06ac4fd7cbab67653c856ee8b38303b4602b90fad4d82176495e9",
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4"
+        ],
+        "limit": 0,
+        "output_sha256": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be",
+        "plan": {
+          "Checkpoint": 0,
+          "Copies": [
+            4177920,
+            16384
+          ],
+          "MapBytes": 1180,
+          "Received": 0,
+          "Reused": 4194304,
+          "Sum": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be"
+        },
+        "refused_cap": null
+      },
+      "identical_ab": {
+        "actual": {
+          "Received": 16384,
+          "Reused": 4177920,
+          "Sum": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be"
+        },
+        "after": [
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4",
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4"
+        ],
+        "donors": [
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4",
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4"
+        ],
+        "limit": 16384,
+        "output_sha256": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be",
+        "plan": {
+          "Checkpoint": 0,
+          "Copies": [
+            4177920,
+            0
+          ],
+          "MapBytes": 1180,
+          "Received": 16384,
+          "Reused": 4177920,
+          "Sum": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be"
+        },
+        "refused_cap": 16383
+      },
+      "identical_ba": {
+        "actual": {
+          "Received": 16384,
+          "Reused": 4177920,
+          "Sum": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be"
+        },
+        "after": [
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4",
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4"
+        ],
+        "donors": [
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4",
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4"
+        ],
+        "limit": 16384,
+        "output_sha256": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be",
+        "plan": {
+          "Checkpoint": 0,
+          "Copies": [
+            4177920,
+            0
+          ],
+          "MapBytes": 1180,
+          "Received": 16384,
+          "Reused": 4177920,
+          "Sum": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be"
+        },
+        "refused_cap": 16383
+      },
+      "shared_ab": {
+        "actual": {
+          "Received": 4096,
+          "Reused": 4190208,
+          "Sum": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be"
+        },
+        "after": [
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4",
+          "d9009ca8bfc312c5a885da145a5042d914040a68bd586f112bcf3f0c0ea4f9dc"
+        ],
+        "donors": [
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4",
+          "d9009ca8bfc312c5a885da145a5042d914040a68bd586f112bcf3f0c0ea4f9dc"
+        ],
+        "limit": 4096,
+        "output_sha256": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be",
+        "plan": {
+          "Checkpoint": 0,
+          "Copies": [
+            4177920,
+            12288
+          ],
+          "MapBytes": 1180,
+          "Received": 4096,
+          "Reused": 4190208,
+          "Sum": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be"
+        },
+        "refused_cap": 4095
+      },
+      "shared_ba": {
+        "actual": {
+          "Received": 4096,
+          "Reused": 4190208,
+          "Sum": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be"
+        },
+        "after": [
+          "d9009ca8bfc312c5a885da145a5042d914040a68bd586f112bcf3f0c0ea4f9dc",
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4"
+        ],
+        "donors": [
+          "d9009ca8bfc312c5a885da145a5042d914040a68bd586f112bcf3f0c0ea4f9dc",
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4"
+        ],
+        "limit": 4096,
+        "output_sha256": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be",
+        "plan": {
+          "Checkpoint": 0,
+          "Copies": [
+            4177920,
+            12288
+          ],
+          "MapBytes": 1180,
+          "Received": 4096,
+          "Reused": 4190208,
+          "Sum": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be"
+        },
+        "refused_cap": 4095
+      }
+    }
+  },
+  "old": {
+    "binary_sha256": "a510cf77d6af6e79208056c31d1187784adfc190ed5f656b1acc2de35836d5e1",
+    "cases": {
+      "complementary_ab": {
+        "actual": {
+          "Received": 16384,
+          "Reused": 4177920,
+          "Sum": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be"
+        },
+        "after": [
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4",
+          "874c047a1de06ac4fd7cbab67653c856ee8b38303b4602b90fad4d82176495e9"
+        ],
+        "donors": [
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4",
+          "874c047a1de06ac4fd7cbab67653c856ee8b38303b4602b90fad4d82176495e9"
+        ],
+        "limit": 16384,
+        "output_sha256": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be",
+        "plan": {
+          "Checkpoint": 0,
+          "Copies": [
+            4177920,
+            0
+          ],
+          "MapBytes": 1180,
+          "Received": 16384,
+          "Reused": 4177920,
+          "Sum": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be"
+        },
+        "refused_cap": 16383
+      },
+      "complementary_ba": {
+        "actual": {
+          "Received": 16384,
+          "Reused": 4177920,
+          "Sum": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be"
+        },
+        "after": [
+          "874c047a1de06ac4fd7cbab67653c856ee8b38303b4602b90fad4d82176495e9",
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4"
+        ],
+        "donors": [
+          "874c047a1de06ac4fd7cbab67653c856ee8b38303b4602b90fad4d82176495e9",
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4"
+        ],
+        "limit": 16384,
+        "output_sha256": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be",
+        "plan": {
+          "Checkpoint": 0,
+          "Copies": [
+            4177920,
+            0
+          ],
+          "MapBytes": 1180,
+          "Received": 16384,
+          "Reused": 4177920,
+          "Sum": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be"
+        },
+        "refused_cap": 16383
+      },
+      "identical_ab": {
+        "actual": {
+          "Received": 16384,
+          "Reused": 4177920,
+          "Sum": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be"
+        },
+        "after": [
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4",
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4"
+        ],
+        "donors": [
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4",
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4"
+        ],
+        "limit": 16384,
+        "output_sha256": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be",
+        "plan": {
+          "Checkpoint": 0,
+          "Copies": [
+            4177920,
+            0
+          ],
+          "MapBytes": 1180,
+          "Received": 16384,
+          "Reused": 4177920,
+          "Sum": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be"
+        },
+        "refused_cap": 16383
+      },
+      "identical_ba": {
+        "actual": {
+          "Received": 16384,
+          "Reused": 4177920,
+          "Sum": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be"
+        },
+        "after": [
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4",
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4"
+        ],
+        "donors": [
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4",
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4"
+        ],
+        "limit": 16384,
+        "output_sha256": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be",
+        "plan": {
+          "Checkpoint": 0,
+          "Copies": [
+            4177920,
+            0
+          ],
+          "MapBytes": 1180,
+          "Received": 16384,
+          "Reused": 4177920,
+          "Sum": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be"
+        },
+        "refused_cap": 16383
+      },
+      "shared_ab": {
+        "actual": {
+          "Received": 16384,
+          "Reused": 4177920,
+          "Sum": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be"
+        },
+        "after": [
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4",
+          "d9009ca8bfc312c5a885da145a5042d914040a68bd586f112bcf3f0c0ea4f9dc"
+        ],
+        "donors": [
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4",
+          "d9009ca8bfc312c5a885da145a5042d914040a68bd586f112bcf3f0c0ea4f9dc"
+        ],
+        "limit": 16384,
+        "output_sha256": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be",
+        "plan": {
+          "Checkpoint": 0,
+          "Copies": [
+            4177920,
+            0
+          ],
+          "MapBytes": 1180,
+          "Received": 16384,
+          "Reused": 4177920,
+          "Sum": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be"
+        },
+        "refused_cap": 16383
+      },
+      "shared_ba": {
+        "actual": {
+          "Received": 16384,
+          "Reused": 4177920,
+          "Sum": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be"
+        },
+        "after": [
+          "d9009ca8bfc312c5a885da145a5042d914040a68bd586f112bcf3f0c0ea4f9dc",
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4"
+        ],
+        "donors": [
+          "d9009ca8bfc312c5a885da145a5042d914040a68bd586f112bcf3f0c0ea4f9dc",
+          "63af6aaa111ac3db1820d4953b27991e3362a46a99c3caace74c5254df665ee4"
+        ],
+        "limit": 16384,
+        "output_sha256": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be",
+        "plan": {
+          "Checkpoint": 0,
+          "Copies": [
+            4177920,
+            0
+          ],
+          "MapBytes": 1180,
+          "Received": 16384,
+          "Reused": 4177920,
+          "Sum": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be"
+        },
+        "refused_cap": 16383
+      }
+    }
+  },
+  "schema": 1,
+  "source_sha256": "229fa4ced094a0eedc8756abf4467ac155f43bc856079b7d8756e60a7c3a04be"
+}

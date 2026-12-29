@@ -1,0 +1,116 @@
+"""Measure two-input zsync over loopback with a locally supplied control file."""
+import argparse
+from hashlib import shake_256
+from http.server import BaseHTTPRequestHandler, HTTPServer
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from threading import Thread
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from join_rsync import SIZE, SOURCE, STARTS, damage, digest
+else:
+    from .join_rsync import SIZE, SOURCE, STARTS, damage, digest
+
+
+def requested(header):
+    if not header:
+        return 0, SIZE
+    match = re.fullmatch(r"bytes=(\d+)-(\d*)", header)
+    if not match:
+        raise ValueError("expected a single byte range")
+    lo = int(match[1])
+    hi = min(SIZE, int(match[2])+1) if match[2] else SIZE
+    if not 0 <= lo < hi <= SIZE:
+        raise ValueError("bad range")
+    return lo, hi
+
+
+class Target(BaseHTTPRequestHandler):
+    """Only a fixed byte string. No directory access, no request logging."""
+    def log_message(self, *args):
+        pass
+
+    def do_GET(self):
+        if self.path != "/fixture":
+            self.server.failed = True
+            return self.send_error(404)
+        header = self.headers.get("Range")
+        try:
+            start, end = requested(header)
+        except ValueError:
+            self.server.failed = True
+            return self.send_error(416)
+        self.send_response(206 if header else 200)
+        self.send_header("Content-Type", "application/octet-stream")
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Length", str(end-start))
+        if header:
+            self.send_header("Content-Range", f"bytes {start}-{end-1}/{SIZE}")
+        self.end_headers()
+        self.wfile.write(self.server.data[start:end])
+        self.server.payload += end-start
+        self.server.requests += 1
+
+
+def command(cwd, *args):
+    return subprocess.run(args, check=True, env={"PATH": os.environ["PATH"], "LC_ALL": "C"},
+                          cwd=cwd, capture_output=True, timeout=45).stdout
+
+
+def run():
+    version = command(None, "dpkg-query", "-W", "-f=${Version}", "zsync").decode("ascii")
+    source = shake_256(b"LanMend join v1").digest(SIZE)
+    cases = {}
+    with TemporaryDirectory() as directory:
+        root = Path(directory)
+        src, control = root/"target.bin", root/"local.zsync"
+        src.write_bytes(source)
+        for case, first in STARTS.items():
+            for order in ("ab", "ba"):
+                name = case+"_"+order
+                cwd = root/name
+                cwd.mkdir()
+                files = {"a": cwd/"a", "b": cwd/"b"}
+                files["a"].write_bytes(damage(source, 0))
+                files["b"].write_bytes(damage(source, first))
+                before = [digest(files[k]) for k in order]
+                with HTTPServer(("127.0.0.1", 0), Target) as server:
+                    server.payload, server.requests, server.failed = 0, 0, False
+                    server.data = source
+                    url = f"http://127.0.0.1:{server.server_port}/fixture"
+                    command(root, "zsyncmake", "-u", url, "-b", "4096", "-o", control.name, src.name)
+                    info = control.read_bytes().partition(b"\n\n")[0].splitlines()
+                    if b"Blocksize: 4096" not in info or b"URL: "+url.encode() not in info:
+                        raise ValueError("unexpected control file")
+                    thread = Thread(target=server.serve_forever, args=(0.05,), daemon=True)
+                    thread.start()
+                    try:
+                        command(cwd, "zsync", "-i", order[0], "-i", order[1],
+                                "-o", "out", str(control))
+                    finally:
+                        server.shutdown()
+                        thread.join()
+                after = [digest(files[k]) for k in order]
+                if server.failed or before != after or digest(cwd/"out") != SOURCE or digest(src) != SOURCE:
+                    raise ValueError("zsync trial failed")
+                cases[name] = dict(donors=before, after=after, output_sha256=SOURCE,
+                                   control=control.stat().st_size, payload=server.payload,
+                                   requests=server.requests)
+    return dict(schema=1, version=version, source_sha256=SOURCE, page=4096, cases=cases)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", required=True, type=Path)
+    opts = parser.parse_args()
+    data = run()
+    with opts.out.open("x", encoding="utf-8", newline="\n") as f:
+        print(json.dumps(data, sort_keys=True, indent=2), file=f)
+    for key, entry in data["cases"].items():
+        print(key, entry["payload"], entry["control"], entry["requests"])
