@@ -285,3 +285,26 @@ page refinement. Keep the older return-to-original comparison in
 
 首行对照 Windows 固定副本的普通和细分抢救。原件恢复对照移至 basis_return，
 保留所有历史回执。
+
+## Paired block sizes · 相同副本下的块长对照
+
+Pin the hosted page trial at commit 7d5a331e7d72a6f5427b3f977ee05228a0cb66ae
+and Actions run 52475147301. The source, fixed donor, reordered donor and
+negative control must match the local Windows receipt. Check all six CLI arms
+on each operating system, and compare SHA-256 of the binary to the ordinary
+fixed trial on the same runner. Count file bytes and per-scan maps separately.
+No moving donor bytes, live traffic or speed claim.
+
+Use the actual rsync version and three options on Linux for both donors.
+At the assumed default of 11,584 bytes, 4,096 and 1,024 bytes, independently
+predict literal counts from complete basis blocks inside unchanged runs.
+Report signed residuals. Keep differences if assumptions fail. A byte
+model for another page size is hypothetical. Count SHA-256 map bodies at
+32 bytes per page, per scan. Debit a damaged page once. Limit the comparison
+to page sizes 512 through 65,536 in powers of two, explicitly separating
+unsupported choices from the implemented 4,096-byte mode. No protocol changes.
+
+固定三系统试跑及同一份副本，分别核对六组 CLI 回执、对应普通模式程序摘要、
+成品和副本摘要及扫描清单。Linux 使用默认块长、4096 和 1024 字节，
+按未改区间内能完整容纳的基准块推算字面量并列出残差。页长开销模型只统计
+缺页正文和摘要清单，选取 512 至 65536 字节的二次幂。实装页长仅 4096 字节。

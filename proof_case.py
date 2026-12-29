@@ -204,6 +204,7 @@ def replay():
     # must not relabel its measurements or replace its recorded checks.
     from checks.handoff_report import report as handoff
     from checks.page_report import report as page_trial
+    from checks.refinement import report as paired
     from checks.compact_replay import hosted, scale
     from checks.orphan_replay import verify as orphan, read as read_record, reference
     fixed = reference(read_record(Path("checks/orphan-reference.json")))
@@ -260,6 +261,7 @@ def replay():
                 orphan_reference=fixed,
                 orphan_hosted=matrix,
                 page_recovery=pages,
+                paired_blocks=paired(),
                 field=field_control(read("field-win.json")),
                 salvage=check_salvage(read("salvage-win.json"), read("salvage-move-win.json")))
 
