@@ -88,7 +88,7 @@ def measure(exe, src, seeds, digest):
                 limit=limit, actual=actual, output_sha256=output)
 
 
-def run(old, new):
+def run(old, new, *, offsets=False):
     source = shake_256(b"LanMend join v1").digest(SIZE)
     digest = sha256(source).hexdigest()
     builds = {"old": old, "new": new}
@@ -98,11 +98,14 @@ def run(old, new):
         src, a, b = (root / n for n in ("source.bin", "a.bin", "b.bin"))
         src.write_bytes(source)
         a.write_bytes(damaged(source, DAMAGE["identical"]))
-        for label, pages in DAMAGE.items():
-            b.write_bytes(damaged(source, pages))
-            for order, seeds in (("ab", [a, b]), ("ba", [b, a])):
-                for key, exe in builds.items():
-                    results[key]["cases"][label + "_" + order] = measure(exe, src, seeds, digest)
+        layouts = (("aligned_", b""), ("shifted_", b"X"*37)) if offsets else (("", b""),)
+        for layout, prefix in layouts:
+            for label, pages in DAMAGE.items():
+                b.write_bytes(prefix + damaged(source, pages))
+                for order, seeds in (("ab", [a, b]), ("ba", [b, a])):
+                    for key, exe in builds.items():
+                        case = layout + label + "_" + order
+                        results[key]["cases"][case] = measure(exe, src, seeds, digest)
     for key, exe in builds.items():
         require(sha(exe) == results[key]["binary_sha256"], "binary changed")
     return dict(schema=1, source_sha256=digest, **results)
@@ -112,11 +115,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("old", type=Path)
     parser.add_argument("new", type=Path)
+    parser.add_argument("--offsets", action="store_true",
+                        help="compare the aligned cases with a 37-byte prefix on B")
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
     if args.out.exists() or args.out.is_symlink():
         parser.error("output already exists")
-    report = run(args.old.resolve(strict=True), args.new.resolve(strict=True))
+    report = run(args.old.resolve(strict=True), args.new.resolve(strict=True), offsets=args.offsets)
     with args.out.open("x", encoding="utf-8", newline="\n") as f:
         print(json.dumps(report, sort_keys=True, indent=2, allow_nan=False), file=f)
     print("Build / case / file bytes / map bytes per preview")

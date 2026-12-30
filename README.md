@@ -14,6 +14,8 @@ The browser demo uses a 256 MiB example. Two folders cover **224 MiB** after ove
 
 **[Can two damaged copies finish a transfer?](checks/JOIN.md)** On the 4 MiB test, the fine CLI needed 16,384 file bytes from the sender before the change. With complementary damage it now needs zero, plus the manifest and maps. One shared bad page still costs 4,096 file bytes. [Three hosts and two controls](checks/JOIN.md#same-input-two-other-tools) show where zsync ties and rsync sends less.
 
+**[What if one copy has an extra header?](checks/OFFSETS.md)** A 37-byte shift used to hide four intact pages. The updated fine CLI finds them using a neighbouring chunk. Run `python -IB checks/offset_report.py` in a source checkout to replay all 24 Windows receipts. This change requires a source build.
+
 **[One bad byte in a stopped transfer](checks/PAGES.md)** · The optional CLI fetched 4,096 bytes for the damaged chunk instead of 301,300. It still needed the absent suffix. See the map costs and the all-zero control. Build both peers from source. [See the three-OS replay and why rsync ties at 4 KiB](checks/REFINEMENT.md).
 
 **[Lost the task database?](checks/HANDOFF.md)** Linux, Windows and macOS each recovered 33,253,132 bytes from the same damaged copy. Replay all five cases offline with `python -I -B checks/handoff_report.py`. The comparison includes an rsync win.
