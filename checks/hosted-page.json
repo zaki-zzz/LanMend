@@ -1,0 +1,1379 @@
+{
+  "controls": {
+    "cases": {
+      "1-0-plain-ab": {
+        "donors": [
+          "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54",
+          "8f9189ef94eb5810b0519a521fdad0163c03c2e0b2112f9b25a555c04e71e874"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 4096,
+            "matched": 4190208,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          },
+          "4096": {
+            "literal": 16384,
+            "matched": 4177920,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          },
+          "default": {
+            "literal": 8192,
+            "matched": 4186112,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          }
+        },
+        "zsync": {
+          "after": [
+            "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54",
+            "8f9189ef94eb5810b0519a521fdad0163c03c2e0b2112f9b25a555c04e71e874"
+          ],
+          "control": 6355,
+          "donors": [
+            "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54",
+            "8f9189ef94eb5810b0519a521fdad0163c03c2e0b2112f9b25a555c04e71e874"
+          ],
+          "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb",
+          "payload": 0,
+          "requests": 0
+        }
+      },
+      "1-0-plain-ba": {
+        "donors": [
+          "8f9189ef94eb5810b0519a521fdad0163c03c2e0b2112f9b25a555c04e71e874",
+          "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 17408,
+            "matched": 4176896,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          },
+          "4096": {
+            "literal": 69632,
+            "matched": 4124672,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          },
+          "default": {
+            "literal": 34816,
+            "matched": 4159488,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          }
+        },
+        "zsync": {
+          "after": [
+            "8f9189ef94eb5810b0519a521fdad0163c03c2e0b2112f9b25a555c04e71e874",
+            "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54"
+          ],
+          "control": 6355,
+          "donors": [
+            "8f9189ef94eb5810b0519a521fdad0163c03c2e0b2112f9b25a555c04e71e874",
+            "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54"
+          ],
+          "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb",
+          "payload": 0,
+          "requests": 0
+        }
+      },
+      "1-131072-plain-ab": {
+        "donors": [
+          "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54",
+          "58fb3562569ada542f38b73e64c54c117397dc94b56989e9bc054c7da10d547d"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 4096,
+            "matched": 4190208,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          },
+          "4096": {
+            "literal": 16384,
+            "matched": 4177920,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          },
+          "default": {
+            "literal": 8192,
+            "matched": 4186112,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          }
+        },
+        "zsync": {
+          "after": [
+            "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54",
+            "58fb3562569ada542f38b73e64c54c117397dc94b56989e9bc054c7da10d547d"
+          ],
+          "control": 6355,
+          "donors": [
+            "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54",
+            "58fb3562569ada542f38b73e64c54c117397dc94b56989e9bc054c7da10d547d"
+          ],
+          "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb",
+          "payload": 0,
+          "requests": 0
+        }
+      },
+      "1-131072-plain-ba": {
+        "donors": [
+          "58fb3562569ada542f38b73e64c54c117397dc94b56989e9bc054c7da10d547d",
+          "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 17408,
+            "matched": 4176896,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          },
+          "4096": {
+            "literal": 69632,
+            "matched": 4124672,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          },
+          "default": {
+            "literal": 36760,
+            "matched": 4157544,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          }
+        },
+        "zsync": {
+          "after": [
+            "58fb3562569ada542f38b73e64c54c117397dc94b56989e9bc054c7da10d547d",
+            "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54"
+          ],
+          "control": 6355,
+          "donors": [
+            "58fb3562569ada542f38b73e64c54c117397dc94b56989e9bc054c7da10d547d",
+            "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54"
+          ],
+          "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb",
+          "payload": 0,
+          "requests": 0
+        }
+      },
+      "1-131073-plain-ab": {
+        "donors": [
+          "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54",
+          "9877961848776048443454609b9095bb191449c43776ec451667d89e8c78837c"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 4096,
+            "matched": 4190208,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          },
+          "4096": {
+            "literal": 16384,
+            "matched": 4177920,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          },
+          "default": {
+            "literal": 8192,
+            "matched": 4186112,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          }
+        },
+        "zsync": {
+          "after": [
+            "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54",
+            "9877961848776048443454609b9095bb191449c43776ec451667d89e8c78837c"
+          ],
+          "control": 6355,
+          "donors": [
+            "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54",
+            "9877961848776048443454609b9095bb191449c43776ec451667d89e8c78837c"
+          ],
+          "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb",
+          "payload": 0,
+          "requests": 0
+        }
+      },
+      "1-131073-plain-ba": {
+        "donors": [
+          "9877961848776048443454609b9095bb191449c43776ec451667d89e8c78837c",
+          "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 18431,
+            "matched": 4175873,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          },
+          "4096": {
+            "literal": 73727,
+            "matched": 4120577,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          },
+          "default": {
+            "literal": 36759,
+            "matched": 4157545,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          }
+        },
+        "zsync": {
+          "after": [
+            "9877961848776048443454609b9095bb191449c43776ec451667d89e8c78837c",
+            "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54"
+          ],
+          "control": 6355,
+          "donors": [
+            "9877961848776048443454609b9095bb191449c43776ec451667d89e8c78837c",
+            "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54"
+          ],
+          "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb",
+          "payload": 0,
+          "requests": 0
+        }
+      },
+      "1-65536-plain-ab": {
+        "donors": [
+          "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54",
+          "a60392352b4670623730841b581f9e75b60d18a74e8d738a4cfc0d49eddbe7c6"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 4096,
+            "matched": 4190208,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          },
+          "4096": {
+            "literal": 16384,
+            "matched": 4177920,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          },
+          "default": {
+            "literal": 8192,
+            "matched": 4186112,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          }
+        },
+        "zsync": {
+          "after": [
+            "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54",
+            "a60392352b4670623730841b581f9e75b60d18a74e8d738a4cfc0d49eddbe7c6"
+          ],
+          "control": 6355,
+          "donors": [
+            "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54",
+            "a60392352b4670623730841b581f9e75b60d18a74e8d738a4cfc0d49eddbe7c6"
+          ],
+          "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb",
+          "payload": 0,
+          "requests": 0
+        }
+      },
+      "1-65536-plain-ba": {
+        "donors": [
+          "a60392352b4670623730841b581f9e75b60d18a74e8d738a4cfc0d49eddbe7c6",
+          "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 17408,
+            "matched": 4176896,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          },
+          "4096": {
+            "literal": 69632,
+            "matched": 4124672,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          },
+          "default": {
+            "literal": 35208,
+            "matched": 4159096,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          }
+        },
+        "zsync": {
+          "after": [
+            "a60392352b4670623730841b581f9e75b60d18a74e8d738a4cfc0d49eddbe7c6",
+            "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54"
+          ],
+          "control": 6355,
+          "donors": [
+            "a60392352b4670623730841b581f9e75b60d18a74e8d738a4cfc0d49eddbe7c6",
+            "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54"
+          ],
+          "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb",
+          "payload": 0,
+          "requests": 0
+        }
+      },
+      "1-65536-shared-ab": {
+        "donors": [
+          "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54",
+          "1acad69cd3c7678824d9e1581900f9bc1ed863e3293a17500c3113c81c795ea9"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 4096,
+            "matched": 4190208,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          },
+          "4096": {
+            "literal": 16384,
+            "matched": 4177920,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          },
+          "default": {
+            "literal": 8192,
+            "matched": 4186112,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          }
+        },
+        "zsync": {
+          "after": [
+            "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54",
+            "1acad69cd3c7678824d9e1581900f9bc1ed863e3293a17500c3113c81c795ea9"
+          ],
+          "control": 6355,
+          "donors": [
+            "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54",
+            "1acad69cd3c7678824d9e1581900f9bc1ed863e3293a17500c3113c81c795ea9"
+          ],
+          "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb",
+          "payload": 4096,
+          "requests": 1
+        }
+      },
+      "1-65536-shared-ba": {
+        "donors": [
+          "1acad69cd3c7678824d9e1581900f9bc1ed863e3293a17500c3113c81c795ea9",
+          "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 18432,
+            "matched": 4175872,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          },
+          "4096": {
+            "literal": 73728,
+            "matched": 4120576,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          },
+          "default": {
+            "literal": 37264,
+            "matched": 4157040,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          }
+        },
+        "zsync": {
+          "after": [
+            "1acad69cd3c7678824d9e1581900f9bc1ed863e3293a17500c3113c81c795ea9",
+            "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54"
+          ],
+          "control": 6355,
+          "donors": [
+            "1acad69cd3c7678824d9e1581900f9bc1ed863e3293a17500c3113c81c795ea9",
+            "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54"
+          ],
+          "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb",
+          "payload": 4096,
+          "requests": 1
+        }
+      },
+      "1-65536-trailing-ab": {
+        "donors": [
+          "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54",
+          "37a036e9c913b5c6e43d3abab6d51c78351dab7585fa906bb5b63881b098ee85"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 4096,
+            "matched": 4190208,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          },
+          "4096": {
+            "literal": 16384,
+            "matched": 4177920,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          },
+          "default": {
+            "literal": 8192,
+            "matched": 4186112,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          }
+        },
+        "zsync": {
+          "after": [
+            "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54",
+            "37a036e9c913b5c6e43d3abab6d51c78351dab7585fa906bb5b63881b098ee85"
+          ],
+          "control": 6355,
+          "donors": [
+            "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54",
+            "37a036e9c913b5c6e43d3abab6d51c78351dab7585fa906bb5b63881b098ee85"
+          ],
+          "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb",
+          "payload": 0,
+          "requests": 0
+        }
+      },
+      "1-65536-trailing-ba": {
+        "donors": [
+          "37a036e9c913b5c6e43d3abab6d51c78351dab7585fa906bb5b63881b098ee85",
+          "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 17408,
+            "matched": 4176896,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          },
+          "4096": {
+            "literal": 69632,
+            "matched": 4124672,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          },
+          "default": {
+            "literal": 37072,
+            "matched": 4157232,
+            "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb"
+          }
+        },
+        "zsync": {
+          "after": [
+            "37a036e9c913b5c6e43d3abab6d51c78351dab7585fa906bb5b63881b098ee85",
+            "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54"
+          ],
+          "control": 6355,
+          "donors": [
+            "37a036e9c913b5c6e43d3abab6d51c78351dab7585fa906bb5b63881b098ee85",
+            "6f3175a81e134a55c50d1e9f64e7befdd61709fafe709fca707604c63f66bf54"
+          ],
+          "output_sha256": "218319f1b4fe22096afce335ab6036003268c796a9bcf4b789eb533e59a24fbb",
+          "payload": 0,
+          "requests": 0
+        }
+      },
+      "5-0-plain-ab": {
+        "donors": [
+          "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607",
+          "e0c818b98389141f279e6833131f74f32a2d73a3bff0a50304fe6cfac71aa356"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 4096,
+            "matched": 4190208,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          },
+          "4096": {
+            "literal": 16384,
+            "matched": 4177920,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          },
+          "default": {
+            "literal": 8192,
+            "matched": 4186112,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          }
+        },
+        "zsync": {
+          "after": [
+            "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607",
+            "e0c818b98389141f279e6833131f74f32a2d73a3bff0a50304fe6cfac71aa356"
+          ],
+          "control": 6355,
+          "donors": [
+            "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607",
+            "e0c818b98389141f279e6833131f74f32a2d73a3bff0a50304fe6cfac71aa356"
+          ],
+          "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae",
+          "payload": 0,
+          "requests": 0
+        }
+      },
+      "5-0-plain-ba": {
+        "donors": [
+          "e0c818b98389141f279e6833131f74f32a2d73a3bff0a50304fe6cfac71aa356",
+          "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 16384,
+            "matched": 4177920,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          },
+          "4096": {
+            "literal": 65536,
+            "matched": 4128768,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          },
+          "default": {
+            "literal": 32768,
+            "matched": 4161536,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          }
+        },
+        "zsync": {
+          "after": [
+            "e0c818b98389141f279e6833131f74f32a2d73a3bff0a50304fe6cfac71aa356",
+            "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607"
+          ],
+          "control": 6355,
+          "donors": [
+            "e0c818b98389141f279e6833131f74f32a2d73a3bff0a50304fe6cfac71aa356",
+            "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607"
+          ],
+          "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae",
+          "payload": 0,
+          "requests": 0
+        }
+      },
+      "5-131072-plain-ab": {
+        "donors": [
+          "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607",
+          "8a02189fa8bbb9fb4817bead731cfc96b5fba315b570bd1f2e4233b3a0533aa5"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 4096,
+            "matched": 4190208,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          },
+          "4096": {
+            "literal": 16384,
+            "matched": 4177920,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          },
+          "default": {
+            "literal": 8192,
+            "matched": 4186112,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          }
+        },
+        "zsync": {
+          "after": [
+            "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607",
+            "8a02189fa8bbb9fb4817bead731cfc96b5fba315b570bd1f2e4233b3a0533aa5"
+          ],
+          "control": 6355,
+          "donors": [
+            "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607",
+            "8a02189fa8bbb9fb4817bead731cfc96b5fba315b570bd1f2e4233b3a0533aa5"
+          ],
+          "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae",
+          "payload": 0,
+          "requests": 0
+        }
+      },
+      "5-131072-plain-ba": {
+        "donors": [
+          "8a02189fa8bbb9fb4817bead731cfc96b5fba315b570bd1f2e4233b3a0533aa5",
+          "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 16384,
+            "matched": 4177920,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          },
+          "4096": {
+            "literal": 65536,
+            "matched": 4128768,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          },
+          "default": {
+            "literal": 34688,
+            "matched": 4159616,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          }
+        },
+        "zsync": {
+          "after": [
+            "8a02189fa8bbb9fb4817bead731cfc96b5fba315b570bd1f2e4233b3a0533aa5",
+            "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607"
+          ],
+          "control": 6355,
+          "donors": [
+            "8a02189fa8bbb9fb4817bead731cfc96b5fba315b570bd1f2e4233b3a0533aa5",
+            "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607"
+          ],
+          "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae",
+          "payload": 0,
+          "requests": 0
+        }
+      },
+      "5-131073-plain-ab": {
+        "donors": [
+          "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607",
+          "73cb9c577a5c5caa5e096e6aa7364111a7332fda14c9bf3a6959edb562e8978f"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 4096,
+            "matched": 4190208,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          },
+          "4096": {
+            "literal": 16384,
+            "matched": 4177920,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          },
+          "default": {
+            "literal": 8192,
+            "matched": 4186112,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          }
+        },
+        "zsync": {
+          "after": [
+            "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607",
+            "73cb9c577a5c5caa5e096e6aa7364111a7332fda14c9bf3a6959edb562e8978f"
+          ],
+          "control": 6355,
+          "donors": [
+            "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607",
+            "73cb9c577a5c5caa5e096e6aa7364111a7332fda14c9bf3a6959edb562e8978f"
+          ],
+          "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae",
+          "payload": 0,
+          "requests": 0
+        }
+      },
+      "5-131073-plain-ba": {
+        "donors": [
+          "73cb9c577a5c5caa5e096e6aa7364111a7332fda14c9bf3a6959edb562e8978f",
+          "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 17407,
+            "matched": 4176897,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          },
+          "4096": {
+            "literal": 69631,
+            "matched": 4124673,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          },
+          "default": {
+            "literal": 34687,
+            "matched": 4159617,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          }
+        },
+        "zsync": {
+          "after": [
+            "73cb9c577a5c5caa5e096e6aa7364111a7332fda14c9bf3a6959edb562e8978f",
+            "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607"
+          ],
+          "control": 6355,
+          "donors": [
+            "73cb9c577a5c5caa5e096e6aa7364111a7332fda14c9bf3a6959edb562e8978f",
+            "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607"
+          ],
+          "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae",
+          "payload": 0,
+          "requests": 0
+        }
+      },
+      "5-65536-plain-ab": {
+        "donors": [
+          "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607",
+          "463b52a7f2f64d3f6110ddba46ea160e519d2e2216e4041ae78c4ad795abab7a"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 4096,
+            "matched": 4190208,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          },
+          "4096": {
+            "literal": 16384,
+            "matched": 4177920,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          },
+          "default": {
+            "literal": 8192,
+            "matched": 4186112,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          }
+        },
+        "zsync": {
+          "after": [
+            "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607",
+            "463b52a7f2f64d3f6110ddba46ea160e519d2e2216e4041ae78c4ad795abab7a"
+          ],
+          "control": 6355,
+          "donors": [
+            "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607",
+            "463b52a7f2f64d3f6110ddba46ea160e519d2e2216e4041ae78c4ad795abab7a"
+          ],
+          "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae",
+          "payload": 0,
+          "requests": 0
+        }
+      },
+      "5-65536-plain-ba": {
+        "donors": [
+          "463b52a7f2f64d3f6110ddba46ea160e519d2e2216e4041ae78c4ad795abab7a",
+          "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 16384,
+            "matched": 4177920,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          },
+          "4096": {
+            "literal": 65536,
+            "matched": 4128768,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          },
+          "default": {
+            "literal": 33152,
+            "matched": 4161152,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          }
+        },
+        "zsync": {
+          "after": [
+            "463b52a7f2f64d3f6110ddba46ea160e519d2e2216e4041ae78c4ad795abab7a",
+            "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607"
+          ],
+          "control": 6355,
+          "donors": [
+            "463b52a7f2f64d3f6110ddba46ea160e519d2e2216e4041ae78c4ad795abab7a",
+            "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607"
+          ],
+          "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae",
+          "payload": 0,
+          "requests": 0
+        }
+      },
+      "5-65536-shared-ab": {
+        "donors": [
+          "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607",
+          "d52d2dd1927c3709e34ec3927c082439de47710e122135ec32491cb01cae71bc"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 4096,
+            "matched": 4190208,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          },
+          "4096": {
+            "literal": 16384,
+            "matched": 4177920,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          },
+          "default": {
+            "literal": 8192,
+            "matched": 4186112,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          }
+        },
+        "zsync": {
+          "after": [
+            "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607",
+            "d52d2dd1927c3709e34ec3927c082439de47710e122135ec32491cb01cae71bc"
+          ],
+          "control": 6355,
+          "donors": [
+            "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607",
+            "d52d2dd1927c3709e34ec3927c082439de47710e122135ec32491cb01cae71bc"
+          ],
+          "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae",
+          "payload": 4096,
+          "requests": 1
+        }
+      },
+      "5-65536-shared-ba": {
+        "donors": [
+          "d52d2dd1927c3709e34ec3927c082439de47710e122135ec32491cb01cae71bc",
+          "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 17408,
+            "matched": 4176896,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          },
+          "4096": {
+            "literal": 69632,
+            "matched": 4124672,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          },
+          "default": {
+            "literal": 35208,
+            "matched": 4159096,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          }
+        },
+        "zsync": {
+          "after": [
+            "d52d2dd1927c3709e34ec3927c082439de47710e122135ec32491cb01cae71bc",
+            "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607"
+          ],
+          "control": 6355,
+          "donors": [
+            "d52d2dd1927c3709e34ec3927c082439de47710e122135ec32491cb01cae71bc",
+            "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607"
+          ],
+          "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae",
+          "payload": 4096,
+          "requests": 1
+        }
+      },
+      "5-65536-trailing-ab": {
+        "donors": [
+          "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607",
+          "f36d1fbd1917899acffb4cef36b25493a289892929d195eb8895241d9ec1e61c"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 4096,
+            "matched": 4190208,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          },
+          "4096": {
+            "literal": 16384,
+            "matched": 4177920,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          },
+          "default": {
+            "literal": 8192,
+            "matched": 4186112,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          }
+        },
+        "zsync": {
+          "after": [
+            "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607",
+            "f36d1fbd1917899acffb4cef36b25493a289892929d195eb8895241d9ec1e61c"
+          ],
+          "control": 6355,
+          "donors": [
+            "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607",
+            "f36d1fbd1917899acffb4cef36b25493a289892929d195eb8895241d9ec1e61c"
+          ],
+          "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae",
+          "payload": 0,
+          "requests": 0
+        }
+      },
+      "5-65536-trailing-ba": {
+        "donors": [
+          "f36d1fbd1917899acffb4cef36b25493a289892929d195eb8895241d9ec1e61c",
+          "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 16384,
+            "matched": 4177920,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          },
+          "4096": {
+            "literal": 65536,
+            "matched": 4128768,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          },
+          "default": {
+            "literal": 35016,
+            "matched": 4159288,
+            "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae"
+          }
+        },
+        "zsync": {
+          "after": [
+            "f36d1fbd1917899acffb4cef36b25493a289892929d195eb8895241d9ec1e61c",
+            "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607"
+          ],
+          "control": 6355,
+          "donors": [
+            "f36d1fbd1917899acffb4cef36b25493a289892929d195eb8895241d9ec1e61c",
+            "baa69211b0d4dd55168ecaca35a7496a506a96d9ba7f879a294a94842ce26607"
+          ],
+          "output_sha256": "c133a28a5f37ccb010511196e236bc213f3d3f8f585cb94803a0f170d3016aae",
+          "payload": 0,
+          "requests": 0
+        }
+      },
+      "6-0-plain-ab": {
+        "donors": [
+          "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013",
+          "64340bda3b55fbc49de149b8c047210dce700b880159172554f4a499830eeee9"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 4096,
+            "matched": 4190208,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          },
+          "4096": {
+            "literal": 16384,
+            "matched": 4177920,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          },
+          "default": {
+            "literal": 8192,
+            "matched": 4186112,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          }
+        },
+        "zsync": {
+          "after": [
+            "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013",
+            "64340bda3b55fbc49de149b8c047210dce700b880159172554f4a499830eeee9"
+          ],
+          "control": 6355,
+          "donors": [
+            "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013",
+            "64340bda3b55fbc49de149b8c047210dce700b880159172554f4a499830eeee9"
+          ],
+          "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310",
+          "payload": 0,
+          "requests": 0
+        }
+      },
+      "6-0-plain-ba": {
+        "donors": [
+          "64340bda3b55fbc49de149b8c047210dce700b880159172554f4a499830eeee9",
+          "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 19456,
+            "matched": 4174848,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          },
+          "4096": {
+            "literal": 77824,
+            "matched": 4116480,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          },
+          "default": {
+            "literal": 38912,
+            "matched": 4155392,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          }
+        },
+        "zsync": {
+          "after": [
+            "64340bda3b55fbc49de149b8c047210dce700b880159172554f4a499830eeee9",
+            "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013"
+          ],
+          "control": 6355,
+          "donors": [
+            "64340bda3b55fbc49de149b8c047210dce700b880159172554f4a499830eeee9",
+            "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013"
+          ],
+          "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310",
+          "payload": 0,
+          "requests": 0
+        }
+      },
+      "6-131072-plain-ab": {
+        "donors": [
+          "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013",
+          "f6b8705e24e506bc2e4a80da90cb29456a8dcc56a7ae42ed82fd4a30506dd7e3"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 4096,
+            "matched": 4190208,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          },
+          "4096": {
+            "literal": 16384,
+            "matched": 4177920,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          },
+          "default": {
+            "literal": 8192,
+            "matched": 4186112,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          }
+        },
+        "zsync": {
+          "after": [
+            "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013",
+            "f6b8705e24e506bc2e4a80da90cb29456a8dcc56a7ae42ed82fd4a30506dd7e3"
+          ],
+          "control": 6355,
+          "donors": [
+            "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013",
+            "f6b8705e24e506bc2e4a80da90cb29456a8dcc56a7ae42ed82fd4a30506dd7e3"
+          ],
+          "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310",
+          "payload": 0,
+          "requests": 0
+        }
+      },
+      "6-131072-plain-ba": {
+        "donors": [
+          "f6b8705e24e506bc2e4a80da90cb29456a8dcc56a7ae42ed82fd4a30506dd7e3",
+          "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 19456,
+            "matched": 4174848,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          },
+          "4096": {
+            "literal": 77824,
+            "matched": 4116480,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          },
+          "default": {
+            "literal": 40904,
+            "matched": 4153400,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          }
+        },
+        "zsync": {
+          "after": [
+            "f6b8705e24e506bc2e4a80da90cb29456a8dcc56a7ae42ed82fd4a30506dd7e3",
+            "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013"
+          ],
+          "control": 6355,
+          "donors": [
+            "f6b8705e24e506bc2e4a80da90cb29456a8dcc56a7ae42ed82fd4a30506dd7e3",
+            "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013"
+          ],
+          "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310",
+          "payload": 0,
+          "requests": 0
+        }
+      },
+      "6-131073-plain-ab": {
+        "donors": [
+          "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013",
+          "b656eaa7b826543a59c62e323aeb17dbb0e679f1ae5c0f218d318489d842db97"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 4096,
+            "matched": 4190208,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          },
+          "4096": {
+            "literal": 16384,
+            "matched": 4177920,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          },
+          "default": {
+            "literal": 8192,
+            "matched": 4186112,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          }
+        },
+        "zsync": {
+          "after": [
+            "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013",
+            "b656eaa7b826543a59c62e323aeb17dbb0e679f1ae5c0f218d318489d842db97"
+          ],
+          "control": 6355,
+          "donors": [
+            "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013",
+            "b656eaa7b826543a59c62e323aeb17dbb0e679f1ae5c0f218d318489d842db97"
+          ],
+          "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310",
+          "payload": 0,
+          "requests": 0
+        }
+      },
+      "6-131073-plain-ba": {
+        "donors": [
+          "b656eaa7b826543a59c62e323aeb17dbb0e679f1ae5c0f218d318489d842db97",
+          "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 20479,
+            "matched": 4173825,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          },
+          "4096": {
+            "literal": 81919,
+            "matched": 4112385,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          },
+          "default": {
+            "literal": 40903,
+            "matched": 4153401,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          }
+        },
+        "zsync": {
+          "after": [
+            "b656eaa7b826543a59c62e323aeb17dbb0e679f1ae5c0f218d318489d842db97",
+            "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013"
+          ],
+          "control": 6355,
+          "donors": [
+            "b656eaa7b826543a59c62e323aeb17dbb0e679f1ae5c0f218d318489d842db97",
+            "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013"
+          ],
+          "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310",
+          "payload": 0,
+          "requests": 0
+        }
+      },
+      "6-65536-plain-ab": {
+        "donors": [
+          "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013",
+          "554df49ba8fe94293cc4a4673e2025086224921ab2dd11bfde0b004a59923006"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 4096,
+            "matched": 4190208,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          },
+          "4096": {
+            "literal": 16384,
+            "matched": 4177920,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          },
+          "default": {
+            "literal": 8192,
+            "matched": 4186112,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          }
+        },
+        "zsync": {
+          "after": [
+            "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013",
+            "554df49ba8fe94293cc4a4673e2025086224921ab2dd11bfde0b004a59923006"
+          ],
+          "control": 6355,
+          "donors": [
+            "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013",
+            "554df49ba8fe94293cc4a4673e2025086224921ab2dd11bfde0b004a59923006"
+          ],
+          "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310",
+          "payload": 0,
+          "requests": 0
+        }
+      },
+      "6-65536-plain-ba": {
+        "donors": [
+          "554df49ba8fe94293cc4a4673e2025086224921ab2dd11bfde0b004a59923006",
+          "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 19456,
+            "matched": 4174848,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          },
+          "4096": {
+            "literal": 77824,
+            "matched": 4116480,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          },
+          "default": {
+            "literal": 39320,
+            "matched": 4154984,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          }
+        },
+        "zsync": {
+          "after": [
+            "554df49ba8fe94293cc4a4673e2025086224921ab2dd11bfde0b004a59923006",
+            "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013"
+          ],
+          "control": 6355,
+          "donors": [
+            "554df49ba8fe94293cc4a4673e2025086224921ab2dd11bfde0b004a59923006",
+            "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013"
+          ],
+          "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310",
+          "payload": 0,
+          "requests": 0
+        }
+      },
+      "6-65536-shared-ab": {
+        "donors": [
+          "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013",
+          "b4cec23fdf78941f97a4e4f4da19fd9d06584c042e3bd33ef9e8c9a325453e59"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 4096,
+            "matched": 4190208,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          },
+          "4096": {
+            "literal": 16384,
+            "matched": 4177920,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          },
+          "default": {
+            "literal": 8192,
+            "matched": 4186112,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          }
+        },
+        "zsync": {
+          "after": [
+            "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013",
+            "b4cec23fdf78941f97a4e4f4da19fd9d06584c042e3bd33ef9e8c9a325453e59"
+          ],
+          "control": 6355,
+          "donors": [
+            "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013",
+            "b4cec23fdf78941f97a4e4f4da19fd9d06584c042e3bd33ef9e8c9a325453e59"
+          ],
+          "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310",
+          "payload": 4096,
+          "requests": 1
+        }
+      },
+      "6-65536-shared-ba": {
+        "donors": [
+          "b4cec23fdf78941f97a4e4f4da19fd9d06584c042e3bd33ef9e8c9a325453e59",
+          "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 20480,
+            "matched": 4173824,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          },
+          "4096": {
+            "literal": 81920,
+            "matched": 4112384,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          },
+          "default": {
+            "literal": 41376,
+            "matched": 4152928,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          }
+        },
+        "zsync": {
+          "after": [
+            "b4cec23fdf78941f97a4e4f4da19fd9d06584c042e3bd33ef9e8c9a325453e59",
+            "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013"
+          ],
+          "control": 6355,
+          "donors": [
+            "b4cec23fdf78941f97a4e4f4da19fd9d06584c042e3bd33ef9e8c9a325453e59",
+            "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013"
+          ],
+          "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310",
+          "payload": 4096,
+          "requests": 1
+        }
+      },
+      "6-65536-trailing-ab": {
+        "donors": [
+          "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013",
+          "cc0c427f57e398778abc4cabf4d52fd4ba5d45a3fbe6ad4cd2de44f584b50e62"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 4096,
+            "matched": 4190208,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          },
+          "4096": {
+            "literal": 16384,
+            "matched": 4177920,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          },
+          "default": {
+            "literal": 8192,
+            "matched": 4186112,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          }
+        },
+        "zsync": {
+          "after": [
+            "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013",
+            "cc0c427f57e398778abc4cabf4d52fd4ba5d45a3fbe6ad4cd2de44f584b50e62"
+          ],
+          "control": 6355,
+          "donors": [
+            "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013",
+            "cc0c427f57e398778abc4cabf4d52fd4ba5d45a3fbe6ad4cd2de44f584b50e62"
+          ],
+          "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310",
+          "payload": 0,
+          "requests": 0
+        }
+      },
+      "6-65536-trailing-ba": {
+        "donors": [
+          "cc0c427f57e398778abc4cabf4d52fd4ba5d45a3fbe6ad4cd2de44f584b50e62",
+          "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013"
+        ],
+        "rsync": {
+          "1024": {
+            "literal": 19456,
+            "matched": 4174848,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          },
+          "4096": {
+            "literal": 77824,
+            "matched": 4116480,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          },
+          "default": {
+            "literal": 41184,
+            "matched": 4153120,
+            "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310"
+          }
+        },
+        "zsync": {
+          "after": [
+            "cc0c427f57e398778abc4cabf4d52fd4ba5d45a3fbe6ad4cd2de44f584b50e62",
+            "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013"
+          ],
+          "control": 6355,
+          "donors": [
+            "cc0c427f57e398778abc4cabf4d52fd4ba5d45a3fbe6ad4cd2de44f584b50e62",
+            "40e128c25c1751cf63e258bdc8737752bece19c279a555508e740088707af013"
+          ],
+          "output_sha256": "ed8e077ea99ace5a4710ec11b016255fff0fcf5928255e9fdfa27136c3de2310",
+          "payload": 0,
+          "requests": 0
+        }
+      }
+    },
+    "rsync": "3.2.7",
+    "schema": 1,
+    "zsync": "0.6.2-5build1"
+  },
+  "hosts": {
+    "Linux": {
+      "archive_id": 18283632504,
+      "archive_sha256": "dce2968574d566b8d07ea1567df33ac25c5e7417d5344d6e0015b251263e1ee4",
+      "builds": [
+        "d3eb3270d0cb66682d66b1d7a808be851c9e5b64a6f18b90f65c4f910303915c",
+        "774438c18b737295732ce243d5e21dd48443120d5bc4ad99c0ae12e5c794298c"
+      ],
+      "files": {
+        "bridge-linux.json": "4d9bb026c59dd26044c4888c133c8530c546e77116af2d76a67f4257d84f3a50",
+        "bridge.json": "dbad232107130da5a7b11cf3ca0157ad878fe231efcb1fa192d248fd936ae28b"
+      }
+    },
+    "Windows": {
+      "archive_id": 18282644835,
+      "archive_sha256": "e2bde6642e9e310a96928fca02d08fa430d3abaf1e75bfda73cd48a3a8eb1ac5",
+      "builds": [
+        "93141cc4913b2cc749fe58dde861509ebc9e21812a6da20cb4da2620b18a703d",
+        "ca396e29d9b26d51ca58186672b39bed366316e5dbd355a24951a31634b0d45d"
+      ],
+      "files": {
+        "bridge.json": "8d42f05b73c22f00b84b88c297517e0c5f5a3f06a15ba1e978886b7924055ca3"
+      }
+    },
+    "macOS": {
+      "archive_id": 18284177943,
+      "archive_sha256": "42f8e49781e46f6ae8798527d8dfd54b3715cf3f3b147244d30b4f18224c3c38",
+      "builds": [
+        "11c49915e4086429242441c954b941113aaa920c79bc087384c25fa582f5a95f",
+        "17d3b40a7e20ca956ecb884851b730caf06842a67872af7725520a8dabd7edb0"
+      ],
+      "files": {
+        "bridge.json": "e355362835020e44a912d11e0fe3b4d6314093692f46876321f0b37c2ce7512e"
+      }
+    }
+  },
+  "revision": "5f45449033bd66698a8a0ee31dd0e1a51c3939bd",
+  "run": 52855395109
+}

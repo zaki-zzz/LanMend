@@ -510,3 +510,48 @@ as additional independent inputs. The two existing Linux tools may win.
 
 三系统重复同一套 36 组条件。在 Linux 同时核对两个工具实际读取的输入、
 结果和正文量，保留全部对照结果。各任务内部为回环连接，不跨物理主机。
+
+## Replay three hosted copies of the same page-search trial
+
+Keep one reference for each OS and the raw Linux control counters. Rebuild
+the 72 CLI receipts from deterministic files and the recorded pair of
+binary hashes on each host. Check the exact canonical bytes against the
+archived SHA-256 values. When supplied, verify the original ZIPs and match
+each selected entry byte for byte. Pin the job, revision and host metadata.
+Reject an incomplete run, mismatched counters or a changed donor.
+
+For the 36 conditions report fewer, equal and greater file bytes for
+the new CLI against each Linux control. Count zsync control bytes and
+LanMend map bytes separately. Each comparison uses a distinct definition
+of file content (LanMend payload, zsync HTTP body, rsync literals).
+Keep all ties and losses. Repeated OS runs share inputs. Never add them
+to the number of distinct files.
+
+按三系统各自的构建摘要重建并核对回执，可选核验完整 ZIP。每种 Linux
+对照各报少传、持平和多传的条件数，单列控制文件和映射。同一批三份文件
+在不同操作系统重复，样本数仍为三。
+
+## Does the placement of four damaged pages change recovery?
+
+Freeze before running this follow-up. The earlier contiguous 65,536-byte
+prefix rows suggested comparing isolated pages. Reuse targets 1, 5 and 6,
+A and B in both orders, with that same prefix and the same corruption in
+all later chunks of B. Within pages 0..7, flip byte +17 of exactly four
+pages in A. Flip that byte in the other four in B. Use A page sets
+{0,1,2,3} (run), {0,1,4,5} (pairs) and {0,2,4,6} (single). Compare all
+18 conditions, including the six repeated run controls. These reuse
+known targets and are an exploratory test of placement, not a holdout.
+
+Measure fine CLI file bytes and map size, zsync HTTP bodies and local
+control size for 4096 and 1024 byte blocks with both seed files, in a fresh
+directory per tool and condition. Use loopback on hosted Linux. Validate
+source and both seed hashes before and after and verify each output.
+Record actual `Hash-Lengths` and block sizes. Test whether isolated
+surviving pages affect the two block sizes differently. Preserve
+negative or inconclusive results. This does not measure total traffic,
+speed, production incidence or independent operating systems.
+
+追加实验固定文件头、坏页数和每页损坏的位置，比较连续四页、两段两页和
+交替单页。两个副本交换顺序，zsync 测 4 KiB 和 1 KiB 两种块长。原有文件
+重复使用，六个连续损坏条件也重复使用。这是对照结果启发的探索，记录全部
+结果，不将其当作独立样本。

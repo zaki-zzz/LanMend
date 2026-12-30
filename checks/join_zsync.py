@@ -63,7 +63,25 @@ def command(cwd, *args):
                           cwd=cwd, capture_output=True, timeout=45).stdout
 
 
-def measure(src, cwd, files, order, sizes, expected):
+def metadata(header, url, block):
+    def field(name):
+        values = [line[len(name):] for line in header if line.startswith(name)]
+        if len(values) != 1:
+            raise ValueError("expected one control field " + name.decode("ascii"))
+        return values[0].decode("ascii")
+
+    lengths = field(b"Hash-Lengths: ")
+    if (field(b"Blocksize: ") != str(block) or field(b"URL: ") != url
+            or not re.fullmatch(r"[1-9]\d*,[1-9]\d*,[1-9]\d*", lengths)):
+        raise ValueError("unexpected control file")
+    return dict(block=block, hash_lengths=lengths)
+
+
+def measure(src, cwd, files, order, sizes, expected, *, block=None):
+    # Preserve the original 4 KiB receipt format for older comparisons.
+    size = 4096 if block is None else block
+    if type(size) is not int or size not in (1024, 4096):
+        raise ValueError("unsupported control block size")
     root = src.parent
     control = root/"local.zsync"
     source = src.read_bytes()
@@ -74,10 +92,9 @@ def measure(src, cwd, files, order, sizes, expected):
         server.payload, server.requests, server.failed = 0, 0, False
         server.data = source
         url = f"http://127.0.0.1:{server.server_port}/fixture"
-        command(root, "zsyncmake", "-u", url, "-b", "4096", "-o", control.name, src.name)
+        command(root, "zsyncmake", "-u", url, "-b", str(size), "-o", control.name, src.name)
         info = control.read_bytes().partition(b"\n\n")[0].splitlines()
-        if b"Blocksize: 4096" not in info or b"URL: "+url.encode() not in info:
-            raise ValueError("unexpected control file")
+        details = metadata(info, url, size)
         thread = Thread(target=server.serve_forever, args=(0.05,), daemon=True)
         thread.start()
         try:
@@ -91,7 +108,7 @@ def measure(src, cwd, files, order, sizes, expected):
         raise ValueError("zsync trial failed")
     return dict(donors=before, after=after, output_sha256=expected,
                 control=control.stat().st_size, payload=server.payload,
-                requests=server.requests)
+                requests=server.requests, **(details if block is not None else {}))
 
 
 def run(*, shifted=False):
