@@ -18,6 +18,8 @@ The browser demo uses a 256 MiB example. Two folders cover **224 MiB** after ove
 
 **[When the next chunk no longer matches](checks/ANCHORS.md)** The CLI can now locate pages using a different neighbour for each copy. On two additional files, 12 of 48 paired conditions dropped from 16,384 file bytes to zero. The other 36 already needed zero. [Check the 37-byte case on three hosts](checks/ANCHORS.md#earlier-37-byte-header-trial-on-three-hosts).
 
+**[Explore the first eight pages](https://zaki-zzz.github.io/LanMend/page-gap.html#en/single/1/ab)** Change which four pages are damaged. With alternating damage the fine CLI recovered all file bytes locally. zsync fetched 28 KiB at 4 KiB blocks and zero at 1 KiB. [See the control costs and the case zsync wins](checks/SHARED-PAGE.md).
+
 **[What if copy B has no intact chunk?](checks/SHARED-PAGE.md)** A verified 4 KiB page from A can locate shifted data in B. In 36 paired Windows loopback cases the fine CLI fetched fewer file bytes in 30 and tied in six. [Three hosted repetitions and Linux comparisons](checks/SHARED-PAGE.md#linux-comparisons) include six losses to zsync one byte outside the window.
 
 **[One bad byte in a stopped transfer](checks/PAGES.md)** · The optional CLI fetched 4,096 bytes for the damaged chunk instead of 301,300. It still needed the absent suffix. See the map costs and the all-zero control. Build both peers from source. [See the three-OS replay and why rsync ties at 4 KiB](checks/REFINEMENT.md).

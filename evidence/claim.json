@@ -5,7 +5,7 @@
   "baseline": "d607000 fine CLI requiring a whole neighbour for each copy",
   "method": "Fine CLI with a bounded search for one verified local page",
   "unit": "File payload bytes, target 1 with a 65536-byte header on B and A first",
-  "limits": "Three synthetic files repeated on local Windows and three hosted OSes. 30 of 36 conditions saved file bytes vs d607000. On Linux zsync at 4 KiB tied in 30 and used fewer bytes in six. Map and control costs differ. No speed or physical-network claim.",
+  "limits": "Three synthetic files repeated across three hosted OSes. 30 of 36 conditions saved file bytes vs d607000. At 4 KiB zsync tied in 30 and won six. The separate placement trial reused inputs. Alternating damage favored LanMend against 4 KiB zsync and tied at 1 KiB. Different map and control costs. No speed or physical-network claim.",
   "sources": [
     "https://download.samba.org/pub/rsync/rsync.1",
     "https://github.com/RsyncProject/rsync/blob/master/rsync.1.md",
@@ -35,7 +35,8 @@
     "https://github.com/zaki-zzz/LanMend/blob/094ba8a93183cdb30ff200a5d7708e6f6ec4210d/checks/OFFSETS.md",
     "https://github.com/zaki-zzz/LanMend/actions/runs/52830954130",
     "https://github.com/zaki-zzz/LanMend/blob/d607000bfe9f59e77fee968843ed5a7a01c6bd36/checks/ANCHORS.md",
-    "https://zsync.moria.org.uk/paper/ch02.html"
+    "https://zsync.moria.org.uk/paper/ch02.html",
+    "https://zsync.moria.org.uk/paper/ch02s03.html"
   ],
   "inputs": {
     "checks/rsync-basis.json": "e12498580ccda9d5e1ed201a003b7e1b6b375314c94ab0f1856b5598156685b7",
@@ -128,7 +129,11 @@
     "checks/placement_report.py": "5cde338055b01f7a28e6cfeff068ddb9601cc3b49cab0df4b578b1a756a278f5",
     "test_placement_report.py": "e64681c9e52b6ec74e370de36eba3a81387e0b2420c9c304366574b718d664a4",
     "test_placement_metadata.py": "985d99e8c39f15e8b684f33495273200bf27e08d05932723ec7fb9c9fcca4ef5",
-    "test_shared_page_archive.py": "8d6fdbf63e257fc9fd5c3d1239693033fbad4cf3692aa0f359e0105e7b40dda2"
+    "test_shared_page_archive.py": "8d6fdbf63e257fc9fd5c3d1239693033fbad4cf3692aa0f359e0105e7b40dda2",
+    "checks/page_gap.py": "d754b6e33ae7aac1e8d68decced1a196ef2a64179266347926a4830cd38dfcca",
+    "page-gap.html": "77a755531a74df973cdbdfae5f7ca7f968d775047e7da6f44d4afd8f22e47b59",
+    "checks/page-placement.json": "791aa0c1c4ca42ecc3474f76cacc0604429044033c9b9e7dbdbbfa79f3189f71",
+    "test_page_gap.py": "9ccba0788d4ff910514b08c3152da929df4084a4f8b615a04afe89622d5a197f"
   },
   "checked": "2026-12-30",
   "expected": {
@@ -813,6 +818,80 @@
         "fewer": 33,
         "tied": 3,
         "more": 0
+      }
+    },
+    "damaged_page_views": {
+      "views": 36,
+      "placement": {
+        "cases": 18,
+        "by_pattern": {
+          "run": {
+            "1024": {
+              "cli_wins": 0,
+              "ties": 6,
+              "zsync_wins": 0,
+              "cli_bytes": 0,
+              "http_bytes": 0,
+              "map_bytes": 20184,
+              "control_bytes": 148722,
+              "requests": 0
+            },
+            "4096": {
+              "cli_wins": 0,
+              "ties": 6,
+              "zsync_wins": 0,
+              "cli_bytes": 0,
+              "http_bytes": 0,
+              "map_bytes": 20184,
+              "control_bytes": 38130,
+              "requests": 0
+            }
+          },
+          "pairs": {
+            "1024": {
+              "cli_wins": 0,
+              "ties": 6,
+              "zsync_wins": 0,
+              "cli_bytes": 0,
+              "http_bytes": 0,
+              "map_bytes": 20184,
+              "control_bytes": 148722,
+              "requests": 0
+            },
+            "4096": {
+              "cli_wins": 0,
+              "ties": 6,
+              "zsync_wins": 0,
+              "cli_bytes": 0,
+              "http_bytes": 0,
+              "map_bytes": 20184,
+              "control_bytes": 38130,
+              "requests": 0
+            }
+          },
+          "single": {
+            "1024": {
+              "cli_wins": 0,
+              "ties": 6,
+              "zsync_wins": 0,
+              "cli_bytes": 0,
+              "http_bytes": 0,
+              "map_bytes": 20184,
+              "control_bytes": 148722,
+              "requests": 0
+            },
+            "4096": {
+              "cli_wins": 6,
+              "ties": 0,
+              "zsync_wins": 0,
+              "cli_bytes": 0,
+              "http_bytes": 172032,
+              "map_bytes": 20184,
+              "control_bytes": 38130,
+              "requests": 6
+            }
+          }
+        }
       }
     }
   },

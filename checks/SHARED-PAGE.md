@@ -106,6 +106,47 @@ To remeasure Linux controls with both tools installed, run
 `python -IB checks/bridge_controls.py bridge.json --out bridge-linux.json`
 after collecting the two-build measurements above.
 
+## Does it matter which four pages are damaged?
+
+[Try the recorded cases](https://zaki-zzz.github.io/LanMend/page-gap.html#en/single/1/ab)
+· [Linux job](https://github.com/zaki-zzz/LanMend/actions/runs/52857295037)
+· [Raw observations](page-placement.json)
+
+The six losses to zsync prompted a second question. Keep B's 65,536-byte
+header and the edits in its later chunks fixed. Within the first eight
+pages, damage four pages in A and the other four in B. Move the damage
+without changing its amount. Measure zsync twice, once per block size.
+
+| Damaged pages in A | LanMend file bytes | zsync 4 KiB body | zsync 1 KiB body |
+|---|---:|---:|---:|
+| 0, 1, 2, 3 | 0 | 0 | 0 |
+| 0, 1, 4, 5 | 0 | 0 | 0 |
+| 0, 2, 4, 6 | 0 | 28,672 | 0 |
+
+Each cell is the per-run result for every one of the three targets and
+both orders. The first row repeats six earlier conditions. These 18
+comparisons reuse known files. No independent holdout was added.
+
+With alternating damage, using 1 KiB blocks brought the zsync body down
+to zero and increased its local control from 6,355 to 24,787 bytes.
+Both controls reported `Hash-Lengths: 2,2,4`. The observed dependence on
+placement motivates further tests on real partial files. No cause inside
+zsync was isolated. Local I/O, control bytes and file payload are different
+quantities. A zero entry still involves metadata and communication.
+
+With Python 3.10+, run `python -IB checks/page_gap.py` to reconstruct each
+view, compare the repeated rows and verify the archived placement receipt.
+The optional `--archive placement-linux.zip` also checks the original archive.
+[The source revision](https://github.com/zaki-zzz/LanMend/commit/fa76acdbc84b03cf511d37a530495d3e12a17e77)
+records the placement protocol. On Ubuntu 24.04 with Go and zsync installed,
+repeat from the repository root with a fresh output file.
+
+```sh
+go build -trimpath -tags cli -o ./lanmend .
+python -IB checks/placement_trial.py ./lanmend --out placement.json
+python -IB checks/placement_report.py placement.json
+```
+
 ## 中文
 
 副本 A 前四页有损坏。副本 B 里有需要的字节，但多了一段文件头，而且
@@ -139,3 +180,21 @@ Windows、Ubuntu 和 Intel 版 macOS 各复现了相同的 72 份命令行回执
 
 运行 `python -IB checks/shared_page_archive.py --rows` 可查看全部条件、
 副本顺序以及 4 KiB 的 rsync 对照。
+
+### 同样坏四页，换个位置会怎样？
+
+[打开中文实测演示](https://zaki-zzz.github.io/LanMend/page-gap.html#zh/single/1/ab)
+· [Linux 原始记录](page-placement.json)
+
+先固定副本 B 的文件头为 65,536 字节和后续分块的改动。在前八页里，
+让 A 损坏四页，B 损坏另外四页。每页只改一个字节。将 A 的坏页从
+连续四页改成两对，再改成隔一页坏一页。每种分布仍用原来的三份文件，
+交换两份副本的输入顺序。首组的六个条件与前一轮重复。
+
+连续四页和两对坏页时，三种设置都能在本地拼齐正文。坏页交错时，
+六次测量中 LanMend 每次补传 0 字节，4 KiB 块的 zsync 每次补传
+28,672 字节。改用 1 KiB 块，zsync 正文量也降至 0，本地控制文件
+从 6,355 增至 24,787 字节。这组对照只能说明具体文件和设置下的差异。
+
+运行 `python -IB checks/page_gap.py` 可核对原始回执、六组重复条件和
+页面全部 36 种视图。真实重测命令见上方英文说明。
