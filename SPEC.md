@@ -456,3 +456,57 @@ CLI cases. This comparison uses the 37-byte fixture only.
 
 保留上一版三系统回执的独立核验入口。Linux 对照使用 37 字节前缀，
 与本轮四目标前缀长度实验分别计数。
+
+## Finding a copy without a matching neighbour · 没有完好邻块时定位副本
+
+2026-12-31, branch feature/bridge-pages. Base d607000bfe9f59e77fee968843ed5a7a01c6bd36.
+The original negative control TestOffsetNoIntactAnchorTLS still fetched
+16,384 bytes in fine mode. Keep the previous probes and ownership first.
+If a refined chunk is only partly recovered, a copy with no indexed neighbour
+can be searched for one retained 4 KiB page. Pick a full verified page nearest
+the middle full-page index (lower on ties). Use its actual location in
+the contributing file as the centre. Look once within ±131,072 bytes
+in each unanchored copy. Reject absent and non-unique occurrences, including
+overlaps. Each candidate position only proposes an alignment. Retain a
+missing page only after its own existing map digest matches. Check retained
+data again at staging, the completed chunk and the final output as before.
+A stale indexed reference is not an excuse to rescan that copy.
+
+One extra window of at most 266,240 bytes and at most one extra chunk read
+per unanchored file per partly retained refined chunk. No new remote calls,
+page maps, persistent indexes or CLI flags. Retain the existing two-refinement
+limit. Do not change ordinary salvage, receipt fields, desktop or budgets.
+[The zsync paper](https://zsync.moria.org.uk/paper/ch02.html) describes scanning
+local data with block checksums. [desync](https://github.com/folbricht/desync)
+can index multiple seeds. Here the search key is literal verified content
+from another local file, restricted to a short window after existing probes.
+
+For Windows loopback compare both source builds in both orders. Target 1
+is the original regression, 5 and 6 are additional deterministic files fixed
+before measurement. Use SHAKE256("LanMend offset holdout N", 4 MiB), A
+damaged on pages 0..3 at +17, B damaged on 4..7 at +17 and at the first
+byte of every chunk after the first. B has a SHAKE256("LanMend header v1")
+prefix. Primary case target 1, 65536 bytes, AB. Prefixes 0, 65536,
+131072, 131073 in each target and order. Two further controls at 65536
+per target and order: also damage B page 3 at +17 (shared), or append
+211 X bytes after B (trailing). Check 36 paired conditions, including all
+ties. Require no additional file or map bytes, every digest, exact-limit
+success and a refusal one below each positive limit. An out-of-range
+copy can still require all four pages. No speed or physical-network claim.
+
+在已有邻块定位完成后，才允许用一页已验证的完整内容在缺少邻块的副本中
+定位。最多向前后各找 128 KiB。位置不唯一就放弃，命中后仍需逐页验证。
+原先的两次细化上限、审批上限、协议及成品检查不变。对照旧版和新版，
+同样的输入分别交换顺序，正文和映射分开计。计入全部平局、失败和额外读取。
+
+Repeat the 36 comparisons in fresh hosted Windows, macOS and Linux jobs,
+with base d607000 and current source. Independently rebuild each receipt.
+On Linux use both donors in both orders for each condition. Compare file
+bytes to default, 1 KiB and 4 KiB rsync literals with two --copy-dest
+directories and to zsync HTTP bodies with two inputs and 4 KiB blocks.
+Verify source and donor digests before and after, final outputs, control
+file size, request counts and rsync matched bytes. Never pool these jobs
+as additional independent inputs. The two existing Linux tools may win.
+
+三系统重复同一套 36 组条件。在 Linux 同时核对两个工具实际读取的输入、
+结果和正文量，保留全部对照结果。各任务内部为回环连接，不跨物理主机。

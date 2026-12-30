@@ -1,11 +1,11 @@
 {
-  "scope": "When the closest complete chunk is not indexed in both donors, can a later one identify the missing pages?",
-  "overlap": "zsync uses multiple inputs and desync supports seed indexes. LanMend 094ba8a already handled shifted copies when the same neighbour was indexed.",
-  "difference": "Walk each side once within a block, choosing a complete reference per file. Recheck that reference and every retained page without adding map requests.",
-  "baseline": "094ba8a fine CLI with shared neighbour selection",
-  "method": "Fine CLI with independent neighbour selection",
-  "unit": "File bytes, target 1 with a 65536-byte header on B, A then B",
-  "limits": "One selected Windows loopback regression. Four synthetic targets supply 96 paired conditions. The first two informed development. The second two had 12 reductions and 36 ties. Two-map cap unchanged. No matching neighbour can still leave four pages to transfer. Separate hosted tool comparison used the earlier 37-byte fixture. No speed claim.",
+  "scope": "Can a copy without any intact target chunk still supply the missing pages after an extra header shifts its bytes?",
+  "overlap": "Existing zsync and desync can reuse data from multiple local copies. LanMend already recovered verified pages when both copies had an intact neighbour.",
+  "difference": "Use a verified 4096-byte page from one file as a local search key in another within 128 KiB either way. Check all newly found pages against the existing map.",
+  "baseline": "d607000 fine CLI requiring a whole neighbour for each copy",
+  "method": "Fine CLI with a bounded search for one verified local page",
+  "unit": "File payload bytes, target 1 with a 65536-byte header on B and A first",
+  "limits": "Windows loopback on three synthetic files. 30 of 36 paired conditions saved file bytes and six tied. Maps, manifest and local reads still cost resources. A shared gap or a shift outside the window can require transfer. No speed or physical-network claim.",
   "sources": [
     "https://download.samba.org/pub/rsync/rsync.1",
     "https://github.com/RsyncProject/rsync/blob/master/rsync.1.md",
@@ -33,7 +33,9 @@
     "https://zsync.moria.org.uk/paper/",
     "https://github.com/google/cdc-file-transfer/blob/main/README.md",
     "https://github.com/zaki-zzz/LanMend/blob/094ba8a93183cdb30ff200a5d7708e6f6ec4210d/checks/OFFSETS.md",
-    "https://github.com/zaki-zzz/LanMend/actions/runs/52830954130"
+    "https://github.com/zaki-zzz/LanMend/actions/runs/52830954130",
+    "https://github.com/zaki-zzz/LanMend/blob/d607000bfe9f59e77fee968843ed5a7a01c6bd36/checks/ANCHORS.md",
+    "https://zsync.moria.org.uk/paper/ch02.html"
   ],
   "inputs": {
     "checks/rsync-basis.json": "e12498580ccda9d5e1ed201a003b7e1b6b375314c94ab0f1856b5598156685b7",
@@ -74,14 +76,14 @@
     "checks/cdc-lab/third_party/fastcdc/lanmend_cut.go": "853375baab2f2b8695e9bc67ce36186b219496a2b9f2a90a93f6eeea5ff97905",
     "salvage.go": "61051218328dfe18824c047c2d35bde819eb91669b4e1cc624329741a4bb1aa4",
     "salvage_wire.go": "7dd5315541c467024965cb732f0ef058270de86070a9152ca3affb4d4ff46612",
-    ".github/workflows/orphan.yml": "d3558adb54bdd538b3013e83bb0e4f56aebb9b35fe44a2d0984ab7c0883ac836",
+    ".github/workflows/orphan.yml": "5a6fa9e54fe82aa6b3dccb828e2cfb3dfc1d0dddbb0edae2063e6394adec0bc7",
     "checks/orphan-reference.json": "321d9032b47c6e4344d8a2011be2ea85527855e839558fcea2c2bfadba5014e1",
     "checks/orphan_trial.py": "9d651518875ea9019d386b1f086ddf23130b3168c294b6a19e24a65903521947",
     "checks/orphan-hosted.json": "0f415a9f8a318ff1ba56a2828ea460752f9f523ca22434d6668bf47cd3ade9da",
     "checks/handoff_report.py": "63d8fc2ef1b23e834de45b76da5f10d885caa4ba2849a25845889f9ab97dbb45",
     ".github/workflows/field.yml": "188e0bc66877f5d24e960367835f64ce6f75e06214928799d9abd49bd0431314",
     "salvage_cli.go": "36dcd822b005ad852609f05b40ec53ffb782c362763d393d07b47d4812ae618a",
-    "salvage_pages.go": "95a5fc68c7608e230f5b759ff49ffb4315f5273cc90ea121da85ea7a440ad582",
+    "salvage_pages.go": "f9359944fd99618e63975cffda14946cbdb436d9eeb2d05c2f66ed9fb5d4864b",
     "salvage_pages_wire.go": "3516bab192735cd457e62d7936f5c82ee6bddf27f1737356d9557fe548172478",
     "checks/pages-win.json": "341ce99d6fb2293bc45fc5cc59608dfc4f529f528efac26a2b75a006f3aa0059",
     "checks/page_trial.py": "5922228e6687c3e6ab5e96d7e84ce1b054c956970026344324795931c4f072cb",
@@ -91,8 +93,8 @@
     "checks/refinement.py": "07bd7340e7f00e793538a3e28b66c576dc1b5bc576ee7972d1df9cee5edfc477",
     "checks/join_trial.py": "3aa818040a2d9050453322bceac2b3839498968042e5dc22dd0070663f028b4f",
     "checks/join_report.py": "83082adb10e218a7b59873a868c4feccabbb84d6d90f8e9515e04145208d5ca4",
-    "checks/join_rsync.py": "9a8f4373c02985db89faf16a23b5fa8bc4626bf372c06e3bed29ca86202a1c4b",
-    "checks/join_zsync.py": "b6d67493145464fd0d3f70ed1febdc040c0369c6cd312670e8279a3d718ec861",
+    "checks/join_rsync.py": "c82f088bf3e0690d2acbc62298988df2a6a6cea8648eaba759ea31e8edf2aef6",
+    "checks/join_zsync.py": "6f64681e01f735377c174de8f12526066ab844b60f203bad9a99a68de04c75b7",
     "checks/join-win.json": "a45df3ccdc84f4590e3d4fec5f2eb783a44281d77b5859b8d40d0aa278c3149a",
     "checks/donor_comparison.py": "102a5ca4278967e40f1567882d52de6d5ac6b2e7af58d472aa2bca9f2ece9a43",
     "checks/donor-hosted.json": "3758d8a8e04199b2e8537ef216f01093d30a2a7d26d6b5da16b70218393fe590",
@@ -101,7 +103,7 @@
     "checks/offset_controls.py": "7462e93329e2605047c7be7ca888b41c9355893aad2095a38de0d69ee141475c",
     "test_offset_report.py": "fdc09e2cb9eb6b3304c71feeda9c279439ce50b0b3ff4876cdd1ad40742c93e1",
     "test_offset_controls.py": "30c22c59050797eb7b0bcec31efb5ce8fe301b23a72f4ce09792fa40d573a443",
-    "salvage_offset_test.go": "e7e82026d3fa388ed5e8e970030e72c67603f55b74a4d3d3d9284792d2dd61b5",
+    "salvage_offset_test.go": "ca4c6a4dcee4e28fcc83a33c04ad6b02a82f8ee80db4e24961d843151d9fb2c8",
     "checks/anchor-win.json": "a0a532035f8e208180526fdc81b1fefbc9ba58cc3ee5d9f2011eb7aa3a63fd56",
     "checks/anchor_trial.py": "e7b976def4612da423ee70e84bd64b26745307b97a10fca02c28090871921cc1",
     "checks/anchor_report.py": "96230cb9e04a467e2e24d63984b1189c305201ca18793746d95ca877e7671d63",
@@ -109,7 +111,16 @@
     "checks/offset-hosted.json": "965950301d8ab8a2f0bf639965d2c9c0e0f3b333c8f001c655b909a4292e7fae",
     "test_anchor_report.py": "5956fdc796d8ef909ec0495d960b9eca652f75fe01749da5e65b0b08c2ba805a",
     "test_offset_archive.py": "0e42e25918cdb775d87cd1a773b74a4da720299dcf45a43ac3dec34709532167",
-    "salvage_join_edges_test.go": "ca41d293214f0ab1403c6050c2a393ffa5025276c25b10e25e16232aeb2756a2"
+    "salvage_join_edges_test.go": "ca41d293214f0ab1403c6050c2a393ffa5025276c25b10e25e16232aeb2756a2",
+    "salvage_bridge.go": "738472f52130517efa8455d72f64fe9002adce9b90136d0487c6a37c5c1ad575",
+    "salvage_bridge_test.go": "a4bee12d5b949a252521dd1ca0f244cac9a0e70d938cb2eab2b5baad9ab295fa",
+    "checks/bridge_trial.py": "0da3b44ab8c849fc3b011bd8dbdeeb8275eae1efe6614b5352b78322b809831f",
+    "checks/bridge_controls.py": "0ea6b721d5e28ba5e8215fe31703413bd685877e4238cd619c0f3da1d87bc760",
+    "checks/bridge_report.py": "12d2a358bf5ce59a49932d8e074f1fa6d3478ff23c5d2abeaa84ca3c8e7bddb2",
+    "checks/bridge-win.json": "c0898095e574b7e01c89a7129a6beb39a48334c8f206cd74ae6b28364080f244",
+    "test_bridge_report.py": "9b65aa64dfa7b41f584da6b6679552d5c5147ced4e83d60750669122db19c500",
+    "test_bridge_controls.py": "290cc243bba7da66e26280334f0d989808e5bfb6945ac6fe7abbfd670d68a67a",
+    "salvage_join_test.go": "cb0738d2888e38eb7c7a46cf2e875f748148a287bd69eac3feacffc3f3c0c765"
   },
   "checked": "2026-12-30",
   "expected": {
@@ -742,6 +753,36 @@
         10203,
         5083,
         20443
+      ]
+    },
+    "verified_page_search": {
+      "baseline": 16384,
+      "observed": 0,
+      "by_target": [
+        {
+          "improved": 10,
+          "tied": 2,
+          "worse": 0,
+          "old_nonzero": 12,
+          "new_nonzero": 4,
+          "maps": 2936
+        },
+        {
+          "improved": 10,
+          "tied": 2,
+          "worse": 0,
+          "old_nonzero": 12,
+          "new_nonzero": 4,
+          "maps": 4468
+        },
+        {
+          "improved": 10,
+          "tied": 2,
+          "worse": 0,
+          "old_nonzero": 12,
+          "new_nonzero": 4,
+          "maps": 2688
+        }
       ]
     }
   },

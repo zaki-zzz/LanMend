@@ -153,6 +153,9 @@ func (p *seedPlan) joinPages(ctx context.Context, anchors pageCandidates, key se
 			return v, err
 		}
 	}
+	if err := p.bridgePages(ctx, &v, anchors, raw, buf, kept); err != nil {
+		return v, err
+	}
 	for k, owner := range v.owners {
 		if owner == 0 {
 			v.mask[k/8] |= 1 << (k % 8)
