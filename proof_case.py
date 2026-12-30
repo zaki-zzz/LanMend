@@ -253,10 +253,14 @@ def replay():
     from checks.join_report import verify as verify_join
     from checks.donor_comparison import verify as verify_donors
     from checks.offset_report import verify as verify_offsets
+    from checks.anchor_report import verify as verify_anchors
+    from checks.offset_archive import verify as verify_offset_hosts
     join = verify_join(read("join-win.json"))
     shifted = verify_offsets(read("offset-win.json"))
-    old, new = shifted["bytes_by_case"]["shifted_complementary_ab"]
-    return dict(baseline=old, observed=new, shifted_pages=shifted, joined_pages=join,
+    anchors = verify_anchors(read("anchor-win.json"))
+    return dict(baseline=anchors["baseline"], observed=anchors["observed"],
+                independent_anchors=anchors, shifted_pages=shifted, joined_pages=join,
+                shifted_hosts=verify_offset_hosts(read("offset-hosted.json")),
                 joined_hosts=verify_donors(read("donor-hosted.json")), all_bytes=outputs,
                 basis_return=dict(baseline=baseline, observed=observed),
                 cdc_lab=compare_lab(outputs),

@@ -36,7 +36,7 @@ func TestJoinEightCopiesShortTail(t *testing.T) {
 	raw := salvagePageMap(chunk)
 	for _, n := range []int{len(chunk), block} {
 		buf := bytes.Repeat([]byte{0x55}, n)
-		v, err := plan.joinPages(context.Background(), []pageAnchor{{near, 0}}, ref, raw, buf)
+		v, err := plan.joinPages(context.Background(), pageCandidates{shared: []pageAnchor{{near, 0}}}, ref, raw, buf)
 		if err != nil || v.missing != 0 || len(v.refs) != maxSeeds {
 			t.Fatal(v, err)
 		}

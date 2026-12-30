@@ -27,27 +27,51 @@ type pageAnchor struct {
 	start int64
 }
 
-// Keep both neighbours even if they suggest the same offset. Another copy
-// might have only one of these neighbours intact.
-func pageAnchors(parts []seedPart, j int) []pageAnchor {
-	var anchors []pageAnchor
-	var offset int64
-	for k := j - 1; k >= 0; k-- {
-		offset += int64(parts[k].length)
-		if parts[k].file != 0 {
-			anchors = append(anchors, pageAnchor{parts[k], parts[k].at + offset})
-			break
+type pageCandidates struct {
+	shared, extra []pageAnchor
+}
+
+// The closest complete chunk may have been split differently in another
+// copy. Walk each side once, taking only the nearest match per file.
+func (p *seedPlan) pageAnchors(parts []seedPart, j int) pageCandidates {
+	var refs pageCandidates
+	var farther []pageAnchor
+	for _, step := range []int{-1, 1} {
+		var seen [maxSeeds + 1]bool
+		var offset int64
+		found := 0
+		for k := j + step; k >= 0 && k < len(parts) && found < len(p.files); k += step {
+			offset -= int64(step * parts[min(k, k-step)].length)
+			part := parts[k]
+			if part.file == 0 {
+				continue
+			}
+			closest := found == 0
+			add := func(ref seedRef) {
+				if seen[ref.file] {
+					return
+				}
+				seen[ref.file] = true
+				found++
+				a := pageAnchor{seedPart{part.seedKey, ref}, ref.at + offset}
+				switch {
+				case !closest:
+					farther = append(farther, a)
+				case ref == part.seedRef:
+					refs.shared = append(refs.shared, a)
+				default:
+					refs.extra = append(refs.extra, a)
+				}
+			}
+			add(part.seedRef)
+			for _, ref := range p.shifts[part.seedKey] {
+				add(ref)
+			}
 		}
 	}
-	offset = 0
-	for k := j + 1; k < len(parts); k++ {
-		offset += int64(parts[k-1].length)
-		if parts[k].file != 0 {
-			anchors = append(anchors, pageAnchor{parts[k], parts[k].at - offset})
-			break
-		}
-	}
-	return anchors
+	// Preserve credit for previously usable pages in either direction.
+	refs.extra = append(refs.extra, farther...)
+	return refs
 }
 
 // A shifted or truncated donor can cover only a subrange. Never hash stale
@@ -74,7 +98,7 @@ func (v *pagePatch) take(f *os.File, ref seedRef, raw, buf, kept []byte) {
 	}
 }
 
-func (p *seedPlan) joinPages(ctx context.Context, anchors []pageAnchor, key seedKey, raw, buf []byte) (pagePatch, error) {
+func (p *seedPlan) joinPages(ctx context.Context, anchors pageCandidates, key seedKey, raw, buf []byte) (pagePatch, error) {
 	count := len(raw) / sha256.Size
 	v := pagePatch{missing: key.length, owners: make([]byte, count), mask: make([]byte, (count+7)/8)}
 	// Production supplies a full 4 MiB work block. Reuse its unused tail
@@ -112,26 +136,21 @@ func (p *seedPlan) joinPages(ctx context.Context, anchors []pageAnchor, key seed
 		v.take(f, ref, raw, buf[:key.length], kept)
 		return nil
 	}
-	for _, a := range anchors {
+	for _, a := range anchors.shared {
 		if err := probe(a, a.near.file, false); err != nil {
 			return v, err
 		}
 	}
 	for j := range p.files {
-		for _, a := range anchors {
+		for _, a := range anchors.shared {
 			if err := probe(a, j+1, true); err != nil {
 				return v, err
 			}
 		}
 	}
-	// A prefix can move a complete neighbour in another copy. Translate
-	// the target by that shift and recheck the neighbour at its own offset.
-	for _, a := range anchors {
-		for _, ref := range p.shifts[a.near.seedKey] {
-			shifted := pageAnchor{seedPart{a.near.seedKey, ref}, a.start + ref.at - a.near.at}
-			if err := probe(shifted, ref.file, true); err != nil {
-				return v, err
-			}
+	for _, a := range anchors.extra {
+		if err := probe(a, a.near.file, true); err != nil {
+			return v, err
 		}
 	}
 	for k, owner := range v.owners {
@@ -156,8 +175,8 @@ func (p *seedPlan) refine(ctx context.Context, i int, q *seedQuote, get readPeer
 		if part.file != 0 || part.length <= salvagePageSize {
 			continue
 		}
-		refs := pageAnchors(parts, j)
-		if len(refs) == 0 {
+		refs := p.pageAnchors(parts, j)
+		if len(refs.shared) == 0 {
 			continue
 		}
 		if err := ctx.Err(); err != nil {
