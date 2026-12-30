@@ -408,3 +408,51 @@ control data. Retain every tie, loss and failed run.
 
 Linux 对照保留两种顺序、rsync 三种块长和 zsync 4 KiB 块。
 用摘要核对输入，分别记录正文量、控制文件大小和失败记录。
+
+## Independent neighbour search · 各副本单独定位
+
+Follow-up to 094ba8a (PR 16). The 37-byte case passed. In a subsequent
+exploratory Windows trial one of two new targets still needed four pages
+for four header lengths in both orders. Its companion's first useful
+complete chunk was the fourth one. Its second chunk contained the right
+bytes but did not appear as a complete FastCDC chunk in that companion.
+
+Keep the original two shared probes first. Per side in this same block,
+walk outward to find the nearest available matched or separately indexed
+chunk for each donor. Try at most one extra candidate per side and file,
+including existing shifted-neighbour probes in that limit. Reverify each
+alternate neighbour at its own offset before using any of its pages.
+Keep the original per-block two-map cap, byte approval, original source
+attribution for already covered pages, final digests and wire format.
+Allow missed matches when no suitable indexed neighbour exists or its
+inferred alignment fails. Count index lookups separately from file reads.
+
+Use 4 MiB SHAKE-256 targets of ASCII "LanMend offset holdout N", N in
+1 through 4. Cases 1 and 2 informed this change. Cases 3 and 4 are
+new checks fixed before inspection. Keep A's bad pages 0 through 3
+and B's pages 4 through 7, flipping bit 0 at byte 17 of each page.
+Prefix only B with the first H SHAKE-256 bytes of ASCII "LanMend header v1".
+H in 0, 1, 4095, 4096, 4097, 65536, 108783, 108784, 1048576, 4194303,
+4194304, 4194305. Cross both orders with both builds. Compare against
+094ba8a on the exact same files using new TLS profiles. Check copy
+credit, received bytes, original and final digests, map bytes, exact
+budget and refusal one byte below positive limits. Primary regression
+is N=1, H=65536, A then B. Report all controls including misses and ties.
+Require no payload or map regression on this matrix. These are repeated
+conditions on four synthetic files. No independent-user or speed claim.
+
+第一、二份文件已知，第三、四份在运行前固定。比较同一版旧程序和新程序，
+每份文件 12 种前缀长度、两种输入顺序，分别核对正文和映射量。各副本在
+块内向左右单独寻找完好参照，原先的同位置探测优先。每份每侧最多再试一个
+位置，仍须验证完整邻块、复用页和成品。索引查找会增加，不增加协议请求。
+保留所有相同或失败结果，不由此推断真实文件分布。
+
+
+Archive the previous 094ba8a run separately. Rebuild the hosted CLI
+receipts from each host's two binary digests and compare the canonical
+JSON digests. Match the Linux alternate inputs, output SHA-256, block
+choices, literal accounting and zsync control bytes against the shifted
+CLI cases. This comparison uses the 37-byte fixture only.
+
+保留上一版三系统回执的独立核验入口。Linux 对照使用 37 字节前缀，
+与本轮四目标前缀长度实验分别计数。
