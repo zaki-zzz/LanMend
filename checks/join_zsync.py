@@ -63,7 +63,7 @@ def command(cwd, *args):
                           cwd=cwd, capture_output=True, timeout=45).stdout
 
 
-def run():
+def run(*, shifted=False):
     version = command(None, "dpkg-query", "-W", "-f=${Version}", "zsync").decode("ascii")
     source = shake_256(b"LanMend join v1").digest(SIZE)
     cases = {}
@@ -71,6 +71,8 @@ def run():
         root = Path(directory)
         src, control = root/"target.bin", root/"local.zsync"
         src.write_bytes(source)
+        prefix = b"X"*37 if shifted else b""
+        sizes = {"a": SIZE, "b": SIZE+len(prefix)}
         for case, first in STARTS.items():
             for order in ("ab", "ba"):
                 name = case+"_"+order
@@ -78,8 +80,8 @@ def run():
                 cwd.mkdir()
                 files = {"a": cwd/"a", "b": cwd/"b"}
                 files["a"].write_bytes(damage(source, 0))
-                files["b"].write_bytes(damage(source, first))
-                before = [digest(files[k]) for k in order]
+                files["b"].write_bytes(prefix + damage(source, first))
+                before = [digest(files[k], sizes[k]) for k in order]
                 with HTTPServer(("127.0.0.1", 0), Target) as server:
                     server.payload, server.requests, server.failed = 0, 0, False
                     server.data = source
@@ -96,20 +98,22 @@ def run():
                     finally:
                         server.shutdown()
                         thread.join()
-                after = [digest(files[k]) for k in order]
+                after = [digest(files[k], sizes[k]) for k in order]
                 if server.failed or before != after or digest(cwd/"out") != SOURCE or digest(src) != SOURCE:
                     raise ValueError("zsync trial failed")
                 cases[name] = dict(donors=before, after=after, output_sha256=SOURCE,
                                    control=control.stat().st_size, payload=server.payload,
                                    requests=server.requests)
-    return dict(schema=1, version=version, source_sha256=SOURCE, page=4096, cases=cases)
+    return dict(schema="lanmend-offset-zsync/1" if shifted else 1,
+                version=version, source_sha256=SOURCE, page=4096, cases=cases)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--shifted", action="store_true", help="prepend 37 X bytes to B")
     parser.add_argument("--out", required=True, type=Path)
     opts = parser.parse_args()
-    data = run()
+    data = run(shifted=opts.shifted)
     with opts.out.open("x", encoding="utf-8", newline="\n") as f:
         print(json.dumps(data, sort_keys=True, indent=2), file=f)
     for key, entry in data["cases"].items():

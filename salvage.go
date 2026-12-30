@@ -40,10 +40,20 @@ type seedPart struct {
 	seedRef
 }
 
+// Files are scanned in order. Remember the first hit and the last file
+// seen, so even repeated chunks contribute at most one offset per file.
+type seedHit struct {
+	at          int64
+	first, last uint8
+}
+
+func (h seedHit) ref() seedRef { return seedRef{int(h.first), h.at} }
+
 type seedPlan struct {
 	files   []*os.File
 	blocks  [][]seedPart              // nil entry reserves a verified checkpoint
 	patches map[int]map[int]pagePatch // block then FastCDC chunk
+	shifts  map[seedKey][]seedRef     // fine planning only, different offsets
 }
 
 type readPeer func(string, int64) ([]byte, error)
@@ -54,11 +64,11 @@ func (p *seedPlan) close() {
 	}
 }
 
-func (p *seedPlan) index(ctx context.Context, paths []string, roots ...*os.Root) (map[seedKey]seedRef, error) {
+func (p *seedPlan) index(ctx context.Context, paths []string, roots ...*os.Root) (map[seedKey]seedHit, error) {
 	if len(paths) == 0 || len(paths) > maxSeeds {
 		return nil, errSeeds
 	}
-	index := make(map[seedKey]seedRef)
+	index := make(map[seedKey]seedHit)
 	var total int64
 	buf := make([]byte, block)
 	for j, path := range paths {
@@ -86,8 +96,16 @@ func (p *seedPlan) index(ctx context.Context, paths []string, roots ...*os.Root)
 		}
 		total += st.Size()
 		put := func(key seedKey, at int64) {
-			if _, exists := index[key]; !exists {
-				index[key] = seedRef{j + 1, at}
+			file := uint8(j + 1)
+			hit, exists := index[key]
+			if !exists {
+				index[key] = seedHit{at, file, file}
+			} else if p.shifts != nil && hit.last != file {
+				hit.last = file
+				index[key] = hit
+				if hit.at != at {
+					p.shifts[key] = append(p.shifts[key], seedRef{j + 1, at})
+				}
 			}
 		}
 		for pos := int64(0); pos < st.Size(); pos += block {
@@ -112,12 +130,12 @@ func (p *seedPlan) index(ctx context.Context, paths []string, roots ...*os.Root)
 // A matching interior chunk suggests an offset for neighboring chunks that
 // were split differently at the checkpoint boundary. Verify each suggestion
 // independently. Limit probes to the outermost two distinct alignments.
-func (p *seedPlan) locate(keys []seedKey, index map[seedKey]seedRef, buf []byte) []seedPart {
+func (p *seedPlan) locate(keys []seedKey, index map[seedKey]seedHit, buf []byte) []seedPart {
 	parts := make([]seedPart, len(keys))
 	var first, last seedRef
 	var pos int64
 	for i, k := range keys {
-		ref := index[k]
+		ref := index[k].ref()
 		parts[i] = seedPart{k, ref}
 		if ref.file != 0 {
 			last = seedRef{ref.file, ref.at - pos}
@@ -160,6 +178,10 @@ func (p *seedPlan) prepare(ctx context.Context, db *sql.DB, path string, m Manif
 			}
 		}
 	}
+	if opts.seeds.fine && len(opts.seeds.paths) > 1 {
+		p.shifts = make(map[seedKey][]seedRef)
+		defer func() { p.shifts = nil }()
+	}
 	index, err := p.index(ctx, opts.seeds.paths, src, dst)
 	if err != nil {
 		return err
@@ -184,7 +206,8 @@ func (p *seedPlan) prepare(ctx context.Context, db *sql.DB, path string, m Manif
 			return errSeedMap
 		}
 		whole := seedKey{[32]byte(raw), int(n)}
-		ref, ok := index[whole]
+		hit, ok := index[whole]
+		ref := hit.ref()
 		// A shifted run may continue through a 4 MiB boundary, including a
 		// final fragment too short to contain a FastCDC anchor of its own.
 		if !ok && continuation.file != 0 {

@@ -8,6 +8,8 @@ on:
       - 'test_orphan*.py'
       - 'checks/page*.py'
       - 'checks/join*.py'
+      - 'checks/offset*.py'
+      - 'test_offset*.py'
       - 'test_join*.py'
       - 'test_page*.py'
       - 'checks/compact_restart.py'
@@ -66,6 +68,12 @@ jobs:
           ref: 641747c5d3c2af4045509b36ec48338f82a2cd7f
           path: previous
           persist-credentials: false
+      - name: Check out the same-offset control
+        uses: actions/checkout@v6
+        with:
+          ref: eaa19669c796288e4b64eaa814f3523f70e5a033
+          path: aligned
+          persist-credentials: false
       - uses: actions/download-artifact@v5
         with:
           name: orphan-seed
@@ -90,7 +98,10 @@ jobs:
           (cd previous && go build -trimpath -tags cli -o "$exe" .)
           python -I -B checks/join_trial.py "previous/$exe" "$exe" --out joined.json
           python -I -B checks/join_report.py joined.json
-          go test -tags cli -count=1 -run '^TestJoin|^TestFine|^TestSalvagePagesWire' .
+          (cd aligned && go build -trimpath -tags cli -o "$exe" .)
+          python -I -B checks/join_trial.py --offsets "aligned/$exe" "$exe" --out offsets.json
+          python -I -B -X utf8 checks/offset_report.py offsets.json
+          go test -tags cli -count=1 -run '^TestJoin|^TestFine|^TestOffset|^TestSalvagePagesWire' .
           python -I -B checks/page_trial.py "$exe" --out pages.json
           python -I -B checks/page_report.py pages.json --host "$RUNNER_OS"
           if [[ "$RUNNER_OS" == Linux ]]; then
@@ -99,6 +110,9 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y --no-install-recommends zsync
             python -I -B checks/join_zsync.py --out join-zsync.json
+            python -I -B checks/join_rsync.py --shifted --out offset-rsync.json
+            python -I -B checks/join_zsync.py --shifted --out offset-zsync.json
+            python -I -B checks/offset_controls.py offsets.json offset-rsync.json offset-zsync.json
             python -I -B checks/page_rsync.py --out page-rsync.json
           fi
       - uses: actions/upload-artifact@v4
@@ -112,6 +126,9 @@ jobs:
             pages.json
             page-rsync.json
             joined.json
+            offsets.json
+            offset-rsync.json
+            offset-zsync.json
             join-rsync.json
             join-zsync.json
           if-no-files-found: error

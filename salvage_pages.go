@@ -67,7 +67,7 @@ func (v *pagePatch) take(f *os.File, ref seedRef, raw, buf, kept []byte) {
 		}
 		if owner == 0 {
 			v.refs = append(v.refs, ref)
-			owner = byte(len(v.refs)) // two alignments x at most eight files
+			owner = byte(len(v.refs)) // at most four alignments per file, eight files
 		}
 		v.owners[k] = owner
 		v.missing -= copy(kept[a:end], buf[a:end])
@@ -88,8 +88,7 @@ func (p *seedPlan) joinPages(ctx context.Context, anchors []pageAnchor, key seed
 		kept = make([]byte, key.length)
 	}
 	tried := make(map[seedRef]bool)
-	// Existing left/right candidates first. Then check each companion
-	// copy in input order, at most twice per copy. No extra map requests.
+	// Preserve the original left/right and same-offset candidates first.
 	probe := func(a pageAnchor, file int, verify bool) error {
 		if err := ctx.Err(); err != nil {
 			return err
@@ -121,6 +120,16 @@ func (p *seedPlan) joinPages(ctx context.Context, anchors []pageAnchor, key seed
 	for j := range p.files {
 		for _, a := range anchors {
 			if err := probe(a, j+1, true); err != nil {
+				return v, err
+			}
+		}
+	}
+	// A prefix can move a complete neighbour in another copy. Translate
+	// the target by that shift and recheck the neighbour at its own offset.
+	for _, a := range anchors {
+		for _, ref := range p.shifts[a.near.seedKey] {
+			shifted := pageAnchor{seedPart{a.near.seedKey, ref}, a.start + ref.at - a.near.at}
+			if err := probe(shifted, ref.file, true); err != nil {
 				return v, err
 			}
 		}

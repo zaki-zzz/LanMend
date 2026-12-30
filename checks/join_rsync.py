@@ -26,10 +26,14 @@ BLOCKS = ("default", "4096", "1024")
 STARTS = {"complementary": 4, "shared": 3, "identical": 0}
 
 
-def digest(path):
-    if path.is_symlink() or not path.is_file() or path.stat().st_size != SIZE:
-        raise ValueError("expected a regular 4 MiB file")
+def digest(path, size=SIZE):
+    if path.is_symlink() or not path.is_file() or path.stat().st_size != size:
+        raise ValueError("expected a regular file of the declared size")
     return sha256(path.read_bytes()).hexdigest()
+
+
+def donor_hashes(donors, sizes):
+    return [digest(path, size) for path, size in zip(donors, sizes, strict=True)]
 
 
 def damage(source, first):
@@ -55,11 +59,11 @@ def counts(log):
     return literal, matched
 
 
-def measure(src, donors, hashes, block):
+def measure(src, donors, hashes, block, sizes=(SIZE, SIZE)):
     if (block not in BLOCKS or len(donors) != 2 or len({p.parent for p in (src, *donors)}) != 3
             or any(d.name != src.name for d in donors)):
         raise ValueError("invalid alternate copies or block option")
-    if digest(src) != SOURCE or [digest(d) for d in donors] != hashes:
+    if digest(src) != SOURCE or donor_hashes(donors, sizes) != hashes:
         raise ValueError("unexpected input before rsync")
     extra = [] if block == "default" else ["--block-size=" + block]
     with TemporaryDirectory(dir=src.parent.parent) as directory:
@@ -68,12 +72,12 @@ def measure(src, donors, hashes, block):
                       *("--copy-dest=" + str(d.parent) for d in donors), "--", src, dst)
         literal, matched = counts(stats)
         output = digest(dst / src.name)
-        if output != SOURCE or digest(src) != SOURCE or [digest(d) for d in donors] != hashes:
+        if output != SOURCE or digest(src) != SOURCE or donor_hashes(donors, sizes) != hashes:
             raise ValueError("output differs or an input changed")
     return dict(literal=literal, matched=matched, output_sha256=output)
 
 
-def run():
+def run(*, shifted=False):
     if platform.system() != "Linux":
         raise ValueError("Linux rsync required")
     version = re.match(r"rsync\s+version\s+([0-9]+\.[0-9]+\.[0-9]+)\b", rsync("--version"))
@@ -88,24 +92,28 @@ def run():
             path.parent.mkdir()
         src.write_bytes(raw)
         a.write_bytes(damage(raw, 0))
+        prefix = b"X"*37 if shifted else b""
         for case, start in STARTS.items():
-            b.write_bytes(damage(raw, start))
+            b.write_bytes(prefix + damage(raw, start))
             for order, donors in (("ab", (a, b)), ("ba", (b, a))):
-                before = [digest(d) for d in donors]
-                runs = {block: measure(src, donors, before, block) for block in BLOCKS}
+                sizes = [SIZE + len(prefix) if d == b else SIZE for d in donors]
+                before = donor_hashes(donors, sizes)
+                runs = {block: measure(src, donors, before, block, sizes) for block in BLOCKS}
                 cases[case + "_" + order] = dict(
-                    donors=before, after=[digest(d) for d in donors], runs=runs)
-    return dict(schema="lanmend-join-rsync/1", os="linux", version=version[1],
+                    donors=before, after=donor_hashes(donors, sizes), runs=runs)
+    return dict(schema="lanmend-offset-rsync/1" if shifted else "lanmend-join-rsync/1",
+                os="linux", version=version[1],
                 size=SIZE, source_sha256=SOURCE, cases=cases)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--shifted", action="store_true", help="prepend 37 X bytes to B")
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args(argv)
     if args.out.exists() or args.out.is_symlink():
         parser.error("output already exists")
-    report = run()
+    report = run(shifted=args.shifted)
     with args.out.open("x", encoding="utf-8", newline="\n") as f:
         print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False), file=f)
     print("Case / block option / literal bytes / matched bytes")
