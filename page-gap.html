@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>LanMend · Page recovery</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f6f7f4;--pine:#142f2d;--ink:#142825;--muted:#4b5e58;--edge:#cdd7d0;--strong:#9db0a5;--pad:#edf1ed;--lime:#d6eb83;--rust:#932d09}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;margin:0;font-variant-numeric:tabular-nums;text-autospace:normal;text-spacing-trim:space-first}
+:lang(zh){letter-spacing:0}
+main{max-width:1110px;margin:auto;padding:12px 32px 30px}
+header,.row,.opts,.head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{border-bottom:1px solid var(--strong);padding-bottom:10px}
+mark{background:var(--pine);color:white;padding:4px 8px;border-radius:6px;font-weight:650}
+small,.meta{font-size:14px;color:var(--muted)}
+header small{margin-left:10px}
+button,select,a{color:var(--pine);font:inherit}
+button,select{background:white;border:1px solid var(--strong);border-radius:6px;min-height:44px;padding:7px 12px;cursor:pointer}
+button:hover,select:hover{border-color:var(--pine);background:var(--pad)}
+button[aria-pressed="true"]{border-color:var(--pine);background:var(--pine);color:white;font-weight:600}
+button[aria-pressed="true"]:before{content:"✓ ";color:var(--lime)}
+:focus-visible{outline:3px solid #0052a6;outline-offset:3px}
+h1{font-size:clamp(26px,3vw,38px);line-height:1.2;margin:19px 0 7px;font-weight:675}
+p{margin:0}
+.opts{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:16px 0 10px}
+.head{flex-wrap:wrap;margin:12px 0}
+.row{justify-content:flex-start}
+select{margin-left:6px}
+section{display:grid;grid-template-columns:1fr 285px;border:1px solid var(--strong);border-radius:8px;background:white;overflow:hidden}
+#map{padding:18px 20px}
+#metric{background:var(--pine);color:white;padding:25px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px}
+#metric b{color:var(--lime);font:650 54px/1.1 Consolas,ui-monospace,monospace}
+#metric small{color:white}
+.grid{display:grid;grid-template-columns:100px repeat(8,minmax(0,1fr));align-items:center;gap:5px;text-align:center}
+.grid strong{text-align:left;font-size:14px}
+.grid i{display:grid;place-items:center;min-height:40px;border:1px solid var(--edge);border-radius:6px;background:var(--pad);font:600 18px/1 ui-monospace,monospace}
+.grid span{font:14px Consolas,monospace;color:var(--muted)}
+.grid i.bad{color:var(--rust);background:#fff4ed;border:1px dashed var(--rust)}
+.grid i.chosen{color:white;background:var(--pine);border-color:var(--pine)}
+.grid i.fetch{color:white;background:var(--rust);border-color:var(--rust)}
+#legend{font-size:14px;margin-top:12px;color:var(--muted)}
+#why{padding:12px 0 14px;min-height:72px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:right;padding:7px 10px;border-bottom:1px solid var(--edge)}
+th{background:var(--pad);font-weight:600}
+td{font-family:Consolas,ui-monospace,monospace}
+th:first-child,td:first-child{text-align:left;font-family:inherit}
+.fine{font-size:14px;color:var(--muted);margin-top:10px}
+a{color:#155e4b;text-underline-offset:4px}
+footer{display:flex;flex-wrap:wrap;gap:6px 22px;padding-top:8px}
+footer a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+@media(max-width:820px){main{padding:12px 16px 20px}.opts{grid-template-columns:repeat(3,1fr)}.head{gap:6px}.opts button{font-size:14px;padding:5px}section{grid-template-columns:1fr}#metric{display:grid;grid-template-columns:1fr auto;gap:4px;padding:12px 16px}#metric b{font-size:36px}#metric small{grid-column:1/-1}#map{padding:10px}.grid{grid-template-columns:68px repeat(8,minmax(0,1fr));gap:3px}.grid strong{font-size:12px}.grid i{font-size:15px;min-height:32px}#why{min-height:0}.row{font-size:14px;gap:8px;flex-wrap:wrap}select{padding:5px 6px}header small{display:none}th,td{font-size:13px;padding:6px 4px}#legend{font-size:13px}.meta{font-size:13px}th{max-width:110px;line-height:1.25}footer{gap:2px 16px}}
+@media(max-width:360px){main{padding:8px}.grid{grid-template-columns:58px repeat(8,minmax(0,1fr))}select{margin-left:2px}.row{gap:4px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><mark>LanMend</mark><small id="series"></small></div><button type="button" id="lang"></button></header>
+<h1 id="title"></h1>
+<p id="subtitle"></p>
+<div class="opts" id="cases" role="group"></div>
+<div class="head">
+<div class="row">
+<label><span id="sampleLabel"></span><select id="sample"><option>1</option><option>5</option><option>6</option></select></label>
+<label><span id="orderLabel"></span><select id="order"><option value="ab">A → B</option><option value="ba">B → A</option></select></label>
+</div>
+<span class="meta" id="header"></span>
+</div>
+<section>
+<div id="map">
+<div id="diagram" class="grid"></div>
+<p id="legend"></p>
+</div>
+<div id="metric" aria-live="polite"><span id="metricLabel"></span><b id="bytes"></b><small id="caption"></small></div>
+</section>
+<p id="why" aria-live="polite"></p>
+<table>
+<thead><tr><th id="tool"></th><th id="payload"></th><th id="index"></th></tr></thead>
+<tbody id="values"></tbody>
+</table>
+<p class="fine" id="scope"></p>
+<footer>
+<a id="source" href="https://github.com/zaki-zzz/LanMend/blob/main/checks/SHARED-PAGE.md"></a>
+<a href="https://github.com/zaki-zzz/LanMend/actions/runs/52857295037" id="job"></a>
+<a href="https://github.com/zaki-zzz/LanMend/actions/runs/52855395109" id="hosts"></a>
+</footer>
+<noscript>Enable JavaScript to see the recorded cases. 请启用 JavaScript 查看实测数据。</noscript>
+</main>
+<script id="measurements" type="application/json">{"1-beyond-ab":[131073,"BBBBAAAA",4,16384,2936,0,6355,null,null],"1-beyond-ba":[131073,"BBBBAAAA",4,16384,2936,0,6355,null,null],"1-edge-ab":[131072,"BBBBAAAA",0,0,2936,0,6355,null,null],"1-edge-ba":[131072,"BBBBAAAA",0,0,2936,0,6355,null,null],"1-pairs-ab":[65536,"BBAABBAA",0,0,2936,0,6355,0,24787],"1-pairs-ba":[65536,"BBAABBAA",0,0,2936,0,6355,0,24787],"1-run-ab":[65536,"BBBBAAAA",0,0,2936,0,6355,0,24787],"1-run-ba":[65536,"BBBBAAAA",0,0,2936,0,6355,0,24787],"1-shared-ab":[65536,"BBBXAAAA",0,4096,2936,4096,6355,null,null],"1-shared-ba":[65536,"BBBXAAAA",0,4096,2936,4096,6355,null,null],"1-single-ab":[65536,"BABABABA",0,0,2936,28672,6355,0,24787],"1-single-ba":[65536,"BABABABA",0,0,2936,28672,6355,0,24787],"5-beyond-ab":[131073,"BBBBAAAA",4,16384,4468,0,6355,null,null],"5-beyond-ba":[131073,"BBBBAAAA",4,16384,4468,0,6355,null,null],"5-edge-ab":[131072,"BBBBAAAA",0,0,4468,0,6355,null,null],"5-edge-ba":[131072,"BBBBAAAA",0,0,4468,0,6355,null,null],"5-pairs-ab":[65536,"BBAABBAA",0,0,4468,0,6355,0,24787],"5-pairs-ba":[65536,"BBAABBAA",0,0,4468,0,6355,0,24787],"5-run-ab":[65536,"BBBBAAAA",0,0,4468,0,6355,0,24787],"5-run-ba":[65536,"BBBBAAAA",0,0,4468,0,6355,0,24787],"5-shared-ab":[65536,"BBBXAAAA",0,4096,4468,4096,6355,null,null],"5-shared-ba":[65536,"BBBXAAAA",0,4096,4468,4096,6355,null,null],"5-single-ab":[65536,"BABABABA",0,0,4468,28672,6355,0,24787],"5-single-ba":[65536,"BABABABA",0,0,4468,28672,6355,0,24787],"6-beyond-ab":[131073,"BBBBAAAA",4,16384,2688,0,6355,null,null],"6-beyond-ba":[131073,"BBBBAAAA",4,16384,2688,0,6355,null,null],"6-edge-ab":[131072,"BBBBAAAA",0,0,2688,0,6355,null,null],"6-edge-ba":[131072,"BBBBAAAA",0,0,2688,0,6355,null,null],"6-pairs-ab":[65536,"BBAABBAA",0,0,2688,0,6355,0,24787],"6-pairs-ba":[65536,"BBAABBAA",0,0,2688,0,6355,0,24787],"6-run-ab":[65536,"BBBBAAAA",0,0,2688,0,6355,0,24787],"6-run-ba":[65536,"BBBBAAAA",0,0,2688,0,6355,0,24787],"6-shared-ab":[65536,"BBBXAAAA",0,4096,2688,4096,6355,null,null],"6-shared-ba":[65536,"BBBXAAAA",0,4096,2688,4096,6355,null,null],"6-single-ab":[65536,"BABABABA",0,0,2688,28672,6355,0,24787],"6-single-ba":[65536,"BABABABA",0,0,2688,28672,6355,0,24787]}</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("measurements").textContent);
+const scenarios = ["single", "pairs", "run", "shared", "edge", "beyond"];
+const [language, preset, target, order] = location.hash.slice(1).split("/");
+let zh = language === "zh", mode = scenarios.includes(preset) ? preset : "single";
+if (["1","5","6"].includes(target)) $("sample").value = target;
+if (order === "ba") $("order").value = order;
+const tr = (en, cn) => zh ? cn : en;
+const put = (id, s) => { $(id).textContent = s; };
+const fmt = n => n === null ? tr("Unmeasured","未测量") : n.toLocaleString("en-US");
+const keys = scenarios;
+for (const key of keys) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.id = key;
+  button.addEventListener("click", () => { mode = key; render(); });
+  $("cases").append(button);
+}
+function render() {
+  document.documentElement.lang = zh ? "zh-CN" : "en";
+  const sample = $("sample").value, order = $("order").value;
+  const key = [sample,mode,order].join("-");
+  const [prefix,mask,lost,body,map,z4,c4,z1,c1] = data[key];
+  const spot = "#" + [zh ? "zh" : "en",mode,sample,order].join("/");
+  if (location.hash !== spot) history.replaceState(null, "", spot);
+  const labels = tr(["Alternating","Two pairs","Four in a row","Shared gap","At limit","+1 byte"],
+                    ["交错单页","两对坏页","连续四页","共同缺页","恰好到界","再加 1 字节"]);
+  put("series",tr("File recovery / Linux receipts","文件恢复 / Linux 实测回执"));
+  put("lang",tr("中文","English"));
+  $("lang").lang = tr("zh-CN","en");
+  put("title",tr("Which pages still need the network?","哪几页还得从网络补传？"));
+  put("subtitle",tr("Two damaged copies of one 4 MiB file. Switch cases to see where the first eight pages come from.",
+                    "同一个 4 MiB 文件，两份受损副本。切换实测条件，查看前八页分别从哪里恢复。"));
+  $("cases").setAttribute("aria-label", tr("Measured case","实测条件"));
+  keys.forEach((k,i) => {put(k,labels[i]);$(k).setAttribute("aria-pressed", String(k===mode));});
+  put("sampleLabel",tr("File","文件"));
+  put("orderLabel",tr("Input order","输入顺序"));
+  put("header",tr("Extra header on B","B 的额外文件头")+" · "+fmt(prefix)+" B");
+  put("diagram","");
+  function add(tag, value, cls="") {
+    const el = document.createElement(tag);
+    el.className = cls;
+    el.textContent = value;
+    $("diagram").append(el);
+    return el;
+  }
+  add("strong",tr("Page","页号"));
+  for (let i=0;i<8;i++) add("span",i);
+  for (const donor of ["A","B"]) {
+    add("strong",tr("Copy ","副本 ")+donor);
+    for (const ch of mask) {
+      const ok = ch===donor;
+      add("i",ok ? "✓" : "×",ok ? "" : "bad").setAttribute("aria-label",ok ? tr("Intact","完好") : tr("Damaged","损坏"));
+    }
+  }
+  add("strong",tr("Source","取自"));
+  for (const [i,ch] of [...mask].entries()) {
+    const net = ch==="X" || i<lost;
+    add("i",net ? "↓" : ch, net ? "fetch" : "chosen");
+  }
+  put("legend",tr("4 KiB per page   ·   ✓ intact   × damaged   ↓ downloaded by LanMend",
+                  "每页 4 KiB　✓ 完好　× 损坏　↓ LanMend 补传"));
+  put("metricLabel",tr("LanMend file bytes","补传正文（字节）"));
+  put("bytes",fmt(body));
+  put("caption",tr("Local pages shown","图中本地复用页数")+"   "+(8-body/4096)+" / 8");
+  const why = {
+    single:tr("Every other page is damaged in each copy. LanMend recovered all eight locally. zsync fetched 28 KiB with 4 KiB blocks and zero with 1 KiB blocks. The smaller blocks used a larger control file.",
+      "两份副本交替损坏。LanMend 在本地拼齐八页。zsync 使用 4 KiB 块时补传 28 KiB，改成 1 KiB 后也能拼齐，控制文件随之变大。"),
+    pairs:tr("Move the same four damaged pages into two pairs. Both zsync settings now match LanMend on file bytes. Compare this with alternating damage.",
+      "把同样四个坏页分成两对。两种块长的 zsync 都和 LanMend 一样，正文补传量降到零。可切回交错单页比较。"),
+    run:tr("B supplies the first four pages and A supplies the next four. Switching the input order did not change the bytes received. This case was repeated in both experiments.",
+      "B 提供前四页，A 提供后四页。交换输入顺序，正文量不变。两轮实验都测了这一条件。"),
+    shared:tr("Both copies lost page 3. The location is known, but neither copy can supply those 4,096 bytes. The 1 KiB control was only run on the three placement cases.",
+      "两份副本的第 3 页都损坏了。能定位到这一页，但本地没有这 4,096 字节。1 KiB 对照只测了前三种坏页分布。"),
+    edge:tr("A verified page farther inside A locates the matching bytes in B exactly at the 128 KiB limit. The receiver checks every recovered page. Try adding one more byte.",
+      "借助 A 中更靠后的一页已验证内容，刚好能在 128 KiB 边界定位 B，再逐页核对。点击“再加 1 字节”查看变化。"),
+    beyond:tr("B still contains the four missing pages. Its header now shifts them one byte beyond LanMend’s search window. LanMend fetched 16 KiB. zsync still found all four locally.",
+      "B 的前四页仍完好，但偏移超出 LanMend 搜索范围 1 字节。LanMend 补传 16 KiB，zsync 仍能从本地找齐。")
+  };
+  put("why",why[mode]);
+  put("tool",tr("Tool","工具"));
+  put("payload",tr("File bytes","正文字节"));
+  put("index",tr("Map or control bytes","映射或控制文件字节"));
+  put("values","");
+  for (const row of [["LanMend",body,map],["zsync · 4 KiB",z4,c4],["zsync · 1 KiB",z1,c1]]) {
+    const r = $("values").insertRow();
+    row.forEach((v,i) => {r.insertCell().textContent = i ? fmt(v) : v;});
+  }
+  put("scope",tr("Recorded Linux loopback results on three synthetic files. LanMend reports payload and map per scan. zsync reports HTTP body and local control size. Other protocol traffic is excluded. This page runs offline.",
+    "三份合成文件的 Linux 回环实测。LanMend 列出正文和每次扫描的映射，zsync 列出 HTTP 正文和本地控制文件。未计其他协议开销。本页可离线使用。"));
+  put("source",tr("Replay instructions ↗","复算方法 ↗"));
+  put("job",tr("Placement trial ↗","坏页分布实验 ↗"));
+  put("hosts",tr("Three systems ↗","三系统对照 ↗"));
+}
+$("lang").addEventListener("click",()=>{zh=!zh;render();});
+for(const id of ["sample","order"]) $(id).addEventListener("change",render);
+render();
+</script>
+</body>
+</html>

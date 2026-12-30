@@ -555,3 +555,23 @@ speed, production incidence or independent operating systems.
 交替单页。两个副本交换顺序，zsync 测 4 KiB 和 1 KiB 两种块长。原有文件
 重复使用，六个连续损坏条件也重复使用。这是对照结果启发的探索，记录全部
 结果，不将其当作独立样本。
+
+## Damaged page explorer
+
+Store the raw Linux placement.json bytes from run 52857295037 and verify
+the archive, build, inputs, output digests, order and byte accounting.
+Regenerate the explorer's embedded table from both archived experiments.
+Require the 65,536-byte continuous controls to agree across runs on
+CLI and zsync 4 KiB file bytes and input hashes. The three placement
+patterns use the new job. The radius and shared-gap controls use the
+previous host job. Leave the missing 1 KiB cells explicitly unmeasured.
+Keep file bytes separate from the local control and map sizes.
+
+The single HTML file works offline with the same data in Chinese and
+English. Show the first eight pages only, distinguish damaged and usable
+pages with text, and mark each output page's actual source. Restrict the
+display to measured conditions, never interpolate.
+
+页面展示两轮已测条件。表格由原始回执复算，交叉检查两轮重复条件。
+标出每页来源及未测量的对照，正文量和本地控制文件、映射分别展示。
+切换语言时保留样本、条件和副本顺序。
