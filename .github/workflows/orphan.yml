@@ -9,6 +9,8 @@ on:
       - 'checks/page*.py'
       - 'checks/join*.py'
       - 'checks/offset*.py'
+      - 'checks/bridge*.py'
+      - 'test_bridge*.py'
       - 'test_offset*.py'
       - 'test_join*.py'
       - 'test_page*.py'
@@ -68,6 +70,12 @@ jobs:
           ref: 641747c5d3c2af4045509b36ec48338f82a2cd7f
           path: previous
           persist-credentials: false
+      - name: Check out the complete-neighbour control
+        uses: actions/checkout@v6
+        with:
+          ref: d607000bfe9f59e77fee968843ed5a7a01c6bd36
+          path: neighbour
+          persist-credentials: false
       - name: Check out the same-offset control
         uses: actions/checkout@v6
         with:
@@ -101,7 +109,10 @@ jobs:
           (cd aligned && go build -trimpath -tags cli -o "$exe" .)
           python -I -B checks/join_trial.py --offsets "aligned/$exe" "$exe" --out offsets.json
           python -I -B -X utf8 checks/offset_report.py offsets.json
-          go test -tags cli -count=1 -run '^TestJoin|^TestFine|^TestOffset|^TestSalvagePagesWire' .
+          (cd neighbour && go build -trimpath -tags cli -o "$exe" .)
+          python -I -B checks/bridge_trial.py "neighbour/$exe" "$exe" --out bridge.json
+          python -I -B checks/bridge_report.py bridge.json
+          go test -tags cli -count=1 -run '^TestBridge|^TestJoin|^TestFine|^TestOffset|^TestSalvagePagesWire' .
           python -I -B checks/page_trial.py "$exe" --out pages.json
           python -I -B checks/page_report.py pages.json --host "$RUNNER_OS"
           if [[ "$RUNNER_OS" == Linux ]]; then
@@ -113,6 +124,7 @@ jobs:
             python -I -B checks/join_rsync.py --shifted --out offset-rsync.json
             python -I -B checks/join_zsync.py --shifted --out offset-zsync.json
             python -I -B checks/offset_controls.py offsets.json offset-rsync.json offset-zsync.json
+            python -I -B checks/bridge_controls.py bridge.json --out bridge-linux.json
             python -I -B checks/page_rsync.py --out page-rsync.json
           fi
       - uses: actions/upload-artifact@v4
@@ -127,6 +139,8 @@ jobs:
             page-rsync.json
             joined.json
             offsets.json
+            bridge.json
+            bridge-linux.json
             offset-rsync.json
             offset-zsync.json
             join-rsync.json

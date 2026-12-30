@@ -35,7 +35,8 @@ func TestJoinVerifiedPagesTLS(t *testing.T) {
 		{"both shifted", 4, 0},
 		{"shared hole", 3, 1},
 		{"identical damage", 0, 4},
-		{"no second anchor", 4, 4},
+		{"no second anchor", 4, 0},
+		{"no common page", 4, 4},
 		{"second donor changed", 3, 1},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -57,9 +58,12 @@ func TestJoinVerifiedPagesTLS(t *testing.T) {
 				}
 			}
 			if tc.name == "no second anchor" {
-				// B has the missing pages at the expected offset but
-				// lacks an intact neighbour to substantiate the alignment.
+				// The two copies still share verified content in the damaged chunk.
 				clear(copies[1][keys[0].length:])
+			}
+			if tc.name == "no common page" {
+				// B has exactly the four missing pages but no shared reference.
+				copies[1] = copies[1][:4*page]
 			}
 			if tc.name == "reversed" {
 				slices.Reverse(copies)

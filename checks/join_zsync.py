@@ -63,13 +63,44 @@ def command(cwd, *args):
                           cwd=cwd, capture_output=True, timeout=45).stdout
 
 
+def measure(src, cwd, files, order, sizes, expected):
+    root = src.parent
+    control = root/"local.zsync"
+    source = src.read_bytes()
+    if digest(src) != expected:
+        raise ValueError("wrong zsync source")
+    before = [digest(files[k], sizes[k]) for k in order]
+    with HTTPServer(("127.0.0.1", 0), Target) as server:
+        server.payload, server.requests, server.failed = 0, 0, False
+        server.data = source
+        url = f"http://127.0.0.1:{server.server_port}/fixture"
+        command(root, "zsyncmake", "-u", url, "-b", "4096", "-o", control.name, src.name)
+        info = control.read_bytes().partition(b"\n\n")[0].splitlines()
+        if b"Blocksize: 4096" not in info or b"URL: "+url.encode() not in info:
+            raise ValueError("unexpected control file")
+        thread = Thread(target=server.serve_forever, args=(0.05,), daemon=True)
+        thread.start()
+        try:
+            command(cwd, "zsync", "-i", str(files[order[0]]), "-i", str(files[order[1]]),
+                    "-o", "out", str(control))
+        finally:
+            server.shutdown()
+            thread.join()
+    after = [digest(files[k], sizes[k]) for k in order]
+    if server.failed or before != after or digest(cwd/"out") != expected or digest(src) != expected:
+        raise ValueError("zsync trial failed")
+    return dict(donors=before, after=after, output_sha256=expected,
+                control=control.stat().st_size, payload=server.payload,
+                requests=server.requests)
+
+
 def run(*, shifted=False):
     version = command(None, "dpkg-query", "-W", "-f=${Version}", "zsync").decode("ascii")
     source = shake_256(b"LanMend join v1").digest(SIZE)
     cases = {}
     with TemporaryDirectory() as directory:
         root = Path(directory)
-        src, control = root/"target.bin", root/"local.zsync"
+        src = root/"target.bin"
         src.write_bytes(source)
         prefix = b"X"*37 if shifted else b""
         sizes = {"a": SIZE, "b": SIZE+len(prefix)}
@@ -81,29 +112,7 @@ def run(*, shifted=False):
                 files = {"a": cwd/"a", "b": cwd/"b"}
                 files["a"].write_bytes(damage(source, 0))
                 files["b"].write_bytes(prefix + damage(source, first))
-                before = [digest(files[k], sizes[k]) for k in order]
-                with HTTPServer(("127.0.0.1", 0), Target) as server:
-                    server.payload, server.requests, server.failed = 0, 0, False
-                    server.data = source
-                    url = f"http://127.0.0.1:{server.server_port}/fixture"
-                    command(root, "zsyncmake", "-u", url, "-b", "4096", "-o", control.name, src.name)
-                    info = control.read_bytes().partition(b"\n\n")[0].splitlines()
-                    if b"Blocksize: 4096" not in info or b"URL: "+url.encode() not in info:
-                        raise ValueError("unexpected control file")
-                    thread = Thread(target=server.serve_forever, args=(0.05,), daemon=True)
-                    thread.start()
-                    try:
-                        command(cwd, "zsync", "-i", order[0], "-i", order[1],
-                                "-o", "out", str(control))
-                    finally:
-                        server.shutdown()
-                        thread.join()
-                after = [digest(files[k], sizes[k]) for k in order]
-                if server.failed or before != after or digest(cwd/"out") != SOURCE or digest(src) != SOURCE:
-                    raise ValueError("zsync trial failed")
-                cases[name] = dict(donors=before, after=after, output_sha256=SOURCE,
-                                   control=control.stat().st_size, payload=server.payload,
-                                   requests=server.requests)
+                cases[name] = measure(src, cwd, files, order, sizes, SOURCE)
     return dict(schema="lanmend-offset-zsync/1" if shifted else 1,
                 version=version, source_sha256=SOURCE, page=4096, cases=cases)
 

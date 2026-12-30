@@ -59,11 +59,11 @@ def counts(log):
     return literal, matched
 
 
-def measure(src, donors, hashes, block, sizes=(SIZE, SIZE)):
+def measure(src, donors, hashes, block, sizes=(SIZE, SIZE), *, expected=SOURCE):
     if (block not in BLOCKS or len(donors) != 2 or len({p.parent for p in (src, *donors)}) != 3
             or any(d.name != src.name for d in donors)):
         raise ValueError("invalid alternate copies or block option")
-    if digest(src) != SOURCE or donor_hashes(donors, sizes) != hashes:
+    if digest(src) != expected or donor_hashes(donors, sizes) != hashes:
         raise ValueError("unexpected input before rsync")
     extra = [] if block == "default" else ["--block-size=" + block]
     with TemporaryDirectory(dir=src.parent.parent) as directory:
@@ -72,7 +72,7 @@ def measure(src, donors, hashes, block, sizes=(SIZE, SIZE)):
                       *("--copy-dest=" + str(d.parent) for d in donors), "--", src, dst)
         literal, matched = counts(stats)
         output = digest(dst / src.name)
-        if output != SOURCE or digest(src) != SOURCE or donor_hashes(donors, sizes) != hashes:
+        if output != expected or digest(src) != expected or donor_hashes(donors, sizes) != hashes:
             raise ValueError("output differs or an input changed")
     return dict(literal=literal, matched=matched, output_sha256=output)
 

@@ -54,7 +54,8 @@ conditions the previous version already needed zero file bytes. A live
 sender still supplies the manifest and maps. Headers, TLS, local reads
 and the cost of obtaining copies are outside these counts.
 
-**Where it still loses.** In `TestOffsetNoIntactAnchorTLS`, B has every
+**Historical limit at d607000.** [A later test](SHARED-PAGE.md) recovers
+these pages under a bounded shift. In the original `TestOffsetNoIntactAnchorTLS`, B has every
 page missing from A. Changing one byte in every other target chunk in B
 removes the complete references. The receiver then fetches all four
 pages (16,384 bytes). This separate negative control is outside the table.
@@ -120,8 +121,8 @@ belong to the earlier target only.
 两种副本顺序。前两份用于排错，48 组中 8 组减少补传。后两份在测试前
 固定，48 组中 12 组减少补传。所有改善均从 16,384 字节降至 0，其余
 条件原已为 0。这里的零只指正文，仍然需要清单、映射和协议通信。
-单独破坏 B 的全部完整邻块后，虽然需要的页仍在，接收端仍要补传
-16,384 字节。运行 `python -IB checks/anchor_report.py` 核对 192 份回执。
+在 d607000 版本中，单独破坏 B 的完整邻块后，旧接收端仍须补传
+16,384 字节。[新实验](SHARED-PAGE.md#中文)给出了可恢复的范围。运行 `python -IB checks/anchor_report.py` 核对 192 份回执。
 
 三系统表格是早先的 37 字节前缀实验。Linux 的六组输入下，zsync 与
 当时的 LanMend 正文量持平。两份副本共同缺四页时，rsync 使用 1 KiB

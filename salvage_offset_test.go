@@ -156,7 +156,7 @@ func TestOffsetOneAnchorPerFilePerSide(t *testing.T) {
 	}
 }
 
-func TestOffsetNoIntactAnchorTLS(t *testing.T) {
+func TestOffsetBridgeNoIntactAnchorTLS(t *testing.T) {
 	source := sha3.SumSHAKE256([]byte("LanMend offset holdout 1"), block)
 	keys := chunkKeys(source)
 	dir := seedRoot(t)
@@ -185,9 +185,9 @@ func TestOffsetNoIntactAnchorTLS(t *testing.T) {
 		seeds:  &seedSelection{paths: paths, fine: true},
 		review: func(context.Context, Receipt) error { return nil },
 	})
-	want := int64(4 * salvagePageSize)
+	want := int64(0)
 	if err != nil || got.Received != want || srv.payload.Load() != want {
-		t.Fatalf("expected %d bytes without a matching anchor, got %+v, err %v", want, got, err)
+		t.Fatalf("expected %d bytes using the verified page, got %+v, err %v", want, got, err)
 	}
 	if saved, err := os.ReadFile(dest); err != nil || !bytes.Equal(saved, source) {
 		t.Fatalf("incorrect result: %v", err)
