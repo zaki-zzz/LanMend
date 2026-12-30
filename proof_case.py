@@ -255,6 +255,7 @@ def replay():
     from checks.offset_report import verify as verify_offsets
     from checks.anchor_report import verify as verify_anchors
     from checks.bridge_report import verify as verify_bridge
+    from checks.shared_page_archive import summary, verify as verify_page_hosts
     from checks.offset_archive import verify as verify_offset_hosts
     join = verify_join(read("join-win.json"))
     shifted = verify_offsets(read("offset-win.json"))
@@ -262,6 +263,7 @@ def replay():
     bridge = verify_bridge(read("bridge-win.json"))
     return dict(baseline=bridge["baseline"], observed=bridge["observed"],
                 verified_page_search=bridge,
+                page_search_linux=summary(verify_page_hosts(read("hosted-page.json"))),
                 independent_anchors=anchors, shifted_pages=shifted, joined_pages=join,
                 shifted_hosts=verify_offset_hosts(read("offset-hosted.json")),
                 joined_hosts=verify_donors(read("donor-hosted.json")), all_bytes=outputs,

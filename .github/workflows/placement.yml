@@ -1,0 +1,41 @@
+name: Damaged page placement
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/placement.yml'
+      - 'checks/placement_*.py'
+      - 'checks/join_zsync.py'
+      - 'test_placement*.py'
+permissions:
+  contents: read
+jobs:
+  compare:
+    name: Page runs and zsync blocks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install Linux comparison tool
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends zsync
+      - name: Measure both zsync block sizes on the same files
+        run: |
+          set -euo pipefail
+          go build -trimpath -tags cli -o ./lanmend .
+          python -IB checks/placement_trial.py ./lanmend --out placement.json
+          python -IB checks/placement_report.py placement.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: placement-linux
+          path: placement.json
+          if-no-files-found: error

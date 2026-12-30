@@ -5,7 +5,7 @@
   "baseline": "d607000 fine CLI requiring a whole neighbour for each copy",
   "method": "Fine CLI with a bounded search for one verified local page",
   "unit": "File payload bytes, target 1 with a 65536-byte header on B and A first",
-  "limits": "Windows loopback on three synthetic files. 30 of 36 paired conditions saved file bytes and six tied. Maps, manifest and local reads still cost resources. A shared gap or a shift outside the window can require transfer. No speed or physical-network claim.",
+  "limits": "Three synthetic files repeated on local Windows and three hosted OSes. 30 of 36 conditions saved file bytes vs d607000. On Linux zsync at 4 KiB tied in 30 and used fewer bytes in six. Map and control costs differ. No speed or physical-network claim.",
   "sources": [
     "https://download.samba.org/pub/rsync/rsync.1",
     "https://github.com/RsyncProject/rsync/blob/master/rsync.1.md",
@@ -94,7 +94,7 @@
     "checks/join_trial.py": "3aa818040a2d9050453322bceac2b3839498968042e5dc22dd0070663f028b4f",
     "checks/join_report.py": "83082adb10e218a7b59873a868c4feccabbb84d6d90f8e9515e04145208d5ca4",
     "checks/join_rsync.py": "c82f088bf3e0690d2acbc62298988df2a6a6cea8648eaba759ea31e8edf2aef6",
-    "checks/join_zsync.py": "6f64681e01f735377c174de8f12526066ab844b60f203bad9a99a68de04c75b7",
+    "checks/join_zsync.py": "b429452164114e12a418408dcfc7ef33340ad2588a431b8e353ded08d94967e3",
     "checks/join-win.json": "a45df3ccdc84f4590e3d4fec5f2eb783a44281d77b5859b8d40d0aa278c3149a",
     "checks/donor_comparison.py": "102a5ca4278967e40f1567882d52de6d5ac6b2e7af58d472aa2bca9f2ece9a43",
     "checks/donor-hosted.json": "3758d8a8e04199b2e8537ef216f01093d30a2a7d26d6b5da16b70218393fe590",
@@ -120,7 +120,15 @@
     "checks/bridge-win.json": "c0898095e574b7e01c89a7129a6beb39a48334c8f206cd74ae6b28364080f244",
     "test_bridge_report.py": "9b65aa64dfa7b41f584da6b6679552d5c5147ced4e83d60750669122db19c500",
     "test_bridge_controls.py": "290cc243bba7da66e26280334f0d989808e5bfb6945ac6fe7abbfd670d68a67a",
-    "salvage_join_test.go": "cb0738d2888e38eb7c7a46cf2e875f748148a287bd69eac3feacffc3f3c0c765"
+    "salvage_join_test.go": "cb0738d2888e38eb7c7a46cf2e875f748148a287bd69eac3feacffc3f3c0c765",
+    ".github/workflows/placement.yml": "dbbc59884bbef2f21ef035de9d189b913445b9fc9a25b7511a8ce389a17113ad",
+    "checks/shared_page_archive.py": "62d9d28a31d7b9a4453bbae7625ab1a49c844ccb955f6818dc0274de1146634b",
+    "checks/hosted-page.json": "e1c56737c47b6721669d615ec31bf88a14b8cd12c6a5b659f8f719bb0b743241",
+    "checks/placement_trial.py": "511fb694f5a9f938fa8e3432f4754b57a5738998bf6e28ab2b21f5827918774f",
+    "checks/placement_report.py": "5cde338055b01f7a28e6cfeff068ddb9601cc3b49cab0df4b578b1a756a278f5",
+    "test_placement_report.py": "e64681c9e52b6ec74e370de36eba3a81387e0b2420c9c304366574b718d664a4",
+    "test_placement_metadata.py": "985d99e8c39f15e8b684f33495273200bf27e08d05932723ec7fb9c9fcca4ef5",
+    "test_shared_page_archive.py": "8d6fdbf63e257fc9fd5c3d1239693033fbad4cf3692aa0f359e0105e7b40dda2"
   },
   "checked": "2026-12-30",
   "expected": {
@@ -784,6 +792,28 @@
           "maps": 2688
         }
       ]
+    },
+    "page_search_linux": {
+      "zsync": {
+        "fewer": 0,
+        "tied": 30,
+        "more": 6
+      },
+      "rsync_default": {
+        "fewer": 33,
+        "tied": 0,
+        "more": 3
+      },
+      "rsync_1024": {
+        "fewer": 30,
+        "tied": 3,
+        "more": 3
+      },
+      "rsync_4096": {
+        "fewer": 33,
+        "tied": 3,
+        "more": 0
+      }
     }
   },
   "single_alignment": {

@@ -67,6 +67,45 @@ can index multiple seeds. This test asks if a page already verified from
 another copy can replace a missing whole-chunk reference in LanMend
 without sending more map bytes.
 
+## Same inputs on three hosted systems
+
+[Run 52855395109](https://github.com/zaki-zzz/LanMend/actions/runs/52855395109)
+tested [5f45449](https://github.com/zaki-zzz/LanMend/commit/5f45449033bd66698a8a0ee31dd0e1a51c3939bd)
+against d607000 on Windows, Ubuntu and Intel macOS. Each host reproduced
+the 72 CLI receipts above. These are repeated measurements of the same
+three files. Each transfer stayed on its own host.
+
+### Linux comparisons
+
+For each row, compare the new CLI with one tool setting across all 36
+conditions. Fewer, tied and more describe LanMend's file bytes.
+
+| Other tool | Fewer | Tied | More |
+|---|---:|---:|---:|
+| zsync 0.6.2-5build1, 4 KiB | 0 | 30 | 6 |
+| rsync 3.2.7, default | 33 | 0 | 3 |
+| rsync, 1 KiB | 30 | 3 | 3 |
+| rsync, 4 KiB | 33 | 3 | 0 |
+
+At a 131,073-byte shift, zsync still recovered the missing pages from
+the two inputs. LanMend fetched 16,384 bytes in both orders. Even rsync's
+result depended on the order. On target 1 at that shift the default used
+8,192 literal bytes with A first and 36,759 with B first.
+
+The Linux runs use two `-i` files for zsync and two `--copy-dest` directories
+with `--no-whole-file --ignore-times` for rsync. They count HTTP body bytes
+and literal data respectively. The zsync control file was 6,355 bytes per
+trial, supplied locally. It serves a different purpose from a LanMend map.
+Do not use this table to compare total network traffic.
+
+Run `python -IB checks/shared_page_archive.py --rows` for the table and
+all individual rows. Add `--archives DIR` to check the original GitHub
+artifacts saved as Linux.zip, macOS.zip and Windows.zip. The offline check
+regenerates CLI receipts, checks the controls and verifies receipt digests.
+To remeasure Linux controls with both tools installed, run
+`python -IB checks/bridge_controls.py bridge.json --out bridge-linux.json`
+after collecting the two-build measurements above.
+
 ## 中文
 
 副本 A 前四页有损坏。副本 B 里有需要的字节，但多了一段文件头，而且
@@ -85,3 +124,18 @@ without sending more map bytes.
 在仓库根目录运行 `python -IB checks/bridge_report.py` 可离线核对 72 份回执。
 用上面的两条命令可从两个源码版本重新实测。新功能仅在源码构建的命令行
 精细模式生效，桌面端和 Beta 8 下载包保持原样。
+
+### 三系统复核与 Linux 同文件对照
+
+[三系统实测](https://github.com/zaki-zzz/LanMend/actions/runs/52855395109)中，
+Windows、Ubuntu 和 Intel 版 macOS 各复现了相同的 72 份命令行回执。
+三套系统都在各自机器内传输，使用同样的三份文件。
+
+按 36 组正文量比较，LanMend 对默认 rsync 少传 33 组、多传 3 组。
+将 rsync 块长改为 1 KiB，结果为 30 组少传、3 组持平、3 组多传。
+面对 4 KiB 的 zsync，LanMend 有 30 组持平、6 组多传。多传的六组
+全部处于窗口外 1 字节。zsync 仍能找到这些页面。其本地控制文件为
+6,355 字节，与 LanMend 映射的用途不同。
+
+运行 `python -IB checks/shared_page_archive.py --rows` 可查看全部条件、
+副本顺序以及 4 KiB 的 rsync 对照。
