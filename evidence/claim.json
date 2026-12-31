@@ -142,7 +142,16 @@
     "checks/release_ranges.py": "fccfd6ead93390351d528185fc137aa6b6cf04e922acae0224c117ac09ac6e2d",
     "test_release_design.py": "e3c3f53e2c1567175d5ba4f527405323eede94669b6c8e89a5c780ddf4d0e381",
     "test_release_ranges.py": "2cdec20ee1bbbba14c9f6d7a6c646c74ff9084eb1a27e3c0a5b5c1fe745aea41",
-    "proof_case.py": "a8e3754ea3ec5559403f6eaf2b8be6d150294d819d5a564034959003ec296464"
+    "proof_case.py": "2ba902cfc187722a5140eb9fa4a242c66b97791104fe650c6689fe3454a57f9c",
+    "checks/release_report.py": "c3c9162d74ac4a3a66e8712d0c965237f4e1dc0ab0ca2cde3747569208a83bf2",
+    "test_release_report.py": "7ba419e74fc526eb4e0cd4ecf917f4befd9b64f6fa21e35d368e66e55b193da3",
+    "checks/RELEASE-PAGES.md": "311e9bec0cae834b0b0a1c5391501995c111c58091b9032bc5902d107a5e2c6c",
+    "release-pages.html": "f626aa509990fcee4dd411134aed7e49e79f0527dc9c7117e2f1b218da936346",
+    "checks/release-pages/linux.json": "b1727b77dc424db3b2a54ba39b9736891a9ffc6f84d8284465d83a0792181203",
+    "checks/release-pages/macos.json": "11aa5e337e8d4345c74ff14e2866916e3191f30ae2c0cf5934cfa429d56f2988",
+    "checks/release-pages/provenance.json": "80c50c107a878074824400caa329bfbb107da2476eafe992e6bbf1dcdd7a6cf6",
+    "checks/release-pages/windows-repeat.jsonl": "0024b7dec6e8ff2b5dad8286163e4882b8aee18c8819f9ab9166fa44fb513140",
+    "checks/release-pages/windows.json": "8e3c1bf7955387dcd30b1b167b52124dd0763e65dcb8442872e8e2063e9378a3"
   },
   "checked": "2026-12-30",
   "expected": {
@@ -919,7 +928,125 @@
         "7": 2
       }
     },
-    "release_input_bytes": 4194304
+    "release_input_bytes": 4194304,
+    "release_observed": {
+      "linux": {
+        "cases": 140,
+        "cli_file_bytes": 0,
+        "map_sizes": [
+          2652
+        ],
+        "zsync": {
+          "4096": {
+            "file_bytes": 1310720,
+            "nonempty": 120,
+            "control_sizes": [
+              6355
+            ],
+            "gets": 120,
+            "intervals": 160
+          },
+          "1024": {
+            "file_bytes": 0,
+            "nonempty": 0,
+            "control_sizes": [
+              24787
+            ],
+            "gets": 0,
+            "intervals": 0
+          }
+        },
+        "page_counts": {
+          "0": 20,
+          "1": 32,
+          "2": 28,
+          "3": 32,
+          "4": 12,
+          "5": 12,
+          "7": 4
+        },
+        "counterexamples": []
+      },
+      "macos": {
+        "cases": 140,
+        "cli_file_bytes": 0,
+        "map_sizes": [
+          1724
+        ],
+        "zsync": {
+          "4096": {
+            "file_bytes": 1310720,
+            "nonempty": 120,
+            "control_sizes": [
+              6355
+            ],
+            "gets": 120,
+            "intervals": 160
+          },
+          "1024": {
+            "file_bytes": 0,
+            "nonempty": 0,
+            "control_sizes": [
+              24787
+            ],
+            "gets": 0,
+            "intervals": 0
+          }
+        },
+        "page_counts": {
+          "0": 20,
+          "1": 32,
+          "2": 28,
+          "3": 32,
+          "4": 12,
+          "5": 12,
+          "7": 4
+        },
+        "counterexamples": []
+      },
+      "windows": {
+        "cases": 140,
+        "cli_file_bytes": 0,
+        "map_sizes": [
+          2620
+        ],
+        "zsync": {
+          "4096": {
+            "file_bytes": 1310720,
+            "nonempty": 120,
+            "control_sizes": [
+              6355
+            ],
+            "gets": 120,
+            "intervals": 160
+          },
+          "1024": {
+            "file_bytes": 0,
+            "nonempty": 0,
+            "control_sizes": [
+              24787
+            ],
+            "gets": 0,
+            "intervals": 0
+          }
+        },
+        "page_counts": {
+          "0": 20,
+          "1": 32,
+          "2": 28,
+          "3": 32,
+          "4": 12,
+          "5": 12,
+          "7": 4
+        },
+        "counterexamples": []
+      },
+      "windows_repeat": {
+        "cases": 140,
+        "differences": []
+      }
+    },
+    "release_views": 420
   },
   "single_alignment": {
     "scope": "One changed byte in a stopped 32 MiB prefix of a 134,283,265-byte file. Same Windows donor, same binary, fresh profiles.",
@@ -938,6 +1065,8 @@
     "checked": "2026-12-31",
     "inputs": "First 4 MiB per Beta 8 archive, 70 complementary placements, shifted 1 MiB second copy",
     "comparison": "Two candidate zsync block sizes and the fine CLI. Manifest hashes cover all 423 unique inputs. Predictions refer to missing 4 KiB pages.",
-    "limits": "Synthetic damage on real compressed prefixes. The adjacency rule is a prediction, not a protocol guarantee."
+    "limits": "Synthetic damage on real compressed prefixes. The adjacency rule is a prediction, not a protocol guarantee.",
+    "observed": "Ubuntu loopback. 420 file recoveries per method. 360 cases with payload for zsync 4 KiB, none for zsync 1 KiB or the fine CLI. Windows repeats counted separately.",
+    "unit": "Returned file bytes. Exclude headers, control files, protocol and map bytes. No total bandwidth or latency claim."
   }
 }

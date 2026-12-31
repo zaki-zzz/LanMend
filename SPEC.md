@@ -639,3 +639,25 @@ inputs, both block sizes and every prediction unchanged.
 
 首轮两个 gzip 片段在生成控制文件时失败。所有样本统一禁用自动解压，
 用压缩字节本身核对，完整重跑三组。
+
+Replay the three original Linux JSON receipts and 140 separate Windows
+CLI observations on the ZIP prefix. Keep the original input order when
+checking per-copy credit. On each archived Linux run, compare the exact
+multiset of returned 4 KiB file intervals against the prediction, including
+the multiplicity of repeated downloads. Count a mismatch even when the
+bytes sum to the right number. Keep the Windows repeat out of the 420.
+Bind each raw JSON entry to its recorded archive and source digest.
+
+按原始副本顺序核对每次复用量。逐页核对实际下载的位置和次数，即使
+总字节相同也检查错页。Windows 重复实验另计，不扩大 420 种条件。
+
+Expose all 420 rows in release-pages.html. Fragments use language,
+archive, damaged A indices and input order, e.g. #zh/windows/0246/ab.
+Invalid fields independently default to en, windows, 0246, ab. Preserve
+other fields during navigation and support history. Mark every returned
+4 KiB page from recorded intervals and report both zsync settings, file
+bytes, metadata sizes and credit attributed to A and B irrespective of
+input order. Verify the embedded projection against every receipt.
+
+离线视图按语言、发行包、A 的坏页和输入顺序定位。缺失字段独立回落
+到默认值。按实际区间标记下载页，交换顺序时仍按原副本显示复用量。

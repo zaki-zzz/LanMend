@@ -2,6 +2,8 @@
 
 **Resume a LAN transfer across drives.** LanMend checks the blocks you already have and requests only the missing ones.
 
+**[Four damaged pages each. Why does placement matter?](https://zaki-zzz.github.io/LanMend/release-pages.html#en/windows/0246/ab)** Try all 70 patterns on three release archive prefixes. The fine CLI and zsync with 1 KiB blocks needed no file bytes in 420 cases. At 4 KiB, zsync fetched file bytes in 360. [Check the ranges and metadata](checks/RELEASE-PAGES.md).
+
 **[Try the recovery demo](https://zaki-zzz.github.io/LanMend/move/?en&case=both)** · [Download Beta 8](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.8) · [简体中文](README.zh-CN.md)
 
 The browser demo uses a 256 MiB example. Two folders cover **224 MiB** after overlaps are counted once. The remaining **32 MiB** exceed the 31 MiB limit. Select **Set exact limit** to see the decision change. The demo only calculates sizes.
