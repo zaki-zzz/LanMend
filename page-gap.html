@@ -95,10 +95,15 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
 const $ = id => document.getElementById(id);
 const data = JSON.parse($("measurements").textContent);
 const scenarios = ["single", "pairs", "run", "shared", "edge", "beyond"];
-const [language, preset, target, order] = location.hash.slice(1).split("/");
-let zh = language === "zh", mode = scenarios.includes(preset) ? preset : "single";
-if (["1","5","6"].includes(target)) $("sample").value = target;
-if (order === "ba") $("order").value = order;
+let zh, mode;
+function restoreLink() {
+  const [language, preset, target, order] = location.hash.slice(1).split("/");
+  zh = language === "zh";
+  mode = scenarios.includes(preset) ? preset : "single";
+  $("sample").value = ["1","5","6"].includes(target) ? target : "1";
+  $("order").value = order === "ba" ? "ba" : "ab";
+  render();
+}
 const tr = (en, cn) => zh ? cn : en;
 const put = (id, s) => { $(id).textContent = s; };
 const fmt = n => n === null ? tr("Unmeasured","未测量") : n.toLocaleString("en-US");
@@ -188,7 +193,8 @@ function render() {
 }
 $("lang").addEventListener("click",()=>{zh=!zh;render();});
 for(const id of ["sample","order"]) $(id).addEventListener("change",render);
-render();
+window.addEventListener("hashchange", restoreLink);
+restoreLink();
 </script>
 </body>
 </html>
