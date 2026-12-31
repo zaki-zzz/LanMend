@@ -2,6 +2,8 @@
 
 **局域网传到一半，硬盘满了？换个盘接着传。** LanMend 核对两块盘上已有的文件块，只补传缺的部分。
 
+**[各坏四页，为什么换个位置就要多传？](https://zaki-zzz.github.io/LanMend/release-pages.html#zh/windows/0246/ab)** 三份发行包片段，遍历 70 种损坏位置。420 组条件下，源码版精细 CLI 和 zsync 1 KiB 均无需补传文件内容，zsync 4 KiB 在其中 360 组需要补传。[核对区间和元数据开销](checks/RELEASE-PAGES.md#中文)。
+
 **[试算还要传多少](https://zaki-zzz.github.io/LanMend/move/?zh&case=both)** · [下载 Beta 8（Windows / Linux / macOS）](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.8) · [English](README.md)
 
 浏览器示例中，两个目录的重叠块只算一次，256 MiB 中已凑齐 **224 MiB**。还差 **32 MiB**，比上限多 1 MiB。把上限调到 32 MiB，看看判断如何变化。演示只做计算，不传文件。

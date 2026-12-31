@@ -255,6 +255,7 @@ def replay():
     from checks.offset_report import verify as verify_offsets
     from checks.anchor_report import verify as verify_anchors
     from checks.bridge_report import verify as verify_bridge
+    from checks import release_design, release_report
     from checks.page_gap import verify as verify_views
     from checks.shared_page_archive import summary, verify as verify_page_hosts
     from checks.offset_archive import verify as verify_offset_hosts
@@ -270,6 +271,10 @@ def replay():
         raise ValueError("incomplete explorer case, sample and copy-order grid")
     return dict(baseline=bridge["baseline"], observed=bridge["observed"],
                 verified_page_search=bridge, damaged_page_views=explorer,
+                release_design=release_design.design(release_design.load()),
+                release_input_bytes=release_design.SIZE,
+                release_observed=release_report.replay(),
+                release_views=release_report.verify_view(Path('release-pages.html').read_text(encoding='utf8')),
                 page_search_linux=summary(verify_page_hosts(read("hosted-page.json"))),
                 independent_anchors=anchors, shifted_pages=shifted, joined_pages=join,
                 shifted_hosts=verify_offset_hosts(read("offset-hosted.json")),

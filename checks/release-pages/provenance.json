@@ -1,0 +1,32 @@
+{
+  "linux": {
+    "archive_id": 18300616988,
+    "digest": "sha256:8040376925b4e2e3b5ea4de73243cff465b277400e86e7fd13eabaf19cd83d6f",
+    "files": {
+      "linux.json": "b1727b77dc424db3b2a54ba39b9736891a9ffc6f84d8284465d83a0792181203"
+    },
+    "host": "linux",
+    "run": 52893322845,
+    "sha": "4a84c24515dfc639b8fae1c2d70da898da2ab6f7"
+  },
+  "macos": {
+    "archive_id": 18300396511,
+    "digest": "sha256:9105e8e2b86b5bd29f2bc7b28ed9068f1ae3fa3a3e08bdd4f7887244bb0cb4b5",
+    "files": {
+      "macos.json": "11aa5e337e8d4345c74ff14e2866916e3191f30ae2c0cf5934cfa429d56f2988"
+    },
+    "host": "macos",
+    "run": 52893322845,
+    "sha": "4a84c24515dfc639b8fae1c2d70da898da2ab6f7"
+  },
+  "windows": {
+    "archive_id": 18299908904,
+    "digest": "sha256:acbe07d0f0e0cb4dc9252e9b5e76729ec3c915fc2e2c6dc30b5daa19244dde7e",
+    "files": {
+      "windows.json": "8e3c1bf7955387dcd30b1b167b52124dd0763e65dcb8442872e8e2063e9378a3"
+    },
+    "host": "windows",
+    "run": 52893322845,
+    "sha": "4a84c24515dfc639b8fae1c2d70da898da2ab6f7"
+  }
+}
