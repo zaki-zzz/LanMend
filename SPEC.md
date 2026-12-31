@@ -584,3 +584,37 @@ or unknown fields (en, single, 1, ab) even after a different selection.
 同一标签页打开另一条实测链接时，语言、条件、样本和副本顺序须与首次
 打开一致。前进、后退应恢复对应视图。缺失或无效的字段分别使用现有
 默认值 en、single、1、ab，不能沿用上一次选择。
+
+## Release archive prefixes · 发行包片段的互补损坏
+
+2026-12-31. The [earlier 18 conditions](checks/SHARED-PAGE.md) used
+three placements on synthetic files. The [zsync specification](https://github.com/cph6/zsync/blob/master/SPEC.md)
+describes consecutive block matches. Test a prediction of the exact
+missing pages for a particular zsync build, including cases where the
+prediction fails. This is a new measurement on fixed release files, with
+no new recovery algorithm.
+
+Before running, fix the first 4 MiB of **each** [Beta 8 archive](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.8).
+Treat compressed bytes as opaque. Copy A is the full prefix. Copy B is
+65,536 X bytes followed by the first 1 MiB of the same prefix. Choose
+four of the first eight 4 KiB pages. Toggle bit zero at byte 17 within
+each selected page of A and each complementary page of B, before adding
+the header. Check all 70 choices in both input orders, 420 conditions.
+Preserve donor hashes. Use the fine CLI at its predicted cap and verify
+the recovered SHA-256. Compare zsync with 4 KiB and 1 KiB blocks using
+two local inputs, local control files and a loopback range server.
+
+For 4 KiB, predict a page is requested exactly when the copy that still
+has it has no intact immediate neighbour there. Page zero has no previous
+neighbour. Page eight is intact in both copies. For 1 KiB predict no file
+bytes, since each intact first subblock has its following subblock. Predict
+zero CLI file bytes. Record actual requested intervals, file bytes, control
+file sizes and CLI map bytes separately. Compare both the page sets and
+counts. Do not count multipart framing in file bytes. No claim about
+total traffic, whole archives, natural damage or two physical computers.
+
+预先固定三种发行压缩包各自的前 4 MiB。A 保留全部片段，B 只保留前
+1 MiB 并加 64 KiB 文件头。八页中各坏四页，损坏互补，遍历全部 70
+种位置和两种顺序。分别统计实际请求区间、文件字节、控制文件与页表。
+用有无相邻完好块预测 4 KiB 对照的缺页，保留反例。真实字节内容与
+人为损坏分开说明，所有传输只在单机回环上进行。
