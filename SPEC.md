@@ -575,3 +575,12 @@ display to measured conditions, never interpolate.
 页面展示两轮已测条件。表格由原始回执复算，交叉检查两轮重复条件。
 标出每页来源及未测量的对照，正文量和本地控制文件、映射分别展示。
 切换语言时保留样本、条件和副本顺序。
+
+Opening another measured link in the same tab must produce the same language,
+condition, sample and copy order as a fresh load. Back and Forward between
+these links must restore their views. Keep the existing defaults for missing
+or unknown fields (en, single, 1, ab) even after a different selection.
+
+同一标签页打开另一条实测链接时，语言、条件、样本和副本顺序须与首次
+打开一致。前进、后退应恢复对应视图。缺失或无效的字段分别使用现有
+默认值 en、single、1、ab，不能沿用上一次选择。

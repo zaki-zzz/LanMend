@@ -262,12 +262,14 @@ def replay():
     shifted = verify_offsets(read("offset-win.json"))
     anchors = verify_anchors(read("anchor-win.json"))
     bridge = verify_bridge(read("bridge-win.json"))
+    explorer = verify_views(
+        Path("page-gap.html").read_text(encoding="utf-8"),
+        Path("checks/page-placement.json").read_bytes().replace(b"\r\n", b"\n"),
+        read("page-placement.json"), read("hosted-page.json"))
+    if explorer["views"] != 6 * 3 * 2:
+        raise ValueError("incomplete explorer case, sample and copy-order grid")
     return dict(baseline=bridge["baseline"], observed=bridge["observed"],
-                verified_page_search=bridge,
-                damaged_page_views=verify_views(
-                    Path("page-gap.html").read_text(encoding="utf-8"),
-                    Path("checks/page-placement.json").read_bytes().replace(b"\r\n", b"\n"),
-                    read("page-placement.json"), read("hosted-page.json")),
+                verified_page_search=bridge, damaged_page_views=explorer,
                 page_search_linux=summary(verify_page_hosts(read("hosted-page.json"))),
                 independent_anchors=anchors, shifted_pages=shifted, joined_pages=join,
                 shifted_hosts=verify_offset_hosts(read("offset-hosted.json")),

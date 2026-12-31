@@ -131,7 +131,7 @@
     "test_placement_metadata.py": "985d99e8c39f15e8b684f33495273200bf27e08d05932723ec7fb9c9fcca4ef5",
     "test_shared_page_archive.py": "8d6fdbf63e257fc9fd5c3d1239693033fbad4cf3692aa0f359e0105e7b40dda2",
     "checks/page_gap.py": "d754b6e33ae7aac1e8d68decced1a196ef2a64179266347926a4830cd38dfcca",
-    "page-gap.html": "77a755531a74df973cdbdfae5f7ca7f968d775047e7da6f44d4afd8f22e47b59",
+    "page-gap.html": "c3874de890eb57568b3379e79ba2e60ae4d3a3ee8d61ac16087a5a2b16fa220d",
     "checks/page-placement.json": "791aa0c1c4ca42ecc3474f76cacc0604429044033c9b9e7dbdbbfa79f3189f71",
     "test_page_gap.py": "9ccba0788d4ff910514b08c3152da929df4084a4f8b615a04afe89622d5a197f"
   },
