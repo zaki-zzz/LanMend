@@ -1,0 +1,63 @@
+name: Release page experiment
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/release-pages.yml'
+      - 'checks/release_design.py'
+      - 'checks/release_trial.py'
+      - 'checks/release_ranges.py'
+      - 'checks/release-fixtures.json'
+      - 'test_release_design.py'
+      - 'test_release_ranges.py'
+permissions:
+  contents: read
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux
+            file: LanMend-linux-amd64.tar.gz
+          - platform: windows
+            file: LanMend-windows-amd64.zip
+          - platform: macos
+            file: LanMend-macos-arm64.tar.gz
+    name: Ubuntu loopback on ${{ matrix.platform }} bytes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check the measurement code
+        run: python -B -m unittest test_release_design test_release_ranges
+      - name: Install zsync and get the archived bytes
+        env:
+          ASSET: ${{ matrix.file }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends zsync
+          mkdir archives
+          curl --fail --location --silent --show-error --retry 3 --max-time 120 \
+            --output "archives/$ASSET" "https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.8/$ASSET"
+      - name: Compare all placements and both donor orders
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          set -euo pipefail
+          go build -trimpath -buildvcs=false -tags cli -o ./lanmend .
+          python -IB checks/release_trial.py ./lanmend archives "$PLATFORM" --out "$PLATFORM.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-pages-${{ matrix.platform }}
+          path: ${{ matrix.platform }}.json
+          if-no-files-found: error

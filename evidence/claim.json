@@ -36,7 +36,9 @@
     "https://github.com/zaki-zzz/LanMend/actions/runs/52830954130",
     "https://github.com/zaki-zzz/LanMend/blob/d607000bfe9f59e77fee968843ed5a7a01c6bd36/checks/ANCHORS.md",
     "https://zsync.moria.org.uk/paper/ch02.html",
-    "https://zsync.moria.org.uk/paper/ch02s03.html"
+    "https://zsync.moria.org.uk/paper/ch02s03.html",
+    "https://github.com/cph6/zsync/blob/master/SPEC.md",
+    "https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.8"
   ],
   "inputs": {
     "checks/rsync-basis.json": "e12498580ccda9d5e1ed201a003b7e1b6b375314c94ab0f1856b5598156685b7",
@@ -133,7 +135,14 @@
     "checks/page_gap.py": "d754b6e33ae7aac1e8d68decced1a196ef2a64179266347926a4830cd38dfcca",
     "page-gap.html": "c3874de890eb57568b3379e79ba2e60ae4d3a3ee8d61ac16087a5a2b16fa220d",
     "checks/page-placement.json": "791aa0c1c4ca42ecc3474f76cacc0604429044033c9b9e7dbdbbfa79f3189f71",
-    "test_page_gap.py": "9ccba0788d4ff910514b08c3152da929df4084a4f8b615a04afe89622d5a197f"
+    "test_page_gap.py": "9ccba0788d4ff910514b08c3152da929df4084a4f8b615a04afe89622d5a197f",
+    "checks/release-fixtures.json": "1dd6cda604c7a458967093f02da776c661dc8a0570df6904738b47632a1bf962",
+    "checks/release_design.py": "fb7f3f63b6caddb413136f9302e0767390f3125644fcfb51e03cc3abc512c466",
+    "checks/release_trial.py": "cb2e5d3ff74334a22a4dc903ba43d190a0a7a98f92cbc62a5bcf3e328c861ad6",
+    "checks/release_ranges.py": "906e4929929f24911357d22fc87edf1106c19fb98b6bc82da5e7ce7744b9e8a1",
+    "test_release_design.py": "e3c3f53e2c1567175d5ba4f527405323eede94669b6c8e89a5c780ddf4d0e381",
+    "test_release_ranges.py": "dce771578de382770684462030593f0862b1f887b7d5e3108883360b4b3a0f5b",
+    "proof_case.py": "0718de2d4ce1044315155a370b6e372ca18d8e09d00725f41f3301a004ec236f"
   },
   "checked": "2026-12-30",
   "expected": {
@@ -893,6 +902,22 @@
           }
         }
       }
+    },
+    "release_design": {
+      "archives": 3,
+      "placements": 70,
+      "orders": 2,
+      "distinct_slices_and_copies": 423,
+      "predicted_missing_page_histogram": {
+        "0": 10,
+        "1": 16,
+        "2": 14,
+        "3": 16,
+        "4": 6,
+        "5": 6,
+        "6": 0,
+        "7": 2
+      }
     }
   },
   "single_alignment": {
@@ -907,5 +932,11 @@
       101030133,
       100732929
     ]
+  },
+  "release_design_scope": {
+    "checked": "2026-12-31",
+    "inputs": "First 4 MiB per Beta 8 archive, 70 complementary placements, shifted 1 MiB second copy",
+    "comparison": "Two candidate zsync block sizes and the fine CLI. Manifest hashes cover all 423 unique inputs. Predictions refer to missing 4 KiB pages.",
+    "limits": "Synthetic damage on real compressed prefixes. The adjacency rule is a prediction, not a protocol guarantee."
   }
 }

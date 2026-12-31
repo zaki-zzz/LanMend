@@ -618,3 +618,14 @@ total traffic, whole archives, natural damage or two physical computers.
 种位置和两种顺序。分别统计实际请求区间、文件字节、控制文件与页表。
 用有无相邻完好块预测 4 KiB 对照的缺页，保留反例。真实字节内容与
 人为损坏分开说明，所有传输只在单机回环上进行。
+
+The frozen input manifest records 423 different SHA-256 digests for the
+three prefixes and their 420 damaged copies. Run
+`python -IB checks/release_design.py --archives DIR` with the three Beta 8
+files in DIR to rebuild these inputs. With no arguments the script checks
+the manifest and counts the predicted missing pages. For each archive,
+the frequencies for 0 through 7 pages are 10, 16, 14, 16, 6, 6, 0 and 2.
+Only the Linux experiment can tell whether the actual byte ranges agree.
+
+输入清单包含 423 个不同摘要。传入发行包目录可重建全部样本。不带参数
+时只检查清单和预测分布，实际请求区间单独记录。
