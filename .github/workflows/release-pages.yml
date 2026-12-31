@@ -37,8 +37,6 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Check the measurement code
-        run: python -B -m unittest test_release_design test_release_ranges
       - name: Install zsync and get the archived bytes
         env:
           ASSET: ${{ matrix.file }}
@@ -49,6 +47,8 @@ jobs:
           mkdir archives
           curl --fail --location --silent --show-error --retry 3 --max-time 120 \
             --output "archives/$ASSET" "https://github.com/zaki-zzz/LanMend/releases/download/v0.1.0-beta.8/$ASSET"
+      - name: Check the measurement code with installed zsync
+        run: python -B -m unittest -v test_release_design test_release_ranges
       - name: Compare all placements and both donor orders
         env:
           PLATFORM: ${{ matrix.platform }}

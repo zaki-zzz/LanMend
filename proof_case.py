@@ -272,6 +272,7 @@ def replay():
     return dict(baseline=bridge["baseline"], observed=bridge["observed"],
                 verified_page_search=bridge, damaged_page_views=explorer,
                 release_design=release_design.design(release_design.load()),
+                release_input_bytes=release_design.SIZE,
                 page_search_linux=summary(verify_page_hosts(read("hosted-page.json"))),
                 independent_anchors=anchors, shifted_pages=shifted, joined_pages=join,
                 shifted_hosts=verify_offset_hosts(read("offset-hosted.json")),

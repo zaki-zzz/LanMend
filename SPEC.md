@@ -629,3 +629,13 @@ Only the Linux experiment can tell whether the actual byte ranges agree.
 
 输入清单包含 423 个不同摘要。传入发行包目录可重建全部样本。不带参数
 时只检查清单和预测分布，实际请求区间单独记录。
+
+Run `zsyncmake -Z` on all prefixes to enforce the opaque byte rule. In
+[the first run](https://github.com/zaki-zzz/LanMend/actions/runs/52892958009)
+the ZIP jobs ran but both gzip slices failed at the first control file.
+The [manual](https://manpages.debian.org/testing/zsync/zsyncmake.1.en.html)
+describes automatic gzip handling and the raw-byte switch. Keep all three
+inputs, both block sizes and every prediction unchanged.
+
+首轮两个 gzip 片段在生成控制文件时失败。所有样本统一禁用自动解压，
+用压缩字节本身核对，完整重跑三组。

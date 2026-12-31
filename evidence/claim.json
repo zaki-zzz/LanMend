@@ -139,10 +139,10 @@
     "checks/release-fixtures.json": "1dd6cda604c7a458967093f02da776c661dc8a0570df6904738b47632a1bf962",
     "checks/release_design.py": "fb7f3f63b6caddb413136f9302e0767390f3125644fcfb51e03cc3abc512c466",
     "checks/release_trial.py": "cb2e5d3ff74334a22a4dc903ba43d190a0a7a98f92cbc62a5bcf3e328c861ad6",
-    "checks/release_ranges.py": "906e4929929f24911357d22fc87edf1106c19fb98b6bc82da5e7ce7744b9e8a1",
+    "checks/release_ranges.py": "fccfd6ead93390351d528185fc137aa6b6cf04e922acae0224c117ac09ac6e2d",
     "test_release_design.py": "e3c3f53e2c1567175d5ba4f527405323eede94669b6c8e89a5c780ddf4d0e381",
-    "test_release_ranges.py": "dce771578de382770684462030593f0862b1f887b7d5e3108883360b4b3a0f5b",
-    "proof_case.py": "0718de2d4ce1044315155a370b6e372ca18d8e09d00725f41f3301a004ec236f"
+    "test_release_ranges.py": "2cdec20ee1bbbba14c9f6d7a6c646c74ff9084eb1a27e3c0a5b5c1fe745aea41",
+    "proof_case.py": "a8e3754ea3ec5559403f6eaf2b8be6d150294d819d5a564034959003ec296464"
   },
   "checked": "2026-12-30",
   "expected": {
@@ -918,7 +918,8 @@
         "6": 0,
         "7": 2
       }
-    }
+    },
+    "release_input_bytes": 4194304
   },
   "single_alignment": {
     "scope": "One changed byte in a stopped 32 MiB prefix of a 134,283,265-byte file. Same Windows donor, same binary, fresh profiles.",

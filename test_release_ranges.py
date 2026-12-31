@@ -6,6 +6,8 @@ from http.client import HTTPConnection
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+import shutil
+import gzip
 from unittest.mock import patch
 from urllib.parse import urlsplit
 
@@ -31,6 +33,7 @@ class ReleaseRanges(unittest.TestCase):
     def measure(self, client):
         def command(path, exe, *args):
             if exe == "zsyncmake":
+                self.assertEqual(args[-2:], ("-Z", self.src.name))
                 self.url = urlsplit(args[1])
                 self.assertEqual(self.url.hostname, "127.0.0.1")
                 self.control = (f"URL: {args[1]}\nBlocksize: {args[3]}\n"
@@ -56,6 +59,22 @@ class ReleaseRanges(unittest.TestCase):
             return response.headers, body
         finally:
             conn.close()
+
+    @unittest.skipUnless(shutil.which("zsyncmake") and shutil.which("zsync"), "Linux zsync required")
+    def test_truncated_gzip_bytes(self):
+        from hashlib import shake_256
+        size = len(self.raw)
+        data = gzip.compress(shake_256(b"opaque").digest(size + 4096), mtime=0)[:size]
+        self.assertEqual(len(data), size)
+        with self.assertRaises(EOFError):
+            gzip.decompress(data)
+        self.src.write_bytes(data)
+        for file in self.files.values():
+            file.write_bytes(data)
+        row = release_ranges.measure(self.src, self.cwd, self.files, "ab",
+                                     dict(a=size, b=size), sha256(data).hexdigest(), block=4096)
+        self.assertEqual(row["ranges"], [])
+        self.assertEqual((self.cwd / "out").read_bytes(), data)
 
     def test_single_and_multipart(self):
         def client():

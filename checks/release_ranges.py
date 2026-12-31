@@ -79,7 +79,8 @@ def measure(src, cwd, files, order, sizes, expected, *, block):
     control = src.parent / "local.zsync"
     with RangeServer(src.read_bytes()) as server:
         url = f"http://127.0.0.1:{server.server_port}/fixture"
-        zsync.command(src.parent, "zsyncmake", "-u", url, "-b", str(block), "-o", control.name, src.name)
+        # A gzip prefix is a valid byte sequence but an incomplete gzip stream.
+        zsync.command(src.parent, "zsyncmake", "-u", url, "-b", str(block), "-o", control.name, "-Z", src.name)
         info = control.read_bytes().partition(b"\n\n")[0].splitlines()
         details = zsync.metadata(info, url, block)
         thread = Thread(target=server.serve_forever, args=(0.01,), daemon=True)
