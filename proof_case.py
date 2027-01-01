@@ -265,6 +265,8 @@ def replay():
     bridge = verify_bridge(read("bridge-win.json"))
     from checks.fine_demo import expected
     trial = expected(read("bridge-win.json"))
+    if trial["outside"]["receipt"][0] - trial["edge"]["receipt"][0] != 4 * 4096:
+        raise ValueError("unexpected payload jump at the one-byte boundary")
     explorer = verify_views(
         Path("page-gap.html").read_text(encoding="utf-8"),
         Path("checks/page-placement.json").read_bytes().replace(b"\r\n", b"\n"),

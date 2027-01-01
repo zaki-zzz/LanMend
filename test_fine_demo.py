@@ -1,5 +1,6 @@
 """Check the live kit's failure paths without a Go installation."""
 import copy
+import io
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -7,13 +8,20 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from checks.fine_demo import KIT, executable, expected, host
+from checks.fine_demo import KIT, console, executable, expected, host
 
 
 class TestFineDemo(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.reference = json.loads(Path("checks/bridge-win.json").read_bytes())
+
+    def test_redirected_windows_log(self):
+        buffer = io.BytesIO()
+        with io.TextIOWrapper(buffer, encoding="cp1252") as stream:
+            console(stream)
+            print("4/4 同机回环", file=stream, flush=True)
+            self.assertEqual(buffer.getvalue().decode("utf-8").strip(), "4/4 同机回环")
 
     def test_measurements_and_budget(self):
         rows = expected(self.reference)

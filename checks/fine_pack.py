@@ -12,7 +12,7 @@ import zipfile
 
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from checks.fine_demo import KIT, check, host
+from checks.fine_demo import KIT, check, console, host
 from checks.fine_notices import notices
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,7 +51,8 @@ def smoke(path, dest, exe):
     run = sp.run([sys.executable, "-IB", "-X", "utf8", dest / "Try.py"], cwd=dest.parent,
                  stdout=sp.PIPE, timeout=180, check=True)
     check(b"PASS 4/4" in run.stdout, "missing final check")
-    print(run.stdout.decode("utf-8"), end="")
+    console(sys.stdout)
+    print(run.stdout.decode("utf-8").replace("\r\n", "\n"), end="")
 
 
 def build(out):

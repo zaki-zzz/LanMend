@@ -85,6 +85,12 @@ def live(exe, reference):
     return rows
 
 
+def console(stream):
+    # Isolated Python ignores PYTHONUTF8. Hosted Windows pipes default to CP1252.
+    if hasattr(stream, "reconfigure"):
+        stream.reconfigure(encoding="utf-8", errors="backslashreplace")
+
+
 def main():
     check(sys.version_info >= (3, 10), "Python 3.10+ required")
     check(len(sys.argv) == 1, "usage: python -IB Try.py")
@@ -107,8 +113,7 @@ def main():
 
 
 if __name__ == "__main__":
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(errors="backslashreplace")
+    console(sys.stdout)
     try:
         main()
     except (KeyError, TypeError, OSError, ValueError, subprocess.SubprocessError) as exc:

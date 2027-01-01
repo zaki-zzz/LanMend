@@ -686,3 +686,7 @@ reruns as additional files or as physical two-machine trials.
 平台和二进制摘要区分。解压后用同机回环实跑一个合成文件、四种损坏或
 偏移条件，核对每个副本的复用量、每次扫描的映射表字节、限额和最终文件。
 零文件补传仍需清单、映射表和协议通信。
+
+Both the demo and its packaging step emit UTF-8 on redirected stdout,
+including on a Windows host whose default pipe encoding is CP1252.
+实跑和打包环节重定向输出时均保留中英文回执。
