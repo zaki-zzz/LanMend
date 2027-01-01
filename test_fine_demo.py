@@ -9,12 +9,13 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from checks.fine_demo import KIT, console, executable, expected, host
+from checks.fine_demo import FIXTURES, check_extraction
 
 
 class TestFineDemo(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.reference = json.loads(Path("checks/bridge-win.json").read_bytes())
+        cls.reference = json.loads(Path("checks/end-win.json").read_bytes())
 
     def test_redirected_windows_log(self):
         buffer = io.BytesIO()
@@ -25,22 +26,57 @@ class TestFineDemo(unittest.TestCase):
 
     def test_measurements_and_budget(self):
         rows = expected(self.reference)
-        self.assertEqual([v["receipt"][0] for v in rows.values()], [0, 4096, 0, 16384])
-        self.assertEqual([v["receipt"][4] for v in rows.values()], [None, 4095, None, 16383])
+        self.assertEqual([v["receipt"][0] for v in rows.values()], [0, 4096, 0, 0])
+        self.assertEqual([v["receipt"][4] for v in rows.values()], [None, 4095, None, None])
+        self.assertEqual(rows["outside"]["receipt"][1:4], [4177920, 16384, 2936])
         self.assertEqual(len(set(v["donors"][1] for v in rows.values())), 4)
 
+    def test_reject_previous_kit_receipts(self):
+        with self.assertRaises(ValueError):
+            expected(json.loads(Path("checks/bridge-win.json").read_bytes()))
+
     def test_refuse_deceptive_reference(self):
-        for i in range(6):
-            data = copy.deepcopy(self.reference)
-            data["targets"][0]["cases"][4]["ab"][1][i] = "changed"
-            with self.assertRaises(ValueError):
-                expected(data)
+        data = copy.deepcopy(self.reference)
+        case = next(c for c in data["targets"][0]["cases"] if c["prefix"] == 131073)
+        case["ab"][1][0] = False
+        with self.assertRaises(ValueError):
+            expected(data)
+        for key in ((65536, "shared"), (131073, "plain")):
+            for side in (0, 1):
+                for i in range(6):
+                    data = copy.deepcopy(self.reference)
+                    cases = data["targets"][0]["cases"]
+                    case = next(c for c in cases if (c["prefix"], c["kind"]) == key)
+                    case["ab"][side][i] = "changed"
+                    with self.assertRaises(ValueError):
+                        expected(data)
         for header in (131072, 131073):
             data = copy.deepcopy(self.reference)
             cases = data["targets"][0]["cases"]
             cases[:] = [c for c in cases if c["prefix"] != header]
             with self.assertRaises(ValueError):
                 expected(data)
+
+    def test_kit_extraction(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            manifest = root / "SHA256SUMS.txt"
+            lines = []
+            for name in ("Try.py", "BUILD.json", "binary", *FIXTURES):
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(b"sample\n")
+                lines.append(f"{sha256(path.read_bytes()).hexdigest()}  {name}\n")
+            manifest.write_text("".join(lines), encoding="utf-8")
+            check_extraction(root, "binary")
+            for wrong in (lines[:-1], lines * 2, [lines[0].replace("Try.py", "../Try.py"), *lines[1:]]):
+                manifest.write_text("".join(wrong), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    check_extraction(root, "binary")
+            manifest.write_text("".join(lines), encoding="utf-8")
+            (root / FIXTURES[0]).write_bytes(b"sample\r\n")
+            with self.assertRaisesRegex(ValueError, "damaged kit file"):
+                check_extraction(root, "binary")
 
     def test_kit_identity_before_launch(self):
         system, arch = host()

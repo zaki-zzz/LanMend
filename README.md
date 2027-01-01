@@ -6,7 +6,7 @@
 
 **[Try the recovery demo](https://zaki-zzz.github.io/LanMend/move/?en&case=both)** · [Download Beta 8](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.8) · [简体中文](README.zh-CN.md)
 
-**[Run a live recovery on one computer](checks/FINE.md)** · A one-byte shift past the search limit costs four pages in this 4 MiB example. Extract the separate fine CLI kit and run `python -IB Try.py` with Python 3.10+. It tests four cases and checks the files on disk.
+**[Run four recoveries on one computer](checks/FINE.md)** · Add a 131,073-byte header to a damaged copy. The previous CLI fetched 16 KiB. The new one finds all four pages locally by measuring from the end of the file. [Check the 36 pairs and limits](checks/END.md). Extract the fine CLI 2 kit and run `python -IB Try.py` with Python 3.10+.
 
 The browser demo uses a 256 MiB example. Two folders cover **224 MiB** after overlaps are counted once. The remaining **32 MiB** exceed the 31 MiB limit. Select **Set exact limit** to see the decision change. The demo only calculates sizes.
 
@@ -24,7 +24,7 @@ The browser demo uses a 256 MiB example. Two folders cover **224 MiB** after ove
 
 **[Explore the first eight pages](https://zaki-zzz.github.io/LanMend/page-gap.html#en/single/1/ab)** Change which four pages are damaged. With alternating damage the fine CLI recovered all file bytes locally. zsync fetched 28 KiB at 4 KiB blocks and zero at 1 KiB. [See the control costs and the case zsync wins](checks/SHARED-PAGE.md).
 
-**[What if copy B has no intact chunk?](checks/SHARED-PAGE.md)** A verified 4 KiB page from A can locate shifted data in B. In 36 paired Windows loopback cases the fine CLI fetched fewer file bytes in 30 and tied in six. [Three hosted repetitions and Linux comparisons](checks/SHARED-PAGE.md#linux-comparisons) include six losses to zsync one byte outside the window.
+**[What if copy B has no intact chunk?](checks/SHARED-PAGE.md)** A verified 4 KiB page from A can locate shifted data in B. [The first CLI trial](checks/SHARED-PAGE.md#linux-comparisons) lost six cases to 4 KiB zsync one byte outside the window. [CLI 2](checks/END.md) matched the archived zsync file payloads in all 36 cases. Map sizes and protocol traffic differ.
 
 **[One bad byte in a stopped transfer](checks/PAGES.md)** · The optional CLI fetched 4,096 bytes for the damaged chunk instead of 301,300. It still needed the absent suffix. See the map costs and the all-zero control. Both peers need the fine CLI. [See the three-OS replay and why rsync ties at 4 KiB](checks/REFINEMENT.md).
 

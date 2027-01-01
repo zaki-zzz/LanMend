@@ -79,6 +79,10 @@ func (p *seedPlan) pageAnchors(parts []seedPart, j int) pageCandidates {
 func (v *pagePatch) take(f *os.File, ref seedRef, raw, buf, kept []byte) {
 	start := int(min(int64(len(buf)), max(int64(0), -ref.at)))
 	n, _ := f.ReadAt(buf[start:], max(int64(0), ref.at))
+	v.retainPages(ref, raw, buf, kept, start, start+n)
+}
+
+func (v *pagePatch) retainPages(ref seedRef, raw, buf, kept []byte, start, stop int) {
 	owner := byte(0)
 	for k, prev := range v.owners {
 		if prev != 0 {
@@ -86,7 +90,7 @@ func (v *pagePatch) take(f *os.File, ref seedRef, raw, buf, kept []byte) {
 		}
 		a := k * salvagePageSize
 		end := min(a+salvagePageSize, len(buf))
-		if a < start || end > start+n || sha256.Sum256(buf[a:end]) != [sha256.Size]byte(raw[k*sha256.Size:]) {
+		if a < start || end > stop || sha256.Sum256(buf[a:end]) != [sha256.Size]byte(raw[k*sha256.Size:]) {
 			continue
 		}
 		if owner == 0 {

@@ -6,7 +6,7 @@
 
 **[试算还要传多少](https://zaki-zzz.github.io/LanMend/move/?zh&case=both)** · [下载 Beta 8（Windows / Linux / macOS）](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.8) · [English](README.md)
 
-**[一台电脑实跑四次修复](checks/FINE.md)** · 在这个 4 MiB 样本上，偏移越过搜索边界一个字节，就要多传四页。解压单独的精细恢复命令行包，用 Python 3.10+ 执行 `python -IB Try.py`，直接核对落盘文件。
+**[一台电脑实跑四次修复](checks/FINE.md)** · 给受损副本加 131,073 字节文件头，旧版需补传 16 KiB，新版按距文件尾的字节数在本地找齐四页。[查看 36 组对照与失效条件](checks/END.md#中文)。解压精细恢复命令行第二版，用 Python 3.10+ 执行 `python -IB Try.py`，核对落盘文件。
 
 浏览器示例中，两个目录的重叠块只算一次，256 MiB 中已凑齐 **224 MiB**。还差 **32 MiB**，比上限多 1 MiB。把上限调到 32 MiB，看看判断如何变化。演示只做计算，不传文件。
 
@@ -24,7 +24,7 @@
 
 **[逐页查看修复过程](https://zaki-zzz.github.io/LanMend/page-gap.html#zh/single/1/ab)** 换一换四个坏页的位置。坏页交错时，命令行精细模式在本地拼齐正文。zsync 用 4 KiB 块时补传 28 KiB，用 1 KiB 块也能拼齐。[查看控制文件开销和 zsync 更省的情况](checks/SHARED-PAGE.md#中文)。
 
-**[另一份副本连一个完整分块都没有怎么办？](checks/SHARED-PAGE.md#中文)** 从第一份副本借一页已验证的内容定位。Windows 回环对照中，命令行精细模式在 36 组里有 30 组少传了正文，另 6 组持平。[三系统实测和 Linux 对照](checks/SHARED-PAGE.md#中文)保留了超出窗口 1 字节时输给 zsync 的六组结果。
+**[另一份副本连一个完整分块都没有怎么办？](checks/SHARED-PAGE.md#中文)** 从第一份副本借一页已验证的内容定位。[首版实测](checks/SHARED-PAGE.md#中文)中，刚超出搜索窗口的六组比 4 KiB zsync 多传了正文。[第二版对照](checks/END.md#中文)的 36 组正文量全部与 zsync 历史记录持平，映射表与协议开销另计。
 
 **[断点里只坏了一个字节](checks/PAGES.md#中文说明)** · 在同一份副本上，命令行细分模式把损坏片段的下载量从 301,300 字节降到 4,096 字节。缺失尾部仍须下载，清单另计。两端均需支持精细恢复的命令行程序。[三系统实测与 rsync 块长对照](checks/REFINEMENT.md#中文说明)。
 

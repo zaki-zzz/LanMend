@@ -10,6 +10,8 @@ on:
       - 'checks/join*.py'
       - 'checks/offset*.py'
       - 'checks/bridge*.py'
+      - 'checks/end_report.py'
+      - 'test_end_report.py'
       - 'test_bridge*.py'
       - 'test_offset*.py'
       - 'test_join*.py'
@@ -76,6 +78,12 @@ jobs:
           ref: d607000bfe9f59e77fee968843ed5a7a01c6bd36
           path: neighbour
           persist-credentials: false
+      - name: Check out the window-only control
+        uses: actions/checkout@v6
+        with:
+          ref: 6a41b1bd664e82590c5d333aaf4cd88d6e23ab2d
+          path: window
+          persist-credentials: false
       - name: Check out the same-offset control
         uses: actions/checkout@v6
         with:
@@ -110,8 +118,11 @@ jobs:
           python -I -B checks/join_trial.py --offsets "aligned/$exe" "$exe" --out offsets.json
           python -I -B -X utf8 checks/offset_report.py offsets.json
           (cd neighbour && go build -trimpath -tags cli -o "$exe" .)
-          python -I -B checks/bridge_trial.py "neighbour/$exe" "$exe" --out bridge.json
+          (cd window && go build -trimpath -tags cli -o "$exe" .)
+          python -I -B checks/bridge_trial.py "neighbour/$exe" "window/$exe" --out bridge.json
           python -I -B checks/bridge_report.py bridge.json
+          python -I -B checks/bridge_trial.py "window/$exe" "$exe" --out end.json
+          python -I -B checks/end_report.py end.json
           go test -tags cli -count=1 -run '^TestBridge|^TestJoin|^TestFine|^TestOffset|^TestSalvagePagesWire' .
           python -I -B checks/page_trial.py "$exe" --out pages.json
           python -I -B checks/page_report.py pages.json --host "$RUNNER_OS"
@@ -125,6 +136,7 @@ jobs:
             python -I -B checks/join_zsync.py --shifted --out offset-zsync.json
             python -I -B checks/offset_controls.py offsets.json offset-rsync.json offset-zsync.json
             python -I -B checks/bridge_controls.py bridge.json --out bridge-linux.json
+            python -I -B checks/end_report.py end.json --linux bridge.json bridge-linux.json
             python -I -B checks/page_rsync.py --out page-rsync.json
           fi
       - uses: actions/upload-artifact@v4
@@ -140,6 +152,7 @@ jobs:
             joined.json
             offsets.json
             bridge.json
+            end.json
             bridge-linux.json
             offset-rsync.json
             offset-zsync.json
