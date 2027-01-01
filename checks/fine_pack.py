@@ -12,15 +12,11 @@ import zipfile
 
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from checks.fine_demo import KIT, check, console, host
+from checks.fine_demo import FIXTURES, KIT, check, console, host
 from checks.fine_notices import notices
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = (
-    "LICENSE", "checks/bridge-win.json", "checks/bridge_trial.py", "checks/anchor_trial.py",
-    "checks/join_trial.py", "checks/compact_restart.py", "checks/orphan_replay.py",
-    "checks/cdc-lab/third_party/fastcdc/fastcdc.go",
-)
+FILES = ("LICENSE", *FIXTURES)
 
 
 def output(*cmd):

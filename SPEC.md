@@ -690,3 +690,41 @@ reruns as additional files or as physical two-machine trials.
 Both the demo and its packaging step emit UTF-8 on redirected stdout,
 including on a Windows host whose default pipe encoding is CP1252.
 实跑和打包环节重定向输出时均保留中英文回执。
+
+### Fine CLI 2 · 从文件尾对齐
+
+Keep the 128 KiB search and every existing local match first. For an
+unanchored copy with **zero** matches in that window, allow one more
+hypothesis when the two file sizes differ by more than 128 KiB. Align the
+retained full page at the same distance from EOF in both copies. Require
+a complete in-bounds candidate chunk and exactly one occurrence in that
+chunk, at the predicted position. Reject ambiguous windows and read
+errors. Verify each replacement page against the sender's map and retain
+the existing staging and final digest checks. No protocol changes.
+
+Per eligible copy and chunk, read at most the old window plus one chunk.
+Some misses now cost one extra local chunk read. Changes at the other end
+of a copy can defeat this heuristic. No full-file alignment guarantee.
+
+Compare 6a41b1b (fine-cli-1 source tree) and the new CLI on the unchanged
+bridge_trial.py grid, targets 1, 5 and 6, both copy orders. For a 131073
+byte header with unchanged suffix length expect 16384 to 0 file bytes,
+and ties for the five other conditions. Check both donor credits, map
+bytes, exact and one-below positive caps, unchanged inputs and output
+SHA-256. Archive 72 receipts in checks/end-win.json. Keep prior receipts
+immutable. For fine-cli-2 expect 0, 4096, 0, 0 file bytes on the four
+trial conditions above. Desktop archives remain separate.
+
+旧窗口无匹配且两份副本长度相差超过 128 KiB 时，按距文件尾的字节数
+推算一个位置。仅接受完整候选块内唯一且位置吻合的整页，逐页复核摘要。
+窗口有多个匹配或读取异常时跳过。单副本单块最多读一次窗口和一个候选块，
+部分未命中场景会多读一块。尾部长度改变可能让推算失效。对照沿用三份
+合成文件、六种条件、两种副本顺序。命令行第二版不更改桌面发行包。
+
+For CLI 2 check every listed package digest before the live trial and
+require the executable, metadata, trial, fixture sources and receipt to
+be listed. The local manifest checks extraction integrity. It does not
+authenticate the publisher. Keep the Linux tool comparison keyed by file,
+prefix, condition and order. Identify archived controls separately.
+实跑前检查随包清单和必要文件。摘要可检查解压完整性，无法认证发布者。
+按样本、偏移、损坏方式、顺序配对对照，标明历史记录的来源。

@@ -1,5 +1,10 @@
 # Recover pages without a matching whole chunk in copy B
 
+This report compares d607000 with the window-only algorithm in
+[fine-cli-1](https://github.com/zaki-zzz/LanMend/tree/6a41b1bd664e82590c5d333aaf4cd88d6e23ab2d).
+For the next comparison see [recovery from the end of the file](END.md).
+本文保留首版窗口算法的原始对照。新版见[从文件尾找回四页](END.md#中文)。
+
 [中文](#中文) · [Windows receipts](bridge-win.json) · [Protocol](../SPEC.md)
 
 A has four damaged pages. B still has the bytes, but an extra header moves
