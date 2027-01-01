@@ -6,6 +6,8 @@
 
 **[Try the recovery demo](https://zaki-zzz.github.io/LanMend/move/?en&case=both)** · [Download Beta 8](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.8) · [简体中文](README.zh-CN.md)
 
+**[Run a live recovery on one computer](checks/FINE.md)** · A one-byte shift past the search limit costs four pages in this 4 MiB example. Extract the separate fine CLI kit and run `python -IB Try.py` with Python 3.10+. It tests four cases and checks the files on disk.
+
 The browser demo uses a 256 MiB example. Two folders cover **224 MiB** after overlaps are counted once. The remaining **32 MiB** exceed the 31 MiB limit. Select **Set exact limit** to see the decision change. The demo only calculates sizes.
 
 [![Merging two overlapping checkpoints to reuse 224 MiB of a 256 MiB transfer while enforcing a 31 MiB download cap](move/preview-en.png)](https://zaki-zzz.github.io/LanMend/move/?en&case=both)
@@ -16,7 +18,7 @@ The browser demo uses a 256 MiB example. Two folders cover **224 MiB** after ove
 
 **[Can two damaged copies finish a transfer?](checks/JOIN.md)** On the 4 MiB test, the fine CLI needed 16,384 file bytes from the sender before the change. With complementary damage it now needs zero, plus the manifest and maps. One shared bad page still costs 4,096 file bytes. [Three hosts and two controls](checks/JOIN.md#same-input-two-other-tools) show where zsync ties and rsync sends less.
 
-**[What if one copy has an extra header?](checks/OFFSETS.md)** A 37-byte shift used to hide four intact pages. The updated fine CLI finds them using a neighbouring chunk. Run `python -IB checks/offset_report.py` in a source checkout to replay all 24 Windows receipts. This change requires a source build.
+**[What if one copy has an extra header?](checks/OFFSETS.md)** A 37-byte shift used to hide four intact pages. The updated fine CLI finds them using a neighbouring chunk. Run `python -IB checks/offset_report.py` in a source checkout to replay all 24 Windows receipts. Use the fine CLI kit or a source build.
 
 **[When the next chunk no longer matches](checks/ANCHORS.md)** The CLI can now locate pages using a different neighbour for each copy. On two additional files, 12 of 48 paired conditions dropped from 16,384 file bytes to zero. The other 36 already needed zero. [Check the 37-byte case on three hosts](checks/ANCHORS.md#earlier-37-byte-header-trial-on-three-hosts).
 
@@ -24,7 +26,7 @@ The browser demo uses a 256 MiB example. Two folders cover **224 MiB** after ove
 
 **[What if copy B has no intact chunk?](checks/SHARED-PAGE.md)** A verified 4 KiB page from A can locate shifted data in B. In 36 paired Windows loopback cases the fine CLI fetched fewer file bytes in 30 and tied in six. [Three hosted repetitions and Linux comparisons](checks/SHARED-PAGE.md#linux-comparisons) include six losses to zsync one byte outside the window.
 
-**[One bad byte in a stopped transfer](checks/PAGES.md)** · The optional CLI fetched 4,096 bytes for the damaged chunk instead of 301,300. It still needed the absent suffix. See the map costs and the all-zero control. Build both peers from source. [See the three-OS replay and why rsync ties at 4 KiB](checks/REFINEMENT.md).
+**[One bad byte in a stopped transfer](checks/PAGES.md)** · The optional CLI fetched 4,096 bytes for the damaged chunk instead of 301,300. It still needed the absent suffix. See the map costs and the all-zero control. Both peers need the fine CLI. [See the three-OS replay and why rsync ties at 4 KiB](checks/REFINEMENT.md).
 
 **[Lost the task database?](checks/HANDOFF.md)** Linux, Windows and macOS each recovered 33,253,132 bytes from the same damaged copy. Replay all five cases offline with `python -I -B checks/handoff_report.py`. The comparison includes an rsync win.
 

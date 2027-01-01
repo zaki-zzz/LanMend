@@ -6,6 +6,8 @@
 
 **[试算还要传多少](https://zaki-zzz.github.io/LanMend/move/?zh&case=both)** · [下载 Beta 8（Windows / Linux / macOS）](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.8) · [English](README.md)
 
+**[一台电脑实跑四次修复](checks/FINE.md)** · 在这个 4 MiB 样本上，偏移越过搜索边界一个字节，就要多传四页。解压单独的精细恢复命令行包，用 Python 3.10+ 执行 `python -IB Try.py`，直接核对落盘文件。
+
 浏览器示例中，两个目录的重叠块只算一次，256 MiB 中已凑齐 **224 MiB**。还差 **32 MiB**，比上限多 1 MiB。把上限调到 32 MiB，看看判断如何变化。演示只做计算，不传文件。
 
 [![合并两处重叠断点复用 224 MiB，并用 31 MiB 上限拦截超额补传](move/preview-zh.png)](https://zaki-zzz.github.io/LanMend/move/?zh&case=both)
@@ -16,7 +18,7 @@
 
 **[两份受损副本能拼成一份完整文件吗？](checks/JOIN.md#中文)** 在 4 MiB 固定样本上，细分命令行模式把互补损坏的正文补传量从 16,384 字节降到 0，仍需传输清单等信息。共同损坏一页时补传 4,096 字节。[三系统对照](checks/JOIN.md#中文)给出 zsync 持平和 rsync 更省的场景。
 
-**[一份副本多出文件头怎么办？](checks/OFFSETS.md#中文)** 37 字节的偏移会让旧版漏掉四个可复用页。新版精细命令行模式用相邻完好块找回它们。在源码目录运行 `python -IB checks/offset_report.py` 核对 24 份 Windows 回执。实际传输需从源码构建。
+**[一份副本多出文件头怎么办？](checks/OFFSETS.md#中文)** 37 字节的偏移会让旧版漏掉四个可复用页。新版精细命令行模式用相邻完好块找回它们。在源码目录运行 `python -IB checks/offset_report.py` 核对 24 份 Windows 回执。实际传输可用精细恢复命令行包或从源码构建。
 
 **[相邻分块也变了怎么办？](checks/ANCHORS.md#中文)** 命令行精细模式可按副本分别选择定位参照。两份新增文件的 48 组对照中，12 组正文补传从 16,384 字节降到 0，其余 36 组原已为 0。同页附 37 字节前缀的三系统实测。
 
@@ -24,7 +26,7 @@
 
 **[另一份副本连一个完整分块都没有怎么办？](checks/SHARED-PAGE.md#中文)** 从第一份副本借一页已验证的内容定位。Windows 回环对照中，命令行精细模式在 36 组里有 30 组少传了正文，另 6 组持平。[三系统实测和 Linux 对照](checks/SHARED-PAGE.md#中文)保留了超出窗口 1 字节时输给 zsync 的六组结果。
 
-**[断点里只坏了一个字节](checks/PAGES.md#中文说明)** · 在同一份副本上，命令行细分模式把损坏片段的下载量从 301,300 字节降到 4,096 字节。缺失尾部仍须下载，清单另计。两端均需从源码构建。[三系统实测与 rsync 块长对照](checks/REFINEMENT.md#中文说明)。
+**[断点里只坏了一个字节](checks/PAGES.md#中文说明)** · 在同一份副本上，命令行细分模式把损坏片段的下载量从 301,300 字节降到 4,096 字节。缺失尾部仍须下载，清单另计。两端均需支持精细恢复的命令行程序。[三系统实测与 rsync 块长对照](checks/REFINEMENT.md#中文说明)。
 
 **[只剩临时文件，任务数据库丢了怎么办？](checks/HANDOFF.md#丢失任务数据库后如何抢救临时文件)** Linux、Windows 和 macOS 从同一份受损副本各找回 33,253,132 字节。运行 `python -I -B checks/handoff_report.py` 离线复算五组结果，也能看到 rsync 少传了多少。
 
