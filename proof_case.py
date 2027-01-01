@@ -263,6 +263,10 @@ def replay():
     shifted = verify_offsets(read("offset-win.json"))
     anchors = verify_anchors(read("anchor-win.json"))
     bridge = verify_bridge(read("bridge-win.json"))
+    from checks.fine_demo import expected
+    trial = expected(read("bridge-win.json"))
+    if trial["outside"]["receipt"][0] - trial["edge"]["receipt"][0] != 4 * 4096:
+        raise ValueError("unexpected payload jump at the one-byte boundary")
     explorer = verify_views(
         Path("page-gap.html").read_text(encoding="utf-8"),
         Path("checks/page-placement.json").read_bytes().replace(b"\r\n", b"\n"),
@@ -270,6 +274,7 @@ def replay():
     if explorer["views"] != 6 * 3 * 2:
         raise ValueError("incomplete explorer case, sample and copy-order grid")
     return dict(baseline=bridge["baseline"], observed=bridge["observed"],
+                fine_demo_file_bytes={k: v["receipt"][0] for k, v in trial.items()},
                 verified_page_search=bridge, damaged_page_views=explorer,
                 release_design=release_design.design(release_design.load()),
                 release_input_bytes=release_design.SIZE,

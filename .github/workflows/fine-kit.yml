@@ -1,0 +1,56 @@
+name: Fine recovery kit
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/fine-kit.yml'
+      - 'checks/fine_*.py'
+      - 'checks/FINE.md'
+      - 'test_fine_*.py'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fine-kit.yml'
+      - 'checks/fine_*.py'
+      - 'checks/FINE.md'
+      - 'test_fine_*.py'
+  workflow_dispatch:
+    inputs:
+      arm:
+        description: Run only the Apple Silicon build
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  package:
+    name: Live trial on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.arm && '["macos-latest"]' || '["ubuntu-22.04","windows-latest","macos-26-intel"]') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    env:
+      CGO_ENABLED: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -B -m unittest test_fine_demo test_fine_notices
+      - run: go test -trimpath -tags cli ./...
+      - name: Extract the ZIP and run four live recoveries
+        run: python -IB checks/fine_pack.py "${{ runner.temp }}/kits"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fine-${{ runner.os }}-${{ runner.arch }}
+          if-no-files-found: error
+          compression-level: 0
+          path: ${{ runner.temp }}/kits/*.zip

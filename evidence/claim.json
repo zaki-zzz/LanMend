@@ -142,7 +142,10 @@
     "checks/release_ranges.py": "fccfd6ead93390351d528185fc137aa6b6cf04e922acae0224c117ac09ac6e2d",
     "test_release_design.py": "e3c3f53e2c1567175d5ba4f527405323eede94669b6c8e89a5c780ddf4d0e381",
     "test_release_ranges.py": "2cdec20ee1bbbba14c9f6d7a6c646c74ff9084eb1a27e3c0a5b5c1fe745aea41",
-    "proof_case.py": "2ba902cfc187722a5140eb9fa4a242c66b97791104fe650c6689fe3454a57f9c",
+    "checks/fine_demo.py": "bf529c5ebe1a40bad0b91bf73215a2008dd5ccbe27d20e913b828f1d00eed091",
+    "checks/fine_pack.py": "2cc2a940c444160b6576638d9b0a9e3b68a20f0896daf34efe8945c176d7cb4e",
+    "checks/fine_notices.py": "9cb3fa1dd0879560ea1af397abde1e2888bdbdbef0a493034af9df3c7ec1a3b7",
+    "proof_case.py": "855e757157e275e94a82c4dc2a892b00a79a5b66cb672660790176dea93850b3",
     "checks/release_report.py": "c3c9162d74ac4a3a66e8712d0c965237f4e1dc0ab0ca2cde3747569208a83bf2",
     "test_release_report.py": "7ba419e74fc526eb4e0cd4ecf917f4befd9b64f6fa21e35d368e66e55b193da3",
     "checks/RELEASE-PAGES.md": "311e9bec0cae834b0b0a1c5391501995c111c58091b9032bc5902d107a5e2c6c",
@@ -155,6 +158,12 @@
   },
   "checked": "2026-12-30",
   "expected": {
+    "fine_demo_file_bytes": {
+      "complement": 0,
+      "shared": 4096,
+      "edge": 0,
+      "outside": 16384
+    },
     "all_bytes": {
       "demo-0-copy": {
         "edit": [

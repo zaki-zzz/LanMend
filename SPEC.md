@@ -661,3 +661,32 @@ input order. Verify the embedded projection against every receipt.
 
 离线视图按语言、发行包、A 的坏页和输入顺序定位。缺失字段独立回落
 到默认值。按实际区间标记下载页，交换顺序时仍按原副本显示复用量。
+
+## Portable fine CLI trial · 精细恢复实跑包
+
+2027-01-01. Package the existing [two-copy search](checks/SHARED-PAGE.md)
+separately from [Beta 8](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.8).
+The desktop archives predate this CLI feature. Keep VERSION, the desktop
+trial and its invitation format unchanged. Distinguish this kit by its
+fine-cli-1 label, source commit, operating system, architecture and binary
+SHA-256. Publish only packages tested after extraction on matching hosts.
+
+Use target 1 from bridge-win.json, A first. Freeze these pairs of
+(B header bytes, B damage) and expected file bytes before packaging.
+The plain 65536, shared 65536, plain 131072 and plain 131073 conditions
+must give 0, 4096, 0 and 16384 bytes. Each preview uses 2936 map bytes.
+Compare both donor credits, the complete output digest and unchanged
+input digests with the archived trial. Require exact-cap success and
+refusal one byte below each positive cap. Exercise both CLI endpoints
+on loopback in fresh temporary profiles. Retain the measured comparison
+with d607000 as the baseline in the offline replay. Do not count these
+reruns as additional files or as physical two-machine trials.
+
+单独发行精细恢复命令行试跑包，保留桌面版版本和双机流程。按构建提交、
+平台和二进制摘要区分。解压后用同机回环实跑一个合成文件、四种损坏或
+偏移条件，核对每个副本的复用量、每次扫描的映射表字节、限额和最终文件。
+零文件补传仍需清单、映射表和协议通信。
+
+Both the demo and its packaging step emit UTF-8 on redirected stdout,
+including on a Windows host whose default pipe encoding is CP1252.
+实跑和打包环节重定向输出时均保留中英文回执。
