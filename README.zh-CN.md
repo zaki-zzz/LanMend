@@ -2,6 +2,8 @@
 
 **局域网传到一半，硬盘满了？换个盘接着传。** LanMend 核对两块盘上已有的文件块，只补传缺的部分。
 
+**[盘上有 17 个块文件，为什么只算 16 个？](checks/RESTART.md#中文)** 虚拟断链预试留下一个空文件。另做三次 Linux 虚拟机试验，256 MiB 文件在不同进度中断，重启后分别补传 192、128、64 MiB。改坏一个有效块中的一个字节，每次均多传 4 MiB。运行 `python -IBS checks/restart_checks.py` 可复算记录。
+
 **[各坏四页，为什么换个位置就要多传？](https://zaki-zzz.github.io/LanMend/release-pages.html#zh/windows/0246/ab)** 三份发行包片段，遍历 70 种损坏位置。420 组条件下，源码版精细 CLI 和 zsync 1 KiB 均无需补传文件内容，zsync 4 KiB 在其中 360 组需要补传。[核对区间和元数据开销](checks/RELEASE-PAGES.md#中文)。
 
 **[试算还要传多少](https://zaki-zzz.github.io/LanMend/move/?zh&case=both)** · [下载 Beta 8（Windows / Linux / macOS）](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.8) · [English](README.md)

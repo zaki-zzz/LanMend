@@ -1,17 +1,17 @@
 {
-  "scope": "Can a copy with a header one byte beyond the local search window supply all four missing pages?",
-  "overlap": "rsync and zsync locate reusable blocks with checksums. desync uses indexed seeds. diff-match-patch strips common suffixes. CLI 1 used a verified page within 128 KiB.",
-  "difference": "After a clean miss, try a single chunk aligned by distance from EOF. Verify the unique page position and the replacement bytes without expanding the window.",
-  "baseline": "6a41b1b window-only fine CLI 1",
-  "method": "Fine CLI 2 with end-relative fallback",
-  "unit": "File payload bytes, target 1 with a 131073-byte header on B and A first",
-  "limits": "Three synthetic Windows loopback files and two copy orders. Six of 36 pairs improved and 30 tied. All tied archived Linux 4 KiB zsync payloads. Control costs differ. A miss can cost an extra chunk read. Changed suffix length can defeat alignment. No throughput or physical-network result.",
+  "scope": "After virtual Ethernet loss and a guest restart, how many saved file bytes can be used again?",
+  "overlap": "rsync and Syncthing already reuse partial downloads. The earlier LanMend guest trial terminated the sender process.",
+  "difference": "Observe receiver carrier loss, terminate the guest, then cold-boot intact and one-block-damaged clones. Check the saved file blocks independently and compare with an empty volume and guest interface counters.",
+  "baseline": "Empty ext4 disk in each Linux guest pair",
+  "method": "Resume from a copy of the interrupted guest disk",
+  "unit": "Sum of newly received file bytes over three 256 MiB trials at 64, 128 and 192 MiB triggers",
+  "limits": "One synthetic file. One hosted machine per guest pair, three virtual cuts. Payload excludes protocol overhead and interrupted attempts. The pilot and the three damaged controls are separate. No physical Wi-Fi, power-loss, speed or competitor comparison.",
   "sources": [
-    "https://rsync.samba.org/tech_report/",
-    "https://zsync.moria.org.uk/paper/ch02.html",
-    "https://github.com/folbricht/desync",
-    "https://github.com/google/diff-match-patch/blob/master/python3/diff_match_patch.py",
-    "https://github.com/zaki-zzz/LanMend/tree/6a41b1bd664e82590c5d333aaf4cd88d6e23ab2d"
+    "https://rsync.samba.org/ftp/rsync/rsync.1.html#opt--partial-dir",
+    "https://docs.syncthing.net/users/syncing.html#temporary-files",
+    "https://www.qemu.org/docs/master/interop/qemu-qmp-ref.html#command-QMP-net.set_link",
+    "https://docs.kernel.org/networking/statistics.html",
+    "https://github.com/zaki-zzz/LanMend/blob/64c7b998864ecb3b8bd0c384088c5771b5befc26/checks/INTEROP.md"
   ],
   "inputs": {
     "checks/rsync-basis.json": "e12498580ccda9d5e1ed201a003b7e1b6b375314c94ab0f1856b5598156685b7",
@@ -118,7 +118,7 @@
     "checks/fine_demo.py": "1924b9ceb35ef49c2a62860cdd99e8b378701caa32d3fe66b93c69f34b17df07",
     "checks/fine_pack.py": "d5c9be343964a8e8ffe14d662cb449ce1aba703a812ea31f3057b632072ba1e4",
     "checks/fine_notices.py": "9cb3fa1dd0879560ea1af397abde1e2888bdbdbef0a493034af9df3c7ec1a3b7",
-    "proof_case.py": "54b21426b17a23c617918021992e94aff78f31c9e6cd1330d6ed286cc2539404",
+    "proof_case.py": "9e0b62e05d7efb8c3b6a161df1ec85915ba7558c964643f99b833f5deab0a638",
     "checks/release_report.py": "c3c9162d74ac4a3a66e8712d0c965237f4e1dc0ab0ca2cde3747569208a83bf2",
     "test_release_report.py": "7ba419e74fc526eb4e0cd4ecf917f4befd9b64f6fa21e35d368e66e55b193da3",
     "checks/RELEASE-PAGES.md": "311e9bec0cae834b0b0a1c5391501995c111c58091b9032bc5902d107a5e2c6c",
@@ -134,7 +134,16 @@
     "test_end_report.py": "c888e1d3c97528885e08aeec7517e2f990e89f59f65bbffd28f996c21720de15",
     "test_fine_demo.py": "6a6771a9080319177980c3a330e421e808e9f53a00d92cab2df1a858b6c830c7",
     "checks/END.md": "552a30966a85aea1249e755818ad34ef23a294a3f97bc96036821f5f7156aa23",
-    "checks/FINE.md": "07e541fbb015652268c737dba362b6876722d871848ec34039ccd89cefbe9df6"
+    "checks/FINE.md": "07e541fbb015652268c737dba362b6876722d871848ec34039ccd89cefbe9df6",
+    "make_sample.py": "5fb740a6a12cb8650f796a0164137e8f7f70ac4121119ba505448be731abc06a",
+    ".github/workflows/guest-restart.yml": "dbf5ca7167001e244c68dc9952d44e8a2a1c5d90752968c1fce2c3808590befa",
+    "checks/guest-boot.sh": "8253d40293e6c93f9437bd5798e7b43ace5249b823ee543938c43a40ad07b2c0",
+    "checks/guest-init.sh": "90eb43ca778beaec42cf7b5df5209b85d12b41422d4dc0c624061f56b1c479ed",
+    "checks/restart_guest_test.py": "c69ef6d2e86d878a591cb4143bf0e4a4fb097d344db0863ef0c94ea31ed56afc",
+    "checks/restart_checks.py": "a24457306a5adc890dd3cb9e301df645899b4e2d63b2fee0bb1f16de89258357",
+    "checks/restart-guest.json": "c79ffa16995fd5debf4a5c73bda2e2911448eb50475b8f2b2afd2c797a7663d6",
+    "checks/restart-pilot.json": "8a29396102376b580c545b0f399d92de2c922f5642e979c19ab38742746d9d53",
+    "test_restart_report.py": "c69eac9aa21ba90102e5f5bb345e357aabc76a172a160afb2b9c8a32f479bc81"
   },
   "checked": "2027-01-01",
   "expected": {
@@ -226,8 +235,8 @@
         ]
       }
     },
-    "baseline": 16384,
-    "observed": 0,
+    "baseline": 805306368,
+    "observed": 402653184,
     "cdc_lab": {
       "original": {
         "demo-0-partial": {
@@ -1090,6 +1099,28 @@
         "more": 0,
         "tied": 36
       }
+    },
+    "guest_restarts": {
+      "64": {
+        "fresh": 268435456,
+        "resume": 201326592,
+        "damaged": 205520896
+      },
+      "128": {
+        "fresh": 268435456,
+        "resume": 134217728,
+        "damaged": 138412032
+      },
+      "192": {
+        "fresh": 268435456,
+        "resume": 67108864,
+        "damaged": 71303168
+      }
+    },
+    "guest_pilot": {
+      "fresh": 268435456,
+      "resume": 201326592,
+      "damaged": 205520896
     }
   },
   "single_alignment": {
@@ -1114,47 +1145,20 @@
     "unit": "Returned file bytes. Exclude headers, control files, protocol and map bytes. No total bandwidth or latency claim."
   },
   "prior_review": {
-    "scope": "Can a copy without any intact target chunk still supply the missing pages after an extra header shifts its bytes?",
-    "overlap": "Existing zsync and desync can reuse data from multiple local copies. LanMend already recovered verified pages when both copies had an intact neighbour.",
-    "difference": "Use a verified 4096-byte page from one file as a local search key in another within 128 KiB either way. Check all newly found pages against the existing map.",
-    "method": "Fine CLI with a bounded search for one verified local page",
-    "baseline": "d607000 fine CLI requiring a whole neighbour for each copy",
-    "unit": "File payload bytes, target 1 with a 65536-byte header on B and A first",
-    "limits": "Three synthetic files repeated across three hosted OSes. 30 of 36 conditions saved file bytes vs d607000. At 4 KiB zsync tied in 30 and won six. The separate placement trial reused inputs. Alternating damage favored LanMend against 4 KiB zsync and tied at 1 KiB. Different map and control costs. No speed or physical-network claim.",
-    "checked": "2026-12-30",
+    "scope": "Can a copy with a header one byte beyond the local search window supply all four missing pages?",
+    "overlap": "rsync and zsync locate reusable blocks with checksums. desync uses indexed seeds. diff-match-patch strips common suffixes. CLI 1 used a verified page within 128 KiB.",
+    "difference": "After a clean miss, try a single chunk aligned by distance from EOF. Verify the unique page position and the replacement bytes without expanding the window.",
+    "method": "Fine CLI 2 with end-relative fallback",
+    "baseline": "6a41b1b window-only fine CLI 1",
+    "unit": "File payload bytes, target 1 with a 131073-byte header on B and A first",
+    "limits": "Three synthetic Windows loopback files and two copy orders. Six of 36 pairs improved and 30 tied. All tied archived Linux 4 KiB zsync payloads. Control costs differ. A miss can cost an extra chunk read. Changed suffix length can defeat alignment. No throughput or physical-network result.",
+    "checked": "2027-01-01",
     "sources": [
-      "https://download.samba.org/pub/rsync/rsync.1",
-      "https://github.com/RsyncProject/rsync/blob/master/rsync.1.md",
-      "https://www.usenix.org/conference/atc16/technical-sessions/presentation/xia",
-      "https://github.com/folbricht/desync",
       "https://rsync.samba.org/tech_report/",
-      "https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.7",
-      "https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.3",
-      "https://github.com/jotfs/fastcdc-go/tree/v0.2.0",
-      "https://github.com/AppImageCommunity/zsync2",
-      "https://github.com/Shopify/toxiproxy",
-      "https://software.es.net/iperf/invoking.html",
-      "https://docs.syncthing.net/users/syncing.html",
-      "https://learn.microsoft.com/en-us/windows/win32/fileio/sparse-file-operations",
-      "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getcompressedfilesizew",
-      "https://www.usenix.org/legacy/events/fast05/tech/full_papers/jain/jain_html/index.html",
-      "https://research.engineering.nyu.edu/~suel/papers/sync.pdf",
-      "https://github.com/RsyncProject/rsync/blob/v3.2.7/generator.c",
-      "https://github.com/RsyncProject/rsync/blob/v3.2.7/generator.c#L666-L685",
-      "https://manpages.debian.org/bookworm/zsync/zsync.1.en.html",
-      "https://download.samba.org/pub/rsync/rsync.1.html",
-      "https://github.com/zaki-zzz/LanMend/tree/641747c5d3c2af4045509b36ec48338f82a2cd7f",
-      "https://github.com/zaki-zzz/LanMend/actions/runs/52492167614",
-      "https://github.com/zaki-zzz/LanMend/blob/eaa19669c796288e4b64eaa814f3523f70e5a033/checks/JOIN.md",
-      "https://zsync.moria.org.uk/paper/",
-      "https://github.com/google/cdc-file-transfer/blob/main/README.md",
-      "https://github.com/zaki-zzz/LanMend/blob/094ba8a93183cdb30ff200a5d7708e6f6ec4210d/checks/OFFSETS.md",
-      "https://github.com/zaki-zzz/LanMend/actions/runs/52830954130",
-      "https://github.com/zaki-zzz/LanMend/blob/d607000bfe9f59e77fee968843ed5a7a01c6bd36/checks/ANCHORS.md",
       "https://zsync.moria.org.uk/paper/ch02.html",
-      "https://zsync.moria.org.uk/paper/ch02s03.html",
-      "https://github.com/cph6/zsync/blob/master/SPEC.md",
-      "https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.8"
+      "https://github.com/folbricht/desync",
+      "https://github.com/google/diff-match-patch/blob/master/python3/diff_match_patch.py",
+      "https://github.com/zaki-zzz/LanMend/tree/6a41b1bd664e82590c5d333aaf4cd88d6e23ab2d"
     ]
   }
 }

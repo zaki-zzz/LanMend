@@ -277,7 +277,16 @@ def replay():
         read("page-placement.json"), read("hosted-page.json"))
     if explorer["views"] != 6 * 3 * 2:
         raise ValueError("incomplete explorer case, sample and copy-order grid")
-    return dict(baseline=end["baseline"], observed=end["observed"], end_relative=end,
+    from hashlib import sha256
+    from checks.restart_checks import grid, verify
+    guests = grid(read("restart-guest.json"))
+    pilot = read("restart-pilot.json")
+    pilot_counts = verify(pilot)
+    if pilot["resume"]["blocks"].get("16") != sha256(b"").hexdigest():
+        raise ValueError("empty pilot block missing")
+    return dict(baseline=sum(row["fresh"] for row in guests.values()),
+                observed=sum(row["resume"] for row in guests.values()),
+                guest_restarts=guests, guest_pilot=pilot_counts, end_relative=end,
                 fine_demo_file_bytes={k: v["receipt"][0] for k, v in trial.items()},
                 verified_page_search=bridge, damaged_page_views=explorer,
                 release_design=release_design.design(release_design.load()),
