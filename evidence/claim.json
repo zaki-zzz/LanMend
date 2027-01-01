@@ -1,17 +1,16 @@
 {
-  "scope": "After virtual Ethernet loss and a guest restart, how many saved file bytes can be used again?",
-  "overlap": "rsync and Syncthing already reuse partial downloads. The earlier LanMend guest trial terminated the sender process.",
-  "difference": "Observe receiver carrier loss, terminate the guest, then cold-boot intact and one-block-damaged clones. Check the saved file blocks independently and compare with an empty volume and guest interface counters.",
-  "baseline": "Empty ext4 disk in each Linux guest pair",
-  "method": "Resume from a copy of the interrupted guest disk",
-  "unit": "Sum of newly received file bytes over three 256 MiB trials at 64, 128 and 192 MiB triggers",
-  "limits": "One synthetic file. One hosted machine per guest pair, three virtual cuts. Payload excludes protocol overhead and interrupted attempts. The pilot and the three damaged controls are separate. No physical Wi-Fi, power-loss, speed or competitor comparison.",
+  "scope": "When one byte of a registered 4 MiB block changes, how much file content must cross the link?",
+  "overlap": "rsync and Syncthing retain interrupted downloads. LanMend already verified whole checkpoint blocks and could refine missing pages in an external donor.",
+  "difference": "Use the registered block offset at OLD to verify and reuse matching pages without exporting the damaged checkpoint. Bind the transfer to a digest and a byte cap.",
+  "baseline": "resume-from OLD NEW using whole checkpoint blocks",
+  "method": "repair OLD NEW using the same registered blocks with page checks",
+  "unit": "File bytes on Windows loopback for the first-byte flip in block 0 of an 8 MiB synthetic file",
+  "limits": "One paired improvement and four ties. Preview maps cost 3096 bytes for the first-byte flip and 6232 for the zero-filled control. Each scan repeats the maps. Excludes protocol overhead. No physical-link, speed or competitor comparison.",
   "sources": [
     "https://rsync.samba.org/ftp/rsync/rsync.1.html#opt--partial-dir",
     "https://docs.syncthing.net/users/syncing.html#temporary-files",
-    "https://www.qemu.org/docs/master/interop/qemu-qmp-ref.html#command-QMP-net.set_link",
-    "https://docs.kernel.org/networking/statistics.html",
-    "https://github.com/zaki-zzz/LanMend/blob/64c7b998864ecb3b8bd0c384088c5771b5befc26/checks/INTEROP.md"
+    "https://github.com/zaki-zzz/LanMend/blob/0bfc7f81f800e19d01256d373873e6496d951506/checks/RESTART.md",
+    "https://github.com/zaki-zzz/LanMend/blob/0bfc7f81f800e19d01256d373873e6496d951506/salvage.go"
   ],
   "inputs": {
     "checks/rsync-basis.json": "e12498580ccda9d5e1ed201a003b7e1b6b375314c94ab0f1856b5598156685b7",
@@ -26,7 +25,7 @@
     "field.go": "649a047775f8f92c35b380210219b3b4c1fdd97e29e29b7e69ed33b6782affa8",
     "field_meter.go": "b75c762ec5239182370f81603505107f9365e7c2072acd9bb29b7aee71750cf0",
     "engine.go": "081e20850e524fafadb6d6225800fdfc5f7f6d0da5f30f8dda78a08adf7f976d",
-    "main.go": "142ff0c795ba2ea3b500df8ce6bfe305f649b1f47eb6eef620c0e239915361e6",
+    "main.go": "9648121dd6d31756deeb26724d6e061e251f5df9ed94605b50d89c9e897a2d9b",
     "checks/field_loopback.py": "9a7c8114edaf104a7192669fd997029a521b55eb4b0f037e9eaa46ec5cace2ed",
     "checks/field_pair.py": "26c144fcfdbba7573a06bda7aa723be55b82bc42c83bb93fcb051dfa3d3b92fd",
     "checks/field-win.json": "2f88fbe19561653cc304b5a8abcfb5ed61413ac345a31481e232c806b8fdc579",
@@ -38,7 +37,7 @@
     "guard_unix.go": "b366d5fc07e6530a8f04de5bacd67a5f3a89f4a347030c5b1ea29376e2ded4d2",
     "guard_windows.go": "1fe7211d57a56a5d6aacedf0df4cc849790e3a51e364ed97ee3771de486859a1",
     "history.go": "d5118c0f1e1d72cd4de39947c4b4cac542ad53902e0bdf94177e8eea0fa394aa",
-    "previous.go": "bcba74bcaf46fad5b21f8404cda587c6e6a4e242c1fadcb3ac2707668b88ffe0",
+    "previous.go": "334c6d0cf16f098a3281679a998e3d7d2812ded45bc466f8194a3fb7c79070dc",
     "checks/compact-scale.json": "6a9ab10c6c19241bec9ee0be719ddc783cff1c87f67b828194d02ad2219f6f20",
     "checks/compact-hosted.json": "a03efd27372d965161cafb9c53ce1c29f3f575b691284ed1f32ecb7bacb66e8f",
     "checks/compact_replay.py": "93e1f4abb5796c6ddbecdaa6b5c7fa14bc5cc745cf55cbf20afec2381b3894f5",
@@ -50,16 +49,16 @@
     "checks/orphan-win.json": "6a9b13d53ed1bb7b8441e7dd2b0ab7a38fb72f73a98685b97e6a2fee6db5e10f",
     "checks/cdc-lab/third_party/fastcdc/fastcdc.go": "4727464ca84b4fad6f2f8fddfd5d6391b41c8743e78ff5656ff6367ece967e56",
     "checks/cdc-lab/third_party/fastcdc/lanmend_cut.go": "853375baab2f2b8695e9bc67ce36186b219496a2b9f2a90a93f6eeea5ff97905",
-    "salvage.go": "61051218328dfe18824c047c2d35bde819eb91669b4e1cc624329741a4bb1aa4",
+    "salvage.go": "e06749fc62f5b1c3482bceb7e8048c5a5a6662c165bb58819924ad17c83d03a5",
     "salvage_wire.go": "7dd5315541c467024965cb732f0ef058270de86070a9152ca3affb4d4ff46612",
     ".github/workflows/orphan.yml": "d730a4b90d2b4f6d1d6754e1f2a93ecea2ffeeeb67502032966a9b4f425fe1b0",
     "checks/orphan-reference.json": "321d9032b47c6e4344d8a2011be2ea85527855e839558fcea2c2bfadba5014e1",
     "checks/orphan_trial.py": "9d651518875ea9019d386b1f086ddf23130b3168c294b6a19e24a65903521947",
     "checks/orphan-hosted.json": "0f415a9f8a318ff1ba56a2828ea460752f9f523ca22434d6668bf47cd3ade9da",
     "checks/handoff_report.py": "63d8fc2ef1b23e834de45b76da5f10d885caa4ba2849a25845889f9ab97dbb45",
-    ".github/workflows/field.yml": "188e0bc66877f5d24e960367835f64ce6f75e06214928799d9abd49bd0431314",
-    "salvage_cli.go": "36dcd822b005ad852609f05b40ec53ffb782c362763d393d07b47d4812ae618a",
-    "salvage_pages.go": "7edcd021a14a4fa9698fa90c36c6fdf20eefbf5d79d0e6f7a4819ce9b17d4137",
+    ".github/workflows/field.yml": "6aa0183d47a24b2dda59da8430a147ef893def5b67110208f0180fc09248882f",
+    "salvage_cli.go": "e343bd14f1e6d7b46daff4fdeaadb1783ad290863d44492f3e2d54785df60430",
+    "salvage_pages.go": "db1c527abbf6dd354428a0abc79ac455d2c70d22abc9bb2f51b4c1703f043577",
     "salvage_pages_wire.go": "3516bab192735cd457e62d7936f5c82ee6bddf27f1737356d9557fe548172478",
     "checks/pages-win.json": "341ce99d6fb2293bc45fc5cc59608dfc4f529f528efac26a2b75a006f3aa0059",
     "checks/page_trial.py": "5922228e6687c3e6ab5e96d7e84ce1b054c956970026344324795931c4f072cb",
@@ -118,7 +117,7 @@
     "checks/fine_demo.py": "1924b9ceb35ef49c2a62860cdd99e8b378701caa32d3fe66b93c69f34b17df07",
     "checks/fine_pack.py": "d5c9be343964a8e8ffe14d662cb449ce1aba703a812ea31f3057b632072ba1e4",
     "checks/fine_notices.py": "9cb3fa1dd0879560ea1af397abde1e2888bdbdbef0a493034af9df3c7ec1a3b7",
-    "proof_case.py": "9e0b62e05d7efb8c3b6a161df1ec85915ba7558c964643f99b833f5deab0a638",
+    "proof_case.py": "540aa0b785b6f1caf501bee6da1a34898feafad0bfa6c720db508db4de326b9a",
     "checks/release_report.py": "c3c9162d74ac4a3a66e8712d0c965237f4e1dc0ab0ca2cde3747569208a83bf2",
     "test_release_report.py": "7ba419e74fc526eb4e0cd4ecf917f4befd9b64f6fa21e35d368e66e55b193da3",
     "checks/RELEASE-PAGES.md": "311e9bec0cae834b0b0a1c5391501995c111c58091b9032bc5902d107a5e2c6c",
@@ -143,7 +142,14 @@
     "checks/restart_checks.py": "a24457306a5adc890dd3cb9e301df645899b4e2d63b2fee0bb1f16de89258357",
     "checks/restart-guest.json": "c79ffa16995fd5debf4a5c73bda2e2911448eb50475b8f2b2afd2c797a7663d6",
     "checks/restart-pilot.json": "8a29396102376b580c545b0f399d92de2c922f5642e979c19ab38742746d9d53",
-    "test_restart_report.py": "c69eac9aa21ba90102e5f5bb345e357aabc76a172a160afb2b9c8a32f479bc81"
+    "test_restart_report.py": "c69eac9aa21ba90102e5f5bb345e357aabc76a172a160afb2b9c8a32f479bc81",
+    "repair.go": "fb00599f1116f4587fabf819675a88f3b45fead8413df2d60ce0d64590d72293",
+    "repair_cli_test.go": "54105fc2ec8fef0cb08d92119d3ebd576d2f77147eaa451493d9e3df1371f69c",
+    "repair_test.go": "278bbaaf5456c6f5cc5a4660020a5e57589c61caf5f0374e16367693f5ee9016",
+    "checks/repair-win.json": "7249b81efe5dd3a4d1a0ec44b1f1318193d4a423cc5eed856c819649e09581e4",
+    "checks/repair_replay.py": "c199cd934d88393a6ff4d2017d310a4ea520ebb0750c355219e0749b10ded4af",
+    "checks/repair_trial.py": "297a2fad791cce68e5c98e42a4f26073b783b5eb0be0878f9d2172fc5cb85421",
+    "checks/test_repair_replay.py": "84871c76f2016761d3acba170744149516a08fa8aabdae6b07aa335d422768a0"
   },
   "checked": "2027-01-01",
   "expected": {
@@ -235,8 +241,8 @@
         ]
       }
     },
-    "baseline": 805306368,
-    "observed": 402653184,
+    "baseline": 4194304,
+    "observed": 4096,
     "cdc_lab": {
       "original": {
         "demo-0-partial": {
@@ -1121,6 +1127,37 @@
       "fresh": 268435456,
       "resume": 201326592,
       "damaged": 205520896
+    },
+    "guest_totals": {
+      "fresh": 805306368,
+      "resume": 402653184
+    },
+    "checkpoint_repairs": {
+      "first": {
+        "whole": 4194304,
+        "repair": 4096,
+        "maps": 3096
+      },
+      "intact": {
+        "whole": 0,
+        "repair": 0,
+        "maps": 0
+      },
+      "truncated": {
+        "whole": 4194304,
+        "repair": 4194304,
+        "maps": 0
+      },
+      "missing": {
+        "whole": 4194304,
+        "repair": 4194304,
+        "maps": 0
+      },
+      "zero": {
+        "whole": 4194304,
+        "repair": 4194304,
+        "maps": 6232
+      }
     }
   },
   "single_alignment": {
@@ -1145,20 +1182,20 @@
     "unit": "Returned file bytes. Exclude headers, control files, protocol and map bytes. No total bandwidth or latency claim."
   },
   "prior_review": {
-    "scope": "Can a copy with a header one byte beyond the local search window supply all four missing pages?",
-    "overlap": "rsync and zsync locate reusable blocks with checksums. desync uses indexed seeds. diff-match-patch strips common suffixes. CLI 1 used a verified page within 128 KiB.",
-    "difference": "After a clean miss, try a single chunk aligned by distance from EOF. Verify the unique page position and the replacement bytes without expanding the window.",
-    "method": "Fine CLI 2 with end-relative fallback",
-    "baseline": "6a41b1b window-only fine CLI 1",
-    "unit": "File payload bytes, target 1 with a 131073-byte header on B and A first",
-    "limits": "Three synthetic Windows loopback files and two copy orders. Six of 36 pairs improved and 30 tied. All tied archived Linux 4 KiB zsync payloads. Control costs differ. A miss can cost an extra chunk read. Changed suffix length can defeat alignment. No throughput or physical-network result.",
+    "scope": "After virtual Ethernet loss and a guest restart, how many saved file bytes can be used again?",
+    "overlap": "rsync and Syncthing already reuse partial downloads. The earlier LanMend guest trial terminated the sender process.",
+    "difference": "Observe receiver carrier loss, terminate the guest, then cold-boot intact and one-block-damaged clones. Check the saved file blocks independently and compare with an empty volume and guest interface counters.",
+    "baseline": "Empty ext4 disk in each Linux guest pair",
+    "method": "Resume from a copy of the interrupted guest disk",
+    "unit": "Sum of newly received file bytes over three 256 MiB trials at 64, 128 and 192 MiB triggers",
+    "limits": "One synthetic file. One hosted machine per guest pair, three virtual cuts. Payload excludes protocol overhead and interrupted attempts. The pilot and the three damaged controls are separate. No physical Wi-Fi, power-loss, speed or competitor comparison.",
     "checked": "2027-01-01",
     "sources": [
-      "https://rsync.samba.org/tech_report/",
-      "https://zsync.moria.org.uk/paper/ch02.html",
-      "https://github.com/folbricht/desync",
-      "https://github.com/google/diff-match-patch/blob/master/python3/diff_match_patch.py",
-      "https://github.com/zaki-zzz/LanMend/tree/6a41b1bd664e82590c5d333aaf4cd88d6e23ab2d"
+      "https://rsync.samba.org/ftp/rsync/rsync.1.html#opt--partial-dir",
+      "https://docs.syncthing.net/users/syncing.html#temporary-files",
+      "https://www.qemu.org/docs/master/interop/qemu-qmp-ref.html#command-QMP-net.set_link",
+      "https://docs.kernel.org/networking/statistics.html",
+      "https://github.com/zaki-zzz/LanMend/blob/64c7b998864ecb3b8bd0c384088c5771b5befc26/checks/INTEROP.md"
     ]
   }
 }

@@ -1,5 +1,50 @@
 # Recovery payload · 恢复传输量
 
+## Recover inside an interrupted block · 从旧断点内部抢救
+
+On feature/checkpoint-pages add `plan-repair OLD NEW` and
+`repair OLD NEW SHA256 MAX_BYTES`. Read an invitation from stdin. OLD and
+NEW are distinct destination paths. Keep the registered OLD checkpoint
+read-only. No donor paths, ledger migration, new wire routes or desktop
+changes. Prefer verified whole blocks at NEW and OLD. Only OLD supplies
+partial content, from the corresponding regular, single-link block file
+of exactly the expected length. Missing or short blocks cost full payload.
+
+For each damaged block compare aligned chunks against the v1 map. For
+the first two mismatching chunks longer than 4096 bytes, check v2 pages
+relative to each chunk start, including short final pages. Count map
+bodies per scan. Recheck local selections before requesting data for
+that block. Do not increase a reviewed mask, even after a change. Use
+ordinary block requests for missing blocks. Keep existing chunk, block
+and final SHA-256 checks. Bound open files by worker count. No approved
+transfer if no bytes are reusable. Keep all existing modes unchanged.
+
+Preview JSON counts whole local blocks in Checkpoint, retained parts
+of damaged blocks in Recovered, and remote file bytes in Received.
+Reused = Checkpoint + Recovered. Copies is empty. MapBytes excludes
+the manifest. Approval checks digest and byte cap against a new scan.
+Insufficient budget and preview must not download file bodies. File
+payload excludes maps, retries across commands and connection overhead.
+Use only with a trusted sender, as requested ranges reveal local matches.
+
+Compare resume-from and repair over local TLS on identical registered
+checkpoints for a synthetic file. Primary condition changes byte zero
+of the first 4 MiB block. Require reduction of that block from 4194304
+to 4096 file bytes. Include unchanged, missing, truncated and fully
+changed controls. Check both output digests, exact and one-byte-low
+caps, unchanged OLD and map bytes. Report ties and added map cost.
+No physical link, traffic, timing or competitor claim. Keep the guest
+restart measurements separate. Replay the stored receipts offline
+with python reproduce.py in under 180 seconds.
+
+通过旧目标路径和新目标路径选择登记过的断点，旧断点只读，无需另备副本。
+优先复用新旧位置的完好块。仅细分旧位置等长、普通、单链接的损坏块。
+按发送端分块对齐，最多取两个缺失片段核验相对起点的 4096 字节页。
+完整块、损坏块内保留量、正文和单次清单分开计数。预览和预算少一字节
+时不取正文。传输前重查本地匹配，禁止扩大已审范围。只连接可信发送端。
+同一合成断点对照整块恢复和新路径，保留无收益组，另验源断点与成品。
+只测回环正文，虚拟机中断实验单列。
+
 ## Receiver restart after a virtual link cut · 虚拟断链后冷启动接收端
 
 The two Linux guests use the pinned fine-cli-2 Linux x64 release, distinct

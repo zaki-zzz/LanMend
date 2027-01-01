@@ -8,6 +8,8 @@ on:
       - 'go.*'
       - 'VERSION'
       - 'checks/field*'
+      - 'checks/repair*'
+      - 'checks/test_repair_replay.py'
       - 'checks/compact_restart.py'
       - 'test_compact_restart.py'
       - 'test_field_pair.py'
@@ -19,6 +21,8 @@ on:
       - 'go.*'
       - 'VERSION'
       - 'checks/field*'
+      - 'checks/repair*'
+      - 'checks/test_repair_replay.py'
       - 'checks/compact_restart.py'
       - 'test_compact_restart.py'
       - 'test_field_pair.py'
@@ -45,11 +49,11 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: python -B -m unittest test_field_pair test_compact_restart
+      - run: python -B -m unittest test_field_pair test_compact_restart checks.test_repair_replay
       - run: go test -trimpath -tags cli ./...
       - name: Check concurrent writes on Linux
         if: runner.os == 'Linux'
-        run: go test -trimpath -race -tags cli -run TestCompact -count=1 .
+        run: go test -trimpath -race -tags cli -run 'TestCompact|TestRepair' -count=1 .
       - name: Interrupt a real response and reuse the same checkpoint twice
         shell: bash
         run: |
@@ -57,6 +61,8 @@ jobs:
           exe=./lanmend
           if [[ "$RUNNER_OS" == Windows ]]; then exe=./lanmend.exe; fi
           go build -trimpath -tags cli -o "$exe" .
+          python -I -B checks/repair_trial.py "$exe" > repair.json
+          python -B -c "import json, pathlib, checks.repair_replay as r; print(r.replay(json.loads(pathlib.Path('repair.json').read_bytes())))"
           python -I -B checks/compact_restart.py "$exe" --out compact-restart.json
           python -I -B checks/field_loopback.py "$exe" --out field-results
           python -I -B checks/field_pair.py field-results/sender.json field-results/receiver.json
@@ -73,3 +79,8 @@ jobs:
           name: compact-restart-${{ runner.os }}
           if-no-files-found: error
           path: compact-restart.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: repair-${{ runner.os }}
+          if-no-files-found: error
+          path: repair.json

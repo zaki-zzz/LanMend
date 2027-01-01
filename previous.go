@@ -66,7 +66,7 @@ func findPrevious(ctx context.Context, db *sql.DB, path, current string) (previo
 	return dirs, nil
 }
 
-func oldBlock(dir *os.Root, name string, n int64, sum string) []byte {
+func openSavedBlock(dir *os.Root, name string, n int64) *os.File {
 	st, err := dir.Lstat(name)
 	if err != nil || !st.Mode().IsRegular() || st.Size() != n {
 		return nil
@@ -75,11 +75,20 @@ func oldBlock(dir *os.Root, name string, n int64, sum string) []byte {
 	if err != nil {
 		return nil
 	}
-	defer f.Close()
 	actual, err := f.Stat()
-	if err != nil || !os.SameFile(st, actual) || !oneLink(f) {
+	if err != nil || !os.SameFile(st, actual) || actual.Size() != n || !oneLink(f) {
+		f.Close()
 		return nil
 	}
+	return f
+}
+
+func oldBlock(dir *os.Root, name string, n int64, sum string) []byte {
+	f := openSavedBlock(dir, name, n)
+	if f == nil {
+		return nil
+	}
+	defer f.Close()
 	b, err := io.ReadAll(io.LimitReader(f, n+1))
 	if err != nil || int64(len(b)) != n || digest(b) != sum {
 		return nil

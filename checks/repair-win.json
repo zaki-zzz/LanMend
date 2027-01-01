@@ -1,0 +1,213 @@
+{
+  "schema": "lanmend-repair/1",
+  "os": "Windows",
+  "exe_sha256": "26716317e91b9b6946bbe52bf8998be8b8d6ebd7ceceab6437570f446a4d1046",
+  "source_sha256": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d",
+  "cases": {
+    "first": {
+      "before": [
+        "8288beedea4a19d42d4f4eb7c8c70a9de6ac7aeb5a07cff898224f1bbb458b0e",
+        "a8fbe4f46384c7e00d2f1a6758fa93bd97be78de7986c8814447a3fa33cd625c"
+      ],
+      "after": [
+        "8288beedea4a19d42d4f4eb7c8c70a9de6ac7aeb5a07cff898224f1bbb458b0e",
+        "a8fbe4f46384c7e00d2f1a6758fa93bd97be78de7986c8814447a3fa33cd625c"
+      ],
+      "whole": {
+        "plan": {
+          "Sum": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d",
+          "Reused": 4194304,
+          "Received": 4194304
+        },
+        "receipt": {
+          "Sum": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d",
+          "Reused": 4194304,
+          "Received": 4194304
+        },
+        "sha256": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d"
+      },
+      "repair": {
+        "plan": {
+          "Sum": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d",
+          "Reused": 8384512,
+          "Received": 4096,
+          "Checkpoint": 4194304,
+          "Copies": [],
+          "MapBytes": 3096,
+          "Recovered": 4190208
+        },
+        "below_rejected": true,
+        "receipt": {
+          "Sum": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d",
+          "Reused": 8384512,
+          "Received": 4096
+        },
+        "sha256": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d"
+      }
+    },
+    "intact": {
+      "before": [
+        "493dac059050891e53f4e5e5e8a6f68e142df3de1c69b8a92fad8142e225db16",
+        "a8fbe4f46384c7e00d2f1a6758fa93bd97be78de7986c8814447a3fa33cd625c"
+      ],
+      "after": [
+        "493dac059050891e53f4e5e5e8a6f68e142df3de1c69b8a92fad8142e225db16",
+        "a8fbe4f46384c7e00d2f1a6758fa93bd97be78de7986c8814447a3fa33cd625c"
+      ],
+      "whole": {
+        "plan": {
+          "Sum": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d",
+          "Reused": 8388608,
+          "Received": 0
+        },
+        "receipt": {
+          "Sum": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d",
+          "Reused": 8388608,
+          "Received": 0
+        },
+        "sha256": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d"
+      },
+      "repair": {
+        "plan": {
+          "Sum": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d",
+          "Reused": 8388608,
+          "Received": 0,
+          "Checkpoint": 8388608,
+          "Copies": [],
+          "MapBytes": 0,
+          "Recovered": 0
+        },
+        "below_rejected": null,
+        "receipt": {
+          "Sum": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d",
+          "Reused": 8388608,
+          "Received": 0
+        },
+        "sha256": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d"
+      }
+    },
+    "missing": {
+      "before": [
+        null,
+        "a8fbe4f46384c7e00d2f1a6758fa93bd97be78de7986c8814447a3fa33cd625c"
+      ],
+      "after": [
+        null,
+        "a8fbe4f46384c7e00d2f1a6758fa93bd97be78de7986c8814447a3fa33cd625c"
+      ],
+      "whole": {
+        "plan": {
+          "Sum": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d",
+          "Reused": 4194304,
+          "Received": 4194304
+        },
+        "receipt": {
+          "Sum": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d",
+          "Reused": 4194304,
+          "Received": 4194304
+        },
+        "sha256": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d"
+      },
+      "repair": {
+        "plan": {
+          "Sum": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d",
+          "Reused": 4194304,
+          "Received": 4194304,
+          "Checkpoint": 4194304,
+          "Copies": [],
+          "MapBytes": 0,
+          "Recovered": 0
+        },
+        "below_rejected": true,
+        "receipt": {
+          "Sum": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d",
+          "Reused": 4194304,
+          "Received": 4194304
+        },
+        "sha256": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d"
+      }
+    },
+    "truncated": {
+      "before": [
+        "55bc0552f0146bca794b726f64929dc0b66c4fb851d34c9bd836818822b758fb",
+        "a8fbe4f46384c7e00d2f1a6758fa93bd97be78de7986c8814447a3fa33cd625c"
+      ],
+      "after": [
+        "55bc0552f0146bca794b726f64929dc0b66c4fb851d34c9bd836818822b758fb",
+        "a8fbe4f46384c7e00d2f1a6758fa93bd97be78de7986c8814447a3fa33cd625c"
+      ],
+      "whole": {
+        "plan": {
+          "Sum": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d",
+          "Reused": 4194304,
+          "Received": 4194304
+        },
+        "receipt": {
+          "Sum": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d",
+          "Reused": 4194304,
+          "Received": 4194304
+        },
+        "sha256": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d"
+      },
+      "repair": {
+        "plan": {
+          "Sum": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d",
+          "Reused": 4194304,
+          "Received": 4194304,
+          "Checkpoint": 4194304,
+          "Copies": [],
+          "MapBytes": 0,
+          "Recovered": 0
+        },
+        "below_rejected": true,
+        "receipt": {
+          "Sum": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d",
+          "Reused": 4194304,
+          "Received": 4194304
+        },
+        "sha256": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d"
+      }
+    },
+    "zero": {
+      "before": [
+        "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+        "a8fbe4f46384c7e00d2f1a6758fa93bd97be78de7986c8814447a3fa33cd625c"
+      ],
+      "after": [
+        "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+        "a8fbe4f46384c7e00d2f1a6758fa93bd97be78de7986c8814447a3fa33cd625c"
+      ],
+      "whole": {
+        "plan": {
+          "Sum": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d",
+          "Reused": 4194304,
+          "Received": 4194304
+        },
+        "receipt": {
+          "Sum": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d",
+          "Reused": 4194304,
+          "Received": 4194304
+        },
+        "sha256": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d"
+      },
+      "repair": {
+        "plan": {
+          "Sum": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d",
+          "Reused": 4194304,
+          "Received": 4194304,
+          "Checkpoint": 4194304,
+          "Copies": [],
+          "MapBytes": 6232,
+          "Recovered": 0
+        },
+        "below_rejected": true,
+        "receipt": {
+          "Sum": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d",
+          "Reused": 4194304,
+          "Received": 4194304
+        },
+        "sha256": "51a95344cfc1b52e0d900ba65dde378746492dfdd8098ddb86b5adb2553a3a6d"
+      }
+    }
+  }
+}
