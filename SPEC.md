@@ -1,5 +1,41 @@
 # Recovery payload · 恢复传输量
 
+## Receiver restart after a virtual link cut · 虚拟断链后冷启动接收端
+
+The two Linux guests use the pinned fine-cli-2 Linux x64 release, distinct
+kernel boots and one private virtual Ethernet segment. Use make_sample.py,
+64 distinct 4 MiB blocks. Start ordinary receive on a fresh ext4 volume.
+At the first progress report reaching each target (64, 128 and 192 MiB
+in separate runs), request link-down. Confirm the
+receiver observed carrier loss before terminating the guest without a
+guest shutdown. Never restart the host. No stop button or trial pause.
+
+From separate copies of that stopped receiver disk, resume with all
+saved blocks and with one valid block changed. Compare against a new
+empty disk with no prior checkpoint. Check the saved block hashes before
+each retry and the whole output after each finish. The reported Reused
+must equal the sum of independently matched full blocks, Received must
+account for the rest and changing one intact block must cost exactly
+4 MiB. Record the last progress seen separately from persisted bytes.
+Report the receiver's interface RX delta independently for completed
+transfers. Require payload through payload + 12.5% + 2 MiB, and on each
+resume strictly below the size of a fresh payload. These are trial
+checks for unaccounted transfers, not protocol limits. No speed, total traffic, physical power loss,
+Wi-Fi or separate physical host claim. Never archive invitations, raw
+console output, disk images, paths or machine identifiers. Keep 24 distinct
+one-way hashes of ephemeral kernel boot IDs for the three runs. A replay
+must cover all three goals without substitutions.
+
+两台独立启动的 Linux 虚拟机使用封闭虚拟链路和已发布的 CLI。接收进度
+分别达到 64、128 和 192 MiB 时切断虚拟链路，确认客体网卡失去载波，再终止接收虚拟机。
+比较空盘、原断点和故意改坏一个有效块的副本。以落盘块逐个验算复用量，
+成品另验全文摘要。仅计文件正文，不外推到双物理机、断电或 Wi-Fi。
+复算三次从空盘开始所需的文件字节总和，与三次使用原断点的总和比较。
+改坏一个有效块的三次和预试单独统计。网卡接收量必须覆盖正文且不超过
+正文的 112.5% 加 2 MiB，两次恢复均须小于全文件大小。
+
+## Cross-version comparison · 跨版本对照
+
 Compare file payload bytes for the same source digest, offset and saved prefix. Separate rsync literal data, LanMend received bytes and protocol overhead. Keep the repeated demo and seeded sample separate. Report both --partial-dir and --copy-dest, edits and returns. Validate recovered SHA-256 and byte totals.
 
 同一源摘要、改动偏移、保存前缀下对比内容字节数，区分 rsync 新传、LanMend 接收与协议开销。高重复和低重复样本分开，保留两种 rsync 策略、改动与恢复原件，核对成品摘要和总字节。

@@ -2,6 +2,8 @@
 
 **Resume a LAN transfer across drives.** LanMend checks the blocks you already have and requests only the missing ones.
 
+**[17 files on disk. Why did only 16 count?](checks/RESTART.md)** A virtual network cut left one empty block file in a pilot. In three separate Linux guest trials, resuming a 256 MiB download required 192, 128 and 64 MiB. Changing one byte in a saved block cost 4 MiB each time. [Replay the receipts](checks/RESTART.md#replay-the-receipts) with `python -IBS checks/restart_checks.py`.
+
 **[Four damaged pages each. Why does placement matter?](https://zaki-zzz.github.io/LanMend/release-pages.html#en/windows/0246/ab)** Try all 70 patterns on three release archive prefixes. The fine CLI and zsync with 1 KiB blocks needed no file bytes in 420 cases. At 4 KiB, zsync fetched file bytes in 360. [Check the ranges and metadata](checks/RELEASE-PAGES.md).
 
 **[Try the recovery demo](https://zaki-zzz.github.io/LanMend/move/?en&case=both)** · [Download Beta 8](https://github.com/zaki-zzz/LanMend/releases/tag/v0.1.0-beta.8) · [简体中文](README.zh-CN.md)
