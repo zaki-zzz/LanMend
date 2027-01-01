@@ -13,6 +13,10 @@ permissions:
 jobs:
   cold:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        trigger: [64, 128, 192]
     timeout-minutes: 23
     steps:
       - uses: actions/checkout@v6
@@ -30,10 +34,10 @@ jobs:
           work=$(mktemp -d)
           cd "$work"
           bash "$GITHUB_WORKSPACE/checks/guest-boot.sh" "$GITHUB_WORKSPACE"
-          python3 -IBS "$GITHUB_WORKSPACE/checks/restart_guest_test.py"
+          python3 -IBS "$GITHUB_WORKSPACE/checks/restart_guest_test.py" "${{ matrix.trigger }}"
           cp restart-guest.json "$RUNNER_TEMP/"
       - uses: actions/upload-artifact@v4
         with:
-          name: linux-guest-restart
+          name: linux-guest-restart-${{ matrix.trigger }}
           path: ${{ runner.temp }}/restart-guest.json
           if-no-files-found: error

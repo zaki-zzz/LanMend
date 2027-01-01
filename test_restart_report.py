@@ -6,7 +6,7 @@ import runpy
 import unittest
 from unittest.mock import patch
 
-from checks.restart_checks import verify
+from checks.restart_checks import grid, verify
 
 BLOCK = 4 << 20
 SIZE = 256 << 20
@@ -65,6 +65,22 @@ class RestartReportTest(unittest.TestCase):
             self.report["progress"] = progress
             self.assertEqual(verify(self.report), {"fresh": SIZE, "resume": 47 * BLOCK,
                                                   "damaged": 48 * BLOCK})
+
+    def test_complete_grid(self):
+        rows = {}
+        for target in (64, 128, 192):
+            row = deepcopy(self.report)
+            row["boots"] = [f"{target + i:064x}" for i in range(8)]
+            row["progress"] = target << 20
+            rows[str(target)] = row
+        self.assertEqual(grid(rows), {key: verify(row) for key, row in rows.items()})
+        with self.assertRaises(ValueError):
+            grid({"128": rows["128"]})
+        with self.assertRaises(ValueError):
+            grid({**rows, "64": rows["192"]})
+        rows["64"]["boots"][0] = rows["128"]["boots"][0]
+        with self.assertRaises(ValueError):
+            grid(rows)
 
     def test_interface_counter_boundaries(self):
         for name in ("fresh", "resume", "damaged"):

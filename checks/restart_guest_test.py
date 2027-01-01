@@ -99,7 +99,7 @@ def send(proc, text):
     proc.stdin.flush()
 
 
-def trial(case, report, change=None):
+def trial(case, report, change=None, trigger=None):
     base = "cut.img" if case in ("resume","damaged") else "blank.img"
     target = case+".img"
     subprocess.run(["cp","--reflink=auto","--sparse=always",base,target],check=True)
@@ -129,7 +129,7 @@ def trial(case, report, change=None):
             while True:
                 done,total = map(int,read(client,r"[0-9]+ [0-9]+").split())
                 require(total==SIZE and done<SIZE,"missed the transfer")
-                if done >= 16*BLOCK:
+                if done >= trigger:
                     break
             qmp(monitor,"set_link",name="nic0",up=False)
             read(client,"LM DOWN")
@@ -152,7 +152,10 @@ def run():
     signal.signal(signal.SIGALRM,deadline)
     require(digest("sample-256MiB.bin")==SAMPLE,"fixture")
     result = dict(schema="lanmend-vm/1",binary_sha256=BINARY,sample_sha256=SAMPLE,boots=[])
-    trial("cut",result)
+    require(sys.argv[1:] in (["64"], ["128"], ["192"]), "choose a cut at 64, 128 or 192 MiB")
+    trigger = int(sys.argv[1]) << 20
+    trial("cut",result,trigger=trigger)
+    require(result["progress"] == trigger, "unexpected trigger")
     frozen = digest("cut.img")
     trial("resume",result)
     # The controlled edit must affect a complete block, not a temporary write.

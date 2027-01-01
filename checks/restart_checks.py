@@ -81,6 +81,18 @@ def verify(record):
     return received
 
 
+def grid(records):
+    milestones = ("64", "128", "192")
+    require(type(records) is dict and set(records) == set(milestones), "incomplete grid")
+    counts = {k: verify(records[k]) for k in milestones}
+    boots = set()
+    for k in milestones:
+        require(records[k]["progress"] == int(k) << 20, "cut target")
+        boots.update(records[k]["boots"])
+    require(len(boots) == 24, "reused boot across experiments")
+    return counts
+
+
 if __name__ == "__main__":
     data = Path(__file__).with_name("restart-guest.json").read_bytes()
-    print(json.dumps(verify(json.loads(data)), sort_keys=True))
+    print(json.dumps(grid(json.loads(data))))

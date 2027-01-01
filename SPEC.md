@@ -5,7 +5,8 @@
 The two Linux guests use the pinned fine-cli-2 Linux x64 release, distinct
 kernel boots and one private virtual Ethernet segment. Use make_sample.py,
 64 distinct 4 MiB blocks. Start ordinary receive on a fresh ext4 volume.
-Request link-down after at least 64 MiB of reported progress. Confirm the
+At the first progress report reaching each target (64, 128 and 192 MiB
+in separate runs), request link-down. Confirm the
 receiver observed carrier loss before terminating the guest without a
 guest shutdown. Never restart the host. No stop button or trial pause.
 
@@ -21,10 +22,12 @@ transfers. Require payload through payload + 12.5% + 2 MiB, and on each
 resume strictly below the size of a fresh payload. These are trial
 checks for unaccounted transfers, not protocol limits. No speed, total traffic, physical power loss,
 Wi-Fi or separate physical host claim. Never archive invitations, raw
-console output, disk images, paths or machine identifiers.
+console output, disk images, paths or machine identifiers. Keep 24 distinct
+one-way hashes of ephemeral kernel boot IDs for the three runs. A replay
+must cover all three goals without substitutions.
 
 两台独立启动的 Linux 虚拟机使用封闭虚拟链路和已发布的 CLI。接收进度
-至少达到 64 MiB 时切断虚拟链路，确认客体网卡失去载波，再终止接收虚拟机。
+分别达到 64、128 和 192 MiB 时切断虚拟链路，确认客体网卡失去载波，再终止接收虚拟机。
 比较空盘、原断点和故意改坏一个有效块的副本。以落盘块逐个验算复用量，
 成品另验全文摘要。仅计文件正文，不外推到双物理机、断电或 Wi-Fi。
 
