@@ -25,9 +25,10 @@ type seedQuote struct {
 }
 
 type seedSelection struct {
-	paths []string
-	quote seedQuote
-	fine  bool
+	paths  []string
+	quote  seedQuote
+	fine   bool
+	repair bool
 }
 
 type seedRef struct {
@@ -54,6 +55,7 @@ type seedPlan struct {
 	blocks  [][]seedPart              // nil entry reserves a verified checkpoint
 	patches map[int]map[int]pagePatch // block then FastCDC chunk
 	shifts  map[seedKey][]seedRef     // fine planning only, different offsets
+	repair  *checkpointRepair
 }
 
 type readPeer func(string, int64) ([]byte, error)
@@ -178,6 +180,9 @@ func (p *seedPlan) prepare(ctx context.Context, db *sql.DB, path string, m Manif
 			}
 		}
 	}
+	if opts.seeds.repair {
+		return p.planRepair(ctx, m, opts, src, dst, get)
+	}
 	if opts.seeds.fine && len(opts.seeds.paths) > 1 {
 		p.shifts = make(map[seedKey][]seedRef)
 		defer func() { p.shifts = nil }()
@@ -259,6 +264,13 @@ func (p *seedPlan) prepare(ctx context.Context, db *sql.DB, path string, m Manif
 // Called only if the normal checkpoint reader has no verified block.
 // Donor changes cannot expand the reviewed mask or trigger a full retry.
 func (p *seedPlan) load(ctx context.Context, i int, get readPeer) ([]byte, int64, error) {
+	if p.repair != nil {
+		return p.loadRepair(ctx, i, get)
+	}
+	return p.loadParts(ctx, i, get)
+}
+
+func (p *seedPlan) loadParts(ctx context.Context, i int, get readPeer) ([]byte, int64, error) {
 	parts := p.blocks[i]
 	if len(parts) == 0 {
 		return nil, 0, errCacheChanged

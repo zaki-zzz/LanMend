@@ -175,14 +175,24 @@ func (p *seedPlan) joinPages(ctx context.Context, anchors pageCandidates, key se
 func (p *seedPlan) refine(ctx context.Context, i int, q *seedQuote, get readPeer, buf []byte) error {
 	parts := p.blocks[i]
 	scans := 0
+	var offset int64
 	for j, part := range parts {
 		if scans == 2 {
 			break
 		}
+		start := offset
+		offset += int64(part.length)
 		if part.file != 0 || part.length <= salvagePageSize {
 			continue
 		}
-		refs := p.pageAnchors(parts, j)
+		var refs pageCandidates
+		if p.repair != nil {
+			// The ledger fixes the block number. Probe this exact offset even
+			// when there is no neighbouring chunk, e.g. a short final block.
+			refs.shared = []pageAnchor{{near: seedPart{seedRef: seedRef{file: 1}}, start: start}}
+		} else {
+			refs = p.pageAnchors(parts, j)
+		}
 		if len(refs.shared) == 0 {
 			continue
 		}

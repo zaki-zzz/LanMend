@@ -284,8 +284,12 @@ def replay():
     pilot_counts = verify(pilot)
     if pilot["resume"]["blocks"].get("16") != sha256(b"").hexdigest():
         raise ValueError("empty pilot block missing")
-    return dict(baseline=sum(row["fresh"] for row in guests.values()),
-                observed=sum(row["resume"] for row in guests.values()),
+    from checks.repair_replay import replay as repair_replay
+    repairs = repair_replay(read("repair-win.json"))
+    return dict(baseline=repairs["first"]["whole"], observed=repairs["first"]["repair"],
+                checkpoint_repairs=repairs,
+                guest_totals=dict(fresh=sum(row["fresh"] for row in guests.values()),
+                                  resume=sum(row["resume"] for row in guests.values())),
                 guest_restarts=guests, guest_pilot=pilot_counts, end_relative=end,
                 fine_demo_file_bytes={k: v["receipt"][0] for k, v in trial.items()},
                 verified_page_search=bridge, damaged_page_views=explorer,
